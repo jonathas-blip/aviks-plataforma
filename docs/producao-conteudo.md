@@ -34,9 +34,15 @@ Ferramentas de curadoria: `scripts/videos.mjs` (YouTube: título, canal, duraç�
 | 02.4 | Demonstração dos Fluxos de Caixa | Publicada | Damodaran, The Statement of Cash Flows (13:23) |
 | 02.5 | Demonstrações complementares e integração contábil | Publicada | Damodaran, Accounting Inconsistencies (16:26) |
 | 02.6 | Análise vertical e horizontal | Publicada | Damodaran, Financial Ratios (18:12) |
-| 02.7 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
+| 02.7 | Indicadores de liquidez e estrutura de capital | Publicada | Accounting Stuff, 3 Liquidity Ratios (5:37) + Financial Ratios, 14:52–17:56 (capítulos) |
+| 02.8 | Indicadores de atividade e rentabilidade | Publicada | Accounting Stuff, Financial Ratios, 2:39–8:11 e 10:29–14:52 (capítulos) + Finance Storyteller, DuPont (6:20) |
+| 02.9 | Análise dinâmica do capital de giro | Publicada | Prof. Quintino, Efeito tesoura e NCG, 0:04–15:17 (capítulos) |
+| 02.10 | Diagnóstico econômico-financeiro integrado | Publicada | Damodaran, Session 6A: Financial Ratios (Examples) (17:07) |
+| 03.1 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
 
-Pendências do Módulo 01: avaliação final do módulo com gabarito comentado (item 24 do Projeto Pedagógico).
+Pendências dos Módulos 01 e 02: avaliação final de cada módulo com gabarito comentado (item 24 do Projeto Pedagógico).
+
+Caso-base fictício usado de 02.7 a 02.10: Metalúrgica Horizonte (balanço e DRE na aula 02.7).
 
 Regras: teoria autoral completa; vídeo só com metadados conferidos; trecho sem minutagem confirmada (capítulos ou vídeo
 inteiro ≤ 30 min) não é publicado; aula ≤ 45 min (o carregador recusa acima disso).
@@ -56,7 +62,20 @@ inteiro ≤ 30 min) não é publicado; aula ≤ 45 min (o carregador recusa acim
 | 76 | 19/11/2026 | Geografia, Natureza e Mundo | O Aquífero Guarani | Aziz Ab'Sáber |
 | 77 | 20/11/2026 | Tecnologia e Futuro | Pix | Carlos Eduardo Brandt |
 | 78 | 21/11/2026 | Grandes Personalidades e Cultura | Visconde de Mauá | Visconde de Mauá |
-| 79 | 22/11/2026 | História e Civilizações | Revolução Industrial (anunciado na edição 78) | — |
+| 79 | 22/11/2026 | História e Civilizações | A Revolução Industrial | James Watt |
+| 80 | 23/11/2026 | Ciência e Descobertas | A penicilina e a era dos antibióticos | Alexander Fleming |
+| 81 | 24/11/2026 | Negócios, Economia e Dinheiro | A VOC e o nascimento da bolsa | Isaac Le Maire |
+| 82 | 25/11/2026 | Psicologia e Comportamento Humano | O efeito halo | Solomon Asch |
+| 83 | 26/11/2026 | Geografia, Natureza e Mundo | O Canal do Panamá | William C. Gorgas |
+| 84 | 27/11/2026 | Tecnologia e Futuro | O QR Code | Masahiro Hara |
+| 85 | 28/11/2026 | Grandes Personalidades e Cultura | Peter Drucker | Peter Drucker |
+| 86 | 29/11/2026 | História e Civilizações | A Quebra da Bolsa de 1929 | Irving Fisher |
+| 87 | 30/11/2026 | Ciência e Descobertas | A deriva dos continentes | Alfred Wegener |
+| 88 | 01/12/2026 | Negócios, Economia e Dinheiro | O mercado de limões | George Akerlof |
+| 89 | 02/12/2026 | Psicologia e Comportamento Humano | O viés de confirmação | Peter Wason |
+| 90 | 03/12/2026 | Geografia, Natureza e Mundo | O Cerrado | Alysson Paolinelli |
+| 91 | 04/12/2026 | Tecnologia e Futuro | O GPS | Bradford Parkinson |
+| 92 | 05/12/2026 | Grandes Personalidades e Cultura | (próximo lote) | — |
 
 Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/aviks-news.md`, seção 5, mais as linhas acima.
 
@@ -79,6 +98,15 @@ Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/avik
 | 9 | Provérbios 24 | Com sabedoria se constrói uma casa |
 | 10 | Provérbios 25 | A palavra certa no tempo certo |
 | 11 | Provérbios 26 | Sem lenha, a fogueira se apaga |
+| 12 | Provérbios 27 | Como o ferro afia o ferro |
+| 13 | Provérbios 28 | O justo é corajoso como o leão |
+| 14 | Provérbios 29 | Quem confia no Senhor está seguro |
+| 15 | Provérbios 30 | Nem pobreza nem riqueza |
+| 16 | Provérbios 31 | A mulher de valor |
+| 17 | Eclesiastes 1 | Nada novo debaixo do sol |
+| 18 | Eclesiastes 2 | O experimento do rei |
+| 19 | Eclesiastes 3 | Tempo para todas as coisas |
+| 20 | Eclesiastes 4 | O cordão de três dobras |
 
 Desde 15/11/2026 cada estudo tem: capítulo completo (Bíblia Livre, CC BY 4.0, content/biblia/blivre.json) → estudo → reflexão → oração final (seção 07).
 
@@ -99,3 +127,17 @@ Aulas reescritas no método novo em 15/11/2026 (substituem as 5 antigas):
 | 6 | Viagem | At the Restaurant | I'll have / Could I get / check | 7, 9, 13, 20, 36 |
 | 7 | Entrevista | Numbers and Results | milhões, %, increase by/to, from…to | 8, 10, 14, 21, 37 |
 | 8 | Viagem | Asking for Directions | how do I get to; imperativo; pedir repetição | 9, 11, 15, 22, 38 |
+| 9 | Entrevista | Strengths and Weaknesses | One of my strengths is… For example… | 10, 12, 16, 23, 39 |
+| 10 | Viagem | Small Talk on the Road | present perfect de experiência (Have you ever…?) | 11, 13, 17, 24, 40 |
+| 11 | Entrevista | Why Do You Want This Job? | My goal is to… / I'd like to… ; verbo + -ing após preposição | 12, 14, 18, 25, 41 |
+| 12 | Viagem | Shopping and Comparing | comparativos e superlativos | 13, 15, 19, 26, 42 |
+| 13 | Entrevista | Telling a STAR Story | passado contínuo × passado simples (was working… when…) | 14, 16, 20, 27, 43 |
+| 14 | Revisão | Review — From the Airport to the Interview | aulas 1–13 | 15, 17, 21, 28, 44 |
+| 15 | Entrevista | My Career Path | present perfect com for/since × passado simples | 16, 18, 22, 29, 45 |
+| 16 | Viagem | Solving Travel Problems | reclamar com educação; voz passiva (was cancelled) | 17, 19, 23, 30, 46 |
+| 17 | Entrevista | My Leadership Style | advérbios de frequência; I tend to… | 18, 20, 24, 31, 47 |
+| 18 | Viagem | Invitations and Plans | Would you like to…? / How about + -ing / Let's | 19, 21, 25, 32, 48 |
+| 19 | Entrevista | Do You Have Any Questions for Us? | perguntas indiretas; salário e próximos passos | 20, 22, 26, 33, 49 |
+| 20 | Viagem | At the Pharmacy and the Doctor | sintomas; How long have you had…? | 21, 23, 27, 34, 50 |
+
+Orientação do usuário (15/11/2026): o inglês é para **trabalho e viagem**. Manter a alternância Entrevista/Viagem e reforçar a **fluência** (mais tempo de fala, conversa social e situações de viagem além do essencial) nos próximos lotes.
