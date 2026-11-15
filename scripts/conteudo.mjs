@@ -1,8 +1,8 @@
 // Carrega os conteúdos editoriais da pasta content/ no banco (idempotente).
 //
 //   content/espiritualidade/*.md   Caderno de Formação Bíblica  → study_contents (area espiritualidade)
-//   content/idiomas/*.md           AVIKs Idiomas (inglês)       → study_contents (area idiomas)
-//   content/news/*.md              AVIKs News                   → news_editions (+ fontes e capa)
+//   content/idiomas/*.md           Aviks Idiomas (inglês)       → study_contents (area idiomas)
+//   content/news/*.md              Aviks News                   → news_editions (+ fontes e capa)
 //   content/imagens.json           catálogo de imagens (URL, crédito, licença, fonte)
 //
 // Formato: cabeçalho "---" com chave: valor, corpo em Markdown editorial (ver src/components/editorial.tsx).

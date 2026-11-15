@@ -84,7 +84,7 @@ export function InstallApp() {
       {/* eslint-disable-next-line @next/next/no-img-element -- ícone estático do próprio app */}
       <img src="/icons/icon-192.png" alt="" width={56} height={56} className="size-14 rounded-2xl" />
       <div>
-        <p className="font-display font-semibold text-navy-800">AVIKs</p>
+        <p className="font-display font-semibold text-navy-800">Aviks</p>
         <p className="text-sm text-ink-soft">Abre em tela cheia, com ícone na tela inicial, como um aplicativo.</p>
       </div>
     </div>

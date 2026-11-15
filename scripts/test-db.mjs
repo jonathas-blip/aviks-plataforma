@@ -1,4 +1,4 @@
-// Testes do banco AVIKs Formação: aplica as migrations num PostgreSQL embutido (PGlite),
+// Testes do banco Aviks Formação: aplica as migrations num PostgreSQL embutido (PGlite),
 // executa as consultas com o papel da aplicação (educacao_app, sujeito à RLS) e valida
 // permissões e regras de negócio.
 // Uso: npm run test:db
@@ -182,7 +182,7 @@ const draftCourse = (await su(`select id from courses where status = 'rascunho' 
 await expectError("aluno não se matricula em curso em rascunho", () =>
   as(ALUNO, `insert into enrollments (user_id, course_id) values ($1, $2)`, [ALUNO, draftCourse]));
 
-console.log("\nAVIKs News — fluxo editorial");
+console.log("\nAviks News — fluxo editorial");
 const topic = (await su(`select id from news_topics where slug = 'historia'`)).rows[0].id;
 const ed = (await as(ADMIN, `insert into news_editions (title, topic_id, publication_date) values ('Edição de teste', $1, current_date) returning id`, [topic])).rows[0].id;
 await expectEq("aluno não vê rascunho", async () =>

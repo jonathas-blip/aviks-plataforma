@@ -26,7 +26,7 @@ import { cn } from "@/lib/cn";
 export const metadata: Metadata = { title: "Formação Executiva · Aula do dia" };
 
 const KIND: Record<BlockKind, { label: string; icon: LucideIcon; color: string; soft: string }> = {
-  teoria: { label: "Teoria AVIKs", icon: BookOpenText, color: "bg-navy-800 text-white", soft: "bg-navy-100 text-navy-800" },
+  teoria: { label: "Teoria Aviks", icon: BookOpenText, color: "bg-navy-800 text-white", soft: "bg-navy-100 text-navy-800" },
   video: { label: "Vídeo de apoio", icon: PlayCircle, color: "bg-[#b42318] text-white", soft: "bg-[#fde8e6] text-[#b42318]" },
   aplicacao: { label: "Aplicação prática", icon: Target, color: "bg-[#2f6b4f] text-white", soft: "bg-[#e3f1ea] text-[#2f6b4f]" },
   caso: { label: "Estudo de caso", icon: Briefcase, color: "bg-wine text-white", soft: "bg-[#f6e6e8] text-wine" },

@@ -9,7 +9,7 @@ Ferramentas de curadoria: `scripts/videos.mjs` (YouTube: título, canal, duraç�
 
 ## Plano diário (decidido em 15/11/2026)
 
-- 4 seções: Conhecimento específico (Formação Executiva), AVIKs News, Espiritualidade, AVIKs Idiomas.
+- 4 seções: Conhecimento específico (Formação Executiva), Aviks News, Espiritualidade, Aviks Idiomas.
 - Tempo por seção definido no primeiro acesso (Jonathas: 30 / 10 / 10 / 10 min).
 - Concluiu → amanhã vem o próximo conteúdo. Não concluiu → o mesmo conteúdo se repete. Vale todos os dias.
 - Formação Executiva: cada aula vira etapas (teoria em partes de até 12 min, vídeos, aplicação, caso, síntese);
@@ -39,7 +39,7 @@ Pendências do Módulo 01: avaliação final do módulo com gabarito comentado (
 Regras: teoria autoral completa; vídeo só com metadados conferidos; trecho sem minutagem confirmada (capítulos ou vídeo
 inteiro ≤ 30 min) não é publicado; aula ≤ 45 min (o carregador recusa acima disso).
 
-## AVIKs News
+## Aviks News
 
 - Numeração continua a partir do histórico informado: última edição anterior **nº 71** (Machado de Assis).
 - Sequência das 7 áreas: História → Ciência → Negócios → Psicologia → Geografia → Tecnologia → Personalidades → (volta).
@@ -75,9 +75,9 @@ Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/avik
 
 Desde 15/11/2026 cada estudo tem: capítulo completo (Bíblia Livre, CC BY 4.0, content/biblia/blivre.json) → estudo → reflexão → oração final (seção 07).
 
-## AVIKs Idiomas — do básico/intermediário ao avançado (método em docs/objetivo-e-metodo.md)
+## Aviks Idiomas — do básico/intermediário ao avançado (método em docs/objetivo-e-metodo.md)
 
-PENDENTE: reescrever as aulas 1–5 no método novo (nível A2+/B1, trilhas Viagem e Entrevista, diálogo em áudio com  no bloco pratica, shadowing e missão de conversa).
+PENDENTE: reescrever as aulas 1–5 no método novo (nível A2+/B1, trilhas Viagem e Entrevista, diálogo em áudio no campo "dialogo" do bloco pratica, shadowing e missão de conversa).
 
 - Uma aula de ~5 min de leitura + prática interativa (montar, ouvir, escolher, falar) + conversa com IA (ChatGPT, modo voz).
 - Revisão espaçada: D+1, D+3, D+7, D+14, D+30.

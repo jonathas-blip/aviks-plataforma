@@ -35,14 +35,14 @@ export default async function AdminPage() {
     { title: "Cursos", data: tally(courses, STATUSES) },
     { title: "Módulos", data: tally(modules, STATUSES) },
     { title: "Aulas", data: tally(lessons, STATUSES) },
-    { title: "Edições do AVIKs News", data: tally(editions, NEWS_STATUSES) },
+    { title: "Edições do Aviks News", data: tally(editions, NEWS_STATUSES) },
     { title: "Vídeos (curadoria)", data: tally(resources, ["pendente", "verificado", "reprovado", "indisponivel"]) },
   ];
 
   return (
     <>
       <PageHeader
-        eyebrow="Equipe AVIKs"
+        eyebrow="Equipe Aviks"
         title="Administração"
         description="Visão geral do estado editorial da plataforma. Conteúdo só chega aos alunos depois de aprovado e publicado."
       />

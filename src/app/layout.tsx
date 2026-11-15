@@ -12,14 +12,14 @@ const merriweather = Merriweather({
 });
 
 export const metadata: Metadata = {
-  title: { default: "AVIKs — Educação Financeira Estratégica", template: "%s · AVIKs" },
+  title: { default: "Aviks — Educação Financeira Estratégica", template: "%s · Aviks" },
   description:
-    "Formação executiva para profissionais financeiros e AVIKs News, o jornal diário de conhecimento.",
+    "Formação executiva para profissionais financeiros e Aviks News, o jornal diário de conhecimento.",
   // Uso restrito: não indexar nem seguir links (complementa o robots.txt e o cabeçalho X-Robots-Tag).
   robots: { index: false, follow: false, nocache: true },
-  applicationName: "AVIKs",
+  applicationName: "Aviks",
   // iPhone: abre em tela cheia quando adicionado à Tela de Início.
-  appleWebApp: { capable: true, title: "AVIKs", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Aviks", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

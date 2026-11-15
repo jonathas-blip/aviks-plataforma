@@ -1,9 +1,9 @@
-# AVIKs — Educação Financeira Estratégica
+# Aviks — Educação Financeira Estratégica
 
 Plataforma com dois produtos integrados:
 
 - **Formação Executiva**: trilha com 14 cursos (curso → módulos → aulas), vídeos com curadoria auditável e trechos de até 30 min, aulas de 30 a 45 min e progresso individual.
-- **AVIKs News**: jornal diário de conhecimento com identidade editorial própria e fluxo rascunho → revisão → aprovação → agendamento → publicação.
+- **Aviks News**: jornal diário de conhecimento com identidade editorial própria e fluxo rascunho → revisão → aprovação → agendamento → publicação.
 
 Sistema independente, com infraestrutura própria. Endereço de uso restrito (não indexado): `educacao.aviks.com.br`. Publicação: [docs/publicacao.md](docs/publicacao.md).
 

@@ -4,7 +4,7 @@ import { BookOpenText, Clock, Search, Sparkles } from "lucide-react";
 import { getSessionContext } from "@/lib/auth";
 import { formatDate, listEditions, listTopics, plainExcerpt } from "@/lib/data/news";
 
-export const metadata: Metadata = { title: "AVIKs News" };
+export const metadata: Metadata = { title: "Aviks News" };
 
 export default async function NewsPage({ searchParams }: PageProps<"/news">) {
   const params = await searchParams;
@@ -21,7 +21,7 @@ export default async function NewsPage({ searchParams }: PageProps<"/news">) {
     <div className="-mx-4 -my-6 min-h-full bg-paper px-4 py-8 sm:-mx-6 sm:px-6 lg:-mx-10 lg:-my-10 lg:px-10 lg:py-12">
       <header className="mx-auto max-w-3xl border-y-4 border-double border-navy-800 py-5 text-center">
         <p className="font-serif text-3xl font-black tracking-wide text-navy-800 sm:text-4xl">
-          AVIKs <span className="text-gold-600">NEWS</span>
+          Aviks <span className="text-gold-600">News</span>
         </p>
         <p className="mt-1 text-xs font-bold uppercase tracking-[0.35em] text-gold-600">Conhecimento é poder</p>
         <p className="mt-1 text-[11px] uppercase tracking-[0.25em] text-sepia">Jornal diário de conhecimento</p>

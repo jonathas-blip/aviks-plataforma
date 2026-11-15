@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Prepara o PostgreSQL local para desenvolvimento da plataforma AVIKs.
+  Prepara o PostgreSQL local para desenvolvimento da plataforma Aviks.
 
 .DESCRIPTION
   - Cria os papéis `educacao_owner` (dono do banco; roda migrations e a CLI) e

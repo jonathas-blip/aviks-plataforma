@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const file = join(root, "content", "imagens.json");
 const API = "https://commons.wikimedia.org/w/api.php";
-const UA = { "User-Agent": "AVIKsEducacao/0.1 (plataforma educacional privada)" };
+const UA = { "User-Agent": "AviksEducacao/0.1 (plataforma educacional privada)" };
 
 const strip = (html) => (html ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 

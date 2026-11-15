@@ -20,7 +20,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
           <p className="mt-4 text-lg text-white/75">Desenvolva conhecimento. Amplie sua visão. Transforme decisões.</p>
         </div>
         <p className="text-sm text-white/60">
-          <span className="font-serif font-bold text-gold-500">AVIKs News</span> · Conhecimento é poder.
+          <span className="font-serif font-bold text-gold-500">Aviks News</span> · Conhecimento é poder.
         </p>
         <div aria-hidden className="pointer-events-none absolute -right-24 -bottom-24 size-96 rounded-full border border-gold-500/20" />
         <div aria-hidden className="pointer-events-none absolute -right-8 -bottom-8 size-64 rounded-full border border-gold-500/30" />

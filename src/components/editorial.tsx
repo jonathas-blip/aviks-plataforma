@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Renderizador editorial (Markdown enxuto, sem HTML bruto) usado nos cadernos de leitura:
- * AVIKs News, Caderno de Formação Bíblica e AVIKs Idiomas.
+ * Aviks News, Caderno de Formação Bíblica e Aviks Idiomas.
  *
  * Suporta:
  *   ## Título de seção        ### Subtítulo

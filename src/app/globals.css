@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 /*
- * AVIKs — tokens de identidade visual
+ * Aviks — tokens de identidade visual
  * Formação Executiva: navy/dourado, corporativo e limpo.
- * AVIKs News: papel editorial bege com cabeçalho navy (identidade própria, aplicada só no News).
+ * Aviks News: papel editorial bege com cabeçalho navy (identidade própria, aplicada só no News).
  * Dourado é usado como acento (bordas, ícones, detalhes) e como texto apenas sobre navy, por contraste.
  */
 @theme {
@@ -22,7 +22,7 @@
   --color-line: #e8e3d9;
   --color-mist: #f3f5f7;
 
-  /* AVIKs News */
+  /* Aviks News */
   --color-paper: #f0e8d8;
   --color-paper-2: #f5eedc;
   --color-paper-3: #e5d8c1;

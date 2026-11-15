@@ -10,7 +10,7 @@ especificações em `docs/especificacoes/`.
   todas as competências — apoiado em material financeiro de qualidade, curadoria e no papel de mentor de carreira.
 - Inglês: hoje **básico para intermediário**; meta de chegar a **comunicação avançada em 6 a 12 meses**, com foco em
   **entrevistas de emprego** e **viagens**.
-- Tempo diário (decidido em 15/11/2026): Formação Executiva 30 min · AVIKs News 10 min · Espiritualidade 10 min ·
+- Tempo diário (decidido em 15/11/2026): Formação Executiva 30 min · Aviks News 10 min · Espiritualidade 10 min ·
   **Inglês 30 min**.
 - Produção em lotes: primeiro lote = **45 dias** (até 31/12/2026).
 
@@ -22,7 +22,7 @@ especificações em `docs/especificacoes/`.
 - Toda aula tem a pergunta-guia "o que um CFO faria com isso?", e casos com números que exigem decisão.
 - Visual: capa e imagens em toda aula (ver memória de feedback visual).
 
-## AVIKs News — conhecimento geral
+## Aviks News — conhecimento geral
 
 - Segue **a sequência das 7 áreas do prompt mestre** (História → Ciência → Negócios → Psicologia → Geografia →
   Tecnologia → Personalidades), numeração contínua a partir da edição 72, temas inéditos, inserções ocasionais de
@@ -35,7 +35,7 @@ especificações em `docs/especificacoes/`.
   → estudo em 6 seções (citações da NVI, conferidas) → **reflexão** → **oração final**.
 - Tom devocional: aplicação à vida, à família, ao trabalho e às finanças.
 
-## AVIKs Idiomas — método para sair do básico/intermediário e chegar ao avançado
+## Aviks Idiomas — método para sair do básico/intermediário e chegar ao avançado
 
 Referência: escala do Quadro Europeu Comum (CEFR). Ponto de partida estimado: **A2+/B1**. Estimativas usuais de ensino
 falam em cerca de 200 horas de estudo guiado por nível; com 30 min/dia (~180 h/ano) mais conversa frequente, a meta

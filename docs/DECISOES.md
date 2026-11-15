@@ -1,4 +1,4 @@
-# Decisões técnicas — AVIKs
+# Decisões técnicas — Aviks
 
 ## Confirmadas com o responsável do produto (14/11/2026)
 

@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import {
+  ArrowLeft,
   Award,
   BookOpen,
   ClipboardCheck,
@@ -32,9 +33,9 @@ const NAV: NavItem[] = [
   { href: "/dashboard", label: "Estudo de hoje", icon: LayoutDashboard },
   { href: "/trilha", label: "Minha Trilha", icon: Route },
   { href: "/cursos", label: "Meus Cursos", icon: GraduationCap },
-  { href: "/news", label: "AVIKs News", icon: Newspaper },
+  { href: "/news", label: "Aviks News", icon: Newspaper },
   { href: "/espiritualidade", label: "Espiritualidade", icon: BookOpen },
-  { href: "/idiomas", label: "AVIKs Idiomas", icon: Languages },
+  { href: "/idiomas", label: "Aviks Idiomas", icon: Languages },
   { href: "/biblioteca", label: "Biblioteca e Materiais", icon: Library },
   { href: "/avaliacoes", label: "Avaliações", icon: ClipboardCheck },
   { href: "/certificados", label: "Certificados", icon: Award },
@@ -176,10 +177,13 @@ export function AppShell({ children, userName, userEmail, roleLabel, isStaff }: 
       </aside>
 
       {/* Barra superior mobile/tablet */}
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between bg-navy-900 px-4 lg:hidden">
-        <Link href="/dashboard" aria-label="AVIKs — ir para o dashboard">
-          <Wordmark compact />
-        </Link>
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 bg-navy-900 px-3 lg:hidden">
+        <div className="flex min-w-0 items-center gap-1">
+          {pathname !== "/dashboard" && <BackButton />}
+          <Link href="/dashboard" aria-label="Aviks — ir para o estudo de hoje" className="min-w-0">
+            <Wordmark compact />
+          </Link>
+        </div>
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
@@ -223,5 +227,20 @@ export function AppShell({ children, userName, userEmail, roleLabel, isStaff }: 
         <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">{children}</div>
       </main>
     </div>
+  );
+}
+
+/** Volta para a tela anterior; se a página foi aberta direto, vai para o estudo de hoje. */
+function BackButton() {
+  const router = useRouter();
+  return (
+    <button
+      type="button"
+      onClick={() => (window.history.length > 1 ? router.back() : router.push("/dashboard"))}
+      aria-label="Voltar"
+      className="flex size-11 shrink-0 items-center justify-center rounded-lg text-white hover:bg-white/10"
+    >
+      <ArrowLeft className="size-6" aria-hidden />
+    </button>
   );
 }

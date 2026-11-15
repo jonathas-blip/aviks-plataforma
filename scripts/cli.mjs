@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// CLI administrativa da AVIKs Formação. Usa MIGRATION_DATABASE_URL (dono do banco).
+// CLI administrativa da Aviks Formação. Usa MIGRATION_DATABASE_URL (dono do banco).
 //
 //   node scripts/cli.mjs migrate                                 aplica as migrations pendentes (db/migrations)
 //   node scripts/cli.mjs create-user <email> "<Nome>" [papel]     cria usuário com senha provisória (papel: aluno|editor|admin)

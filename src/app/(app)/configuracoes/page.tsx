@@ -58,7 +58,7 @@ export default async function ConfiguracoesPage() {
         <Card className="lg:col-span-2">
           <SectionTitle icon={CalendarClock}>Plano de estudo diário</SectionTitle>
           <div className="flex flex-col gap-3 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between">
-            <p>Tempo por dia em cada seção: conhecimento específico, AVIKs News, espiritualidade e idiomas.</p>
+            <p>Tempo por dia em cada seção: conhecimento específico, Aviks News, espiritualidade e idiomas.</p>
             <Link
               href="/plano"
               className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 text-sm font-semibold text-navy-800 hover:bg-mist"
@@ -77,7 +77,7 @@ export default async function ConfiguracoesPage() {
           <SectionTitle icon={MonitorSmartphone}>Aparelhos conectados</SectionTitle>
           <SessionsForm otherSessions={account.other_sessions} />
           <p className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-ink-soft">
-            Privacidade (LGPD): a AVIKs armazena apenas nome, cargo opcional, e-mail de acesso e seu progresso de estudo e leitura. A
+            Privacidade (LGPD): a Aviks armazena apenas nome, cargo opcional, e-mail de acesso e seu progresso de estudo e leitura. A
             senha é guardada de forma irreversível (hash) e nunca fica visível para a plataforma.
           </p>
         </Card>

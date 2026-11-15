@@ -5,12 +5,13 @@ import { getStudyContent, type StudyContent } from "@/lib/data/estudos";
 import { getTodayStatus, wasAssigned } from "@/lib/data/plano";
 import { CompleteButton } from "@/components/complete-button";
 import { EditorialBody, Masthead, PaperPage } from "@/components/editorial";
+import { BackLink } from "@/components/back-link";
 
 const MASTHEAD: Record<StudyContent["area"], { title: string; accent: string; lines: (c: StudyContent) => string[] }> = {
   espiritualidade: { title: "CADERNO DE", accent: "FORMAÇÃO BÍBLICA", lines: () => ["Estudo bíblico diário", "Conhecimento é poder"] },
   idiomas: {
-    title: "AVIKs",
-    accent: "IDIOMAS",
+    title: "Aviks",
+    accent: "Idiomas",
     lines: (c) => ["Inglês em 5 minutos · Nível intermediário", `Edição nº ${String(c.sequence).padStart(2, "0")} · Conhecimento é poder`],
   },
 };
@@ -37,6 +38,7 @@ export async function StudyReader({
 
   return (
     <PaperPage>
+      <BackLink />
       <Masthead title={m.title} accent={m.accent} lines={m.lines(content)} />
       <div className="text-center">
         {content.kicker && <p className="font-display text-sm font-bold tracking-[0.3em] text-wine uppercase">{content.kicker}</p>}

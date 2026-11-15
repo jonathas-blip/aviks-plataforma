@@ -3,7 +3,7 @@ import { StudyReader } from "@/components/study-reader";
 import { Practice } from "./practice";
 import { DialogueAudio } from "./dialogue-audio";
 
-export const metadata: Metadata = { title: "AVIKs Idiomas" };
+export const metadata: Metadata = { title: "Aviks Idiomas" };
 
 export default async function AulaInglesPage({ params }: PageProps<"/idiomas/[slug]">) {
   const { slug } = await params;

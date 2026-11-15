@@ -4,9 +4,9 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "AVIKs — Educação Financeira Estratégica",
-    short_name: "AVIKs",
-    description: "Formação executiva para profissionais financeiros e AVIKs News, o jornal diário de conhecimento.",
+    name: "Aviks — Educação Financeira Estratégica",
+    short_name: "Aviks",
+    description: "Formação executiva para profissionais financeiros e Aviks News, o jornal diário de conhecimento.",
     lang: "pt-BR",
     start_url: "/dashboard",
     scope: "/",

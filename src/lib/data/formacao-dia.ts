@@ -78,7 +78,7 @@ function theoryParts(md: string): { title: string; markdown: string; minutes: nu
     minutes += m;
   }
   if (current.length) parts.push({ title: "", markdown: current.join("\n\n"), minutes });
-  return parts.map((p, i) => ({ ...p, title: parts.length > 1 ? `Teoria AVIKs — parte ${i + 1} de ${parts.length}` : "Teoria AVIKs" }));
+  return parts.map((p, i) => ({ ...p, title: parts.length > 1 ? `Teoria Aviks — parte ${i + 1} de ${parts.length}` : "Teoria Aviks" }));
 }
 
 export function lessonBlocks(lesson: LessonRow, segments: SegmentRow[]): Block[] {

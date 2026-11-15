@@ -15,7 +15,7 @@ export const AREA_INFO: Record<Area, { label: string; short: string; description
   },
   news: {
     label: "Atualização diária de conhecimento",
-    short: "AVIKs News",
+    short: "Aviks News",
     description: "Uma edição por dia do jornal de conhecimento.",
     defaultMinutes: 10,
   },
@@ -26,7 +26,7 @@ export const AREA_INFO: Record<Area, { label: string; short: string; description
     defaultMinutes: 10,
   },
   idiomas: {
-    label: "AVIKs Idiomas",
+    label: "Aviks Idiomas",
     short: "Inglês",
     description: "Inglês do básico ao avançado: escuta, prática, pronúncia e conversa com IA.",
     defaultMinutes: 30,
@@ -386,7 +386,7 @@ export async function getStudyStats(userId: string) {
       { id: "sequencia-3", label: "3 dias seguidos", hint: "Estudar 3 dias seguidos", unlocked: bestStreak >= 3 },
       { id: "sequencia-7", label: "Semana de ouro", hint: "Estudar 7 dias seguidos", unlocked: bestStreak >= 7 },
       { id: "modulo-1", label: "Módulo 1", hint: "Concluir as 7 aulas do Módulo 1", unlocked: counts.lessons >= 7 },
-      { id: "leitor", label: "Leitor voraz", hint: "Ler 10 edições do AVIKs News", unlocked: counts.news >= 10 },
+      { id: "leitor", label: "Leitor voraz", hint: "Ler 10 edições do Aviks News", unlocked: counts.news >= 10 },
     ];
 
     return {

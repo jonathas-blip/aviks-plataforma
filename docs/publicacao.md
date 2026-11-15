@@ -1,4 +1,4 @@
-# Publicação da plataforma AVIKs
+# Publicação da plataforma Aviks
 
 A plataforma é um sistema independente, com infraestrutura própria em Docker:
 

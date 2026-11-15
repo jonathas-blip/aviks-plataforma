@@ -6,8 +6,9 @@ import { formatDate, getEdition } from "@/lib/data/news";
 import { getTodayStatus } from "@/lib/data/plano";
 import { CompleteButton } from "@/components/complete-button";
 import { EditorialBody, PaperPage } from "@/components/editorial";
+import { BackLink } from "@/components/back-link";
 
-export const metadata: Metadata = { title: "AVIKs News" };
+export const metadata: Metadata = { title: "Aviks News" };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -29,9 +30,10 @@ export default async function EdicaoPage({ params }: PageProps<"/news/[numero]">
 
   return (
     <PaperPage>
+      <BackLink href="/news" label="Aviks News" />
       <header className="-mx-4 mb-8 bg-navy-800 px-5 py-6 text-center sm:mx-0 sm:rounded-xl">
         <p className="font-serif text-[1.9rem] font-black tracking-wide text-white sm:text-5xl">
-          AVIKs <span className="text-gold-500">NEWS</span>
+          Aviks <span className="text-gold-500">News</span>
         </p>
         <p className="mt-3 font-serif text-xl font-bold text-gold-500 sm:text-2xl">EDIÇÃO Nº {e.edition_number}</p>
         <div className="mx-auto mt-2 h-px w-24 bg-gold-500/70" />

@@ -28,7 +28,7 @@ export default async function CertificadosPage() {
       <PageHeader
         eyebrow="Formação Executiva"
         title="Certificados"
-        description="Certificados internos de curso livre, emitidos pela AVIKs ao concluir cursos e a trilha. Não equivalem a graduação ou pós-graduação."
+        description="Certificados internos de curso livre, emitidos pela Aviks ao concluir cursos e a trilha. Não equivalem a graduação ou pós-graduação."
       />
       {certificates.length === 0 ? (
         <EmptyState icon={Award} title="Nenhum certificado emitido">
