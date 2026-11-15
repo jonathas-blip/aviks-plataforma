@@ -47,16 +47,20 @@ O DNS do endereço precisa apontar para o servidor.
 
 O proxy existente precisa:
 
-1. **entrar na rede `educacao_borda`**, para alcançar a aplicação. No `docker-compose.yml` do proxy:
+1. **compartilhar uma rede com a aplicação**. Há duas formas:
+   - o proxy entra na rede `educacao_borda` (no compose dele: `networks: [..., educacao_borda]`, com
+     `educacao_borda: {external: true}`); ou
+   - a aplicação entra numa rede que o proxy já usa. Para isso crie, só no servidor, o arquivo
+     `deploy/docker-compose.local.yml` (ignorado pelo git):
 
-   ```yaml
-   services:
-     caddy:
-       networks: [default, educacao_borda]   # manter as redes que já existem
-   networks:
-     educacao_borda:
-       external: true
-   ```
+     ```yaml
+     networks:
+       borda:
+         name: <rede-do-proxy>
+         external: true
+     ```
+
+     e acrescente `-f deploy/docker-compose.local.yml` aos comandos `docker compose`.
 
 2. **encaminhar o endereço**. No `Caddyfile` do proxy, *acima* de qualquer bloco curinga (`https://` ou `*.dominio`):
 

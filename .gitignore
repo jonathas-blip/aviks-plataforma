@@ -46,3 +46,6 @@ next-env.d.ts
 
 # segredos locais (ex.: senha do superusuário do PostgreSQL de desenvolvimento)
 /.secrets/
+
+# ajustes de compose exclusivos de cada servidor (ex.: rede do proxy existente)
+/deploy/*.local.yml
