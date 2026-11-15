@@ -29,6 +29,26 @@
     "alt": "Elderly Man readinglabel QS:Lde,\"Bildnis eines lesenden Greises\"label QS:Len,\"Elderly Man reading\"label QS:Lfr,\"Portrait d'um viellard lisant\"label QS:Lnl,\"Lezende oude man\"",
     "caption": "Ancião lendo, círculo de Rembrandt: 'Cabelos brancos são uma coroa de esplendor' (Provérbios 16:31)."
   },
+  "angelus-millet": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Jean-Fran%C3%A7ois_Millet_Angelus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1050,
+    "credit": "Jean-François Millet / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_Angelus.jpg",
+    "alt": "French: L'Angélus The Angeluslabel QS:Les,\"El Ángelus\"label QS:Lca,\"L'Àngelus\"label QS:Lde,\"Das Angelusgebet\"label QS:Lzh,\"晚禱\"label QS:Lit,\"L'Angelus\"label QS:Lfr,\"L'Angélus\"label QS:Lru,\"Анжелюс\"label QS:Lnl,\"Het angelus\"label QS:Len,\"The Angelus\"label QS:Lpt,\"Angelus\"label QS:Luk,\"Анжелюс\"",
+    "caption": "O Ângelus, Jean-François Millet (1857–1859): trabalho e oração no mesmo campo."
+  },
+  "astronomo-vermeer": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Johannes_Vermeer_-_The_Astronomer_-_1668.jpg/1280px-Johannes_Vermeer_-_The_Astronomer_-_1668.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1454,
+    "credit": "Johannes Vermeer / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Astronomer_-_1668.jpg",
+    "alt": "The Astronomer",
+    "caption": "O astrônomo, Johannes Vermeer (1668): comparar, medir e enxergar tendências."
+  },
   "atlas-catalao-caravana": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Catalan_Atlas_caravan_drawing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "width": 1280,
@@ -219,6 +239,16 @@
     "alt": "Drosophila melanogaster - side (aka)",
     "caption": "A mosca-das-frutas (Drosophila melanogaster), o pequeno organismo que revelou os genes do relógio biológico."
   },
+  "escritorio-algodao-degas": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Cotton_Merchants_in_New_Orleans_by_Edgar_Degas_1873.jpeg/1280px-Cotton_Merchants_in_New_Orleans_by_Edgar_Degas_1873.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1056,
+    "credit": "Edgar Degas / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Cotton_Merchants_in_New_Orleans_by_Edgar_Degas_1873.jpeg",
+    "alt": "Cotton Merchants in New Orleans title QS:P1476,en:\"Cotton Merchants in New Orleans \"label QS:Len,\"Cotton Merchants in New Orleans \"label QS:Lja,\"ニューオリンズの綿花商人\"label QS:Lfr,\"Marchands de coton à la Nouvelle-Orléans\"label QS:Lde,\"Baumwollhändler in New Orleans\"label QS:Lnl,\"Katoenhandelaren in New Orleans\"",
+    "caption": "Um escritório de algodão em Nova Orleans, Edgar Degas (1873): comerciantes examinando amostras, jornais e livros da empresa."
+  },
   "filho-prodigo-rembrandt": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg/1280px-Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -329,6 +359,26 @@
     "alt": "Millinery Book Ledger",
     "caption": "Página de um livro-razão comercial: lançamentos que viram demonstrações financeiras."
   },
+  "locomotiva-baroneza": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Baroneza.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 830,
+    "credit": "Autor desconhecido / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Baroneza.JPG",
+    "alt": "Baroneza",
+    "caption": "A Baroneza, locomotiva da primeira ferrovia do Brasil, inaugurada por Mauá em 1854."
+  },
+  "macas-cezanne": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg/1280px-Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1023,
+    "credit": "Paul Cézanne / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg",
+    "alt": "Still Life with Applestitle QS:P1476,en:\"Still Life with Apples\"label QS:Len,\"Still Life with Apples\"",
+    "caption": "Natureza-morta com maçãs, Paul Cézanne: 'A palavra proferida no tempo certo é como maçãs de ouro' (Provérbios 25:11)."
+  },
   "mercado-municipal-sp": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Municipal_Market_of_S%C3%A3o_Paulo_city.jpg/1280px-Municipal_Market_of_S%C3%A3o_Paulo_city.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -369,6 +419,26 @@
     "alt": "Mimosa pudica leaves close up",
     "caption": "Folhas de mimosa: no século XVIII, De Mairan notou que elas abriam e fechavam no ritmo do dia mesmo no escuro."
   },
+  "monumento-maua": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Monumento_ao_Visconde_de_Mau%C3%A1%2C_R%C3%ADo_de_Janeiro_A74237220241122.jpg/1280px-Monumento_ao_Visconde_de_Mau%C3%A1%2C_R%C3%ADo_de_Janeiro_A74237220241122.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 795,
+    "credit": "Rjcastillo / Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Monumento_ao_Visconde_de_Mau%C3%A1,_R%C3%ADo_de_Janeiro_A74237220241122.jpg",
+    "alt": "Monumento ao Visconde de Mauá, Río de Janeiro A74237220241122",
+    "caption": "Monumento ao Visconde de Mauá, no Rio de Janeiro."
+  },
+  "muralha-ruina": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Ancient_city_wall_ruin_near_southeast_gate_of_city_wall_in_Beijing%2C_China_-_panoramio.jpg/1280px-Ancient_city_wall_ruin_near_southeast_gate_of_city_wall_in_Beijing%2C_China_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 903,
+    "credit": "Aaron Zhu / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ancient_city_wall_ruin_near_southeast_gate_of_city_wall_in_Beijing,_China_-_panoramio.jpg",
+    "alt": "Ancient city wall ruin near southeast gate of city wall in Beijing, China - panoramio",
+    "caption": "Ruína de uma muralha antiga: 'Como a cidade com os muros derrubados, assim é quem não sabe dominar-se' (Provérbios 25:28)."
+  },
   "nova-york-manhattan": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/New_York_City_%28New_York%2C_USA%29%2C_Manhattan_--_2012_--_6703.jpg/1280px-New_York_City_%28New_York%2C_USA%29%2C_Manhattan_--_2012_--_6703.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -399,6 +469,16 @@
     "alt": "Portrait of Luca Pacioli (1445–1517) with a student (Guidobaldo da Montefeltro?)",
     "caption": "Luca Pacioli, atribuído a Jacopo de' Barbari (c. 1495). Em 1494 Pacioli publicou a primeira descrição impressa do método das partidas dobradas, base da contabilidade moderna."
   },
+  "pagamento-celular": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/DZ3_0627_A_night_market_stall_in_Sattahip_Thailand_-_vendors_weigh_durians_as_a_young_buyer_uses_his_phone_to_scan_or_pay_while_another_customer_captures_the_scene_on_their_smartphone.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 853,
+    "credit": "PattayaPatrol / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DZ3_0627_A_night_market_stall_in_Sattahip_Thailand_-_vendors_weigh_durians_as_a_young_buyer_uses_his_phone_to_scan_or_pay_while_another_customer_captures_the_scene_on_their_smartphone.jpg",
+    "alt": "DZ3 0627 A night market stall in Sattahip Thailand - vendors weigh durians as a young buyer uses his phone to scan or pay while another customer captures the scene on their smartphone",
+    "caption": "Pagamento por celular em uma feira noturna: pagamentos instantâneos mudaram o comércio em vários países."
+  },
   "partida-xadrez": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/The_Chess_Game_-_Sofonisba_Anguissola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "width": 1280,
@@ -408,6 +488,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:The_Chess_Game_-_Sofonisba_Anguissola.jpg",
     "alt": "The Chess Game (Portrait of the artist's sisters playing chess).label QS:Lfr,\"La Partie d'échecs (Portrait des sœurs de l'artiste jouant aux échecs).\"label QS:Lpl,\"Partia szachów (Portret sióstr artystki grających w szachy).\"label QS:Len,\"The Chess Game (Portrait of the artist's sisters playing chess).\"",
     "caption": "A partida de xadrez, Sofonisba Anguissola (1555): estratégia é escolher a próxima jogada pensando nas seguintes."
+  },
+  "paulo-escrivaninha-rembrandt": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Saint_Paul_at_his_Writing-Desk%2C_by_Rembrandt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1529,
+    "credit": "Rembrandt / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Paul_at_his_Writing-Desk,_by_Rembrandt.jpg",
+    "alt": "German: Apostel Paulus am Schreibpult St. Paul at His Writing-Desklabel QS:Lfr,\"L'Apôtre Paul à sa table de travail\"label QS:Len,\"St. Paul at His Writing-Desk\"label QS:Lnl,\"De apostel Paulus aan zijn schrijftafel\"",
+    "caption": "São Paulo à escrivaninha, Rembrandt (c. 1629–1630): reflexão antes da palavra."
   },
   "paulo-prisao-rembrandt": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Rembrandt%2C_%22St._Paul_in_Prison%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -529,6 +619,16 @@
     "alt": "Tissot Solomon Dedicates the Temple at Jerusalem",
     "caption": "Salomão dedica o templo em Jerusalém, por James Tissot."
   },
+  "sede-bcb": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Edif%C3%ADcio_%22Sede%22_do_Banco_Central_do_Brasil_em_Bras%C3%ADlia.jpg/1280px-Edif%C3%ADcio_%22Sede%22_do_Banco_Central_do_Brasil_em_Bras%C3%ADlia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1920,
+    "credit": "Banco Central do Brasil / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_%22Sede%22_do_Banco_Central_do_Brasil_em_Bras%C3%ADlia.jpg",
+    "alt": "Edifício \"Sede\" do Banco Central do Brasil em Brasília",
+    "caption": "Edifício-sede do Banco Central do Brasil, em Brasília: foi aqui que o Pix foi concebido."
+  },
   "semeador-millet": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Jean-Fran%C3%A7ois_Millet_-_The_Sower_-_Google_Art_Project.jpg/1280px-Jean-Fran%C3%A7ois_Millet_-_The_Sower_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -588,6 +688,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Terrasse_des_Caf%C3%A9s_an_der_Place_du_Forum_in_Arles_am_Abend1.jpeg",
     "alt": "Café Terrace at Night label QS:Len,\"Terrace of the café on the Place du Forum in Arles in the evening\"label QS:Lde,\"Terrasse des Cafés an der Place du Forum in Arles am Abend\"label QS:Lnl,\"Caféterras bij nacht (Place du Forum)\"",
     "caption": "Terraço do café à noite, Vincent van Gogh (1888): o lugar perfeito para falar de planos."
+  },
+  "visconde-maua": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Irineu-Evangelista-de-Sousa.jpg/1280px-Irineu-Evangelista-de-Sousa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1611,
+    "credit": "Autor desconhecido / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Irineu-Evangelista-de-Sousa.jpg",
+    "alt": "Irineu-Evangelista-de-Sousa",
+    "caption": "Irineu Evangelista de Sousa, o Visconde de Mauá (1813–1889)."
   },
   "zhang-qian-mogao": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/ZhangQianTravels.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",

@@ -32,7 +32,9 @@ Ferramentas de curadoria: `scripts/videos.mjs` (YouTube: título, canal, duraç�
 | 02.2 | Balanço Patrimonial | Publicada | Damodaran, The Balance Sheet (14:05) |
 | 02.3 | Demonstração do Resultado do Exercício | Publicada | Damodaran, The Income Statement (16:28) |
 | 02.4 | Demonstração dos Fluxos de Caixa | Publicada | Damodaran, The Statement of Cash Flows (13:23) |
-| 02.5 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
+| 02.5 | Demonstrações complementares e integração contábil | Publicada | Damodaran, Accounting Inconsistencies (16:26) |
+| 02.6 | Análise vertical e horizontal | Publicada | Damodaran, Financial Ratios (18:12) |
+| 02.7 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
 
 Pendências do Módulo 01: avaliação final do módulo com gabarito comentado (item 24 do Projeto Pedagógico).
 
@@ -52,7 +54,9 @@ inteiro ≤ 30 min) não é publicado; aula ≤ 45 min (o carregador recusa acim
 | 74 | 17/11/2026 | Negócios, Economia e Dinheiro | Inflação | Milton Friedman |
 | 75 | 18/11/2026 | Psicologia e Comportamento Humano | A aversão à perda | Daniel Kahneman |
 | 76 | 19/11/2026 | Geografia, Natureza e Mundo | O Aquífero Guarani | Aziz Ab'Sáber |
-| 77 | 20/11/2026 | Tecnologia e Futuro | Pix (anunciado na edição 76) | — |
+| 77 | 20/11/2026 | Tecnologia e Futuro | Pix | Carlos Eduardo Brandt |
+| 78 | 21/11/2026 | Grandes Personalidades e Cultura | Visconde de Mauá | Visconde de Mauá |
+| 79 | 22/11/2026 | História e Civilizações | Revolução Industrial (anunciado na edição 78) | — |
 
 Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/aviks-news.md`, seção 5, mais as linhas acima.
 
@@ -72,20 +76,26 @@ Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/avik
 | 6 | Provérbios 21 | A vitória vem do Senhor |
 | 7 | Provérbios 22 | O bom nome vale mais que grandes riquezas |
 | 8 | Provérbios 23 | As riquezas criam asas |
+| 9 | Provérbios 24 | Com sabedoria se constrói uma casa |
+| 10 | Provérbios 25 | A palavra certa no tempo certo |
+| 11 | Provérbios 26 | Sem lenha, a fogueira se apaga |
 
 Desde 15/11/2026 cada estudo tem: capítulo completo (Bíblia Livre, CC BY 4.0, content/biblia/blivre.json) → estudo → reflexão → oração final (seção 07).
 
 ## Aviks Idiomas — do básico/intermediário ao avançado (método em docs/objetivo-e-metodo.md)
 
-PENDENTE: reescrever as aulas 1–5 no método novo (nível A2+/B1, trilhas Viagem e Entrevista, diálogo em áudio no campo "dialogo" do bloco pratica, shadowing e missão de conversa).
+Aulas reescritas no método novo em 15/11/2026 (substituem as 5 antigas):
 
-- Uma aula de ~5 min de leitura + prática interativa (montar, ouvir, escolher, falar) + conversa com IA (ChatGPT, modo voz).
+- Aula de 30 min: escuta (diálogo em áudio + shadowing) → foco → blocos prontos → pronúncia → prática → missão de conversa por voz com IA (ChatGPT).
 - Revisão espaçada: D+1, D+3, D+7, D+14, D+30.
 
-| Ed. | Tema | Expressões novas | Revisar em |
-|---|---|---|---|
-| 1 | What Have You Been Up To? | What have you been up to? · I've been + -ing · lately · things have been hectic · not much, just... · keep me posted | ed. 2 ✓, 4 ✓, 8, 15, 31 |
-| 2 | Asking Follow-Up Questions | What made you (decide to)...? · How come...? · How so? · Tell me more about... · That makes sense | ed. 3 ✓, 5 ✓, 9, 16, 32 |
-| 3 | The Thing Is... | The thing is... · To be honest · Actually · It depends on... · That's why... | ed. 4 ✓, 6, 10, 17, 33 |
-| 4 | Talking About Plans | I'm planning to... · I'm + -ing (combinado) · I'm thinking about + -ing · I'm hoping to... · It's still up in the air · We'll see | ed. 5 ✓, 7, 11, 18, 34 |
-| 5 | That Sounds Great! | That sounds + adj. · That sounds like + subst. · No way! · Good for you! · I bet... · That must be... | ed. 6, 8, 12, 19, 35 |
+| Ed. | Trilha | Tema | Foco | Revisar em |
+|---|---|---|---|---|
+| 1 | Entrevista | Tell Me About Yourself | presente simples; I work as / I'm responsible for / years of experience | 2, 4, 8, 15, 31 |
+| 2 | Viagem | At the Airport | Can I / Could I / I'd like; perguntas do check-in | 3, 5, 9, 16, 32 |
+| 3 | Entrevista | What Are You Working On? | presente simples × contínuo | 4, 6, 10, 17, 33 |
+| 4 | Viagem | At the Hotel | Is there / Are there; reserva e problemas | 5, 7, 11, 18, 34 |
+| 5 | Entrevista | Past Achievements | passado simples, irregulares, -ed | 6, 8, 12, 19, 35 |
+| 6 | Viagem | At the Restaurant | I'll have / Could I get / check | 7, 9, 13, 20, 36 |
+| 7 | Entrevista | Numbers and Results | milhões, %, increase by/to, from…to | 8, 10, 14, 21, 37 |
+| 8 | Viagem | Asking for Directions | how do I get to; imperativo; pedir repetição | 9, 11, 15, 22, 38 |
