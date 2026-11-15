@@ -1,4 +1,14 @@
 {
+  "aeroporto-checkin": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Lufthansa_Check-In_counter_at_Frankfurt_Airport_%282007%29.jpg/1280px-Lufthansa_Check-In_counter_at_Frankfurt_Airport_%282007%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 960,
+    "credit": "Saptarshi Pal / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lufthansa_Check-In_counter_at_Frankfurt_Airport_(2007).jpg",
+    "alt": "Lufthansa Check-In counter at Frankfurt Airport (2007)",
+    "caption": "Balcões de check-in no aeroporto de Frankfurt: a primeira conversa em inglês de muitas viagens."
+  },
   "aguia-voo": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_%28Switzerland%29_Photo_by_Giles_Laurent.jpg/1280px-015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_%28Switzerland%29_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -98,6 +108,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Marinus_van_Reymerswaele_-_A_Moneychanger_and_His_Wife.jpg",
     "alt": "German: Ein Steuereinnehmer mit seiner Frau The Tax Collector and His Wifetitle QS:P1476,de:\"Ein Steuereinnehmer mit seiner Frau \"label QS:Lde,\"Ein Steuereinnehmer mit seiner Frau \"label QS:Lit,\"l'orefice con la moglie\"label QS:Len,\"The Tax Collector and His Wife\"label QS:Lfr,\"Le Collecteur d'impôts et sa Femme\"label QS:Lnl,\"De geldwisselaar en zijn vrouw\"",
     "caption": "O cambista e sua mulher, Marinus van Reymerswaele (1539): registrar cada moeda que entra e sai."
+  },
+  "cardapio-antigo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/DINNER_MENU_%28held_by%29_A.M._SWEET_%26_SON_HOTEL_%26_RESTAURANT_%28at%29_NEW_YORK%2C_NY_%28HOTEL-REST%3B%29_%28NYPL_Hades-272167-4000007092%29.jpg/1280px-DINNER_MENU_%28held_by%29_A.M._SWEET_%26_SON_HOTEL_%26_RESTAURANT_%28at%29_NEW_YORK%2C_NY_%28HOTEL-REST%3B%29_%28NYPL_Hades-272167-4000007092%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1059,
+    "credit": "Scan by NYPL / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:DINNER_MENU_(held_by)_A.M._SWEET_%26_SON_HOTEL_%26_RESTAURANT_(at)_NEW_YORK,_NY_(HOTEL-REST;)_(NYPL_Hades-272167-4000007092).jpg",
+    "alt": "DINNER MENU (held by) A.M. SWEET & SON HOTEL & RESTAURANT (at) NEW YORK, NY (HOTEL-REST;) (NYPL Hades-272167-4000007092)",
+    "caption": "Cardápio de um restaurante de Nova York (acervo da Biblioteca Pública de Nova York)."
   },
   "cataratas-iguacu": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/A_section_of_the_Foz_do_Igua%C3%A7u_falls_in_Brazil_%28geminiann07008b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -239,6 +259,16 @@
     "alt": "Gruta dos Palhares",
     "caption": "Gruta dos Palhares, em Santa Catarina, escavada em arenito — o mesmo tipo de rocha porosa que guarda a água do Aquífero Guarani."
   },
+  "hotel-recepcao": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Reception_lobby_of_Hotel_Hindustan_International_Bhubaneswar.jpg/1280px-Reception_lobby_of_Hotel_Hindustan_International_Bhubaneswar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1707,
+    "credit": "Numis Zuhair / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Reception_lobby_of_Hotel_Hindustan_International_Bhubaneswar.jpg",
+    "alt": "Reception lobby of Hotel Hindustan International Bhubaneswar",
+    "caption": "Recepção de hotel: reservas, horários e pedidos — situações previsíveis, perfeitas para treinar."
+  },
   "ingles-cafe-conversa": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Kramerbooks_%26_Afterwords%2C_Washington_DC.jpg/1280px-Kramerbooks_%26_Afterwords%2C_Washington_DC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -248,6 +278,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Kramerbooks_%26_Afterwords,_Washington_DC.jpg",
     "alt": "Kramerbooks & Afterwords, Washington DC",
     "caption": "Conversas do dia a dia começam com uma pergunta simples: o que você tem feito?"
+  },
+  "janela-aviao": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Sunset_view_from_an_airplane_window_above_the_clouds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1707,
+    "credit": "Salwa Farwaneh Dameh / Wikimedia Commons",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset_view_from_an_airplane_window_above_the_clouds.jpg",
+    "alt": "Sunset view from an airplane window above the clouds",
+    "caption": "Vista da janela do avião: a viagem começa antes de chegar."
   },
   "jerusalem-roberts": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/David_Roberts_%28British%2C_1796-1864%29_-_Jerusalem_-_1927.142_-_Cleveland_Museum_of_Art.jpg/1280px-David_Roberts_%28British%2C_1796-1864%29_-_Jerusalem_-_1927.142_-_Cleveland_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -328,6 +368,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Mimosa_pudica_leaves_close_up.jpg",
     "alt": "Mimosa pudica leaves close up",
     "caption": "Folhas de mimosa: no século XVIII, De Mairan notou que elas abriam e fechavam no ritmo do dia mesmo no escuro."
+  },
+  "nova-york-manhattan": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/New_York_City_%28New_York%2C_USA%29%2C_Manhattan_--_2012_--_6703.jpg/1280px-New_York_City_%28New_York%2C_USA%29%2C_Manhattan_--_2012_--_6703.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 785,
+    "credit": "Dietmar Rabich / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:New_York_City_(New_York,_USA),_Manhattan_--_2012_--_6703.jpg",
+    "alt": "New York City (New York, USA), Manhattan -- 2012 -- 6703",
+    "caption": "Manhattan, Nova York: pedir informações na rua é uma habilidade essencial de viagem."
   },
   "oracao-anciao-falat": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Fa%C5%82at_Old_man_praying.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -508,6 +558,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Pacioli_-_Summa_de_arithmetica_geometria,_1523_-_1363187.jpeg",
     "alt": "Summa de arithmetica geometria",
     "caption": "Página da Summa de arithmetica, de Luca Pacioli (edição de 1523): o tratado que difundiu as partidas dobradas."
+  },
+  "torre-corporativa-rio": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Port_Corporate_Tower_Building%2C_Rio_de_Janeiro%2C_Brazil.jpg/1280px-Port_Corporate_Tower_Building%2C_Rio_de_Janeiro%2C_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 850,
+    "credit": "Wilfredor / Wikimedia Commons",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Port_Corporate_Tower_Building,_Rio_de_Janeiro,_Brazil.jpg",
+    "alt": "Port Corporate Tower Building, Rio de Janeiro, Brazil",
+    "caption": "Torre corporativa no Rio de Janeiro: entrevistas internacionais começam com uma boa apresentação profissional."
   },
   "torre-davi-roberts": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/David_Roberts_-_Citadel_of_Jerusalem%2C_without_the_Walls%2C_Tower_of_David_-_1927.96_-_Cleveland_Museum_of_Art.tif/lossy-page1-1280px-David_Roberts_-_Citadel_of_Jerusalem%2C_without_the_Walls%2C_Tower_of_David_-_1927.96_-_Cleveland_Museum_of_Art.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",

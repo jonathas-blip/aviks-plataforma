@@ -12,7 +12,7 @@ const MASTHEAD: Record<StudyContent["area"], { title: string; accent: string; li
   idiomas: {
     title: "Aviks",
     accent: "Idiomas",
-    lines: (c) => ["Inglês em 5 minutos · Nível intermediário", `Edição nº ${String(c.sequence).padStart(2, "0")} · Conhecimento é poder`],
+    lines: (c) => ["Do básico ao avançado · Entrevistas e viagens", `Edição nº ${String(c.sequence).padStart(2, "0")} · Conhecimento é poder`],
   },
 };
 

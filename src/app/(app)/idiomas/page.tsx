@@ -9,7 +9,7 @@ export default function IdiomasPage() {
       area="idiomas"
       title="Aviks"
       accent="Idiomas"
-      lines={["Inglês em 5 minutos · Nível intermediário", "Suas aulas"]}
+      lines={["Do básico ao avançado · Entrevistas e viagens", "Suas aulas"]}
       empty="A primeira aula aparece no seu estudo de hoje."
     />
   );
