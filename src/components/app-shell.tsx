@@ -5,8 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Award,
+  BookOpen,
   ClipboardCheck,
   GraduationCap,
+  Languages,
   LayoutDashboard,
   Library,
   LogOut,
@@ -27,10 +29,12 @@ import { cn } from "@/lib/cn";
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
 const NAV: NavItem[] = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/dashboard", label: "Estudo de hoje", icon: LayoutDashboard },
   { href: "/trilha", label: "Minha Trilha", icon: Route },
   { href: "/cursos", label: "Meus Cursos", icon: GraduationCap },
   { href: "/news", label: "AVIKs News", icon: Newspaper },
+  { href: "/espiritualidade", label: "Espiritualidade", icon: BookOpen },
+  { href: "/idiomas", label: "AVIKs Idiomas", icon: Languages },
   { href: "/biblioteca", label: "Biblioteca e Materiais", icon: Library },
   { href: "/avaliacoes", label: "Avaliações", icon: ClipboardCheck },
   { href: "/certificados", label: "Certificados", icon: Award },

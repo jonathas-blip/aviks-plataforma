@@ -1,0 +1,313 @@
+import "server-only";
+import { withUser, type Tx } from "@/lib/db";
+import { getTrack, courseLessons } from "@/lib/data/formacao";
+import { loadPublishedTrack, packDay, positionOf, type Span } from "@/lib/data/formacao-dia";
+
+export type Area = "financeiro" | "news" | "espiritualidade" | "idiomas";
+export const AREAS: Area[] = ["financeiro", "news", "espiritualidade", "idiomas"];
+
+export const AREA_INFO: Record<Area, { label: string; short: string; description: string; defaultMinutes: number }> = {
+  financeiro: {
+    label: "Conhecimento específico",
+    short: "Financeiro",
+    description: "Formação Executiva: os 14 cursos da trilha, distribuídos pelo seu tempo diário.",
+    defaultMinutes: 30,
+  },
+  news: {
+    label: "Atualização diária de conhecimento",
+    short: "AVIKs News",
+    description: "Uma edição por dia do jornal de conhecimento.",
+    defaultMinutes: 10,
+  },
+  espiritualidade: {
+    label: "Espiritualidade",
+    short: "Caderno Bíblico",
+    description: "Caderno de Formação Bíblica: um capítulo por dia.",
+    defaultMinutes: 10,
+  },
+  idiomas: {
+    label: "AVIKs Idiomas",
+    short: "Inglês",
+    description: "Uma aula de inglês por dia, prática e conversa.",
+    defaultMinutes: 10,
+  },
+};
+
+export type StudyPlan = Record<Area, number>;
+
+/** Data de hoje no fuso de São Paulo (YYYY-MM-DD). */
+export function todaySP(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+
+export function formatLongDate(isoDate: string) {
+  const text = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+    new Date(`${isoDate}T12:00:00Z`),
+  );
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+export async function getStudyPlan(userId: string): Promise<StudyPlan | null> {
+  return withUser(userId, async (tx) => {
+    const [row] = await tx<{ financeiro: number; news: number; espiritualidade: number; idiomas: number }[]>`
+      select financeiro_minutes as financeiro, news_minutes as news,
+             espiritualidade_minutes as espiritualidade, idiomas_minutes as idiomas
+      from public.study_plans where user_id = ${userId}`;
+    return row ?? null;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Sequência de conteúdos de cada seção
+// ---------------------------------------------------------------------------
+type SeqItem = { id: string };
+
+/** Ordem completa dos conteúdos publicados de uma seção. */
+async function sequenceOf(tx: Tx, userId: string, area: Area): Promise<SeqItem[]> {
+  if (area === "financeiro") {
+    const track = await getTrack(userId, { onlyPublished: true });
+    return (track?.courses ?? []).flatMap(courseLessons).map((l) => ({ id: l.id }));
+  }
+  if (area === "news") {
+    return tx<SeqItem[]>`
+      select id from public.news_editions
+      where editorial_status = 'publicado' or (editorial_status = 'agendado' and publish_at <= now())
+      order by edition_number`;
+  }
+  return tx<SeqItem[]>`
+    select id from public.study_contents where area = ${area} and published order by sequence`;
+}
+
+type AssignmentRow = { content_id: string | null; completed_at: Date | null; study_date: string; span?: Span | null };
+
+/** Financeiro: o trecho do dia é montado com as etapas que cabem no tempo da pessoa. */
+async function resolveFinance(tx: Tx, userId: string, today: string, minutes: number): Promise<AssignmentRow> {
+  const [current] = await tx<AssignmentRow[]>`
+    select content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date, span
+    from public.study_assignments where user_id = ${userId} and area = 'financeiro' and study_date = ${today}`;
+  if (current?.span) return current;
+
+  const { flat } = await loadPublishedTrack(tx);
+  const [last] = await tx<AssignmentRow[]>`
+    select content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date, span
+    from public.study_assignments
+    where user_id = ${userId} and area = 'financeiro' and study_date < ${today} and span is not null
+    order by study_date desc limit 1`;
+
+  let start = 0;
+  if (last?.span) {
+    const pos = last.completed_at ? positionOf(flat, last.span.to) : positionOf(flat, last.span.from);
+    start = pos < 0 ? 0 : last.completed_at ? pos + 1 : pos;
+  }
+  const span = packDay(flat, start, minutes);
+  const contentId = span?.from.lesson ?? null;
+
+  const [row] = await tx<AssignmentRow[]>`
+    insert into public.study_assignments (user_id, area, study_date, content_id, span)
+    values (${userId}, 'financeiro', ${today}, ${contentId}, ${span ? tx.json(span) : null})
+    on conflict (user_id, area, study_date) do update set content_id = excluded.content_id, span = excluded.span
+      where public.study_assignments.span is null
+    returning content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date, span`;
+  return row ?? current ?? { content_id: contentId, completed_at: null, study_date: today, span };
+}
+
+/**
+ * Conteúdo do dia de uma seção. Cria o registro de hoje na primeira visita:
+ * - sem histórico → primeiro conteúdo;
+ * - último conteúdo concluído → o próximo;
+ * - último conteúdo não concluído → repete.
+ */
+async function resolveArea(tx: Tx, userId: string, area: Area, today: string): Promise<AssignmentRow> {
+  const [current] = await tx<AssignmentRow[]>`
+    select content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date
+    from public.study_assignments where user_id = ${userId} and area = ${area} and study_date = ${today}`;
+  if (current?.content_id) return current;
+
+  const seq = await sequenceOf(tx, userId, area);
+  const [last] = await tx<AssignmentRow[]>`
+    select content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date
+    from public.study_assignments
+    where user_id = ${userId} and area = ${area} and study_date < ${today} and content_id is not null
+    order by study_date desc limit 1`;
+
+  let contentId: string | null;
+  if (!last) contentId = seq[0]?.id ?? null;
+  else if (!last.completed_at) contentId = last.content_id;
+  else {
+    const idx = seq.findIndex((s) => s.id === last.content_id);
+    contentId = idx >= 0 ? (seq[idx + 1]?.id ?? null) : (seq[0]?.id ?? null);
+  }
+
+  const [row] = await tx<AssignmentRow[]>`
+    insert into public.study_assignments (user_id, area, study_date, content_id)
+    values (${userId}, ${area}, ${today}, ${contentId})
+    on conflict (user_id, area, study_date) do update set content_id = excluded.content_id
+      where public.study_assignments.content_id is null
+    returning content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date`;
+  return row ?? current ?? { content_id: contentId, completed_at: null, study_date: today };
+}
+
+export type TodayItem = {
+  area: Area;
+  minutes: number;
+  contentId: string | null;
+  completed: boolean;
+  kicker: string | null;
+  title: string | null;
+  subtitle: string | null;
+  href: string | null;
+  readingMinutes: number | null;
+  repeated: boolean;
+};
+
+/** As 4 seções de hoje, já resolvidas. */
+export async function getToday(userId: string, plan: StudyPlan): Promise<{ date: string; items: TodayItem[] }> {
+  const today = todaySP();
+  return withUser(userId, async (tx) => {
+    const items: TodayItem[] = [];
+    for (const area of AREAS) {
+      const base: TodayItem = {
+        area,
+        minutes: plan[area],
+        contentId: null,
+        completed: false,
+        kicker: null,
+        title: null,
+        subtitle: null,
+        href: null,
+        readingMinutes: null,
+        repeated: false,
+      };
+      if (plan[area] === 0) {
+        items.push(base);
+        continue;
+      }
+      const a = area === "financeiro" ? await resolveFinance(tx, userId, today, plan.financeiro) : await resolveArea(tx, userId, area, today);
+      base.contentId = a.content_id;
+      base.completed = Boolean(a.completed_at);
+      if (a.content_id) {
+        const [prev] = await tx<{ n: number }[]>`
+          select count(*)::int as n from public.study_assignments
+          where user_id = ${userId} and area = ${area} and content_id = ${a.content_id} and study_date < ${today}`;
+        base.repeated = prev.n > 0;
+        Object.assign(base, await describe(tx, area, a.content_id));
+        if (area === "financeiro" && a.span) {
+          base.href = "/formacao/hoje";
+          base.readingMinutes = a.span.minutes;
+        }
+      }
+      items.push(base);
+    }
+    return { date: today, items };
+  });
+}
+
+async function describe(tx: Tx, area: Area, id: string) {
+  if (area === "news") {
+    const [e] = await tx<{ edition_number: number; title: string; subtitle: string | null; reading_time_minutes: number; topic: string | null }[]>`
+      select e.edition_number, e.title, e.subtitle, e.reading_time_minutes, t.name as topic
+      from public.news_editions e left join public.news_topics t on t.id = e.topic_id where e.id = ${id}`;
+    if (!e) return {};
+    return {
+      kicker: `Edição nº ${e.edition_number}${e.topic ? ` · ${e.topic}` : ""}`,
+      title: e.title,
+      subtitle: e.subtitle,
+      href: `/news/${e.edition_number}`,
+      readingMinutes: e.reading_time_minutes,
+    };
+  }
+  if (area === "financeiro") {
+    const [l] = await tx<{ title: string; code: string | null; course: string; minutes: number }[]>`
+      select l.title, l.code, c.title as course, public.lesson_total_minutes(l.id) as minutes
+      from public.lessons l join public.modules m on m.id = l.module_id join public.courses c on c.id = m.course_id
+      where l.id = ${id}`;
+    if (!l) return {};
+    return { kicker: `${l.code ? `Aula ${l.code} · ` : ""}${l.course}`, title: l.title, subtitle: null, href: `/aula/${id}`, readingMinutes: l.minutes };
+  }
+  const [c] = await tx<{ kicker: string | null; title: string; subtitle: string | null; slug: string; reading_minutes: number }[]>`
+    select kicker, title, subtitle, slug, reading_minutes from public.study_contents where id = ${id}`;
+  if (!c) return {};
+  return { kicker: c.kicker, title: c.title, subtitle: c.subtitle, href: `/${area}/${c.slug}`, readingMinutes: c.reading_minutes };
+}
+
+/** Situação de um conteúdo no plano de hoje (para o botão "Concluí"). */
+export async function getTodayStatus(userId: string, area: Area, contentId: string) {
+  const today = todaySP();
+  return withUser(userId, async (tx) => {
+    const [row] = await tx<{ completed_at: Date | null }[]>`
+      select completed_at from public.study_assignments
+      where user_id = ${userId} and area = ${area} and study_date = ${today} and content_id = ${contentId}`;
+    return row ? { isToday: true, completed: Boolean(row.completed_at) } : { isToday: false, completed: false };
+  });
+}
+
+/** O conteúdo já foi designado a esta pessoa (hoje ou antes)? Evita adiantar conteúdos futuros. */
+export async function wasAssigned(userId: string, area: Area, contentId: string) {
+  return withUser(userId, async (tx) => {
+    const [row] = await tx<{ ok: boolean }[]>`
+      select exists (select 1 from public.study_assignments
+        where user_id = ${userId} and area = ${area} and content_id = ${contentId}) as ok`;
+    return row.ok;
+  });
+}
+
+/** Histórico da seção: conteúdos já designados, do mais recente para o mais antigo. */
+export async function getHistory(userId: string, area: "espiritualidade" | "idiomas") {
+  return withUser(userId, (tx) => tx<{ slug: string; kicker: string | null; title: string; subtitle: string | null; completed: boolean; last_date: string }[]>`
+    select c.slug, c.kicker, c.title, c.subtitle,
+           bool_or(a.completed_at is not null) as completed,
+           to_char(max(a.study_date), 'YYYY-MM-DD') as last_date
+    from public.study_assignments a
+    join public.study_contents c on c.id = a.content_id
+    where a.user_id = ${userId} and a.area = ${area}
+    group by c.id, c.slug, c.kicker, c.title, c.subtitle, c.sequence
+    order by c.sequence desc`);
+}
+
+/** Trecho de hoje da Formação Executiva: etapas, aulas envolvidas e situação. */
+export async function getFinanceDay(userId: string, plan: StudyPlan) {
+  const today = todaySP();
+  return withUser(userId, async (tx) => {
+    const a = await resolveFinance(tx, userId, today, plan.financeiro || 30);
+    if (!a.span) return null;
+    const { flat, lessons } = await loadPublishedTrack(tx);
+    const from = positionOf(flat, a.span.from);
+    const to = positionOf(flat, a.span.to);
+    if (from < 0 || to < 0) return null;
+    const blocks = flat.slice(from, to + 1);
+    const lessonIds = [...new Set(blocks.map((b) => b.lessonId))];
+    const info = new Map(lessons.map((l) => [l.id, l]));
+    const totals = new Map<string, number>();
+    for (const b of flat) totals.set(b.lessonId, (totals.get(b.lessonId) ?? 0) + 1);
+    return {
+      date: today,
+      contentId: a.content_id!,
+      completed: Boolean(a.completed_at),
+      minutes: a.span.minutes,
+      groups: lessonIds.map((id) => ({
+        lesson: info.get(id)!,
+        totalBlocks: totals.get(id) ?? 0,
+        blocks: blocks.filter((b) => b.lessonId === id),
+      })),
+    };
+  });
+}
+
+/** Ao concluir o dia do financeiro: aulas cuja última etapa foi estudada ficam concluídas. */
+export async function finishedLessonsOfToday(tx: Tx, userId: string, today: string) {
+  const [a] = await tx<{ span: Span | null }[]>`
+    select span from public.study_assignments where user_id = ${userId} and area = 'financeiro' and study_date = ${today}`;
+  if (!a?.span) return [];
+  const { flat } = await loadPublishedTrack(tx);
+  const from = positionOf(flat, a.span.from);
+  const to = positionOf(flat, a.span.to);
+  if (from < 0 || to < 0) return [];
+  return flat
+    .slice(from, to + 1)
+    .filter((b, i) => {
+      const next = flat[from + i + 1];
+      return !next || next.lessonId !== b.lessonId;
+    })
+    .map((b) => b.lessonId)
+    .filter((id, i, arr) => arr.indexOf(id) === i);
+}

@@ -5,6 +5,7 @@
 //   node scripts/cli.mjs create-user <email> "<Nome>" [papel]     cria usuário com senha provisória (papel: aluno|editor|admin)
 //   node scripts/cli.mjs grant-role <email> <papel>               concede papel a um usuário existente
 //   node scripts/cli.mjs reset-password <email>                   gera nova senha provisória e encerra as sessões
+//   node scripts/cli.mjs sync-content                            carrega content/ (News, Bíblia, Inglês) no banco
 //
 // Em desenvolvimento lê .env.local; no servidor as variáveis vêm do docker compose.
 import postgres from "postgres";
@@ -13,6 +14,7 @@ import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { syncContent } from "./conteudo.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const envFile = join(root, ".env.local");
@@ -100,6 +102,7 @@ try {
   else if (command === "create-user") await createUser(...args);
   else if (command === "grant-role") await grantRole(...args);
   else if (command === "reset-password") await resetPassword(...args);
+  else if (command === "sync-content") await syncContent(sql, root);
   else {
     console.log("Comandos: migrate | create-user <email> \"<Nome>\" [papel] | grant-role <email> <papel> | reset-password <email>");
     process.exitCode = command ? 1 : 0;

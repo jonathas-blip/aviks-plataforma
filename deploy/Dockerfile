@@ -26,7 +26,8 @@ COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
 # Migrations e CLI administrativa (postgres e argon2 já vêm no standalone)
 COPY --from=build /app/db ./db
-COPY --from=build /app/scripts/cli.mjs ./scripts/cli.mjs
+COPY --from=build /app/scripts/cli.mjs /app/scripts/conteudo.mjs ./scripts/
+COPY --from=build /app/content ./content
 COPY --from=build /app/node_modules/postgres ./node_modules/postgres
 COPY --from=build /app/node_modules/argon2 ./node_modules/argon2
 COPY --from=build /app/node_modules/node-gyp-build ./node_modules/node-gyp-build
@@ -35,5 +36,5 @@ COPY --from=build /app/node_modules/@phc ./node_modules/@phc
 RUN mkdir -p /data/storage && chown -R node:node /data
 USER node
 EXPOSE 3000
-# Atualiza o banco antes de subir (idempotente).
-CMD ["sh", "-c", "node scripts/cli.mjs migrate && node server.js"]
+# Atualiza o banco e os conteúdos editoriais antes de subir (idempotente).
+CMD ["sh", "-c", "node scripts/cli.mjs migrate && node scripts/cli.mjs sync-content && node server.js"]

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { KeyRound, Smartphone, UserRound, MonitorSmartphone, ShieldCheck } from "lucide-react";
+import { CalendarClock, KeyRound, Smartphone, UserRound, MonitorSmartphone, ShieldCheck } from "lucide-react";
 import { getSessionContext } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { Card, PageHeader } from "@/components/ui";
@@ -51,6 +51,19 @@ export default async function ConfiguracoesPage() {
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 text-sm font-semibold text-navy-800 hover:bg-mist"
             >
               <KeyRound className="size-4" aria-hidden /> Trocar senha
+            </Link>
+          </div>
+        </Card>
+
+        <Card className="lg:col-span-2">
+          <SectionTitle icon={CalendarClock}>Plano de estudo diário</SectionTitle>
+          <div className="flex flex-col gap-3 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between">
+            <p>Tempo por dia em cada seção: conhecimento específico, AVIKs News, espiritualidade e idiomas.</p>
+            <Link
+              href="/plano"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 text-sm font-semibold text-navy-800 hover:bg-mist"
+            >
+              <CalendarClock className="size-4" aria-hidden /> Ajustar tempo
             </Link>
           </div>
         </Card>

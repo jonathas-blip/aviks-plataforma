@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Clock, Search } from "lucide-react";
 import { getSessionContext } from "@/lib/auth";
 import { formatDate, listEditions, listTopics, plainExcerpt } from "@/lib/data/news";
@@ -77,7 +78,11 @@ export default async function NewsPage({ searchParams }: PageProps<"/news">) {
                   <p className="text-xs font-semibold uppercase tracking-wide text-sepia">
                     Edição nº {e.edition_number} · {formatDate(e.publication_date)} · {e.topic_name}
                   </p>
-                  <h2 className="mt-2 font-serif text-xl font-bold leading-snug text-navy-800">{e.title}</h2>
+                  <h2 className="mt-2 font-serif text-xl font-bold leading-snug text-navy-800">
+                    <Link href={`/news/${e.edition_number}`} className="hover:underline">
+                      {e.title}
+                    </Link>
+                  </h2>
                   {e.subtitle && <p className="mt-1 text-ink-soft">{e.subtitle}</p>}
                   <p className="mt-2 text-sm leading-relaxed text-ink">{plainExcerpt(e.introduction_md, 180)}</p>
                   <p className="mt-2 flex items-center gap-1 text-sm text-sepia">

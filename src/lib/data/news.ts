@@ -46,6 +46,46 @@ export async function listTopics(userId: string) {
   return withUser(userId, (tx) => tx<{ slug: string; name: string }[]>`select slug, name from public.news_topics order by name`);
 }
 
+export type EditionFull = EditionCard & {
+  edition_type: string;
+  central_question: string | null;
+  personality_name: string | null;
+  deep_dive_md: string;
+  personality_md: string;
+  curiosities_md: string;
+  summary_md: string;
+  life_lesson_md: string;
+  next_step_md: string;
+  cover_caption: string | null;
+  cover_credit: string | null;
+  cover_license: string | null;
+  cover_source: string | null;
+  sources: { source_title: string; organization_or_author: string; url: string | null; accessed_at: string }[];
+};
+
+/** Edição completa visível ao leitor, pelo número. */
+export async function getEdition(userId: string, number: number) {
+  return withUser(userId, async (tx) => {
+    const [e] = await tx<Omit<EditionFull, "sources">[]>`
+      select e.id, e.edition_number, e.edition_type, e.title, e.subtitle, e.central_question, e.personality_name,
+             e.introduction_md, e.deep_dive_md, e.personality_md, e.curiosities_md, e.summary_md, e.life_lesson_md, e.next_step_md,
+             to_char(e.publication_date, 'YYYY-MM-DD') as publication_date, e.reading_time_minutes,
+             t.name as topic_name, t.slug as topic_slug,
+             img.external_url as cover_url, img.alt_text as cover_alt, img.caption as cover_caption,
+             img.credit as cover_credit, img.license as cover_license, img.source_url as cover_source
+      from public.news_editions e
+      left join public.news_topics t on t.id = e.topic_id
+      left join public.news_images img on img.edition_id = e.id and img.role = 'capa'
+      where e.edition_number = ${number}
+        and (e.editorial_status = 'publicado' or (e.editorial_status = 'agendado' and e.publish_at <= now()))`;
+    if (!e) return null;
+    const sources = await tx<EditionFull["sources"]>`
+      select source_title, organization_or_author, url, to_char(accessed_at, 'DD/MM/YYYY') as accessed_at
+      from public.news_sources where edition_id = ${e.id} order by position`;
+    return { ...e, sources } as EditionFull;
+  });
+}
+
 export function formatDate(date: string | null) {
   if (!date) return "Data a definir";
   return new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));

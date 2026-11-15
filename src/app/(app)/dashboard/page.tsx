@@ -1,161 +1,125 @@
 import type { Metadata } from "next";
-import { ArrowRight, Clock, GraduationCap, Newspaper } from "lucide-react";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { ArrowRight, BookOpen, CheckCircle2, Clock, GraduationCap, Languages, Newspaper, RotateCcw, Settings2, type LucideIcon } from "lucide-react";
 import { firstName, getSessionContext } from "@/lib/auth";
-import { withUser } from "@/lib/db";
-import { getMyLessonProgress, getTrack, courseLessons, resolveCurrentStudy } from "@/lib/data/formacao";
-import { formatDate, getCurrentEdition, plainExcerpt } from "@/lib/data/news";
-import { ButtonLink, Card, ProgressBar, Stat } from "@/components/ui";
+import { AREA_INFO, formatLongDate, getStudyPlan, getToday, type Area, type TodayItem } from "@/lib/data/plano";
+import { cn } from "@/lib/cn";
 
-export const metadata: Metadata = { title: "Dashboard" };
+export const metadata: Metadata = { title: "Estudo de hoje" };
+
+const ICON: Record<Area, LucideIcon> = { financeiro: GraduationCap, news: Newspaper, espiritualidade: BookOpen, idiomas: Languages };
+const ACCENT: Record<Area, string> = {
+  financeiro: "bg-navy-800",
+  news: "bg-gold-500",
+  espiritualidade: "bg-wine",
+  idiomas: "bg-[#2f6b4f]",
+};
+const EMPTY: Record<Area, string> = {
+  financeiro: "Os 14 cursos da Formação Executiva estão sendo montados com o seu conteúdo programático. As aulas aparecem aqui assim que forem publicadas.",
+  news: "Não há edição nova disponível hoje. A próxima aparece aqui automaticamente.",
+  espiritualidade: "O próximo capítulo do Caderno de Formação Bíblica aparece aqui automaticamente.",
+  idiomas: "A próxima aula de inglês aparece aqui automaticamente.",
+};
+
+const fmtMinutes = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`);
 
 export default async function DashboardPage() {
   const ctx = await getSessionContext();
-  const [track, progress, edition, editionsRead] = await Promise.all([
-    getTrack(ctx.userId, { onlyPublished: true }),
-    getMyLessonProgress(ctx.userId),
-    getCurrentEdition(ctx.userId),
-    withUser(ctx.userId, async (tx) => {
-      const [r] = await tx<{ n: number }[]>`
-        select count(*)::int as n from public.news_reading_progress where user_id = ${ctx.userId} and completed_at is not null`;
-      return r.n;
-    }),
-  ]);
+  const plan = await getStudyPlan(ctx.userId);
+  if (!plan) redirect("/plano");
 
-  const courses = track?.courses ?? [];
-  const study = resolveCurrentStudy(courses, progress);
-  const allLessons = courses.flatMap(courseLessons);
-  const completedLessons = allLessons.filter((l) => study.completed.has(l.id));
-  const studiedMinutes = completedLessons.reduce((s, l) => s + l.minutes, 0);
-  const trackPercent = allLessons.length ? (completedLessons.length / allLessons.length) * 100 : 0;
+  const { date, items } = await getToday(ctx.userId, plan);
+  const active = items.filter((i) => i.minutes > 0);
+  const done = active.filter((i) => i.completed).length;
+  const total = active.reduce((s, i) => s + i.minutes, 0);
+  const remaining = active.filter((i) => !i.completed).reduce((s, i) => s + i.minutes, 0);
 
   return (
     <>
-      <header className="mb-8">
-        <p className="text-sm text-ink-soft">Olá, {firstName(ctx)}.</p>
-        <h1 className="mt-1 font-display text-2xl font-bold text-navy-800 sm:text-3xl lg:text-4xl">Bem-vindo à sua evolução executiva.</h1>
-        <p className="mt-2 text-[15px] text-ink-soft sm:text-base">Desenvolva conhecimento. Amplie sua visão. Transforme decisões.</p>
+      <header className="mb-7">
+        <p className="text-sm font-semibold tracking-[0.14em] text-gold-600 uppercase">{formatLongDate(date)}</p>
+        <h1 className="mt-2 font-display text-[1.7rem] leading-tight font-bold text-navy-800 sm:text-4xl">Olá, {firstName(ctx)}.</h1>
+        <p className="mt-1.5 text-[15px] text-ink-soft sm:text-base">Este é o seu estudo de hoje. Desenvolva conhecimento. Amplie sua visão. Transforme decisões.</p>
       </header>
 
-      <div className="grid gap-5 xl:grid-cols-2">
-        {/* Área 1 — Minha Formação Executiva */}
-        <Card className="flex flex-col">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-gold-600">
-            <GraduationCap className="size-4" aria-hidden /> Minha Formação Executiva
-          </div>
+      <section aria-label="Resumo do dia" className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl bg-navy-900 px-5 py-4 text-white">
+        <div className="flex items-center gap-2">
+          <Clock className="size-5 text-gold-500" aria-hidden />
+          <span className="font-display text-lg font-bold tabular-nums">{fmtMinutes(total)}</span>
+          <span className="text-sm text-white/70">por dia</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <CheckCircle2 className="size-5 text-gold-500" aria-hidden />
+          <span className="font-display text-lg font-bold tabular-nums">
+            {done} de {active.length}
+          </span>
+          <span className="text-sm text-white/70">{done === active.length ? "tudo concluído hoje" : `seções · faltam ${fmtMinutes(remaining)}`}</span>
+        </div>
+        <Link href="/plano" className="ml-auto flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm text-white/75 hover:bg-white/10 hover:text-white">
+          <Settings2 className="size-4" aria-hidden /> Ajustar tempo
+        </Link>
+      </section>
 
-          {study.course ? (
-            <>
-              <p className="mt-4 text-sm text-ink-soft">Curso {study.course.position} da trilha</p>
-              <h2 className="mt-1 font-display text-xl font-bold text-navy-800 sm:text-2xl">{study.course.title}</h2>
-              {study.next ? (
-                <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <dt className="text-xs uppercase tracking-wide text-ink-soft">Módulo atual</dt>
-                    <dd className="mt-1 font-medium text-ink">{study.next.module.title}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs uppercase tracking-wide text-ink-soft">Próxima aula</dt>
-                    <dd className="mt-1 font-medium text-ink">{study.next.title}</dd>
-                    <dd className="mt-1 flex items-center gap-1 text-sm text-ink-soft">
-                      <Clock className="size-3.5" aria-hidden /> {study.next.minutes} min de estudo
-                    </dd>
-                  </div>
-                </dl>
-              ) : (
-                <p className="mt-4 text-sm text-ink-soft">
-                  {courseLessons(study.course).length === 0
-                    ? "As aulas deste curso estão em produção editorial."
-                    : "Você concluiu todas as aulas publicadas deste curso."}
-                </p>
-              )}
-              <div className="mt-6 space-y-4">
-                {study.progress && <ProgressBar value={study.progress.percent} label="Progresso no curso" />}
-                <ProgressBar value={trackPercent} label="Progresso na trilha" tone="gold" />
-              </div>
-              <div className="mt-auto pt-6">
-                <ButtonLink href={`/trilha#curso-${study.course.slug}`}>
-                  Continuar aprendendo <ArrowRight className="size-4" aria-hidden />
-                </ButtonLink>
-              </div>
-            </>
-          ) : (
-            <div className="mt-4 flex flex-1 flex-col">
-              <h2 className="font-display text-xl font-bold text-navy-800">Trilha em produção editorial</h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                A Formação Executiva reúne 14 cursos. Eles aparecerão aqui assim que forem produzidos, revisados e publicados — nenhum conteúdo é
-                liberado sem aprovação editorial.
-              </p>
-              <div className="mt-auto pt-6">
-                <ButtonLink href="/trilha" variant="secondary">
-                  Ver a matriz da trilha <ArrowRight className="size-4" aria-hidden />
-                </ButtonLink>
-              </div>
-            </div>
-          )}
-        </Card>
-
-        {/* Área 2 — AVIKs News: Conhecimento de Hoje (identidade editorial própria) */}
-        <section className="flex flex-col overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
-          <div className="bg-navy-800 px-5 py-4 text-center sm:px-6">
-            <p className="font-serif text-xl font-black tracking-wide text-white">
-              AVIKs <span className="text-gold-500">NEWS</span>
-            </p>
-            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-500">Conhecimento é poder</p>
-          </div>
-          <div className="flex flex-1 flex-col p-5 sm:p-6">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-sepia">
-              <Newspaper className="size-4" aria-hidden /> Conhecimento de hoje
-            </p>
-            {edition ? (
-              <>
-                {edition.cover_url && (
-                  // eslint-disable-next-line @next/next/no-img-element -- imagens editoriais de origens diversas, com crédito registrado
-                  <img
-                    src={edition.cover_url}
-                    alt={edition.cover_alt ?? ""}
-                    className="mt-4 aspect-[16/7] w-full rounded-lg object-cover"
-                  />
-                )}
-                <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-sepia">
-                  Edição nº {edition.edition_number} · {formatDate(edition.publication_date)} · {edition.topic_name}
-                </p>
-                <h2 className="mt-2 font-serif text-xl font-bold leading-snug text-navy-800 sm:text-2xl">{edition.title}</h2>
-                {edition.subtitle && <p className="mt-1 text-ink-soft">{edition.subtitle}</p>}
-                <p className="mt-3 text-sm leading-relaxed text-ink">{plainExcerpt(edition.introduction_md)}</p>
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
-                  <span className="flex items-center gap-1 text-sm text-sepia">
-                    <Clock className="size-4" aria-hidden /> {edition.reading_time_minutes} min de leitura
-                  </span>
-                  <ButtonLink href="/news" variant="primary">
-                    Ler edição <ArrowRight className="size-4" aria-hidden />
-                  </ButtonLink>
-                </div>
-              </>
-            ) : (
-              <div className="mt-4 flex flex-1 flex-col">
-                <h2 className="font-serif text-xl font-bold text-navy-800">Nenhuma edição publicada ainda</h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink">
-                  O AVIKs News é um jornal diário de conhecimento. A primeira edição aparecerá aqui quando for aprovada e publicada pela equipe
-                  editorial.
-                </p>
-                <div className="mt-auto pt-6">
-                  <ButtonLink href="/news" variant="secondary">
-                    Ir para o AVIKs News <ArrowRight className="size-4" aria-hidden />
-                  </ButtonLink>
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-      </div>
-
-      <h2 className="mt-10 mb-4 font-display text-lg font-semibold text-navy-800">Seus indicadores</h2>
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <Stat label="Aulas concluídas" value={completedLessons.length} hint={`de ${allLessons.length} publicadas`} />
-        <Stat label="Tempo de estudo" value={`${studiedMinutes} min`} hint="em aulas concluídas" />
-        <Stat label="Progresso na trilha" value={`${Math.round(trackPercent)}%`} />
-        <Stat label="Edições lidas" value={editionsRead} hint="AVIKs News" />
+      <div className="grid gap-4 md:grid-cols-2">
+        {active.map((item) => (
+          <SectionCard key={item.area} item={item} />
+        ))}
       </div>
     </>
+  );
+}
+
+function SectionCard({ item }: { item: TodayItem }) {
+  const Icon = ICON[item.area];
+  const info = AREA_INFO[item.area];
+  const body = (
+    <>
+      <span aria-hidden className={cn("absolute inset-x-0 top-0 h-1.5", ACCENT[item.area])} />
+      <div className="flex items-start justify-between gap-3">
+        <p className="flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-gold-600 uppercase">
+          <Icon className="size-4" aria-hidden /> {info.label}
+        </p>
+        <span className="shrink-0 rounded-full bg-mist px-2.5 py-1 text-xs font-semibold text-navy-800 tabular-nums">{item.minutes} min</span>
+      </div>
+
+      {item.title ? (
+        <>
+          {item.kicker && <p className="mt-4 text-sm text-ink-soft">{item.kicker}</p>}
+          <h2 className="mt-1 font-display text-xl leading-snug font-bold text-navy-800">{item.title}</h2>
+          {item.subtitle && <p className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-ink-soft">{item.subtitle}</p>}
+          <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+            {item.completed ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1.5 text-sm font-semibold text-success">
+                <CheckCircle2 className="size-4" aria-hidden /> Concluído
+              </span>
+            ) : (
+              <span className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-navy-800 px-4 text-sm font-semibold text-white group-hover:bg-navy-700">
+                {item.repeated ? "Continuar" : "Começar"} <ArrowRight className="size-4" aria-hidden />
+              </span>
+            )}
+            {item.repeated && !item.completed && (
+              <span className="inline-flex items-center gap-1 text-xs text-ink-soft">
+                <RotateCcw className="size-3.5" aria-hidden /> continua de ontem
+              </span>
+            )}
+          </div>
+        </>
+      ) : (
+        <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">{EMPTY[item.area]}</p>
+      )}
+    </>
+  );
+
+  const className = cn(
+    "group relative flex min-h-56 flex-col overflow-hidden rounded-2xl border border-line bg-surface p-5 pt-6 sm:p-6 sm:pt-7",
+    item.completed && "bg-surface/70",
+  );
+  return item.href ? (
+    <Link href={item.href} className={cn(className, "transition-shadow hover:shadow-md")}>
+      {body}
+    </Link>
+  ) : (
+    <section className={className}>{body}</section>
   );
 }
