@@ -158,6 +158,7 @@ export type TodayItem = {
   href: string | null;
   readingMinutes: number | null;
   repeated: boolean;
+  image: string | null;
 };
 
 /** As 4 seções de hoje, já resolvidas. */
@@ -177,6 +178,7 @@ export async function getToday(userId: string, plan: StudyPlan): Promise<{ date:
         href: null,
         readingMinutes: null,
         repeated: false,
+        image: null,
       };
       if (plan[area] === 0) {
         items.push(base);
@@ -204,8 +206,9 @@ export async function getToday(userId: string, plan: StudyPlan): Promise<{ date:
 
 async function describe(tx: Tx, area: Area, id: string) {
   if (area === "news") {
-    const [e] = await tx<{ edition_number: number; title: string; subtitle: string | null; reading_time_minutes: number; topic: string | null }[]>`
-      select e.edition_number, e.title, e.subtitle, e.reading_time_minutes, t.name as topic
+    const [e] = await tx<{ edition_number: number; title: string; subtitle: string | null; reading_time_minutes: number; topic: string | null; image: string | null }[]>`
+      select e.edition_number, e.title, e.subtitle, e.reading_time_minutes, t.name as topic,
+             (select external_url from public.news_images i where i.edition_id = e.id and i.role = 'capa') as image
       from public.news_editions e left join public.news_topics t on t.id = e.topic_id where e.id = ${id}`;
     if (!e) return {};
     return {
@@ -214,20 +217,21 @@ async function describe(tx: Tx, area: Area, id: string) {
       subtitle: e.subtitle,
       href: `/news/${e.edition_number}`,
       readingMinutes: e.reading_time_minutes,
+      image: e.image,
     };
   }
   if (area === "financeiro") {
-    const [l] = await tx<{ title: string; code: string | null; course: string; minutes: number }[]>`
-      select l.title, l.code, c.title as course, public.lesson_total_minutes(l.id) as minutes
+    const [l] = await tx<{ title: string; code: string | null; course: string; minutes: number; image: string | null }[]>`
+      select l.title, l.code, c.title as course, public.lesson_total_minutes(l.id) as minutes, l.cover->>'url' as image
       from public.lessons l join public.modules m on m.id = l.module_id join public.courses c on c.id = m.course_id
       where l.id = ${id}`;
     if (!l) return {};
-    return { kicker: `${l.code ? `Aula ${l.code} · ` : ""}${l.course}`, title: l.title, subtitle: null, href: `/aula/${id}`, readingMinutes: l.minutes };
+    return { kicker: `${l.code ? `Aula ${l.code} · ` : ""}${l.course}`, title: l.title, subtitle: null, href: `/aula/${id}`, readingMinutes: l.minutes, image: l.image };
   }
-  const [c] = await tx<{ kicker: string | null; title: string; subtitle: string | null; slug: string; reading_minutes: number }[]>`
-    select kicker, title, subtitle, slug, reading_minutes from public.study_contents where id = ${id}`;
+  const [c] = await tx<{ kicker: string | null; title: string; subtitle: string | null; slug: string; reading_minutes: number; image: string | null }[]>`
+    select kicker, title, subtitle, slug, reading_minutes, extra->'cover'->>'url' as image from public.study_contents where id = ${id}`;
   if (!c) return {};
-  return { kicker: c.kicker, title: c.title, subtitle: c.subtitle, href: `/${area}/${c.slug}`, readingMinutes: c.reading_minutes };
+  return { kicker: c.kicker, title: c.title, subtitle: c.subtitle, href: `/${area}/${c.slug}`, readingMinutes: c.reading_minutes, image: c.image };
 }
 
 /** Situação de um conteúdo no plano de hoje (para o botão "Concluí"). */
@@ -310,4 +314,91 @@ export async function finishedLessonsOfToday(tx: Tx, userId: string, today: stri
     })
     .map((b) => b.lessonId)
     .filter((id, i, arr) => arr.indexOf(id) === i);
+}
+
+// ---------------------------------------------------------------------------
+// Gamificação: sequência de dias, pontos, nível, semana e conquistas
+// ---------------------------------------------------------------------------
+export const POINTS_PER_SECTION = 10;
+export const BONUS_FULL_DAY = 20;
+export const POINTS_PER_LEVEL = 150;
+
+type DayRecord = { date: string; planned: number; done: number };
+
+const addDays = (iso: string, n: number) => {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+
+export async function getStudyStats(userId: string) {
+  const today = todaySP();
+  return withUser(userId, async (tx) => {
+    const days = await tx<DayRecord[]>`
+      select to_char(study_date, 'YYYY-MM-DD') as date,
+             count(*) filter (where content_id is not null)::int as planned,
+             count(*) filter (where completed_at is not null)::int as done
+      from public.study_assignments where user_id = ${userId}
+      group by study_date order by study_date`;
+    const byDate = new Map(days.map((d) => [d.date, d]));
+
+    // Sequência: dias seguidos com ao menos uma seção concluída (hoje conta quando já houver conclusão).
+    let streak = 0;
+    let cursor = byDate.get(today)?.done ? today : addDays(today, -1);
+    while (byDate.get(cursor)?.done) {
+      streak++;
+      cursor = addDays(cursor, -1);
+    }
+
+    let bestStreak = 0;
+    let run = 0;
+    let prev: string | null = null;
+    for (const d of days) {
+      run = d.done > 0 ? (prev && addDays(prev, 1) === d.date && run > 0 ? run + 1 : 1) : 0;
+      bestStreak = Math.max(bestStreak, run);
+      prev = d.date;
+    }
+
+    const sections = days.reduce((sum, d) => sum + d.done, 0);
+    const fullDays = days.filter((d) => d.planned > 0 && d.done >= d.planned).length;
+    const points = sections * POINTS_PER_SECTION + fullDays * BONUS_FULL_DAY;
+
+    // Semana atual (segunda a domingo).
+    const dow = (new Date(`${today}T12:00:00Z`).getUTCDay() + 6) % 7;
+    const monday = addDays(today, -dow);
+    const week = Array.from({ length: 7 }, (_, i) => {
+      const date = addDays(monday, i);
+      const r = byDate.get(date);
+      return { date, planned: r?.planned ?? 0, done: r?.done ?? 0, isToday: date === today, future: date > today };
+    });
+
+    const [counts] = await tx<{ lessons: number; lessons_total: number; bible: number; english: number; news: number }[]>`
+      select
+        (select count(*)::int from public.lesson_progress where user_id = ${userId} and status = 'concluida') as lessons,
+        (select count(*)::int from public.lessons where status = 'publicado') as lessons_total,
+        (select count(distinct content_id)::int from public.study_assignments where user_id = ${userId} and area = 'espiritualidade' and completed_at is not null) as bible,
+        (select count(distinct content_id)::int from public.study_assignments where user_id = ${userId} and area = 'idiomas' and completed_at is not null) as english,
+        (select count(distinct content_id)::int from public.study_assignments where user_id = ${userId} and area = 'news' and completed_at is not null) as news`;
+
+    const badges = [
+      { id: "primeiro-passo", label: "Primeiro passo", hint: "Concluir a primeira seção", unlocked: sections >= 1 },
+      { id: "dia-completo", label: "Dia completo", hint: "Concluir todas as seções de um dia", unlocked: fullDays >= 1 },
+      { id: "sequencia-3", label: "3 dias seguidos", hint: "Estudar 3 dias seguidos", unlocked: bestStreak >= 3 },
+      { id: "sequencia-7", label: "Semana de ouro", hint: "Estudar 7 dias seguidos", unlocked: bestStreak >= 7 },
+      { id: "modulo-1", label: "Módulo 1", hint: "Concluir as 7 aulas do Módulo 1", unlocked: counts.lessons >= 7 },
+      { id: "leitor", label: "Leitor voraz", hint: "Ler 10 edições do AVIKs News", unlocked: counts.news >= 10 },
+    ];
+
+    return {
+      streak,
+      bestStreak,
+      points,
+      level: Math.floor(points / POINTS_PER_LEVEL) + 1,
+      levelProgress: (points % POINTS_PER_LEVEL) / POINTS_PER_LEVEL,
+      pointsToNext: POINTS_PER_LEVEL - (points % POINTS_PER_LEVEL),
+      week,
+      counts,
+      badges,
+    };
+  });
 }

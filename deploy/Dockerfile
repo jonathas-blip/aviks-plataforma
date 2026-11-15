@@ -21,8 +21,8 @@ ENV TZ=America/Sao_Paulo \
 
 WORKDIR /app
 # Servidor standalone + arquivos estáticos
-COPY --from=build /app/.next/standalone ./
-COPY --from=build /app/.next/static ./.next/static
+COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
 # Migrations e CLI administrativa (postgres e argon2 já vêm no standalone)
 COPY --from=build /app/db ./db

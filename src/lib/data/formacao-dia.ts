@@ -41,6 +41,7 @@ export type LessonRow = {
   references_md: string | null;
   practice_minutes: number;
   review_minutes: number;
+  cover: { url: string; alt?: string; caption?: string; credit?: string; license?: string; source?: string } | null;
 };
 
 type SegmentRow = {
@@ -103,7 +104,7 @@ export async function loadPublishedTrack(tx: Tx) {
   const lessons = await tx<LessonRow[]>`
     select l.id, tc.position as course_position, c.title as course_title, m.title as module_title, l.position as lesson_position,
            l.title, l.objectives, l.theory_md, l.practice_md, l.case_study_md, l.executive_summary_md, l.references_md,
-           l.practice_minutes, l.review_minutes
+           l.practice_minutes, l.review_minutes, l.cover
     from public.track_courses tc
     join public.tracks t on t.id = tc.track_id and t.slug = 'formacao-executiva'
     join public.courses c on c.id = tc.course_id and c.status = 'publicado'

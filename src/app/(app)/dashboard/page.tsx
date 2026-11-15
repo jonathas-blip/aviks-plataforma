@@ -1,28 +1,59 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, BookOpen, CheckCircle2, Clock, GraduationCap, Languages, Newspaper, RotateCcw, Settings2, type LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  Crown,
+  Flame,
+  GraduationCap,
+  Languages,
+  Lock,
+  Medal,
+  Newspaper,
+  PartyPopper,
+  RotateCcw,
+  Settings2,
+  Sparkles,
+  Star,
+  Trophy,
+  type LucideIcon,
+} from "lucide-react";
 import { firstName, getSessionContext } from "@/lib/auth";
-import { AREA_INFO, formatLongDate, getStudyPlan, getToday, type Area, type TodayItem } from "@/lib/data/plano";
+import { AREA_INFO, BONUS_FULL_DAY, POINTS_PER_SECTION, formatLongDate, getStudyPlan, getStudyStats, getToday, type Area, type TodayItem } from "@/lib/data/plano";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = { title: "Estudo de hoje" };
 
-const ICON: Record<Area, LucideIcon> = { financeiro: GraduationCap, news: Newspaper, espiritualidade: BookOpen, idiomas: Languages };
-const ACCENT: Record<Area, string> = {
-  financeiro: "bg-navy-800",
-  news: "bg-gold-500",
-  espiritualidade: "bg-wine",
-  idiomas: "bg-[#2f6b4f]",
+const THEME: Record<Area, { icon: LucideIcon; gradient: string; badge: string; ring: string }> = {
+  financeiro: { icon: GraduationCap, gradient: "from-[#10243a] via-[#183653] to-[#2b5a85]", badge: "bg-navy-800 text-gold-500", ring: "ring-navy-800/15" },
+  news: { icon: Newspaper, gradient: "from-[#8a6a2f] via-[#c5a15b] to-[#e5d8c1]", badge: "bg-gold-500 text-navy-950", ring: "ring-gold-500/25" },
+  espiritualidade: { icon: BookOpen, gradient: "from-[#4a1420] via-[#7a2232] to-[#b0565f]", badge: "bg-wine text-white", ring: "ring-wine/20" },
+  idiomas: { icon: Languages, gradient: "from-[#1d4632] via-[#2f6b4f] to-[#5f9e7e]", badge: "bg-[#2f6b4f] text-white", ring: "ring-[#2f6b4f]/20" },
 };
+
 const EMPTY: Record<Area, string> = {
-  financeiro: "Os 14 cursos da Formação Executiva estão sendo montados com o seu conteúdo programático. As aulas aparecem aqui assim que forem publicadas.",
+  financeiro: "As próximas aulas da Formação Executiva aparecem aqui assim que forem publicadas.",
   news: "Não há edição nova disponível hoje. A próxima aparece aqui automaticamente.",
   espiritualidade: "O próximo capítulo do Caderno de Formação Bíblica aparece aqui automaticamente.",
   idiomas: "A próxima aula de inglês aparece aqui automaticamente.",
 };
 
-const fmtMinutes = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`);
+const BADGE_ICON: Record<string, LucideIcon> = {
+  "primeiro-passo": Star,
+  "dia-completo": CheckCircle2,
+  "sequencia-3": Flame,
+  "sequencia-7": Crown,
+  "modulo-1": GraduationCap,
+  leitor: Newspaper,
+};
+
+const WEEKDAYS = ["S", "T", "Q", "Q", "S", "S", "D"];
+
+const fmtMinutes = (m: number) => (m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? ` ${m % 60}min` : ""}` : `${m} min`);
 
 export default async function DashboardPage() {
   const ctx = await getSessionContext();
@@ -30,96 +61,256 @@ export default async function DashboardPage() {
   if (!plan) redirect("/plano");
 
   const { date, items } = await getToday(ctx.userId, plan);
+  const stats = await getStudyStats(ctx.userId);
   const active = items.filter((i) => i.minutes > 0);
   const done = active.filter((i) => i.completed).length;
-  const total = active.reduce((s, i) => s + i.minutes, 0);
   const remaining = active.filter((i) => !i.completed).reduce((s, i) => s + i.minutes, 0);
+  const allDone = active.length > 0 && done === active.length;
+
+  const progressText: Record<Area, string> = {
+    financeiro: `${stats.counts.lessons} de ${stats.counts.lessons_total} aulas publicadas concluídas`,
+    news: `${stats.counts.news} ${stats.counts.news === 1 ? "edição lida" : "edições lidas"}`,
+    espiritualidade: `${stats.counts.bible} ${stats.counts.bible === 1 ? "capítulo estudado" : "capítulos estudados"}`,
+    idiomas: `${stats.counts.english} ${stats.counts.english === 1 ? "aula concluída" : "aulas concluídas"}`,
+  };
 
   return (
-    <>
-      <header className="mb-7">
-        <p className="text-sm font-semibold tracking-[0.14em] text-gold-600 uppercase">{formatLongDate(date)}</p>
-        <h1 className="mt-2 font-display text-[1.7rem] leading-tight font-bold text-navy-800 sm:text-4xl">Olá, {firstName(ctx)}.</h1>
-        <p className="mt-1.5 text-[15px] text-ink-soft sm:text-base">Este é o seu estudo de hoje. Desenvolva conhecimento. Amplie sua visão. Transforme decisões.</p>
-      </header>
+    <div className="space-y-6">
+      {/* Painel do dia */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b1a2b] via-[#10243a] to-[#1d3f63] p-5 text-white shadow-xl sm:p-7">
+        <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-gold-500/10 blur-2xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-10 size-64 rounded-full bg-[#2b5a85]/40 blur-3xl" />
 
-      <section aria-label="Resumo do dia" className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl bg-navy-900 px-5 py-4 text-white">
-        <div className="flex items-center gap-2">
-          <Clock className="size-5 text-gold-500" aria-hidden />
-          <span className="font-display text-lg font-bold tabular-nums">{fmtMinutes(total)}</span>
-          <span className="text-sm text-white/70">por dia</span>
+        <div className="relative flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold tracking-[0.18em] text-gold-500 uppercase sm:text-sm">{formatLongDate(date)}</p>
+            <h1 className="mt-2 font-display text-[1.75rem] leading-tight font-bold sm:text-4xl">Olá, {firstName(ctx)}.</h1>
+            <p className="mt-1.5 max-w-md text-sm text-white/75 sm:text-base">
+              {allDone ? "Dia completo. Você fez a sua parte hoje." : `Seu estudo de hoje: ${active.length} seções, ${fmtMinutes(remaining)} restantes.`}
+            </p>
+          </div>
+          <ProgressRing done={done} total={active.length} />
         </div>
-        <div className="flex items-center gap-2">
-          <CheckCircle2 className="size-5 text-gold-500" aria-hidden />
-          <span className="font-display text-lg font-bold tabular-nums">
-            {done} de {active.length}
-          </span>
-          <span className="text-sm text-white/70">{done === active.length ? "tudo concluído hoje" : `seções · faltam ${fmtMinutes(remaining)}`}</span>
+
+        <div className="relative mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+          <StatPill icon={Flame} tone="text-orange-400" value={`${stats.streak}`} label={stats.streak === 1 ? "dia seguido" : "dias seguidos"} />
+          <StatPill icon={Star} tone="text-gold-500" value={`Nível ${stats.level}`} label={`${stats.points} pontos`} />
+          <StatPill icon={Trophy} tone="text-gold-500" value={`${stats.badges.filter((b) => b.unlocked).length}/${stats.badges.length}`} label="conquistas" />
         </div>
-        <Link href="/plano" className="ml-auto flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm text-white/75 hover:bg-white/10 hover:text-white">
-          <Settings2 className="size-4" aria-hidden /> Ajustar tempo
+
+        <div className="relative mt-4">
+          <div className="flex items-center justify-between text-xs text-white/70">
+            <span>Nível {stats.level}</span>
+            <span>faltam {stats.pointsToNext} pontos para o nível {stats.level + 1}</span>
+          </div>
+          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/10">
+            <div className="h-full rounded-full bg-gradient-to-r from-gold-600 to-gold-500" style={{ width: `${Math.round(stats.levelProgress * 100)}%` }} />
+          </div>
+        </div>
+
+        {/* Semana */}
+        <div className="relative mt-5 flex items-center justify-between gap-1 rounded-2xl bg-white/5 px-2 py-3 sm:px-4">
+          {stats.week.map((d, i) => {
+            const full = d.planned > 0 && d.done >= d.planned;
+            const partial = d.done > 0 && !full;
+            return (
+              <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
+                <span className={cn("text-[11px] font-semibold", d.isToday ? "text-gold-500" : "text-white/60")}>{WEEKDAYS[i]}</span>
+                <span
+                  className={cn(
+                    "flex size-8 items-center justify-center rounded-full text-xs font-bold sm:size-9",
+                    full && "bg-gold-500 text-navy-950",
+                    partial && "bg-gold-500/30 text-gold-500 ring-1 ring-gold-500/60",
+                    !full && !partial && (d.future ? "bg-white/5 text-white/30" : "bg-white/10 text-white/50"),
+                    d.isToday && !full && "ring-2 ring-gold-500",
+                  )}
+                  title={d.planned ? `${d.done} de ${d.planned} seções` : undefined}
+                >
+                  {full ? <CheckCircle2 className="size-4" aria-label="Dia completo" /> : partial ? d.done : Number(d.date.slice(8))}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
+        <Link href="/plano" className="relative mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm text-white/70 hover:bg-white/10 hover:text-white">
+          <Settings2 className="size-4" aria-hidden /> Ajustar tempo das seções
         </Link>
       </section>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {active.map((item) => (
-          <SectionCard key={item.area} item={item} />
-        ))}
+      {allDone && (
+        <section className="flex items-center gap-4 rounded-2xl border-2 border-gold-500 bg-gold-100 p-4 sm:p-5">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-gold-500 text-navy-950">
+            <PartyPopper className="size-6" aria-hidden />
+          </span>
+          <div>
+            <p className="font-display text-lg font-bold text-navy-800">Dia completo! +{BONUS_FULL_DAY} pontos de bônus</p>
+            <p className="text-sm text-ink-soft">Amanhã cada seção traz o próximo conteúdo. Volte para manter a sequência.</p>
+          </div>
+        </section>
+      )}
+
+      {/* Seções do dia */}
+      <div>
+        <h2 className="mb-3 flex items-center gap-2 font-display text-lg font-bold text-navy-800">
+          <Sparkles className="size-5 text-gold-600" aria-hidden /> Seu estudo de hoje
+        </h2>
+        <div className="grid gap-4 md:grid-cols-2">
+          {active.map((item) => (
+            <SectionCard key={item.area} item={item} progress={progressText[item.area]} />
+          ))}
+        </div>
+        <p className="mt-3 text-center text-xs text-ink-soft">
+          Cada seção concluída vale {POINTS_PER_SECTION} pontos. Concluir todas no mesmo dia vale +{BONUS_FULL_DAY}.
+        </p>
       </div>
-    </>
+
+      {/* Conquistas */}
+      <section>
+        <h2 className="mb-3 flex items-center gap-2 font-display text-lg font-bold text-navy-800">
+          <Medal className="size-5 text-gold-600" aria-hidden /> Conquistas
+        </h2>
+        <ul className="grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3">
+          {stats.badges.map((b) => {
+            const Icon = BADGE_ICON[b.id] ?? Award;
+            return (
+              <li
+                key={b.id}
+                title={b.hint}
+                className={cn(
+                  "flex flex-col items-center gap-2 rounded-2xl border p-3 text-center",
+                  b.unlocked ? "border-gold-500/50 bg-gradient-to-b from-gold-100 to-white" : "border-line bg-surface",
+                )}
+              >
+                <span
+                  className={cn(
+                    "relative flex size-12 items-center justify-center rounded-full",
+                    b.unlocked ? "bg-gradient-to-br from-gold-500 to-gold-600 text-white shadow-md" : "bg-mist text-ink-soft/50",
+                  )}
+                >
+                  <Icon className="size-6" aria-hidden />
+                  {!b.unlocked && (
+                    <span className="absolute -right-1 -bottom-1 flex size-5 items-center justify-center rounded-full bg-white shadow">
+                      <Lock className="size-3 text-ink-soft" aria-hidden />
+                    </span>
+                  )}
+                </span>
+                <span className={cn("text-xs leading-tight font-semibold", b.unlocked ? "text-navy-800" : "text-ink-soft")}>{b.label}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </div>
   );
 }
 
-function SectionCard({ item }: { item: TodayItem }) {
-  const Icon = ICON[item.area];
+function ProgressRing({ done, total }: { done: number; total: number }) {
+  const r = 34;
+  const c = 2 * Math.PI * r;
+  const pct = total ? done / total : 0;
+  return (
+    <div className="relative size-24 shrink-0 sm:size-28" role="img" aria-label={`${done} de ${total} seções concluídas hoje`}>
+      <svg viewBox="0 0 80 80" className="size-full -rotate-90">
+        <circle cx="40" cy="40" r={r} fill="none" stroke="rgba(255,255,255,.12)" strokeWidth="8" />
+        <circle cx="40" cy="40" r={r} fill="none" stroke="#c5a15b" strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct)} />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="font-display text-2xl font-bold tabular-nums">
+          {done}/{total}
+        </span>
+        <span className="text-[10px] tracking-wide text-white/70 uppercase">hoje</span>
+      </div>
+    </div>
+  );
+}
+
+function StatPill({ icon: Icon, tone, value, label }: { icon: LucideIcon; tone: string; value: string; label: string }) {
+  return (
+    <div className="rounded-2xl bg-white/[0.07] px-3 py-3 ring-1 ring-white/10">
+      <Icon className={cn("size-5", tone)} aria-hidden />
+      <p className="mt-1.5 font-display text-lg leading-tight font-bold tabular-nums sm:text-xl">{value}</p>
+      <p className="text-[11px] leading-tight text-white/65 sm:text-xs">{label}</p>
+    </div>
+  );
+}
+
+function SectionCard({ item, progress }: { item: TodayItem; progress: string }) {
+  const t = THEME[item.area];
+  const Icon = t.icon;
   const info = AREA_INFO[item.area];
-  const body = (
+
+  const content = (
     <>
-      <span aria-hidden className={cn("absolute inset-x-0 top-0 h-1.5", ACCENT[item.area])} />
-      <div className="flex items-start justify-between gap-3">
-        <p className="flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-gold-600 uppercase">
-          <Icon className="size-4" aria-hidden /> {info.label}
-        </p>
-        <span className="shrink-0 rounded-full bg-mist px-2.5 py-1 text-xs font-semibold text-navy-800 tabular-nums">{item.minutes} min</span>
+      <div className={cn("relative h-36 overflow-hidden bg-gradient-to-br sm:h-40", t.gradient)}>
+        {item.image ? (
+          // eslint-disable-next-line @next/next/no-img-element -- imagens editoriais externas com crédito registrado na leitura
+          <img src={item.image} alt="" loading="lazy" className={cn("size-full object-cover transition-transform duration-500 group-hover:scale-105", item.completed && "grayscale-[60%]")} />
+        ) : (
+          <Icon aria-hidden className="absolute -right-4 -bottom-6 size-40 text-white/10" />
+        )}
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+        <div className="absolute inset-x-0 top-0 flex items-center justify-between p-3">
+          <span className={cn("flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-xs font-bold shadow", t.badge)}>
+            <span className="flex size-7 items-center justify-center rounded-full bg-white/20">
+              <Icon className="size-4" aria-hidden />
+            </span>
+            {info.short}
+          </span>
+          <span className="flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
+            <Clock className="size-3.5" aria-hidden /> {item.minutes} min
+          </span>
+        </div>
+        <p className="absolute bottom-3 left-4 right-4 text-xs font-bold tracking-[0.16em] text-white/90 uppercase">{info.label}</p>
+        {item.completed && (
+          <span className="absolute right-3 bottom-3 flex items-center gap-1 rounded-full bg-success px-3 py-1 text-xs font-bold text-white shadow">
+            <CheckCircle2 className="size-4" aria-hidden /> Concluído
+          </span>
+        )}
       </div>
 
-      {item.title ? (
-        <>
-          {item.kicker && <p className="mt-4 text-sm text-ink-soft">{item.kicker}</p>}
-          <h2 className="mt-1 font-display text-xl leading-snug font-bold text-navy-800">{item.title}</h2>
-          {item.subtitle && <p className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-ink-soft">{item.subtitle}</p>}
-          <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
-            {item.completed ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1.5 text-sm font-semibold text-success">
-                <CheckCircle2 className="size-4" aria-hidden /> Concluído
-              </span>
-            ) : (
-              <span className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-navy-800 px-4 text-sm font-semibold text-white group-hover:bg-navy-700">
-                {item.repeated ? "Continuar" : "Começar"} <ArrowRight className="size-4" aria-hidden />
-              </span>
-            )}
-            {item.repeated && !item.completed && (
-              <span className="inline-flex items-center gap-1 text-xs text-ink-soft">
-                <RotateCcw className="size-3.5" aria-hidden /> continua de ontem
-              </span>
-            )}
-          </div>
-        </>
-      ) : (
-        <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">{EMPTY[item.area]}</p>
-      )}
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        {item.title ? (
+          <>
+            {item.kicker && <p className="text-xs font-semibold text-ink-soft">{item.kicker}</p>}
+            <h3 className="mt-1 font-display text-lg leading-snug font-bold text-navy-800 sm:text-xl">{item.title}</h3>
+            {item.subtitle && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-soft">{item.subtitle}</p>}
+            <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-soft">
+              <Trophy className="size-3.5 text-gold-600" aria-hidden /> {progress}
+            </p>
+            <div className="mt-auto pt-4">
+              {item.completed ? (
+                <span className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-success/30 bg-success/5 text-sm font-semibold text-success">
+                  <CheckCircle2 className="size-4" aria-hidden /> Feito hoje · rever conteúdo
+                </span>
+              ) : (
+                <span className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-navy-800 text-sm font-semibold text-white transition-colors group-hover:bg-navy-700">
+                  {item.repeated ? (
+                    <>
+                      <RotateCcw className="size-4" aria-hidden /> Continuar de onde parei
+                    </>
+                  ) : (
+                    <>
+                      Começar agora <ArrowRight className="size-4" aria-hidden />
+                    </>
+                  )}
+                </span>
+              )}
+            </div>
+          </>
+        ) : (
+          <p className="text-sm leading-relaxed text-ink-soft">{EMPTY[item.area]}</p>
+        )}
+      </div>
     </>
   );
 
-  const className = cn(
-    "group relative flex min-h-56 flex-col overflow-hidden rounded-2xl border border-line bg-surface p-5 pt-6 sm:p-6 sm:pt-7",
-    item.completed && "bg-surface/70",
-  );
+  const className = cn("group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm ring-1", t.ring);
   return item.href ? (
-    <Link href={item.href} className={cn(className, "transition-shadow hover:shadow-md")}>
-      {body}
+    <Link href={item.href} className={cn(className, "transition-all hover:-translate-y-0.5 hover:shadow-lg")}>
+      {content}
     </Link>
   ) : (
-    <section className={className}>{body}</section>
+    <section className={className}>{content}</section>
   );
 }

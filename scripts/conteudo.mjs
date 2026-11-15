@@ -217,6 +217,7 @@ async function syncFormacao(sql, root, images) {
         prerequisites: meta.prerequisitos ?? null,
         complexity: meta.complexidade ?? null,
         ...cols,
+        cover: meta.capa ? tx.json(images.get(meta.capa.replace(/^img:/, ""), where)) : null,
         theory_minutes: theoryMinutes,
         practice_minutes: practiceMinutes,
         review_minutes: reviewMinutes,
