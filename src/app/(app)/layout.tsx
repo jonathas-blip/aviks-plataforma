@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { AppShell } from "@/components/app-shell";
 import { SetupNotice } from "@/components/setup-notice";
 import { ShellSkeleton } from "@/components/shell-skeleton";
@@ -20,6 +21,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 }
 
 async function AuthenticatedShell({ children }: { children: React.ReactNode }) {
+  // Sempre em tempo de requisição: no build não há banco, e o aviso de configuração não pode virar página estática.
+  await connection();
   const ctx = isDatabaseConfigured() ? await getSessionContext() : null;
   if (!ctx) return <SetupNotice />;
   const mainRole = ctx.isAdmin ? "admin" : ctx.isStaff ? "editor" : "aluno";
