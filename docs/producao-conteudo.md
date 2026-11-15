@@ -22,7 +22,8 @@ Ferramentas de curadoria: `scripts/videos.mjs` (YouTube: título, canal, duraç�
 | Aula | Título | Situação | Vídeo |
 |---|---|---|---|
 | 01.1 | A evolução da área financeira nas empresas | Publicada | CFO Insights #02, 9:40–24:30 (capítulos oficiais) |
-| 01.2 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem | — |
+| 01.2 | O papel do CFO moderno | Publicada | Damodaran (NYU), *Corporate Finance: What is it?*, vídeo inteiro (17:41) |
+| 01.3 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem | — |
 
 Regras: teoria autoral completa; vídeo só com metadados conferidos; trecho sem minutagem confirmada (capítulos ou vídeo
 inteiro ≤ 30 min) não é publicado; aula ≤ 45 min (o carregador recusa acima disso).
@@ -36,7 +37,8 @@ inteiro ≤ 30 min) não é publicado; aula ≤ 45 min (o carregador recusa acim
 | Nº | Data | Área | Tema | Personalidade |
 |---|---|---|---|---|
 | 72 | 15/11/2026 | História e Civilizações | A Rota da Seda | Zhang Qian |
-| 73 | 16/11/2026 | Ciência e Descobertas | Relógios biológicos (anunciado na edição 72) | — |
+| 73 | 16/11/2026 | Ciência e Descobertas | Os relógios biológicos | Ronald Konopka |
+| 74 | 17/11/2026 | Negócios, Economia e Dinheiro | Inflação (anunciado na edição 73) | — |
 
 Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/aviks-news.md`, seção 5, mais as linhas acima.
 
@@ -49,6 +51,7 @@ Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/avik
 | Seq. | Capítulo | Título |
 |---|---|---|
 | 1 | Provérbios 16 | O coração planeja, o Senhor dirige |
+| 2 | Provérbios 17 | A paz vale mais que a fartura |
 
 ## AVIKs Idiomas — inglês intermediário
 
@@ -57,4 +60,5 @@ Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/avik
 
 | Ed. | Tema | Expressões novas | Revisar em |
 |---|---|---|---|
-| 1 | What Have You Been Up To? | What have you been up to? · I've been + -ing · lately · things have been hectic · not much, just... · keep me posted | ed. 2, 4, 8, 15, 31 |
+| 1 | What Have You Been Up To? | What have you been up to? · I've been + -ing · lately · things have been hectic · not much, just... · keep me posted | ed. 2 ✓, 4, 8, 15, 31 |
+| 2 | Asking Follow-Up Questions | What made you (decide to)...? · How come...? · How so? · Tell me more about... · That makes sense | ed. 3, 5, 9, 16, 32 |

@@ -134,7 +134,10 @@ export function packDay(flat: Block[], start: number, minutes: number): Span | n
   if (start >= flat.length) return null;
   let end = start;
   let total = flat[start].minutes;
-  while (end + 1 < flat.length && total + flat[end + 1].minutes <= minutes + 3) {
+  // Cabe com folga de 3 min; se o dia ainda estiver abaixo de 70% do tempo, aceita passar até 25%
+  // (um vídeo ou parte de teoria não pode ser cortado ao meio).
+  const fits = (next: number) => total + next <= minutes + 3 || (total < minutes * 0.7 && total + next <= minutes * 1.25);
+  while (end + 1 < flat.length && fits(flat[end + 1].minutes)) {
     end++;
     total += flat[end].minutes;
   }
