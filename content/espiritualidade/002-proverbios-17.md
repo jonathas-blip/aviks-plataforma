@@ -2,6 +2,7 @@
 sequencia: 2
 slug: proverbios-17
 rotulo: Provérbios 17
+capitulo: PRO 17
 titulo: A PAZ VALE MAIS QUE A FARTURA
 subtitulo: Relacionamentos, palavras, justiça e o coração provado por Deus
 capa: img:comedores-batata
@@ -195,6 +196,14 @@ A verdadeira riqueza está na paz, não na fartura (v. 1). O Senhor prova o cora
 
 **Frase para guardar:** *Prefira a paz à fartura, o perdão à razão e a palavra medida à palavra fácil.*
 :::
+
+
+## 07. Oração
+
+:::destaque Converse com Deus
+Pai, obrigado pela paz que só tu podes dar. Ensina-me a valorizar a paz da minha casa acima de qualquer conquista. Prova o meu coração e purifica o que não te agrada. Dá-me um espírito perdoador, para cobrir ofensas em vez de remoê-las, e coragem para abandonar as discussões antes que elas cresçam. Faz de mim um amigo fiel nos dias difíceis. Guarda-me de compromissos imprudentes e da injustiça. Em nome de Jesus, amém.
+:::
+
 
 ---
 

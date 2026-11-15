@@ -28,7 +28,11 @@ Ferramentas de curadoria: `scripts/videos.mjs` (YouTube: título, canal, duraç�
 | 01.5 | Indicadores de desempenho da área financeira | Publicada | CFI, How Companies Set Financial Targets (17:57) |
 | 01.6 | Construindo uma agenda estratégica | Publicada | IMD/Watkins (2:18) + Watkins com D. Lancefield, 13:18–27:00 (capítulos) |
 | 01.7 | O perfil profissional do futuro executivo financeiro | Publicada | Fórum Econômico Mundial, What is the Future of Work? (7:59) |
-| 02.1 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem | — |
+| 02.1 | Fundamentos da contabilidade para gestores | Publicada | Damodaran, Financial Statements: Overview (12:39) |
+| 02.2 | Balanço Patrimonial | Publicada | Damodaran, The Balance Sheet (14:05) |
+| 02.3 | Demonstração do Resultado do Exercício | Publicada | Damodaran, The Income Statement (16:28) |
+| 02.4 | Demonstração dos Fluxos de Caixa | Publicada | Damodaran, The Statement of Cash Flows (13:23) |
+| 02.5 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
 
 Pendências do Módulo 01: avaliação final do módulo com gabarito comentado (item 24 do Projeto Pedagógico).
 
@@ -65,8 +69,15 @@ Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/avik
 | 3 | Provérbios 18 | A língua tem poder de vida e morte |
 | 4 | Provérbios 19 | Muitos são os planos, mas prevalece o propósito do Senhor |
 | 5 | Provérbios 20 | A lâmpada do Senhor sonda o coração |
+| 6 | Provérbios 21 | A vitória vem do Senhor |
+| 7 | Provérbios 22 | O bom nome vale mais que grandes riquezas |
+| 8 | Provérbios 23 | As riquezas criam asas |
 
-## AVIKs Idiomas — inglês intermediário
+Desde 15/11/2026 cada estudo tem: capítulo completo (Bíblia Livre, CC BY 4.0, content/biblia/blivre.json) → estudo → reflexão → oração final (seção 07).
+
+## AVIKs Idiomas — do básico/intermediário ao avançado (método em docs/objetivo-e-metodo.md)
+
+PENDENTE: reescrever as aulas 1–5 no método novo (nível A2+/B1, trilhas Viagem e Entrevista, diálogo em áudio com  no bloco pratica, shadowing e missão de conversa).
 
 - Uma aula de ~5 min de leitura + prática interativa (montar, ouvir, escolher, falar) + conversa com IA (ChatGPT, modo voz).
 - Revisão espaçada: D+1, D+3, D+7, D+14, D+30.

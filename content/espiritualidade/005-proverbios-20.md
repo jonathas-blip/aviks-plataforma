@@ -2,6 +2,7 @@
 sequencia: 5
 slug: proverbios-20
 rotulo: Provérbios 20
+capitulo: PRO 20
 titulo: A LÂMPADA DO SENHOR SONDA O CORAÇÃO
 subtitulo: Domínio próprio, honestidade nos negócios, planejamento com conselho e confiança na justiça de Deus
 capa: img:lamparina-romana
@@ -193,6 +194,14 @@ Quem se deixa dominar pelo vinho ou pela contenda não é sábio (v. 1, 3). O pr
 
 **Frase para guardar:** *Deixe Deus iluminar o coração, plante na estação certa e entregue a ele a sua causa.*
 :::
+
+
+## 07. Oração
+
+:::destaque Converse com Deus
+Senhor, acende a tua lâmpada no meu coração e mostra o que precisa ser tratado. Não quero me esconder nem me justificar; quero ser limpo por ti. Livra-me de tudo o que tenta me dominar. Dá-me diligência para plantar na estação certa, honestidade em cada negociação e humildade para planejar com conselho. Diante das injustiças, ensina-me a esperar em ti em vez de buscar vingança. Em nome de Jesus, amém.
+:::
+
 
 ---
 

@@ -65,6 +65,13 @@ async function syncStudy(sql, root, area, images) {
     const md = images.resolve(body, where);
     const minutes = Number(meta.leitura) || Math.max(1, Math.round(plainWords(md) / 200));
     const extra = { ...(blocks.pratica ? { practice: blocks.pratica } : {}), ...(meta.capa ? { cover: images.get(meta.capa.replace(/^img:/, ""), where) } : {}) };
+    // Capítulo completo (Bíblia Livre, CC BY 4.0) para ler antes do estudo: "capitulo: PRO 16".
+    if (meta.capitulo) {
+      const bible = JSON.parse(readFileSync(join(root, "content", "biblia", "blivre.json"), "utf8"));
+      const verses = bible.chapters[meta.capitulo];
+      if (!verses) throw new Error(`${where}: capítulo ${meta.capitulo} não encontrado em content/biblia/blivre.json`);
+      extra.chapter = { ref: meta.rotulo ?? meta.capitulo, translation: bible.translation, credit: bible.credit, source: bible.source, verses };
+    }
     await sql`
       insert into public.study_contents (area, sequence, slug, kicker, title, subtitle, body_md, reading_minutes, extra, published)
       values (${area}, ${seq}, ${meta.slug}, ${meta.rotulo ?? null}, ${meta.titulo}, ${meta.subtitulo ?? null}, ${md}, ${minutes}, ${sql.json(extra)}, true)

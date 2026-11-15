@@ -28,8 +28,8 @@ export const AREA_INFO: Record<Area, { label: string; short: string; description
   idiomas: {
     label: "AVIKs Idiomas",
     short: "Inglês",
-    description: "Uma aula de inglês por dia, prática e conversa.",
-    defaultMinutes: 10,
+    description: "Inglês do básico ao avançado: escuta, prática, pronúncia e conversa com IA.",
+    defaultMinutes: 30,
   },
 };
 

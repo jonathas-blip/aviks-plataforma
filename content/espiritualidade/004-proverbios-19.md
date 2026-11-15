@@ -2,6 +2,7 @@
 sequencia: 4
 slug: proverbios-19
 rotulo: Provérbios 19
+capitulo: PRO 19
 titulo: MUITOS SÃO OS PLANOS, MAS PREVALECE O PROPÓSITO DO SENHOR
 subtitulo: Integridade, paciência, generosidade e conselho como caminho de sabedoria
 capa: img:respigadeiras-millet
@@ -191,6 +192,14 @@ Integridade vale mais que riqueza; melhor ser pobre do que mentiroso (v. 1, 22).
 
 **Frase para guardar:** *Viva com integridade, seja generoso, ouça conselhos e confie no propósito do Senhor.*
 :::
+
+
+## 07. Oração
+
+:::destaque Converse com Deus
+Deus, eu faço muitos planos, mas reconheço que o teu propósito é o que prevalece. Livra-me da pressa sem conhecimento e da tentação de culpar a ti pelas minhas escolhas. Dá-me um coração íntegro, paciência para deixar passar ofensas e generosidade para ajudar quem precisa, sabendo que o que dou ao pobre é como um empréstimo feito a ti. Coloca bons conselheiros no meu caminho e um coração disposto a ouvi-los. Em nome de Jesus, amém.
+:::
+
 
 ---
 

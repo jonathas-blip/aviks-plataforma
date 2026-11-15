@@ -2,6 +2,7 @@
 sequencia: 3
 slug: proverbios-18
 rotulo: Provérbios 18
+capitulo: PRO 18
 titulo: A LÍNGUA TEM PODER DE VIDA E MORTE
 subtitulo: Ouvir antes de responder, refugiar-se em Deus e cultivar relacionamentos verdadeiros
 capa: img:torre-davi-roberts
@@ -191,6 +192,14 @@ O isolamento afasta da sensatez (v. 1). O sábio ouve antes de responder e esper
 
 **Frase para guardar:** *Ouça antes de falar, fale para dar vida e corra para a torre forte.*
 :::
+
+
+## 07. Oração
+
+:::destaque Converse com Deus
+Senhor, tu és a minha torre forte. Perdoa-me pelas vezes em que corri primeiro para o dinheiro, para as pessoas ou para as minhas próprias forças. Ensina-me a ouvir antes de responder e a ouvir os dois lados antes de julgar. Guarda a minha boca da fofoca e das palavras que ferem; que a minha língua traga vida à minha casa e ao meu trabalho. Restaura o meu espírito quando estiver abatido e dá-me amizades verdadeiras. Em nome de Jesus, amém.
+:::
+
 
 ---
 

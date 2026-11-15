@@ -16,7 +16,17 @@ const MASTHEAD: Record<StudyContent["area"], { title: string; accent: string; li
 };
 
 /** Leitura vertical de um conteúdo diário (Bíblia ou Inglês), com o botão "Concluído" quando é o conteúdo de hoje. */
-export async function StudyReader({ area, slug, children }: { area: StudyContent["area"]; slug: string; children?: (c: StudyContent) => React.ReactNode }) {
+export async function StudyReader({
+  area,
+  slug,
+  children,
+  before,
+}: {
+  area: StudyContent["area"];
+  slug: string;
+  children?: (c: StudyContent) => React.ReactNode;
+  before?: (c: StudyContent) => React.ReactNode;
+}) {
   const ctx = await getSessionContext();
   const content = await getStudyContent(ctx.userId, area, slug);
   if (!content) notFound();
@@ -48,9 +58,47 @@ export async function StudyReader({ area, slug, children }: { area: StudyContent
           </figcaption>
         </figure>
       )}
+      {content.extra.chapter && <BibleChapter chapter={content.extra.chapter} />}
+      {before?.(content)}
       <EditorialBody markdown={content.body_md} className="mt-8" />
       {children?.(content)}
       {status.isToday && <CompleteButton area={area} contentId={content.id} completed={status.completed} />}
     </PaperPage>
+  );
+}
+
+/** Capítulo completo para ler antes do estudo (palavras entre colchetes = acréscimos do tradutor, em itálico). */
+function BibleChapter({ chapter }: { chapter: NonNullable<StudyContent["extra"]["chapter"]> }) {
+  return (
+    <section aria-labelledby="leitura-capitulo" className="my-10 rounded-xl border-2 border-gold-500/60 bg-[#fbf7ee] px-5 py-6 sm:px-7">
+      <p className="text-xs font-bold tracking-[0.2em] text-wine uppercase">Antes do estudo</p>
+      <h2 id="leitura-capitulo" className="mt-1 font-serif text-2xl font-bold text-navy-800">
+        Leia {chapter.ref} completo
+      </h2>
+      <p className="mt-1 text-sm text-sepia">Leia devagar, de preferência em voz alta. Depois siga para o estudo.</p>
+      <div className="mt-5 space-y-2 font-serif text-[1.08rem] leading-[1.8] text-[#2a2118] sm:text-lg">
+        {chapter.verses.map(([n, text]) => (
+          <p key={n}>
+            <sup className="mr-1 font-sans text-xs font-bold text-gold-600">{n}</sup>
+            {text.split(/(\[[^\]]+\])/).map((part, i) =>
+              part.startsWith("[") ? (
+                <em key={i} className="text-sepia">
+                  {part.slice(1, -1)}
+                </em>
+              ) : (
+                part
+              ),
+            )}
+          </p>
+        ))}
+      </div>
+      <p className="mt-5 border-t border-paper-3 pt-3 text-xs leading-relaxed text-sepia">
+        Texto: {chapter.translation}. {chapter.credit}{" "}
+        <a href={chapter.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+          Fonte
+        </a>
+        . Palavras em itálico foram acrescentadas pelos tradutores para dar sentido à frase.
+      </p>
+    </section>
   );
 }

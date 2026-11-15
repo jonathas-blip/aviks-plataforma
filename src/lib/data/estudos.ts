@@ -14,6 +14,7 @@ export type StudyContent = {
   extra: {
     practice?: Practice;
     cover?: { url: string; alt: string; caption?: string; credit: string; license: string; source?: string };
+    chapter?: { ref: string; translation: string; credit: string; source: string; verses: [number, string][] };
   };
 };
 
@@ -23,7 +24,7 @@ export type Exercise =
   | { tipo: "ouvir"; en: string; pt: string }
   | { tipo: "falar"; en: string; pt: string };
 
-export type Practice = { exercicios: Exercise[]; conversa?: string };
+export type Practice = { exercicios: Exercise[]; conversa?: string; dialogo?: { quem: string; en: string; pt: string }[]; trilha?: string };
 
 export async function getStudyContent(userId: string, area: StudyContent["area"], slug: string) {
   return withUser(userId, async (tx) => {

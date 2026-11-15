@@ -2,6 +2,7 @@
 sequencia: 1
 slug: proverbios-16
 rotulo: Provérbios 16
+capitulo: PRO 16
 titulo: O CORAÇÃO PLANEJA, O SENHOR DIRIGE
 subtitulo: Planos, motivações, integridade e domínio próprio diante da soberania de Deus
 capa: img:biblia-salomao-velhice
@@ -197,6 +198,14 @@ O ser humano planeja, mas o Senhor dirige os passos e avalia as motivações do 
 
 **Frase para guardar:** *Planeje com sabedoria, viva com integridade e descanse na direção de Deus.*
 :::
+
+
+## 07. Oração
+
+:::destaque Converse com Deus
+Senhor, eu te entrego hoje os meus planos — o trabalho, as finanças, a minha família. Tu conheces as minhas motivações melhor do que eu. Purifica o meu coração do orgulho e da pressa, e ensina-me a viver com integridade, com pesos e medidas justos em tudo o que faço. Dá-me domínio próprio nas palavras e nas reações. Que eu planeje com sabedoria e descanse na tua direção, sabendo que és tu quem firma os meus passos. Em nome de Jesus, amém.
+:::
+
 
 ---
 
