@@ -23,7 +23,14 @@ Ferramentas de curadoria: `scripts/videos.mjs` (YouTube: título, canal, duraç�
 |---|---|---|---|
 | 01.1 | A evolução da área financeira nas empresas | Publicada | CFO Insights #02, 9:40–24:30 (capítulos oficiais) |
 | 01.2 | O papel do CFO moderno | Publicada | Damodaran (NYU), *Corporate Finance: What is it?*, vídeo inteiro (17:41) |
-| 01.3 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem | — |
+| 01.3 | Visão de negócio para profissionais financeiros | Publicada | Sebrae, Business Model Canvas (6:45) |
+| 01.4 | Maturidade da gestão financeira | Publicada | CFI, Internal Controls and Fraud Prevention (20:46). Vídeo de 5:48 descartado (nota 78) |
+| 01.5 | Indicadores de desempenho da área financeira | Publicada | CFI, How Companies Set Financial Targets (17:57) |
+| 01.6 | Construindo uma agenda estratégica | Publicada | IMD/Watkins (2:18) + Watkins com D. Lancefield, 13:18–27:00 (capítulos) |
+| 01.7 | O perfil profissional do futuro executivo financeiro | Publicada | Fórum Econômico Mundial, What is the Future of Work? (7:59) |
+| 02.1 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem | — |
+
+Pendências do Módulo 01: avaliação final do módulo com gabarito comentado (item 24 do Projeto Pedagógico).
 
 Regras: teoria autoral completa; vídeo só com metadados conferidos; trecho sem minutagem confirmada (capítulos ou vídeo
 inteiro ≤ 30 min) não é publicado; aula ≤ 45 min (o carregador recusa acima disso).
@@ -38,7 +45,10 @@ inteiro ≤ 30 min) não é publicado; aula ≤ 45 min (o carregador recusa acim
 |---|---|---|---|---|
 | 72 | 15/11/2026 | História e Civilizações | A Rota da Seda | Zhang Qian |
 | 73 | 16/11/2026 | Ciência e Descobertas | Os relógios biológicos | Ronald Konopka |
-| 74 | 17/11/2026 | Negócios, Economia e Dinheiro | Inflação (anunciado na edição 73) | — |
+| 74 | 17/11/2026 | Negócios, Economia e Dinheiro | Inflação | Milton Friedman |
+| 75 | 18/11/2026 | Psicologia e Comportamento Humano | A aversão à perda | Daniel Kahneman |
+| 76 | 19/11/2026 | Geografia, Natureza e Mundo | O Aquífero Guarani | Aziz Ab'Sáber |
+| 77 | 20/11/2026 | Tecnologia e Futuro | Pix (anunciado na edição 76) | — |
 
 Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/aviks-news.md`, seção 5, mais as linhas acima.
 
@@ -52,6 +62,9 @@ Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/avik
 |---|---|---|
 | 1 | Provérbios 16 | O coração planeja, o Senhor dirige |
 | 2 | Provérbios 17 | A paz vale mais que a fartura |
+| 3 | Provérbios 18 | A língua tem poder de vida e morte |
+| 4 | Provérbios 19 | Muitos são os planos, mas prevalece o propósito do Senhor |
+| 5 | Provérbios 20 | A lâmpada do Senhor sonda o coração |
 
 ## AVIKs Idiomas — inglês intermediário
 
@@ -60,5 +73,8 @@ Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/avik
 
 | Ed. | Tema | Expressões novas | Revisar em |
 |---|---|---|---|
-| 1 | What Have You Been Up To? | What have you been up to? · I've been + -ing · lately · things have been hectic · not much, just... · keep me posted | ed. 2 ✓, 4, 8, 15, 31 |
-| 2 | Asking Follow-Up Questions | What made you (decide to)...? · How come...? · How so? · Tell me more about... · That makes sense | ed. 3, 5, 9, 16, 32 |
+| 1 | What Have You Been Up To? | What have you been up to? · I've been + -ing · lately · things have been hectic · not much, just... · keep me posted | ed. 2 ✓, 4 ✓, 8, 15, 31 |
+| 2 | Asking Follow-Up Questions | What made you (decide to)...? · How come...? · How so? · Tell me more about... · That makes sense | ed. 3 ✓, 5 ✓, 9, 16, 32 |
+| 3 | The Thing Is... | The thing is... · To be honest · Actually · It depends on... · That's why... | ed. 4 ✓, 6, 10, 17, 33 |
+| 4 | Talking About Plans | I'm planning to... · I'm + -ing (combinado) · I'm thinking about + -ing · I'm hoping to... · It's still up in the air · We'll see | ed. 5 ✓, 7, 11, 18, 34 |
+| 5 | That Sounds Great! | That sounds + adj. · That sounds like + subst. · No way! · Good for you! · I bet... · That must be... | ed. 6, 8, 12, 19, 35 |
