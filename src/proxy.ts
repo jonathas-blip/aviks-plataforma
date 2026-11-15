@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 const SESSION_COOKIE = "educacao_session";
-const PUBLIC_PATHS = ["/login", "/saude", "/robots.txt"];
+// Arquivos que o navegador busca sem sessão (instalação do app, buscadores, monitoramento).
+const PUBLIC_PATHS = ["/login", "/saude", "/robots.txt", "/manifest.webmanifest", "/sw.js"];
 
 /**
  * Checagem otimista: sem cookie de sessão → /login.

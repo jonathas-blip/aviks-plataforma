@@ -17,6 +17,9 @@ export const metadata: Metadata = {
     "Formação executiva para profissionais financeiros e AVIKs News, o jornal diário de conhecimento.",
   // Uso restrito: não indexar nem seguir links (complementa o robots.txt e o cabeçalho X-Robots-Tag).
   robots: { index: false, follow: false, nocache: true },
+  applicationName: "AVIKs",
+  // iPhone: abre em tela cheia quando adicionado à Tela de Início.
+  appleWebApp: { capable: true, title: "AVIKs", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

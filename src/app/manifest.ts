@@ -1,0 +1,24 @@
+import type { MetadataRoute } from "next";
+
+/** Manifesto do app instalável (tela inicial do celular e atalho no computador). */
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    id: "/",
+    name: "AVIKs — Educação Financeira Estratégica",
+    short_name: "AVIKs",
+    description: "Formação executiva para profissionais financeiros e AVIKs News, o jornal diário de conhecimento.",
+    lang: "pt-BR",
+    start_url: "/dashboard",
+    scope: "/",
+    display: "standalone",
+    orientation: "portrait-primary",
+    background_color: "#F5F3EE",
+    theme_color: "#10243A",
+    categories: ["education", "finance"],
+    icons: [
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+  };
+}

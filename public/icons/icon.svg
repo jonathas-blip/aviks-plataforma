@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F2EA"/>
+      <stop offset="1" stop-color="#EDE4D6"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E6C98F"/>
+      <stop offset=".5" stop-color="#C5A15B"/>
+      <stop offset="1" stop-color="#9C7A3A"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A4F75"/>
+      <stop offset=".55" stop-color="#183653"/>
+      <stop offset="1" stop-color="#10243A"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <g transform="translate(256 262) scale(.9) translate(-256 -255)">
+    <path fill="url(#navy)" d="M232 112 Q242 98 260 98 Q280 98 288 112 L449 398 Q454 408 466 410 L466 412 H362 L362 410 Q376 406 372 392 L276 190 Q256 148 236 190 L152 388 Q148 404 160 406 Q176 408 192 410 L192 412 H46 L46 410 Q58 408 62 398 Z"/>
+    <path fill="url(#gold)" stroke="#F7F2EA" stroke-width="6" stroke-linejoin="round" d="M114 250 Q160 243 240 246 L262 370 L344 262 Q372 247 412 248 Q392 255 380 268 L274 408 Q266 418 258 408 L178 274 Q164 256 114 250 Z"/>
+  </g>
+</svg>

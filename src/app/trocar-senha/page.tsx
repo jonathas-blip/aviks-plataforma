@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { Wordmark } from "@/components/brand";
@@ -37,6 +38,11 @@ async function Content() {
           : "Ao salvar, as suas outras sessões abertas serão encerradas."}
       </p>
       <ChangePasswordForm minLength={PASSWORD_MIN_LENGTH} />
+      {!user.mustChangePassword && (
+        <Link href="/configuracoes" className="mt-4 flex min-h-11 items-center justify-center text-sm font-semibold text-navy-800 hover:underline">
+          Voltar para Configurações
+        </Link>
+      )}
     </>
   );
 }

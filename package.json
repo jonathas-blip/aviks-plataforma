@@ -10,7 +10,8 @@
     "test:db": "node scripts/test-db.mjs",
     "typecheck": "tsc --noEmit",
     "cli": "node scripts/cli.mjs",
-    "db:migrate": "node scripts/cli.mjs migrate"
+    "db:migrate": "node scripts/cli.mjs migrate",
+    "icones": "node scripts/gerar-icones.mjs"
   },
   "dependencies": {
     "argon2": "^0.45.2",

@@ -15,12 +15,13 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Route,
-  Settings2,
-  UserRound,
+  Settings,
+  ShieldCheck,
   X,
   type LucideIcon,
 } from "lucide-react";
 import { Wordmark } from "./brand";
+import { ServiceWorkerRegister } from "./service-worker";
 import { cn } from "@/lib/cn";
 
 type NavItem = { href: string; label: string; icon: LucideIcon };
@@ -33,9 +34,9 @@ const NAV: NavItem[] = [
   { href: "/biblioteca", label: "Biblioteca e Materiais", icon: Library },
   { href: "/avaliacoes", label: "Avaliações", icon: ClipboardCheck },
   { href: "/certificados", label: "Certificados", icon: Award },
-  { href: "/perfil", label: "Meu Perfil", icon: UserRound },
+  { href: "/configuracoes", label: "Configurações", icon: Settings },
 ];
-const ADMIN_ITEM: NavItem = { href: "/admin", label: "Administração", icon: Settings2 };
+const ADMIN_ITEM: NavItem = { href: "/admin", label: "Administração", icon: ShieldCheck };
 
 const STORAGE_KEY = "aviks:sidebar-collapsed";
 
@@ -146,6 +147,7 @@ export function AppShell({ children, userName, userEmail, roleLabel, isStaff }: 
 
   return (
     <div className="min-h-dvh lg:flex">
+      <ServiceWorkerRegister />
       {/* Sidebar desktop */}
       <aside
         className={cn(
