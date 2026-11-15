@@ -1,0 +1,13 @@
+# HTTPS próprio da plataforma (perfil "proxy"). Certificado emitido automaticamente (Let's Encrypt).
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMINIO} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	reverse_proxy educacao-app:3000
+}

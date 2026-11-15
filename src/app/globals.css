@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/*
+ * AVIKs — tokens de identidade visual
+ * Formação Executiva: navy/dourado, corporativo e limpo.
+ * AVIKs News: papel editorial bege com cabeçalho navy (identidade própria, aplicada só no News).
+ * Dourado é usado como acento (bordas, ícones, detalhes) e como texto apenas sobre navy, por contraste.
+ */
+@theme {
+  --color-navy-950: #0b1a2b;
+  --color-navy-900: #10243a; /* sidebar e superfícies escuras */
+  --color-navy-800: #183653; /* cor de marca, botões primários */
+  --color-navy-700: #234a6e;
+  --color-navy-100: #e3e9f0;
+  --color-gold-500: #c5a15b;
+  --color-gold-600: #a8863f;
+  --color-gold-100: #f4ecdb;
+  --color-ink: #26384b;      /* texto principal */
+  --color-ink-soft: #55657a; /* texto secundário (contraste AA sobre branco) */
+  --color-surface: #ffffff;
+  --color-canvas: #f5f3ee;   /* fundo da aplicação */
+  --color-line: #e8e3d9;
+  --color-mist: #f3f5f7;
+
+  /* AVIKs News */
+  --color-paper: #f0e8d8;
+  --color-paper-2: #f5eedc;
+  --color-paper-3: #e5d8c1;
+  --color-sepia: #8a7456;
+
+  --color-success: #2f6b4f;
+  --color-warning: #8a5a12;
+  --color-danger: #9b2c2c;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-merriweather), Georgia, "Times New Roman", serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Foco visível e consistente para navegação por teclado */
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

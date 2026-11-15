@@ -1,0 +1,128 @@
+# AVIKs — Educação Financeira Estratégica: produção com Docker.
+# Infraestrutura própria e independente: banco, backup, arquivos e (opcionalmente) HTTPS.
+#
+# Uso (na pasta deste repositório no servidor):
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+# Com HTTPS próprio (servidor sem outro proxy nas portas 80/443):
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile proxy up -d --build
+# Com cópia externa dos backups (S3/R2/B2):
+#   ... --profile offsite up -d
+name: educacao
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: educacao-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?defina POSTGRES_SUPERUSER_PASSWORD}
+      OWNER_PASSWORD: ${DB_OWNER_PASSWORD:?defina DB_OWNER_PASSWORD}
+      APP_PASSWORD: ${DB_APP_PASSWORD:?defina DB_APP_PASSWORD}
+      TZ: America/Sao_Paulo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 10s
+      retries: 10
+    # Sem porta exposta: o banco só é acessível pela rede interna.
+    networks: [interno]
+
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: educacao-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://educacao_app:${DB_APP_PASSWORD}@postgres:5432/educacao
+      MIGRATION_DATABASE_URL: postgresql://educacao_owner:${DB_OWNER_PASSWORD}@postgres:5432/educacao
+      DATABASE_POOL_SIZE: ${DATABASE_POOL_SIZE:-5}
+      COOKIE_SECURE: 'true'
+    volumes:
+      - storage:/data/storage
+    healthcheck:
+      test: ['CMD-SHELL', 'node -e "fetch(\"http://localhost:3000/saude\").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"']
+      interval: 30s
+      retries: 5
+      start_period: 60s
+    # "borda": única rede pela qual um proxy HTTPS alcança a aplicação (nunca o banco).
+    networks: [interno, borda]
+
+  # Backup diário (03:00): dump do banco + arquivos enviados. Mantém BACKUP_KEEP_DAYS dias.
+  backup:
+    image: postgres:16
+    container_name: educacao-backup
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGUSER: postgres
+      PGPASSWORD: ${POSTGRES_SUPERUSER_PASSWORD}
+      KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./backup.sh:/backup.sh:ro
+      - backups:/backups
+      - storage:/data/storage:ro
+    entrypoint: ['sh', '/backup.sh']
+    networks: [interno]
+
+  # Opcional: cópia diária e criptografada dos backups para armazenamento externo (S3, R2, B2…).
+  offsite:
+    image: rclone/rclone:1.68.2
+    container_name: educacao-offsite
+    profiles: [offsite]
+    restart: unless-stopped
+    environment:
+      S3_PROVIDER: ${OFFSITE_S3_PROVIDER:-Cloudflare}
+      S3_ENDPOINT: ${OFFSITE_S3_ENDPOINT:-}
+      S3_ACCESS_KEY_ID: ${OFFSITE_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${OFFSITE_SECRET_ACCESS_KEY:-}
+      S3_BUCKET: ${OFFSITE_BUCKET:-}
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:-}
+      KEEP_REMOTE_DAYS: ${BACKUP_KEEP_REMOTE_DAYS:-90}
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./offsite.sh:/offsite.sh:ro
+      - backups:/backups:ro
+    entrypoint: ['sh', '/offsite.sh']
+    network_mode: bridge
+
+  # Opcional: HTTPS próprio (Let's Encrypt) — use quando nenhum outro proxy ocupa as portas 80/443.
+  proxy:
+    image: caddy:2
+    container_name: educacao-proxy
+    profiles: [proxy]
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      DOMINIO: ${DOMINIO:?defina DOMINIO}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [borda]
+
+networks:
+  interno:
+    internal: true
+  borda:
+    name: educacao_borda
+
+volumes:
+  pgdata:
+  storage:
+  backups:
+  caddy_data:
+  caddy_config:

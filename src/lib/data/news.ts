@@ -1,0 +1,58 @@
+import "server-only";
+import { withUser } from "@/lib/db";
+
+export type EditionCard = {
+  id: string;
+  edition_number: number | null;
+  title: string;
+  subtitle: string | null;
+  introduction_md: string | null;
+  publication_date: string | null;
+  reading_time_minutes: number;
+  topic_name: string | null;
+  topic_slug: string | null;
+  cover_url: string | null;
+  cover_alt: string | null;
+};
+
+/**
+ * Filtro explícito de visibilidade ao leitor (publicada, ou agendada cuja hora chegou).
+ * A RLS já garante isso para alunos; o filtro garante que a equipe veja o mesmo que o leitor.
+ */
+export async function getCurrentEdition(userId: string) {
+  const [edition] = await listEditions(userId, { limit: 1 });
+  return edition ?? null;
+}
+
+export async function listEditions(userId: string, { query, topic, limit = 60 }: { query?: string; topic?: string; limit?: number }) {
+  const pattern = query ? `%${query.replace(/[\\%_]/g, (c) => `\\${c}`)}%` : null;
+  return withUser(userId, (tx) => tx<EditionCard[]>`
+    select e.id, e.edition_number, e.title, e.subtitle, e.introduction_md,
+           to_char(e.publication_date, 'YYYY-MM-DD') as publication_date, e.reading_time_minutes,
+           t.name as topic_name, t.slug as topic_slug,
+           coalesce(img.external_url, '/arquivos/news-images/' || img.storage_path) as cover_url,
+           img.alt_text as cover_alt
+    from public.news_editions e
+    left join public.news_topics t on t.id = e.topic_id
+    left join public.news_images img on img.edition_id = e.id and img.role = 'capa'
+    where (e.editorial_status = 'publicado' or (e.editorial_status = 'agendado' and e.publish_at <= now()))
+      and (${pattern}::text is null or e.title ilike ${pattern})
+      and (${topic ?? null}::text is null or t.slug = ${topic ?? null})
+    order by e.publish_at desc nulls last
+    limit ${limit}`);
+}
+
+export async function listTopics(userId: string) {
+  return withUser(userId, (tx) => tx<{ slug: string; name: string }[]>`select slug, name from public.news_topics order by name`);
+}
+
+export function formatDate(date: string | null) {
+  if (!date) return "Data a definir";
+  return new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+}
+
+export function plainExcerpt(md: string | null, max = 220) {
+  if (!md) return "";
+  const text = md.replace(/[#*_>`\[\]()!-]/g, "").replace(/\s+/g, " ").trim();
+  return text.length > max ? `${text.slice(0, max).trimEnd()}…` : text;
+}

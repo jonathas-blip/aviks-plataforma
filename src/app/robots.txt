@@ -1,0 +1,3 @@
+# Plataforma de uso restrito: nenhuma página deve ser indexada.
+User-Agent: *
+Disallow: /
