@@ -42,13 +42,17 @@ Ferramentas de curadoria: `scripts/videos.mjs` (YouTube: título, canal, duraç�
 | 03.2 | Construção de premissas financeiras | Publicada | Christian Wattig, Driver-Based Forecast (6:50) |
 | 03.3 | Planejamento de receitas | Publicada | CFO Perspective, Driver-Based Forecasting (15:34) |
 | 03.4 | Planejamento de custos e despesas | Publicada | Tony Bell, MA16 Cost Behavior (10:17) |
-| 03.5 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
+| 03.5 | Construção de uma DRE gerencial | Publicada | The Financial Controller, EBIT vs. EBITDA vs. Adjusted EBITDA (13:51) |
+| 03.6 | Análise de desempenho e desvios | Publicada | Christian Wattig, Variance Analysis (7:33); The Cost Element, Sales bridge PVM (4:16) |
+| 03.7 | Indicadores e performance empresarial | Publicada | Christian Wattig, 10 KPIs Every FP&A Leader Should Know (10:25) |
+| 03.8 | Business Partnering | Publicada | Christian Wattig, Ultimate Beginner's Guide to Finance Business Partnering (14:10) |
+| 04.1 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
 
-Avaliações finais (item 24 do Projeto Pedagógico): `content/avaliacoes/MM.md`, uma por módulo, com revisão, questões de aplicação e gabarito comentado. Prontas: Módulo 01 (14 questões) e Módulo 02 (16 questões, caso-base Distribuidora Vale Verde). Próxima: Módulo 03, ao fim das aulas 03.x. Alternativas sem negrito ou itálico (o sync recusa).
+Avaliações finais (item 24 do Projeto Pedagógico): `content/avaliacoes/MM.md`, uma por módulo, com revisão, questões de aplicação e gabarito comentado. Prontas: Módulo 01 (14 questões), Módulo 02 (16 questões, caso-base Distribuidora Vale Verde) e Módulo 03 (17 questões, caso-base Boa Mesa Alimentos). Próxima: Módulo 04, ao fim das aulas 04.x. Alternativas sem negrito ou itálico (o sync recusa).
 
 Caso-base fictício usado de 02.7 a 02.10: Metalúrgica Horizonte (balanço e DRE na aula 02.7).
 
-Caso-base do Módulo 03: Boa Mesa Alimentos (receita 240; linhas Tradicional e Premium; projeção de 266,6 na aula 03.3; DRE projetada com GAO ≈ 2,8 na aula 03.4).
+Caso-base do Módulo 03: Boa Mesa Alimentos (receita 240; linhas Tradicional e Premium; projeção de 266,6 na aula 03.3; DRE projetada com GAO ≈ 2,8 na aula 03.4; DRE gerencial de outubro na 03.5; preço/volume/mix de novembro na 03.6; painel na 03.7; desconto Premium na 03.8).
 
 Regras: teoria autoral completa; vídeo só com metadados conferidos; trecho sem minutagem confirmada (capítulos ou vídeo
 inteiro ≤ 30 min) não é publicado; aula ≤ 45 min (o carregador recusa acima disso).
@@ -192,6 +196,25 @@ Aulas reescritas no método novo em 15/11/2026 (substituem as 5 antigas):
 | 28 | Viagem | Sightseeing and Tours | How long does it take?; Is it worth it? | 29, 31, 35, 42, 58 |
 | 29 | Entrevista | My Story in Two Minutes | conectores; passado + present perfect + futuro; eventually | 30, 32, 36, 43, 59 |
 | 30 | Revisão | Review — The Fluency Challenge | aulas 15–29; maratona de 5 minutos | 31, 33, 37, 44, 60 |
+| 31 | Entrevista | Mistakes and Lessons Learned | terceiro condicional; What I learned was… | 32, 34, 38, 45, 61 |
+| 32 | Viagem | At a Christmas Market | I'm looking for a gift for…; How much are these?; gift-wrap | 33, 35, 39, 46, 62 |
+| 33 | Entrevista | Video Interviews and Calls | breaking up; repeat the last part; share my screen | 34, 36, 40, 47, 63 |
+| 34 | Viagem | Subway, Trains and Taxis | Which line goes to…?; change/transfer; one-way × round-trip | 35, 37, 41, 48, 64 |
+| 35 | Entrevista | Explaining a Budget and a Forecast | expect… to; is likely to; assuming that; will × going to | 36, 38, 42, 49, 65 |
+| 36 | Viagem | Booking and Changing Flights | change fee; fare difference; layover; aisle | 37, 39, 43, 50, 66 |
+| 37 | Entrevista | Disagreeing Politely with Stakeholders | I see your point, but…; Have you considered + -ing; middle ground | 38, 40, 44, 51, 67 |
+| 38 | Viagem | Holiday Season Small Talk | Are you doing anything special…?; We usually…; Same to you | 39, 41, 45, 52, 68 |
+| 39 | Entrevista | Presenting to the Board | signposting: Moving on to…, The key takeaway…, To sum up | 40, 42, 46, 53, 69 |
+| 40 | Viagem | Christmas Eve as a Guest (24/12) | Thank you for having me; You shouldn't have!; propor brinde | 41, 43, 47, 54, 70 |
+| 41 | Entrevista | What Matters to Me — Values and Purpose (25/12) | What drives me is…; I'd rather… than…; I'm grateful for… | 42, 44, 48, 55, 71 |
+| 42 | Viagem | Weather and Packing for Winter | It's supposed to…; Fahrenheit; pack, dress in layers | 43, 45, 49, 56, 72 |
+| 43 | Entrevista | Leading Change and Transformation | present perfect continuous × simple; buy-in; on track | 44, 46, 50, 57, 73 |
+| 44 | Viagem | Money Abroad — Exchange, ATMs and Cards | exchange rate; withdraw; card declined; local currency | 45, 47, 51, 58, 74 |
+| 45 | Revisão | Review — From the Market to the Boardroom | aulas 31–44; maratona de 5 minutos | 46, 48, 52, 59, 75 |
+| 46 | Viagem | New Year's Eve Plans and Celebrations | presente contínuo para planos; tradições; resolutions | 47, 49, 53, 60, 76 |
+| 47 | Entrevista | Where Do You See Yourself? — Goals for Next Year (31/12) | futuro perfeito (will have + particípio); In five years, I see myself… | 48, 50, 54, 61, 77 |
+
+Aulas 31–47 abrem a **Fase 3** (fluência): desafios de fala de 90 s a 5 min, mais conversa social e temas de dezembro (mercado de Natal, ceia, Réveillon). A aula 45 é a revisão das aulas 31–44.
 
 Desde a aula 21, toda aula tem a seção **Fluência** (desafio de fala cronometrado de 1 a 5 minutos), atendendo ao pedido de foco em fluência.
 
