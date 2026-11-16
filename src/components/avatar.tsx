@@ -1,5 +1,5 @@
-import { useId } from "react";
-import { STARS, avatarImage, type AvatarLook, type Tier } from "@/lib/gamificacao/catalogo";
+import { useId, type ReactNode } from "react";
+import { BODY_COLORS, HAIR_COLORS, STARS, type AvatarLook, type Hair, type Tier } from "@/lib/gamificacao/catalogo";
 import { cn } from "@/lib/cn";
 
 /** Estrela do calendário (ouro, prata, bronze ou azul); sem tier = contorno vazio. */
@@ -20,20 +20,20 @@ export function StarIcon({ tier, className, title }: { tier: Tier | null; classN
   );
 }
 
-// Tela das ilustrações (public/avatares/*.png): 240 × 224, personagem centralizado e apoiado na base.
-const W = 240;
-const H = 224;
-const INK = "#3b2416";
-const T = 44; // espaço acima da cabeça para chapéus altos // contorno marrom, igual ao das ilustrações
+// ---------------------------------------------------------------------------
+// Vicks: um ser de geleia, criado para a Aviks. Coordenadas centradas no corpo.
+// Tela: x −100…100, y −110…104. Corpo alto o bastante para as roupas ficarem abaixo do rosto.
+// ---------------------------------------------------------------------------
+const VB = { x: -100, y: -110, w: 200, h: 214 };
+const BODY = "M-50 24 C-56 -12 -36 -52 0 -52 C38 -52 56 -12 52 24 C56 50 56 72 40 82 C26 90 -4 90 -12 88 C-18 94 -28 92 -30 86 C-50 82 -58 54 -50 24Z";
+const INK = "#1d2b44";
 
-/** Medidas de cada estilo de cabelo, para encaixar chapéus, óculos e golas. */
-const GEO = {
-  "homem-liso": { cx: 118, brim: 52, hatW: 156, eyeY: 101, eyeL: 96, eyeR: 143, neck: 166 },
-  "homem-afro": { cx: 118, brim: 50, hatW: 156, eyeY: 103, eyeL: 93, eyeR: 143, neck: 166 },
-  "mulher-liso": { cx: 120, brim: 60, hatW: 164, eyeY: 104, eyeL: 93, eyeR: 148, neck: 170 },
-  "mulher-afro": { cx: 120, brim: 56, hatW: 172, eyeY: 106, eyeL: 93, eyeR: 148, neck: 172 },
-} as const;
-type Geo = (typeof GEO)[keyof typeof GEO];
+/** Escurece (k < 1) ou clareia (k > 1) uma cor hexadecimal. */
+function tone(hex: string, k: number) {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (v: number) => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)));
+  return `#${[(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => f(v).toString(16).padStart(2, "0")).join("")}`;
+}
 
 const starPoints = (cx: number, cy: number, r: number, inner = 0.45) =>
   Array.from({ length: 10 }, (_, i) => {
@@ -51,6 +51,267 @@ function Lg({ id, from, to, x2 = 0, y2 = 1 }: { id: string; from: string; to: st
   );
 }
 
+// ---------------------------------------------------------------------------
+// Cabelos: cada penteado tem uma parte de trás (atrás do corpo) e uma da frente.
+// ---------------------------------------------------------------------------
+type HairPaint = { h: string; o: string; l: string };
+
+const CURL_CAP = [[-44, -16], [-38, -38], [-20, -54], [2, -60], [24, -54], [40, -38], [45, -16]];
+const CURL_SIDES = [[-54, -24], [-60, 0], [-58, 24], [-50, 42], [54, -24], [60, 0], [58, 24], [50, 42]];
+const CURL_FILL = "M-40 -18 L-34 -36 L-18 -50 L2 -55 L22 -50 L36 -36 L41 -18 L28 -26 L0 -32 L-28 -26Z";
+
+function Curls({ pts, r, p }: { pts: number[][]; r: number; p: HairPaint }) {
+  return (
+    <g>
+      {pts.map(([x, y]) => <circle key={`o${x},${y}`} cx={x} cy={y} r={r + 2.5} fill={p.o} />)}
+      {pts.map(([x, y]) => <circle key={`f${x},${y}`} cx={x} cy={y} r={r} fill={p.h} />)}
+      {pts.map(([x, y]) => <path key={`l${x},${y}`} d={`M${x - 4} ${y - 4} a5 5 0 1 1 6 4`} stroke={p.l} strokeWidth="2.4" fill="none" strokeLinecap="round" />)}
+    </g>
+  );
+}
+
+const FRINGE_GIRL = "M-53 -6 C-57 -42 -28 -63 0 -63 C28 -63 57 -42 53 -6 Q48 -16 42 -19 Q38 -14 33 -13 Q30 -20 24 -24 Q18 -16 12 -14 Q10 -22 4 -26 Q-2 -18 -8 -15 Q-10 -22 -16 -25 Q-22 -16 -30 -14 Q-32 -20 -38 -22 Q-46 -16 -53 -6Z";
+const WAVES = "M-50 -10 C-62 6 -48 18 -58 32 C-64 42 -54 54 -44 48 C-40 36 -46 22 -40 10 C-38 0 -40 -6 -42 -12Z M50 -10 C62 6 48 18 58 32 C64 42 54 54 44 48 C40 36 46 22 40 10 C38 0 40 -6 42 -12Z";
+
+function hairParts(hair: Hair, p: HairPaint): { back: ReactNode; front: ReactNode } {
+  const stroke = { stroke: p.o, strokeWidth: 2.5, strokeLinejoin: "round" as const };
+  const lines = (d: string) => <path d={d} stroke={p.l} strokeWidth="2.2" fill="none" strokeLinecap="round" />;
+  const shine = <path d="M-28 -50 C-12 -57 10 -57 26 -50" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" opacity=".28" />;
+  const girlFringe = (
+    <>
+      <path d={FRINGE_GIRL} fill={p.h} {...stroke} />
+      {lines("M-14 -56 Q-14 -40 -16 -28 M6 -58 Q6 -42 4 -30 M24 -54 Q24 -40 24 -28")}
+    </>
+  );
+  const waves = (
+    <>
+      <path d={WAVES} fill={p.h} {...stroke} />
+      {lines("M-48 0 C-54 12 -48 24 -52 36 M48 0 C54 12 48 24 52 36")}
+    </>
+  );
+  const curlCap = (
+    <>
+      <Curls pts={CURL_CAP} r={13.5} p={p} />
+      <path d={CURL_FILL} fill={p.h} />
+    </>
+  );
+  switch (hair) {
+    case "repartido":
+      return {
+        back: null,
+        front: (
+          <>
+            <path d="M-51 -2 C-56 -40 -28 -62 0 -62 C30 -62 56 -40 51 -2 C46 -20 32 -30 16 -30 Q6 -34 2 -46 Q-2 -34 -12 -30 C-30 -30 -46 -20 -51 -2Z" fill={p.h} {...stroke} />
+            {lines("M2 -60 L2 -48 M14 -54 Q30 -44 40 -24 M-10 -54 Q-26 -44 -38 -24")}
+            {shine}
+          </>
+        ),
+      };
+    case "cachos":
+      return { back: null, front: curlCap };
+    case "cachos-longos":
+      return { back: <Curls pts={CURL_SIDES} r={14} p={p} />, front: curlCap };
+    case "chanel":
+      return {
+        back: <path d="M-64 -14 C-66 -52 -32 -72 0 -72 C32 -72 66 -52 64 -14 C64 6 60 18 52 24 Q42 28 40 18 L-40 18 Q-42 28 -52 24 C-60 18 -64 6 -64 -14Z" fill={p.h} {...stroke} />,
+        front: (
+          <>
+            <path d="M-53 -8 C-60 4 -60 16 -52 22 Q-44 25 -42 17 C-45 8 -45 0 -42 -10Z M53 -8 C60 4 60 16 52 22 Q44 25 42 17 C45 8 45 0 42 -10Z" fill={p.h} {...stroke} />
+            {girlFringe}
+            {shine}
+          </>
+        ),
+      };
+    case "ondas":
+      return { back: null, front: <>{girlFringe}{waves}{shine}</> };
+    case "rabo":
+      return {
+        back: (
+          <>
+            <path d="M36 -50 C66 -62 88 -36 82 -4 C78 16 70 30 60 36 C66 18 68 0 62 -14 C58 -26 50 -36 38 -40Z" fill={p.h} {...stroke} />
+            {lines("M50 -46 C70 -46 78 -26 74 -6 M44 -40 C60 -36 66 -18 66 4")}
+          </>
+        ),
+        front: (
+          <>
+            {girlFringe}
+            {shine}
+            <rect x="30" y="-54" width="14" height="10" rx="4" fill="#e9c46a" stroke={INK} strokeWidth="2" transform="rotate(-25 37 -49)" />
+          </>
+        ),
+      };
+    case "coque":
+      return {
+        back: (
+          <>
+            <circle cx="0" cy="-70" r="14" fill={p.h} {...stroke} />
+            {lines("M-7 -75 q7 -5 14 0")}
+          </>
+        ),
+        front: (
+          <>
+            {girlFringe}
+            {waves}
+            {shine}
+            <rect x="-8" y="-60" width="16" height="7" rx="3" fill="#e9c46a" stroke={INK} strokeWidth="2" />
+          </>
+        ),
+      };
+    default: // mechas
+      return {
+        back: null,
+        front: (
+          <>
+            <path d="M-51 -2 C-56 -40 -28 -62 0 -62 C30 -62 56 -40 51 -4 C48 -14 44 -22 40 -26 Q36 -18 30 -13 Q28 -24 22 -30 Q16 -22 8 -17 Q8 -26 0 -32 Q-8 -22 -18 -15 Q-18 -24 -24 -30 Q-32 -18 -42 -8 Q-48 -6 -51 -2Z" fill={p.h} {...stroke} />
+            {lines("M14 -56 Q22 -40 30 -20 M-4 -58 Q2 -40 6 -24 M-22 -54 Q-20 -38 -18 -22")}
+            {shine}
+          </>
+        ),
+      };
+  }
+}
+
+/** Altura da aba dos chapéus e escala, conforme o volume do penteado. */
+const HAT: Record<Hair, { y: number; s: number }> = {
+  mechas: { y: -44, s: 0.78 },
+  repartido: { y: -44, s: 0.78 },
+  cachos: { y: -52, s: 0.84 },
+  "cachos-longos": { y: -52, s: 0.86 },
+  chanel: { y: -50, s: 0.88 },
+  ondas: { y: -44, s: 0.78 },
+  rabo: { y: -44, s: 0.78 },
+  coque: { y: -46, s: 0.8 },
+};
+
+function Face({ girl }: { girl: boolean }) {
+  return (
+    <g>
+      <path d="M-23 -9 Q-15 -13 -7 -9 M7 -9 Q15 -13 23 -9" stroke={INK} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      {[-14, 14].map((x) => (
+        <g key={x}>
+          <ellipse cx={x} cy="6" rx="8.5" ry="10.5" fill={INK} />
+          <circle cx={x + 3} cy="2" r="3.3" fill="#fff" />
+          <circle cx={x - 2} cy="10" r="1.4" fill="#fff" />
+        </g>
+      ))}
+      <ellipse cx="-29" cy="18" rx="7" ry="4" fill="#ff6f91" opacity=".4" />
+      <ellipse cx="29" cy="18" rx="7" ry="4" fill="#ff6f91" opacity=".4" />
+      <path d="M-8 22 Q1 30 10 22" stroke={INK} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      {girl && <path d="M-23 6 l-5 -3 M-22 2 l-3 -5 M23 6 l5 -3 M22 2 l3 -5" stroke={INK} strokeWidth="2" strokeLinecap="round" />}
+    </g>
+  );
+}
+
+function Background({ slug, u }: { slug?: string; u: string }) {
+  const R = { x: VB.x, y: VB.y, width: VB.w, height: VB.h };
+  if (slug === "fundo-neve")
+    return (
+      <g>
+        <defs>
+          <Lg id={`${u}sky`} from="#0b1a3a" to="#3a5d8f" />
+        </defs>
+        <rect {...R} fill={`url(#${u}sky)`} />
+        <circle cx="66" cy="-76" r="24" fill="#fffbe6" opacity=".18" />
+        <circle cx="66" cy="-76" r="12" fill="#fff6d5" />
+        {[[-80, -90, 1.6], [-50, -60, 1], [-84, -20, 1.3], [84, -20, 1.2], [-70, 30, 1.1], [80, 30, 1]].map(([x, y, r]) => (
+          <circle key={`s${x}${y}`} cx={x} cy={y} r={r} fill="#fff" />
+        ))}
+        {[[-66, -80], [30, -96], [80, 10], [-88, 8], [-30, -94]].map(([x, y]) => (
+          <path key={`f${x}${y}`} d={`M${x - 4} ${y}h8M${x} ${y - 4}v8M${x - 3} ${y - 3}l6 6M${x + 3} ${y - 3}l-6 6`} stroke="#fff" strokeWidth="1.2" strokeLinecap="round" opacity=".85" />
+        ))}
+        <path d="M-100 76 Q-50 64 0 74 T100 70 V104 H-100Z" fill="#e8f1fb" />
+      </g>
+    );
+  if (slug === "fundo-arvore")
+    return (
+      <g>
+        <defs>
+          <Lg id={`${u}wall`} from="#fff3df" to="#f3d9b5" />
+          <Lg id={`${u}tree`} from="#3f8f5f" to="#1f5c3a" />
+        </defs>
+        <rect {...R} fill={`url(#${u}wall)`} />
+        <rect x="-100" y="80" width="200" height="24" fill="#c9905c" />
+        <path d="M-100 -96 Q-75 -84 -50 -96 T0 -96 T50 -96 T100 -96" stroke="#2f6b4f" strokeWidth="5" fill="none" />
+        {[-88, -62, -38, -12, 12, 38, 62, 88].map((x, i) => (
+          <circle key={x} cx={x} cy={i % 2 ? -88 : -92} r="3.5" fill={["#e53935", "#f9d36b", "#42a5f5", "#ab47bc"][i % 4]} />
+        ))}
+        <g transform="translate(78 8)">
+          <polygon points="0,-60 -18,-26 18,-26" fill={`url(#${u}tree)`} />
+          <polygon points="0,-40 -24,8 24,8" fill={`url(#${u}tree)`} />
+          <polygon points="0,-14 -30,46 30,46" fill={`url(#${u}tree)`} />
+          <rect x="-5" y="46" width="10" height="26" fill="#7a4e2f" />
+          {[[-6, -30, "#e53935"], [8, -6, "#42a5f5"], [-12, 2, "#f9d36b"], [12, 30, "#e53935"], [-16, 36, "#ab47bc"]].map(([x, y, c]) => (
+            <circle key={`${x}${y}`} cx={x} cy={y} r="3.8" fill={c as string} />
+          ))}
+          <polygon points={starPoints(0, -62, 9)} fill="#f9d36b" stroke="#c99a1e" strokeWidth="1" />
+        </g>
+        <g transform="translate(-92 64)">
+          <rect width="24" height="18" rx="2" fill="#e53935" />
+          <rect x="10" width="4" height="18" fill="#f9d36b" />
+        </g>
+      </g>
+    );
+  return (
+    <g>
+      <defs>
+        <Lg id={`${u}bg`} from="#eef4fb" to="#cfdcec" />
+      </defs>
+      <rect {...R} fill={`url(#${u}bg)`} />
+      {[[-70, -70, 20], [72, -54, 26], [66, 40, 14], [-74, 36, 12]].map(([x, y, r]) => (
+        <circle key={`${x}${y}`} cx={x} cy={y} r={r} fill="#fff" opacity=".5" />
+      ))}
+    </g>
+  );
+}
+
+/** Roupas recortadas no próprio corpo do Vicks (sempre encaixam). */
+function Outfit({ slug, u, outline }: { slug?: string; u: string; outline: string }) {
+  let content: ReactNode = null;
+  if (slug === "sueter-natalino")
+    content = (
+      <>
+        <rect x="-62" y="40" width="124" height="60" fill="#d32f2f" />
+        <path d="M-62 42 Q0 56 62 42" stroke="#fdf3e1" strokeWidth="7" fill="none" />
+        <rect x="-62" y="60" width="124" height="11" fill="#fdf3e1" />
+        {[-36, -12, 12, 36].map((x) => (
+          <path key={x} d={`M${x} 61.5v8M${x - 4} 65.5h8`} stroke="#2e7d32" strokeWidth="1.8" strokeLinecap="round" />
+        ))}
+        {[-30, 0, 30].map((x) => <circle key={x} cx={x} cy="80" r="2.2" fill="#fdf3e1" />)}
+      </>
+    );
+  else if (slug === "traje-noel")
+    content = (
+      <>
+        <rect x="-62" y="40" width="124" height="60" fill="#d32f2f" />
+        <rect x="-5" y="46" width="10" height="54" fill="#fff" />
+        <rect x="-62" y="66" width="124" height="8" fill="#2a2a2a" />
+        <rect x="-9" y="64" width="18" height="12" rx="2" fill="none" stroke="#f9d36b" strokeWidth="3" />
+        <path d="M-62 40 Q0 56 62 40 L62 48 Q0 64 -62 48Z" fill="#fff" />
+      </>
+    );
+  else if (slug === "colete-elfo")
+    content = (
+      <>
+        <rect x="-62" y="40" width="124" height="60" fill="#2e7d32" />
+        <path d="M-54 42 l8 9 7 -8 7 9 7 -8 7 9 7 -8 7 9 7 -8 7 9 7 -8 7 9 7 -8 7 9 7 -8 7 9 L56 38 Q0 52 -54 38Z" fill="#fff" />
+        {[60, 72].map((y) => <circle key={y} cx="0" cy={y} r="3.2" fill="#f9d36b" stroke={INK} strokeWidth="1" />)}
+        <rect x="-62" y="78" width="124" height="5" fill="#5d4037" />
+      </>
+    );
+  if (!content) return null;
+  return (
+    <g>
+      <defs>
+        <clipPath id={`${u}body`}>
+          <path d={BODY} />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${u}body)`}>{content}</g>
+      <path d={BODY} fill="none" stroke={outline} strokeWidth="3" />
+    </g>
+  );
+}
+
 function Holly({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} stroke={INK} strokeWidth="1.5" strokeLinejoin="round">
@@ -63,170 +324,48 @@ function Holly({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   );
 }
 
-// ---------------------------------------------------------------------------
-// Cenários (240 × 224)
-// ---------------------------------------------------------------------------
-function Background({ slug, u }: { slug?: string; u: string }) {
-  if (slug === "fundo-neve")
-    return (
-      <g>
-        <defs>
-          <Lg id={`${u}sky`} from="#0b1a3a" to="#3a5d8f" />
-          <radialGradient id={`${u}moon`}>
-            <stop offset="0" stopColor="#fffbe6" />
-            <stop offset="1" stopColor="#fffbe6" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect y={-T} width={W} height={H + T} fill={`url(#${u}sky)`} />
-        <circle cx="200" cy="38" r="32" fill={`url(#${u}moon)`} opacity=".5" />
-        <circle cx="200" cy="38" r="14" fill="#fff6d5" />
-        {[[22, 28, 1.6], [48, 66, 1], [30, 120, 1.3], [222, 96, 1.4], [14, 170, 1.1], [226, 150, 1]].map(([x, y, r]) => (
-          <circle key={`s${x}`} cx={x} cy={y} r={r} fill="#fff" />
-        ))}
-        {[[34, 40], [214, 120], [20, 92], [222, 190], [16, 196], [60, 14]].map(([x, y]) => (
-          <path key={`f${x}`} d={`M${x - 4} ${y}h8M${x} ${y - 4}v8M${x - 3} ${y - 3}l6 6M${x + 3} ${y - 3}l-6 6`} stroke="#fff" strokeWidth="1.2" strokeLinecap="round" opacity=".85" />
-        ))}
-        <path d="M0 184 Q50 170 104 182 T240 176 V224 H0Z" fill="#cfe0f2" />
-      </g>
-    );
-  if (slug === "fundo-arvore")
-    return (
-      <g>
-        <defs>
-          <Lg id={`${u}wall`} from="#fff3df" to="#f3d9b5" />
-          <Lg id={`${u}tree`} from="#3f8f5f" to="#1f5c3a" />
-        </defs>
-        <rect y={-T} width={W} height={H + T} fill={`url(#${u}wall)`} />
-        <path d="M0 20 Q30 32 60 20 T120 20 T180 20 T240 20" stroke="#2f6b4f" strokeWidth="5" fill="none" />
-        {[14, 44, 74, 104, 134, 164, 194, 224].map((x, i) => (
-          <circle key={x} cx={x} cy={i % 2 ? 28 : 24} r="3.5" fill={["#e53935", "#f9d36b", "#42a5f5", "#ab47bc"][i % 4]} />
-        ))}
-        <g transform="translate(212 0)">
-          <polygon points="0,52 -22,96 22,96" fill={`url(#${u}tree)`} />
-          <polygon points="0,76 -28,130 28,130" fill={`url(#${u}tree)`} />
-          <polygon points="0,104 -34,170 34,170" fill={`url(#${u}tree)`} />
-          {[[-8, 88, "#e53935"], [10, 114, "#42a5f5"], [-14, 124, "#f9d36b"], [16, 150, "#e53935"], [-20, 158, "#ab47bc"]].map(([x, y, c]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r="4.5" fill={c as string} />
-          ))}
-          <polygon points={starPoints(0, 50, 11)} fill="#f9d36b" stroke="#c99a1e" strokeWidth="1" />
-        </g>
-        <g transform="translate(10 186)">
-          <rect width="26" height="20" rx="2" fill="#e53935" />
-          <rect x="11" width="4" height="20" fill="#f9d36b" />
-        </g>
-      </g>
-    );
-  return (
-    <g>
-      <defs>
-        <Lg id={`${u}bg`} from="#eaf2fb" to="#c9d9ec" />
-      </defs>
-      <rect y={-T} width={W} height={H + T} fill={`url(#${u}bg)`} />
-      {[[34, 44, 20], [206, 64, 26], [190, 170, 14], [30, 160, 12]].map(([x, y, r]) => (
-        <circle key={x} cx={x} cy={y} r={r} fill="#fff" opacity=".45" />
-      ))}
-    </g>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Roupas por cima do moletom (cobrem dos ombros para baixo)
-// ---------------------------------------------------------------------------
-function Outfit({ slug, g, u }: { slug?: string; g: Geo; u: string }) {
-  const c = g.cx;
-  const torso = `M${c - 104} ${H + 2} C${c - 100} ${H - 26} ${c - 80} ${g.neck + 6} ${c - 40} ${g.neck + 2} Q${c} ${g.neck + 20} ${c + 40} ${g.neck + 2} C${c + 80} ${g.neck + 6} ${c + 100} ${H - 26} ${c + 104} ${H + 2}Z`;
-  if (slug === "sueter-natalino")
-    return (
-      <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
-        <defs>
-          <Lg id={`${u}sw`} from="#ef5350" to="#c62828" />
-        </defs>
-        <path d={torso} fill={`url(#${u}sw)`} />
-        <path d={`M${c - 42} ${g.neck + 4} Q${c} ${g.neck + 24} ${c + 42} ${g.neck + 4} L${c + 46} ${g.neck + 12} Q${c} ${g.neck + 36} ${c - 46} ${g.neck + 12}Z`} fill="#fdf3e1" />
-        <rect x={c - 100} y={H - 26} width="200" height="14" fill="#fdf3e1" />
-        {[-72, -36, 0, 36, 72].map((dx) => (
-          <path key={dx} d={`M${c + dx} ${H - 24}v10M${c + dx - 5} ${H - 19}h10`} stroke="#2e7d32" strokeWidth="2" strokeLinecap="round" />
-        ))}
-      </g>
-    );
-  if (slug === "traje-noel")
-    return (
-      <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
-        <defs>
-          <Lg id={`${u}sn`} from="#ef5350" to="#b71c1c" />
-        </defs>
-        <path d={torso} fill={`url(#${u}sn)`} />
-        <rect x={c - 7} y={g.neck + 14} width="14" height={H - g.neck} fill="#fff" />
-        <rect x={c - 102} y={H - 18} width="204" height="10" fill="#2a2a2a" />
-        <rect x={c - 11} y={H - 21} width="22" height="16" rx="3" fill="none" stroke="#f9d36b" strokeWidth="3.5" />
-        <path d={`M${c - 46} ${g.neck + 2} Q${c} ${g.neck + 26} ${c + 46} ${g.neck + 2} Q${c + 50} ${g.neck + 14} ${c + 40} ${g.neck + 20} Q${c} ${g.neck + 40} ${c - 40} ${g.neck + 20} Q${c - 50} ${g.neck + 14} ${c - 46} ${g.neck + 2}Z`} fill="#fff" />
-      </g>
-    );
-  if (slug === "colete-elfo")
-    return (
-      <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
-        <defs>
-          <Lg id={`${u}ev`} from="#4caf50" to="#1b5e20" />
-        </defs>
-        <path d={torso} fill="#e53935" />
-        <path d={`M${c - 84} ${H + 2} C${c - 80} ${H - 26} ${c - 62} ${g.neck + 10} ${c - 34} ${g.neck + 6} L${c} ${H + 2}Z M${c + 84} ${H + 2} C${c + 80} ${H - 26} ${c + 62} ${g.neck + 10} ${c + 34} ${g.neck + 6} L${c} ${H + 2}Z`} fill={`url(#${u}ev)`} />
-        <path d={`M${c - 40} ${g.neck + 4} l8 12 7 -10 7 12 6 -12 6 12 7 -12 7 10 8 -12 Q${c} ${g.neck + 20} ${c - 40} ${g.neck + 4}Z`} fill="#fff" />
-        {[0, 1].map((k) => (
-          <circle key={k} cx={c + (k ? 14 : -14)} cy={H - 20} r="4" fill="#f9d36b" />
-        ))}
-      </g>
-    );
-  return null;
-}
-
-// ---------------------------------------------------------------------------
-// Acessórios
-// ---------------------------------------------------------------------------
-function Accessory({ slug, g, u }: { slug?: string; g: Geo; u: string }) {
-  const c = g.cx;
+function Accessory({ slug, u }: { slug?: string; u: string }) {
   if (slug === "cachecol-listrado")
     return (
       <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
         <defs>
-          <pattern id={`${u}st`} width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(70)">
-            <rect width="12" height="12" fill="#e53935" stroke="none" />
-            <rect width="5" height="12" fill="#fff" stroke="none" />
+          <pattern id={`${u}st`} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(70)">
+            <rect width="10" height="10" fill="#e53935" stroke="none" />
+            <rect width="4" height="10" fill="#fff" stroke="none" />
           </pattern>
         </defs>
-        <path d={`M${c + 14} ${g.neck + 10} l22 0 l6 46 l-26 2Z`} fill={`url(#${u}st)`} />
-        <path d={`M${c - 50} ${g.neck - 6} Q${c} ${g.neck + 18} ${c + 50} ${g.neck - 6} L${c + 52} ${g.neck + 10} Q${c} ${g.neck + 36} ${c - 52} ${g.neck + 10}Z`} fill={`url(#${u}st)`} />
-        <path d={`M${c + 20} ${g.neck + 58} v8 M${c + 27} ${g.neck + 58} v8 M${c + 34} ${g.neck + 57} v8 M${c + 41} ${g.neck + 56} v8`} stroke="#e53935" strokeWidth="2.5" />
+        <path d="M18 52 l14 0 l5 30 l-18 2Z" fill={`url(#${u}st)`} />
+        <path d="M-56 38 Q0 54 56 38 L58 52 Q0 70 -58 52Z" fill={`url(#${u}st)`} />
+        <path d="M21 84 v6 M27 84 v6 M33 83 v6" stroke="#e53935" strokeWidth="2.5" />
       </g>
     );
   if (slug === "oculos-estrela")
     return (
       <g strokeLinejoin="round">
-        {[g.eyeL, g.eyeR].map((x) => (
+        {[-15, 15].map((x) => (
           <g key={x}>
-            <polygon points={starPoints(x, g.eyeY, 24, 0.55)} fill="#f9d36b" fillOpacity=".22" stroke={INK} strokeWidth="6" />
-            <polygon points={starPoints(x, g.eyeY, 24, 0.55)} fill="none" stroke="#f9c22e" strokeWidth="3.5" />
+            <polygon points={starPoints(x, 6, 16, 0.58)} fill="#f9d36b" fillOpacity=".25" stroke={INK} strokeWidth="5" />
+            <polygon points={starPoints(x, 6, 16, 0.58)} fill="none" stroke="#f9c22e" strokeWidth="3" />
           </g>
         ))}
-        <path d={`M${g.eyeL + 14} ${g.eyeY - 6} Q${(g.eyeL + g.eyeR) / 2} ${g.eyeY - 14} ${g.eyeR - 14} ${g.eyeY - 6}`} stroke="#f9c22e" strokeWidth="4" fill="none" />
+        <path d="M-4 2 Q0 -1 4 2" stroke="#f9c22e" strokeWidth="3" fill="none" />
       </g>
     );
   if (slug === "gravata-azevinho")
     return (
-      <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
-        <path d={`M${c} ${g.neck + 18} L${c - 22} ${g.neck + 6} Q${c - 27} ${g.neck + 18} ${c - 22} ${g.neck + 30}Z M${c} ${g.neck + 18} L${c + 22} ${g.neck + 6} Q${c + 27} ${g.neck + 18} ${c + 22} ${g.neck + 30}Z`} fill="#2e7d32" />
-        <Holly x={c} y={g.neck + 22} s={0.75} />
+      <g stroke={INK} strokeWidth="2.2" strokeLinejoin="round">
+        <path d="M0 48 L-16 39 Q-19 48 -16 57Z M0 48 L16 39 Q19 48 16 57Z" fill="#2e7d32" />
+        <Holly x={0} y={52} s={0.6} />
       </g>
     );
   return null;
 }
 
-// ---------------------------------------------------------------------------
-// Chapéus (desenhados com aba no y = 0 e largura 150, depois escalados ao cabelo)
-// ---------------------------------------------------------------------------
+/** Chapéus desenhados com a aba em y = 0 e largura ~150; escalados por penteado. */
 function HatShape({ slug, u }: { slug?: string; u: string }) {
   if (slug === "gorro-noel")
     return (
-      <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
         <defs>
           <Lg id={`${u}gn`} from="#ef5350" to="#b71c1c" />
           <Lg id={`${u}fur`} from="#ffffff" to="#dfe7f0" />
@@ -240,36 +379,33 @@ function HatShape({ slug, u }: { slug?: string; u: string }) {
   if (slug === "tiara-rena")
     return (
       <g strokeLinecap="round" strokeLinejoin="round">
-        <g stroke={INK} strokeWidth="11" fill="none">
+        <g stroke={INK} strokeWidth="12" fill="none">
           <path d="M-42 -14 C-50 -40 -52 -58 -44 -80 M-48 -46 C-60 -52 -68 -56 -74 -68 M-48 -62 C-40 -66 -34 -72 -32 -82" />
           <path d="M42 -14 C50 -40 52 -58 44 -80 M48 -46 C60 -52 68 -56 74 -68 M48 -62 C40 -66 34 -72 32 -82" />
         </g>
-        <g stroke="#a1724f" strokeWidth="6" fill="none">
+        <g stroke="#a1724f" strokeWidth="6.5" fill="none">
           <path d="M-42 -14 C-50 -40 -52 -58 -44 -80 M-48 -46 C-60 -52 -68 -56 -74 -68 M-48 -62 C-40 -66 -34 -72 -32 -82" />
           <path d="M42 -14 C50 -40 52 -58 44 -80 M48 -46 C60 -52 68 -56 74 -68 M48 -62 C40 -66 34 -72 32 -82" />
         </g>
-        <path d="M-70 4 Q0 -36 70 4" stroke={INK} strokeWidth="8" fill="none" />
-        <path d="M-70 4 Q0 -36 70 4" stroke="#7b4a2e" strokeWidth="4" fill="none" />
-        <ellipse cx="-62" cy="-6" rx="12" ry="7" fill="#a1724f" stroke={INK} strokeWidth="2" transform="rotate(-35 -62 -6)" />
-        <ellipse cx="62" cy="-6" rx="12" ry="7" fill="#a1724f" stroke={INK} strokeWidth="2" transform="rotate(35 62 -6)" />
-        <Holly x={0} y={-16} s={1.1} />
+        <path d="M-70 4 Q0 -36 70 4" stroke={INK} strokeWidth="9" fill="none" />
+        <path d="M-70 4 Q0 -36 70 4" stroke="#7b4a2e" strokeWidth="4.5" fill="none" />
+        <Holly x={0} y={-16} s={1.2} />
       </g>
     );
   if (slug === "gorro-elfo")
     return (
-      <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
         <defs>
           <Lg id={`${u}ge`} from="#66bb6a" to="#1b5e20" x2={1} y2={1} />
         </defs>
         <path d="M-64 -4 C-56 -42 -16 -74 46 -88 C62 -92 70 -80 62 -74 C34 -56 50 -28 62 -4Z" fill={`url(#${u}ge)`} />
         <path d="M-74 -10 L-64 6 L-52 -8 L-40 6 L-28 -8 L-16 6 L-4 -8 L8 6 L20 -8 L32 6 L44 -8 L56 6 L68 -8 L74 6 L72 -18 Q0 -34 -72 -18Z" fill="#e53935" />
         <circle cx="64" cy="-78" r="11" fill="#f9d36b" />
-        <path d="M58 -76 h12" strokeWidth="2" />
       </g>
     );
   if (slug === "coroa-estrela")
     return (
-      <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
         <defs>
           <Lg id={`${u}cr`} from="#ffe082" to="#e0a800" />
         </defs>
@@ -283,33 +419,37 @@ function HatShape({ slug, u }: { slug?: string; u: string }) {
   return null;
 }
 
-function Hat({ slug, g, u }: { slug?: string; g: Geo; u: string }) {
-  if (!slug) return null;
-  return (
-    <g transform={`translate(${g.cx} ${g.brim}) scale(${g.hatW / 150})`}>
-      <HatShape slug={slug} u={u} />
-    </g>
-  );
-}
-
-/** Avatar ilustrado (homem/mulher, cabelo liso/afro, 5 tons de pele) com cenário e itens por cima. */
+/** O Vicks: menino ou menina, penteado, cor do corpo e do cabelo, com cenário e itens. */
 export function Avatar({ look, className, title }: { look: AvatarLook; className?: string; title?: string }) {
   const u = `a${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const eq = look.equipped;
-  const g = GEO[`${look.base}-${look.hair}`] ?? GEO["homem-liso"];
+  const body = (BODY_COLORS[look.color] ?? BODY_COLORS.azul).fill;
+  const outline = tone(body, 0.45);
+  const hc = (HAIR_COLORS[look.hairColor] ?? HAIR_COLORS.preto).fill;
+  const hair = hairParts(look.hair, { h: hc, o: tone(hc, 0.55), l: tone(hc, 1.45) });
+  const hat = HAT[look.hair] ?? HAT.mechas;
   return (
-    <svg viewBox={`0 ${-T} ${W} ${H + T}`} className={cn("block", className)} role="img" aria-label={title ?? "Seu avatar"}>
+    <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} className={cn("block", className)} role="img" aria-label={title ?? "Seu Vicks"}>
       <defs>
-        <clipPath id={`${u}clip`}>
-          <rect y={-T} width={W} height={H + T} rx="32" />
+        <clipPath id={`${u}frame`}>
+          <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} rx="26" />
         </clipPath>
       </defs>
-      <g clipPath={`url(#${u}clip)`}>
+      <g clipPath={`url(#${u}frame)`}>
         <Background slug={eq.fundo} u={u} />
-        <image href={avatarImage(look)} width={W} height={H} preserveAspectRatio="xMidYMax meet" />
-        <Outfit slug={eq.roupa} g={g} u={u} />
-        <Accessory slug={eq.acessorio} g={g} u={u} />
-        <Hat slug={eq.cabeca} g={g} u={u} />
+        <ellipse cx="0" cy="94" rx="50" ry="6" fill="#0b1a2b" opacity=".15" />
+        {hair.back}
+        <path d={BODY} fill={body} stroke={outline} strokeWidth="3" />
+        <path d="M-36 -10 C-36 -18 -32 -26 -28 -30" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" opacity=".45" />
+        <Outfit slug={eq.roupa} u={u} outline={outline} />
+        {hair.front}
+        <Face girl={look.base === "mulher"} />
+        <Accessory slug={eq.acessorio} u={u} />
+        {eq.cabeca && (
+          <g transform={`translate(0 ${hat.y}) scale(${hat.s})`}>
+            <HatShape slug={eq.cabeca} u={u} />
+          </g>
+        )}
       </g>
     </svg>
   );

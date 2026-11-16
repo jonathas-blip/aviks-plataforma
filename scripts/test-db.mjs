@@ -301,7 +301,7 @@ await expectEq("aluno não apaga a compra para recuperar moedas", async () => {
 await expectError("aluno não registra compra em nome de outro", () =>
   as(ALUNO, `insert into avatar_purchases (user_id, item_slug, price) values ($1, 'tiara-rena', 12)`, [OUTRO]));
 await expectOk("aluno salva o próprio avatar", () =>
-  as(ALUNO, `insert into avatars (user_id, base, hair, skin, equipped) values ($1, 'mulher', 'afro', 'tom4', '{"cabeca":"gorro-noel"}')`, [ALUNO]));
+  as(ALUNO, `insert into avatars (user_id, base, hair, color, hair_color, equipped) values ($1, 'mulher', 'chanel', 'rosa', 'ruivo', '{"cabeca":"gorro-noel"}')`, [ALUNO]));
 await expectEq("outro aluno não vê o avatar alheio", async () => (await as(OUTRO, `select * from avatars`)).rows.length, 0);
 
 console.log(`\n${passed} passaram, ${failed} falharam\n`);

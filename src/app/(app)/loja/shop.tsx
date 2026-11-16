@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { Check, Coins, Loader2, Lock, ShoppingBag, Shirt, Sparkles } from "lucide-react";
 import { Avatar } from "@/components/avatar";
-import { HAIRS, ITEMS, LOTES, SKINS, SLOTS, type AvatarLook, type Base, type Hair, type Item, type Skin } from "@/lib/gamificacao/catalogo";
+import { BASES, BODY_COLORS, HAIR_COLORS, HAIRS, ITEMS, LOTES, SLOTS, type AvatarLook, type Base, type BodyColor, type Hair, type HairColor, type Item } from "@/lib/gamificacao/catalogo";
 import { cn } from "@/lib/cn";
 import { buyItem, equipItem, setAppearance, type ShopResult } from "./actions";
 
@@ -27,7 +27,7 @@ export function Shop({ look, owned, balance }: { look: AvatarLook; owned: string
       <aside className="lg:sticky lg:top-6 lg:self-start">
         <div className="rounded-3xl bg-gradient-to-br from-[#0b1a2b] via-[#10243a] to-[#1d3f63] p-5 text-white shadow-xl">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold tracking-[0.18em] text-gold-500 uppercase">{preview ? "Provador" : "Seu avatar"}</p>
+            <p className="text-xs font-semibold tracking-[0.18em] text-gold-500 uppercase">{preview ? "Provador" : "Seu Vicks"}</p>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-3 py-1 text-sm font-bold text-navy-950">
               <Coins className="size-4" aria-hidden /> {balance}
             </span>
@@ -69,45 +69,68 @@ export function Shop({ look, owned, balance }: { look: AvatarLook; owned: string
           )}
         </div>
 
-        {/* Aparência */}
+        {/* Monte o seu Vicks (grátis) */}
         <div className="mt-4 rounded-2xl border border-line bg-surface p-4">
-          <p className="text-sm font-bold text-navy-800">Aparência (grátis)</p>
+          <p className="text-sm font-bold text-navy-800">Monte o seu Vicks (grátis)</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
-            {(["homem", "mulher"] as Base[]).map((b) => (
+            {(Object.keys(BASES) as Base[]).map((b) => (
               <button
                 key={b}
                 type="button"
                 disabled={pending}
-                onClick={() => run(() => setAppearance(b, look.hair, look.skin))}
-                className={cn("min-h-11 rounded-lg border text-sm font-semibold capitalize", look.base === b ? "border-navy-800 bg-navy-800 text-white" : "border-line text-navy-800 hover:bg-mist")}
+                onClick={() => run(() => setAppearance({ base: b }))}
+                className={cn("min-h-11 rounded-lg border text-sm font-semibold", look.base === b ? "border-navy-800 bg-navy-800 text-white" : "border-line text-navy-800 hover:bg-mist")}
               >
-                {b}
+                {BASES[b]}
               </button>
             ))}
           </div>
-          <div className="mt-2 grid grid-cols-2 gap-2">
+
+          <p className="mt-4 text-xs font-bold tracking-[0.14em] text-ink-soft uppercase">Penteado</p>
+          <div className="mt-2 grid grid-cols-4 gap-1.5">
             {(Object.keys(HAIRS) as Hair[]).map((h) => (
               <button
                 key={h}
                 type="button"
                 disabled={pending}
-                onClick={() => run(() => setAppearance(look.base, h, look.skin))}
-                className={cn("min-h-11 rounded-lg border text-sm font-semibold", look.hair === h ? "border-navy-800 bg-navy-800 text-white" : "border-line text-navy-800 hover:bg-mist")}
+                onClick={() => run(() => setAppearance({ hair: h }))}
+                aria-label={HAIRS[h]}
+                title={HAIRS[h]}
+                className={cn("rounded-xl border-2 p-0.5", look.hair === h ? "border-gold-500 ring-2 ring-gold-500/40" : "border-transparent hover:border-line")}
               >
-                Cabelo {HAIRS[h].toLowerCase()}
+                <Avatar look={{ ...look, hair: h, equipped: {} }} className="w-full rounded-lg" title={HAIRS[h]} />
               </button>
             ))}
           </div>
-          <div className="mt-3 flex justify-between gap-1.5">
-            {(Object.keys(SKINS) as Skin[]).map((s) => (
+
+          <p className="mt-4 text-xs font-bold tracking-[0.14em] text-ink-soft uppercase">Cor do Vicks</p>
+          <div className="mt-2 grid grid-cols-8 gap-1.5">
+            {(Object.keys(BODY_COLORS) as BodyColor[]).map((c) => (
               <button
-                key={s}
+                key={c}
                 type="button"
                 disabled={pending}
-                onClick={() => run(() => setAppearance(look.base, look.hair, s))}
-                aria-label={`Tom de pele ${s.replace("tom", "")}`}
-                className={cn("size-10 rounded-full border-2", look.skin === s ? "border-navy-800 ring-2 ring-gold-500" : "border-line")}
-                style={{ background: SKINS[s] }}
+                onClick={() => run(() => setAppearance({ color: c }))}
+                aria-label={BODY_COLORS[c].nome}
+                title={BODY_COLORS[c].nome}
+                className={cn("aspect-square w-full rounded-full border-2", look.color === c ? "border-navy-800 ring-2 ring-gold-500" : "border-white shadow-sm")}
+                style={{ background: BODY_COLORS[c].fill }}
+              />
+            ))}
+          </div>
+
+          <p className="mt-4 text-xs font-bold tracking-[0.14em] text-ink-soft uppercase">Cor do cabelo</p>
+          <div className="mt-2 grid grid-cols-6 gap-1.5">
+            {(Object.keys(HAIR_COLORS) as HairColor[]).map((c) => (
+              <button
+                key={c}
+                type="button"
+                disabled={pending}
+                onClick={() => run(() => setAppearance({ hairColor: c }))}
+                aria-label={HAIR_COLORS[c].nome}
+                title={HAIR_COLORS[c].nome}
+                className={cn("aspect-square w-full rounded-full border-2", look.hairColor === c ? "border-navy-800 ring-2 ring-gold-500" : "border-white shadow-sm")}
+                style={{ background: HAIR_COLORS[c].fill }}
               />
             ))}
           </div>

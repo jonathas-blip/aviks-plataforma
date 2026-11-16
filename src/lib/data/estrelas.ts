@@ -1,7 +1,7 @@
 import "server-only";
 import { withUser, type Tx } from "@/lib/db";
 import { todaySP } from "@/lib/data/plano";
-import { DEFAULT_LOOK, ITEMS, tierFor, type AvatarLook, type Base, type Hair, type Skin, type Slot, type Tier } from "@/lib/gamificacao/catalogo";
+import { DEFAULT_LOOK, ITEMS, tierFor, type AvatarLook, type Base, type BodyColor, type Hair, type HairColor, type Slot, type Tier } from "@/lib/gamificacao/catalogo";
 
 export type Balance = { earned: number; spent: number; balance: number };
 
@@ -11,9 +11,9 @@ export async function readBalance(tx: Tx): Promise<Balance> {
 }
 
 export async function readLook(tx: Tx, userId: string): Promise<AvatarLook> {
-  const [a] = await tx<{ base: Base; hair: Hair; skin: Skin; equipped: Partial<Record<Slot, string>> }[]>`
-    select base, hair, skin, equipped from public.avatars where user_id = ${userId}`;
-  return a ? { base: a.base, hair: a.hair, skin: a.skin, equipped: a.equipped } : DEFAULT_LOOK;
+  const [a] = await tx<{ base: Base; hair: Hair; color: BodyColor; hair_color: HairColor; equipped: Partial<Record<Slot, string>> }[]>`
+    select base, hair, color, hair_color, equipped from public.avatars where user_id = ${userId}`;
+  return a ? { base: a.base, hair: a.hair, color: a.color, hairColor: a.hair_color, equipped: a.equipped } : DEFAULT_LOOK;
 }
 
 /** Itens que a pessoa pode usar: os grátis e os comprados. */

@@ -61,15 +61,44 @@ export const ITEMS: Item[] = [
 export const itemBySlug = (slug: string | undefined | null) => ITEMS.find((i) => i.slug === slug);
 
 export type Base = "homem" | "mulher";
-export type Hair = "liso" | "afro";
-export type Skin = "tom1" | "tom2" | "tom3" | "tom4" | "tom5";
-/** Amostras dos tons de pele das ilustrações (para os botões de escolha). */
-export const SKINS: Record<Skin, string> = { tom1: "#f9d7b0", tom2: "#f5b783", tom3: "#e3924f", tom4: "#c06a33", tom5: "#84461f" };
-export const HAIRS: Record<Hair, string> = { liso: "Liso", afro: "Afro" };
+export const BASES: Record<Base, string> = { homem: "Menino", mulher: "Menina" };
 
-export type AvatarLook = { base: Base; hair: Hair; skin: Skin; equipped: Partial<Record<Slot, string>> };
-export const DEFAULT_LOOK: AvatarLook = { base: "homem", hair: "liso", skin: "tom2", equipped: { fundo: "fundo-escritorio" } };
+/** Penteados do Vicks (qualquer Vicks pode usar qualquer um). */
+export type Hair = "mechas" | "repartido" | "cachos" | "cachos-longos" | "chanel" | "ondas" | "rabo" | "coque";
+export const HAIRS: Record<Hair, string> = {
+  mechas: "Franja de lado",
+  repartido: "Repartido",
+  cachos: "Cachinhos",
+  "cachos-longos": "Cacheado longo",
+  chanel: "Chanel",
+  ondas: "Ondulado",
+  rabo: "Rabo de cavalo",
+  coque: "Meio preso",
+};
 
-/** Arquivo da ilustração em public/avatares (recortada da arte de referência do usuário). */
-export const avatarImage = (look: Pick<AvatarLook, "base" | "hair" | "skin">) =>
-  `/avatares/${look.base}-${look.hair}-${look.skin.replace("tom", "")}.png`;
+/** Cores do corpo do Vicks. */
+export type BodyColor = "azul" | "rosa" | "amarelo" | "vermelho" | "verde" | "roxo" | "laranja" | "agua";
+export const BODY_COLORS: Record<BodyColor, { nome: string; fill: string }> = {
+  azul: { nome: "Azul", fill: "#3a7ca5" },
+  rosa: { nome: "Rosa", fill: "#f08bb4" },
+  amarelo: { nome: "Amarelo", fill: "#f6c445" },
+  vermelho: { nome: "Vermelho", fill: "#e5534b" },
+  verde: { nome: "Verde", fill: "#3fb489" },
+  roxo: { nome: "Roxo", fill: "#8e6fd8" },
+  laranja: { nome: "Laranja", fill: "#f4934a" },
+  agua: { nome: "Verde-água", fill: "#4fd1c5" },
+};
+
+/** Cores do cabelo. */
+export type HairColor = "castanho" | "preto" | "loiro" | "ruivo" | "rosa" | "azul";
+export const HAIR_COLORS: Record<HairColor, { nome: string; fill: string }> = {
+  castanho: { nome: "Castanho", fill: "#4a3326" },
+  preto: { nome: "Preto", fill: "#2d2a3e" },
+  loiro: { nome: "Loiro", fill: "#e8c26a" },
+  ruivo: { nome: "Ruivo", fill: "#c75c2c" },
+  rosa: { nome: "Rosa", fill: "#f27fb8" },
+  azul: { nome: "Azul", fill: "#4f7fe0" },
+};
+
+export type AvatarLook = { base: Base; hair: Hair; color: BodyColor; hairColor: HairColor; equipped: Partial<Record<Slot, string>> };
+export const DEFAULT_LOOK: AvatarLook = { base: "homem", hair: "mechas", color: "azul", hairColor: "preto", equipped: { fundo: "fundo-escritorio" } };
