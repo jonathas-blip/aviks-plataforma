@@ -279,5 +279,30 @@ await expectEq("outro aluno continua sem gabarito", async () =>
 await expectEq("equipe vê o gabarito sem enviar", async () =>
   (await as(ADMIN, `select * from assessment_key($1)`, [asmt])).rows.length, 2);
 
+console.log("\nEstrelas, moedas e loja");
+// Dia 1: 4 seções (ouro, 10) · dia 2: 3 (prata, 6) · dia 3: 2 (bronze, 3) · dia 4: 1 (azul, 1) = 20 moedas.
+for (const [dia, feitas] of [[1, 4], [2, 3], [3, 2], [4, 1]]) {
+  for (const [k, area] of ["financeiro", "news", "espiritualidade", "idiomas"].entries()) {
+    await su(`insert into study_assignments (user_id, area, study_date, completed_at) values ($1, $2, date '2026-01-01' + $3::int, $4)`,
+      [ALUNO, area, dia, k < feitas ? new Date() : null]);
+  }
+}
+await expectEq("saldo soma ouro + prata + bronze + azul = 20", async () =>
+  (await as(ALUNO, `select earned, spent, balance from star_balance()`)).rows[0], { earned: 20, spent: 0, balance: 20 });
+await expectOk("aluno compra item (registra o preço pago)", () =>
+  as(ALUNO, `insert into avatar_purchases (user_id, item_slug, price) values ($1, 'gorro-noel', 15)`, [ALUNO]));
+await expectEq("compra desconta do saldo", async () => (await as(ALUNO, `select balance from star_balance()`)).rows[0].balance, 5);
+await expectEq("outro aluno não vê as compras", async () => (await as(OUTRO, `select * from avatar_purchases`)).rows.length, 0);
+await expectEq("outro aluno tem saldo próprio (zero)", async () => (await as(OUTRO, `select balance from star_balance()`)).rows[0].balance, 0);
+await expectEq("aluno não apaga a compra para recuperar moedas", async () => {
+  await as(ALUNO, `delete from avatar_purchases where user_id = $1`, [ALUNO]);
+  return (await as(ALUNO, `select balance from star_balance()`)).rows[0].balance;
+}, 5);
+await expectError("aluno não registra compra em nome de outro", () =>
+  as(ALUNO, `insert into avatar_purchases (user_id, item_slug, price) values ($1, 'tiara-rena', 12)`, [OUTRO]));
+await expectOk("aluno salva o próprio avatar", () =>
+  as(ALUNO, `insert into avatars (user_id, base, skin, equipped) values ($1, 'mulher', 'morena', '{"cabeca":"gorro-noel"}')`, [ALUNO]));
+await expectEq("outro aluno não vê o avatar alheio", async () => (await as(OUTRO, `select * from avatars`)).rows.length, 0);
+
 console.log(`\n${passed} passaram, ${failed} falharam\n`);
 process.exit(failed ? 1 : 0);

@@ -25,6 +25,9 @@ import {
 import { firstName, getSessionContext } from "@/lib/auth";
 import { AREA_INFO, BONUS_FULL_DAY, POINTS_PER_SECTION, formatLongDate, getStudyPlan, getStudyStats, getToday, type Area, type TodayItem } from "@/lib/data/plano";
 import { cn } from "@/lib/cn";
+import { getStarSummary } from "@/lib/data/estrelas";
+import { STARS, tierFor } from "@/lib/gamificacao/catalogo";
+import { Avatar, StarIcon } from "@/components/avatar";
 
 export const metadata: Metadata = { title: "Estudo de hoje" };
 
@@ -62,6 +65,7 @@ export default async function DashboardPage() {
 
   const { date, items } = await getToday(ctx.userId, plan);
   const stats = await getStudyStats(ctx.userId);
+  const stars = await getStarSummary(ctx.userId);
   const active = items.filter((i) => i.minutes > 0);
   const done = active.filter((i) => i.completed).length;
   const remaining = active.filter((i) => !i.completed).reduce((s, i) => s + i.minutes, 0);
@@ -119,14 +123,14 @@ export default async function DashboardPage() {
                 <span
                   className={cn(
                     "flex size-8 items-center justify-center rounded-full text-xs font-bold sm:size-9",
-                    full && "bg-gold-500 text-navy-950",
-                    partial && "bg-gold-500/30 text-gold-500 ring-1 ring-gold-500/60",
+                    full && "bg-gold-500/25 ring-1 ring-gold-500",
+                    partial && "bg-white/10",
                     !full && !partial && (d.future ? "bg-white/5 text-white/30" : "bg-white/10 text-white/50"),
                     d.isToday && !full && "ring-2 ring-gold-500",
                   )}
                   title={d.planned ? `${d.done} de ${d.planned} seções` : undefined}
                 >
-                  {full ? <CheckCircle2 className="size-4" aria-label="Dia completo" /> : partial ? d.done : Number(d.date.slice(8))}
+                  {d.done > 0 ? <StarIcon tier={tierFor(d.done)} className="size-6" /> : Number(d.date.slice(8))}
                 </span>
               </div>
             );
@@ -137,6 +141,26 @@ export default async function DashboardPage() {
           <Settings2 className="size-4" aria-hidden /> Ajustar tempo das seções
         </Link>
       </section>
+
+      {/* Estrelas, moedas e avatar */}
+      <Link
+        href="/estrelas"
+        className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-shadow hover:shadow-lg sm:p-5"
+      >
+        <Avatar look={stars.look} className="size-20 shrink-0 rounded-2xl sm:size-24" />
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-semibold tracking-[0.16em] text-gold-600 uppercase">Estrela de hoje</p>
+          <p className="mt-1 flex items-center gap-2 font-display text-lg leading-tight font-bold text-navy-800">
+            <StarIcon tier={stars.today} className="size-7 shrink-0" />
+            {stars.today ? STARS[stars.today].label : "Conclua uma seção para ganhar"}
+          </p>
+          <p className="mt-1 text-sm text-ink-soft">
+            {stars.done < 4 ? `Mais ${4 - stars.done} ${4 - stars.done === 1 ? "seção" : "seções"} para a estrela de ouro · ` : "Ouro garantido! · "}
+            <span className="font-semibold text-gold-600">{stars.balance.balance} moedas</span>
+          </p>
+        </div>
+        <span className="hidden shrink-0 rounded-lg bg-[#b42318] px-3 py-2 text-xs font-bold text-white sm:inline">Loja de Natal</span>
+      </Link>
 
       {allDone && (
         <section className="flex items-center gap-4 rounded-2xl border-2 border-gold-500 bg-gold-100 p-4 sm:p-5">

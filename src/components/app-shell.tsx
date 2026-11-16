@@ -22,6 +22,7 @@ import {
   ShieldCheck,
   X,
   type LucideIcon,
+  Star,
 } from "lucide-react";
 import { Wordmark } from "./brand";
 import { ServiceWorkerRegister } from "./service-worker";
@@ -37,6 +38,7 @@ const NAV: NavItem[] = [
   { href: "/espiritualidade", label: "Espiritualidade", icon: BookOpen },
   { href: "/idiomas", label: "Aviks Idiomas", icon: Languages },
   { href: "/biblioteca", label: "Biblioteca e Materiais", icon: Library },
+  { href: "/estrelas", label: "Estrelas e Loja", icon: Star },
   { href: "/avaliacoes", label: "Avaliações", icon: ClipboardCheck },
   { href: "/certificados", label: "Certificados", icon: Award },
   { href: "/configuracoes", label: "Configurações", icon: Settings },
