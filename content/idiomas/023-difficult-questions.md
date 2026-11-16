@@ -8,7 +8,7 @@ capa: img:partida-xadrez
 leitura: 30
 ---
 :::destaque Como estudar esta aula (30 minutos)
-1. **Escuta primeiro** — player acima.
+1. **Escuta primeiro** — player abaixo.
 2. **Foco da aula** e **blocos prontos**.
 3. **Fluência** — responder sem travar com a técnica "ganhe tempo + estrutura".
 4. **Prática**.

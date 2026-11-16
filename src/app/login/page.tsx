@@ -15,9 +15,9 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
       <section className="relative hidden flex-col justify-between overflow-hidden bg-navy-900 p-12 text-white lg:flex">
         <Wordmark />
         <div className="max-w-md">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-500">Formação executiva</p>
-          <h1 className="mt-4 font-display text-4xl font-bold leading-tight">Bem-vindo à sua evolução executiva.</h1>
-          <p className="mt-4 text-lg text-white/75">Desenvolva conhecimento. Amplie sua visão. Transforme decisões.</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-500">Gestão de rotina</p>
+          <h1 className="mt-4 font-display text-4xl font-bold leading-tight">Sua rotina, um dia de cada vez.</h1>
+          <p className="mt-4 text-lg text-white/75">Estudo, fé, inglês, leitura e treino no mesmo lugar, com estrelas para cada dia bem vivido.</p>
         </div>
         <p className="text-sm text-white/60">
           <span className="font-serif font-bold text-gold-500">Aviks News</span> · Conhecimento é poder.

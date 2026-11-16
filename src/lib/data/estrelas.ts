@@ -80,5 +80,6 @@ export async function getShop(userId: string) {
     balance: await readBalance(tx),
     look: await readLook(tx, userId),
     owned: [...(await readOwned(tx, userId))],
+    gifts: (await tx<{ item_slug: string }[]>`select item_slug from public.avatar_purchases where user_id = ${userId} and price = 0`).map((r) => r.item_slug),
   }));
 }

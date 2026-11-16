@@ -8,7 +8,7 @@ capa: img:aeroporto-checkin
 leitura: 30
 ---
 :::destaque Como estudar esta aula (30 minutos)
-1. **Escuta primeiro** — player acima: uma viagem de negócios do aeroporto ao jantar.
+1. **Escuta primeiro** — player abaixo: uma viagem de negócios do aeroporto ao jantar.
 2. **Revisão rápida** das aulas 15 a 29.
 3. **Fluência** — a maratona de 5 minutos.
 4. **Prática**.

@@ -23,12 +23,13 @@ export function tierFor(done: number): Tier | null {
   return null;
 }
 
-export type Slot = "fundo" | "roupa" | "cabeca" | "acessorio" | "sapatos";
+export type Slot = "fundo" | "roupa" | "cabeca" | "acessorio" | "sapatos" | "equipamento";
 export const SLOTS: { id: Slot; label: string }[] = [
   { id: "cabeca", label: "Cabeça" },
   { id: "roupa", label: "Roupa" },
   { id: "acessorio", label: "Acessórios" },
   { id: "sapatos", label: "Sapatos" },
+  { id: "equipamento", label: "Equipamento" },
   { id: "fundo", label: "Cenário" },
 ];
 
@@ -38,6 +39,7 @@ export type Lote = { slug: string; titulo: string; descricao: string; destaque: 
 export const LOTES: Lote[] = [
   { slug: "basico", titulo: "Guarda-roupa básico", descricao: "Peças do dia a dia, grátis para começar.", destaque: "#1d3f63" },
   { slug: "natal-2026", titulo: "Lote de Natal 2026", descricao: "Edição especial de fim de ano: troque suas estrelas por peças natalinas.", destaque: "#b42318" },
+  { slug: "esportes", titulo: "Lote Esportes", descricao: "Uniformes e equipamentos para o Vicks treinar com você. O kit da sua modalidade sai de graça.", destaque: "#1f8a4c" },
 ];
 
 export const ITEMS: Item[] = [
@@ -71,6 +73,40 @@ export const ITEMS: Item[] = [
   { slug: "botinhas-neve", lote: "natal-2026", slot: "sapatos", nome: "Botinhas de neve", preco: 10, descricao: "Azuis, com pelinho branco." },
   { slug: "fundo-neve", lote: "natal-2026", slot: "fundo", nome: "Noite de neve", preco: 22, descricao: "Céu estrelado e flocos caindo." },
   { slug: "fundo-arvore", lote: "natal-2026", slot: "fundo", nome: "Árvore de Natal", preco: 30, descricao: "Pinheiro enfeitado com estrela no topo." },
+
+  // Esportes
+  { slug: "camisa-futebol", lote: "esportes", slot: "roupa", nome: "Camisa de futebol", preco: 12, descricao: "Amarela com gola verde e o número 10." },
+  { slug: "chuteiras", lote: "esportes", slot: "sapatos", nome: "Chuteiras", preco: 8, descricao: "Pretas, com travas e listras brancas." },
+  { slug: "bola-futebol", lote: "esportes", slot: "equipamento", nome: "Bola de futebol", preco: 8, descricao: "A clássica de gomos pretos e brancos." },
+  { slug: "regata-academia", lote: "esportes", slot: "roupa", nome: "Regata de academia", preco: 12, descricao: "Grafite, com faixa dourada." },
+  { slug: "tenis-treino", lote: "esportes", slot: "sapatos", nome: "Tênis de treino", preco: 8, descricao: "Brancos, com detalhe azul." },
+  { slug: "haltere", lote: "esportes", slot: "equipamento", nome: "Halter", preco: 8, descricao: "Para o Vicks não pular o treino de braço." },
+  { slug: "kimono", lote: "esportes", slot: "roupa", nome: "Kimono", preco: 14, descricao: "Branco, com faixa preta." },
+  { slug: "faixa-luta", lote: "esportes", slot: "cabeca", nome: "Faixa de luta", preco: 6, descricao: "Vermelha, amarrada na testa." },
+  { slug: "luvas-boxe", lote: "esportes", slot: "equipamento", nome: "Luvas de boxe", preco: 10, descricao: "Vermelhas e acolchoadas." },
+  { slug: "maio-natacao", lote: "esportes", slot: "roupa", nome: "Traje de natação", preco: 12, descricao: "Azul, com listras de água." },
+  { slug: "touca-natacao", lote: "esportes", slot: "cabeca", nome: "Touca de natação", preco: 6, descricao: "Azul-piscina, bem justinha." },
+  { slug: "oculos-natacao", lote: "esportes", slot: "acessorio", nome: "Óculos de natação", preco: 6, descricao: "Lentes espelhadas." },
+  { slug: "camisa-volei", lote: "esportes", slot: "roupa", nome: "Camisa de vôlei", preco: 12, descricao: "Laranja, com o número 7." },
+  { slug: "tenis-quadra", lote: "esportes", slot: "sapatos", nome: "Tênis de quadra", preco: 8, descricao: "Brancos, com sola amarela." },
+  { slug: "bola-volei", lote: "esportes", slot: "equipamento", nome: "Bola de vôlei", preco: 8, descricao: "Azul, amarela e branca." },
+  { slug: "regata-beach", lote: "esportes", slot: "roupa", nome: "Regata de beach tennis", preco: 12, descricao: "Branca, com faixa turquesa." },
+  { slug: "viseira", lote: "esportes", slot: "cabeca", nome: "Viseira", preco: 6, descricao: "Turquesa, para o sol da praia." },
+  { slug: "raquete-beach", lote: "esportes", slot: "equipamento", nome: "Raquete de beach tennis", preco: 10, descricao: "Com bolinha laranja." },
+  { slug: "camiseta-corrida", lote: "esportes", slot: "roupa", nome: "Camiseta de corrida", preco: 12, descricao: "Verde-limão, com número de peito." },
+  { slug: "tenis-corrida", lote: "esportes", slot: "sapatos", nome: "Tênis de corrida", preco: 8, descricao: "Laranja neon." },
+  { slug: "testeira", lote: "esportes", slot: "cabeca", nome: "Testeira", preco: 6, descricao: "Faixa de suor verde-limão." },
+  { slug: "camisa-ciclismo", lote: "esportes", slot: "roupa", nome: "Camisa de ciclismo", preco: 12, descricao: "Azul, com faixas amarelas." },
+  { slug: "capacete-ciclismo", lote: "esportes", slot: "cabeca", nome: "Capacete de ciclismo", preco: 10, descricao: "Aerodinâmico, com entradas de ar." },
+  { slug: "sapatilha-ciclismo", lote: "esportes", slot: "sapatos", nome: "Sapatilhas de ciclismo", preco: 8, descricao: "Pretas, com fivela." },
+  { slug: "regata-basquete", lote: "esportes", slot: "roupa", nome: "Regata de basquete", preco: 12, descricao: "Vermelha, com o número 23." },
+  { slug: "tenis-cano-alto", lote: "esportes", slot: "sapatos", nome: "Tênis de cano alto", preco: 8, descricao: "Vermelhos e brancos." },
+  { slug: "bola-basquete", lote: "esportes", slot: "equipamento", nome: "Bola de basquete", preco: 8, descricao: "Laranja, com gomos pretos." },
+  { slug: "top-yoga", lote: "esportes", slot: "roupa", nome: "Conjunto de yoga", preco: 12, descricao: "Lilás, confortável para alongar." },
+  { slug: "faixa-cabelo", lote: "esportes", slot: "cabeca", nome: "Faixa de cabelo", preco: 6, descricao: "Lilás, para segurar a franja." },
+  { slug: "tapete-yoga", lote: "esportes", slot: "equipamento", nome: "Tapete de yoga", preco: 8, descricao: "Enroladinho, verde-água." },
+  { slug: "agasalho", lote: "esportes", slot: "roupa", nome: "Agasalho esportivo", preco: 12, descricao: "Azul-marinho, com zíper e listras." },
+  { slug: "garrafinha", lote: "esportes", slot: "equipamento", nome: "Garrafinha de água", preco: 6, descricao: "Hidratação em primeiro lugar." },
 ];
 
 /** Kits completos: compram e vestem todas as peças de uma vez (mais em conta que comprar separado). */
@@ -81,6 +117,17 @@ export const KITS: Kit[] = [
   { slug: "kit-duende", lote: "natal-2026", nome: "Kit Duende", preco: 50, descricao: "Gorro, colete, sapatos e orelhas de elfo.", itens: ["gorro-elfo", "colete-elfo", "sapatos-elfo", "orelhas-elfo"] },
   { slug: "kit-rena", lote: "natal-2026", nome: "Kit Rena", preco: 50, descricao: "Tiara, macacão, cascos e nariz vermelho.", itens: ["tiara-rena", "macacao-rena", "cascos-rena", "nariz-vermelho"] },
   { slug: "kit-boneco-neve", lote: "natal-2026", nome: "Kit Boneco de Neve", preco: 55, descricao: "Cartola, fantasia, botinhas e cachecol.", itens: ["cartola", "corpo-neve", "botinhas-neve", "cachecol-listrado"] },
+  { slug: "kit-futebol", lote: "esportes", nome: "Kit Futebol", preco: 24, descricao: "Camisa 10, chuteiras e bola.", itens: ["camisa-futebol", "chuteiras", "bola-futebol"] },
+  { slug: "kit-academia", lote: "esportes", nome: "Kit Academia", preco: 24, descricao: "Regata, tênis de treino e halter.", itens: ["regata-academia", "tenis-treino", "haltere"] },
+  { slug: "kit-luta", lote: "esportes", nome: "Kit Luta", preco: 25, descricao: "Kimono, faixa na testa e luvas de boxe.", itens: ["kimono", "faixa-luta", "luvas-boxe"] },
+  { slug: "kit-natacao", lote: "esportes", nome: "Kit Natação", preco: 20, descricao: "Traje, touca e óculos de natação.", itens: ["maio-natacao", "touca-natacao", "oculos-natacao"] },
+  { slug: "kit-volei", lote: "esportes", nome: "Kit Vôlei", preco: 24, descricao: "Camisa 7, tênis de quadra e bola.", itens: ["camisa-volei", "tenis-quadra", "bola-volei"] },
+  { slug: "kit-beach-tennis", lote: "esportes", nome: "Kit Beach Tennis", preco: 23, descricao: "Regata, viseira e raquete com bolinha.", itens: ["regata-beach", "viseira", "raquete-beach"] },
+  { slug: "kit-corrida", lote: "esportes", nome: "Kit Corrida", preco: 22, descricao: "Camiseta com número, tênis neon e testeira.", itens: ["camiseta-corrida", "tenis-corrida", "testeira"] },
+  { slug: "kit-ciclismo", lote: "esportes", nome: "Kit Ciclismo", preco: 25, descricao: "Camisa, capacete e sapatilhas.", itens: ["camisa-ciclismo", "capacete-ciclismo", "sapatilha-ciclismo"] },
+  { slug: "kit-basquete", lote: "esportes", nome: "Kit Basquete", preco: 24, descricao: "Regata 23, tênis de cano alto e bola.", itens: ["regata-basquete", "tenis-cano-alto", "bola-basquete"] },
+  { slug: "kit-yoga", lote: "esportes", nome: "Kit Yoga e Pilates", preco: 22, descricao: "Conjunto, faixa de cabelo e tapete.", itens: ["top-yoga", "faixa-cabelo", "tapete-yoga"] },
+  { slug: "kit-treino", lote: "esportes", nome: "Kit Treino", preco: 22, descricao: "Agasalho, tênis de treino e garrafinha.", itens: ["agasalho", "tenis-treino", "garrafinha"] },
 ];
 export const kitBySlug = (slug: string | undefined | null) => KITS.find((k) => k.slug === slug);
 

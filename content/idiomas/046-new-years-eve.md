@@ -8,7 +8,7 @@ capa: img:reveillon-copacabana
 leitura: 30
 ---
 :::destaque Como estudar esta aula (30 minutos)
-1. **Escuta primeiro** — player acima.
+1. **Escuta primeiro** — player abaixo.
 2. **Foco da aula** e **blocos prontos**.
 3. **Fluência** — o Réveillon no Brasil e as suas resoluções em 2 minutos.
 4. **Prática**.

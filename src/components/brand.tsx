@@ -17,7 +17,7 @@ export function Wordmark({ tone = "dark", compact = false, className }: { tone?:
         <span className={cn("font-display text-2xl font-extrabold tracking-tight", tone === "dark" ? "text-gold-500" : "text-navy-800")}>Aviks</span>
         {!compact && (
           <span className={cn("mt-1 block text-[9px] font-semibold tracking-[0.16em] uppercase", tone === "dark" ? "text-white/70" : "text-ink-soft")}>
-            Educação Financeira Estratégica
+            Gestão de Rotina
           </span>
         )}
       </div>

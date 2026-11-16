@@ -142,3 +142,25 @@ export function resolveCurrentStudy(courses: CourseSummary[], progress: Progress
   const next = lessons.find((l) => !completed.has(l.id)) ?? null;
   return { course, next, completed, progress: courseProgress(course, completed) };
 }
+
+/**
+ * Os 14 módulos da Formação de CFO (matriz curricular, migration 20261114000600).
+ * Ficam no código para que a pessoa veja o curso completo, inclusive os módulos ainda
+ * não publicados (que a RLS esconde de alunos).
+ */
+export const CFO_MODULES: { position: number; title: string }[] = [
+  "O Novo Papel do Executivo Financeiro",
+  "Contabilidade Gerencial e Análise das Demonstrações Financeiras",
+  "FP&A e Planejamento Financeiro",
+  "Budget, Forecast e Rolling Forecast",
+  "Modelagem Financeira e Cenários",
+  "Finanças Corporativas e Valuation",
+  "Capital de Giro e Gestão de Caixa",
+  "Rentabilidade e Geração de Valor",
+  "Estratégia Empresarial e Governança",
+  "Gestão de Riscos e Estrutura de Capital",
+  "Liderança e Influência Executiva",
+  "Dados, BI e Inteligência Artificial em Finanças",
+  "Comunicação com CEO e Conselho",
+  "Projeto Integrador Executivo",
+].map((title, i) => ({ position: i + 1, title }));

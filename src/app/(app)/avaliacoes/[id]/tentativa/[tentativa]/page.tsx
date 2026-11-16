@@ -69,7 +69,7 @@ export default async function TentativaPage({ params }: PageProps<"/avaliacoes/[
         <ButtonLink href={`/avaliacoes/${exam.id}`} variant="secondary">
           <RotateCcw className="size-4" aria-hidden /> Refazer a avaliação
         </ButtonLink>
-        <ButtonLink href="/dashboard">Voltar para o estudo de hoje</ButtonLink>
+        <ButtonLink href="/dashboard">Voltar para a rotina de hoje</ButtonLink>
       </div>
 
       <h2 className="mt-10 mb-4 border-b-2 border-gold-500/60 pb-2 font-display text-sm font-bold tracking-[0.22em] text-wine uppercase">Gabarito comentado</h2>

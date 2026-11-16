@@ -8,7 +8,7 @@ capa: img:ingles-cafe-conversa
 leitura: 30
 ---
 :::destaque Como estudar esta aula (30 minutos)
-1. **Escuta primeiro** — player acima. Repita as reações com entonação.
+1. **Escuta primeiro** — player abaixo. Repita as reações com entonação.
 2. **Foco da aula** e **blocos prontos**.
 3. **Fluência** — o jogo das três perguntas.
 4. **Prática**.

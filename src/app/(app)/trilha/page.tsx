@@ -15,14 +15,14 @@ export default async function TrilhaPage() {
   if (!track) {
     return (
       <>
-        <PageHeader eyebrow="Formação Executiva" title="Minha Trilha" />
+        <PageHeader eyebrow="Formação de CFO" title="Minha Trilha" />
         {ctx.isStaff ? (
           <EmptyState icon={Route} title="Trilha não encontrada">
             A trilha de Formação Executiva não está cadastrada no banco de dados. Verifique se todas as migrations foram aplicadas.
           </EmptyState>
         ) : (
           <EmptyState icon={Route} title="Trilha em produção editorial">
-            A Formação Executiva reúne 14 cursos. Eles aparecerão aqui assim que forem produzidos, revisados e publicados.
+            A Formação de CFO é um curso com 14 módulos. Eles aparecerão aqui assim que forem produzidos, revisados e publicados.
           </EmptyState>
         )}
       </>
@@ -35,32 +35,32 @@ export default async function TrilhaPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Formação Executiva" title={track.title} description={track.description} />
+      <PageHeader eyebrow="Formação de CFO" title={track.title} description={track.description} />
 
       <Card className="mb-6">
         <div className="grid gap-5 sm:grid-cols-3">
           <div>
-            <p className="text-xs uppercase tracking-wide text-ink-soft">Cursos na trilha</p>
+            <p className="text-xs uppercase tracking-wide text-ink-soft">Módulos no curso</p>
             <p className="mt-1 font-display text-2xl font-bold text-navy-800">{ctx.isStaff ? track.courses.length : published.length}</p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wide text-ink-soft">Cursos publicados</p>
+            <p className="text-xs uppercase tracking-wide text-ink-soft">Módulos publicados</p>
             <p className="mt-1 font-display text-2xl font-bold text-navy-800">{published.length}</p>
           </div>
           <div className="sm:self-end">
-            <ProgressBar value={allPublishedLessons.length ? (trackDone / allPublishedLessons.length) * 100 : 0} label="Progresso na trilha" tone="gold" />
+            <ProgressBar value={allPublishedLessons.length ? (trackDone / allPublishedLessons.length) * 100 : 0} label="Progresso no curso" tone="gold" />
           </div>
         </div>
         {ctx.isStaff && (
           <p className="mt-5 rounded-lg bg-mist px-3 py-2 text-sm text-ink-soft">
-            Visão da equipe: cursos em rascunho aparecem aqui com o status editorial, mas permanecem invisíveis para alunos até a publicação.
+            Visão da equipe: módulos em rascunho aparecem aqui com o status editorial, mas permanecem invisíveis para alunos até a publicação.
           </p>
         )}
       </Card>
 
       {track.courses.length === 0 ? (
-        <EmptyState icon={BookOpen} title="Cursos em produção editorial">
-          Os 14 cursos da Formação Executiva aparecerão aqui à medida que forem produzidos, revisados e publicados.
+        <EmptyState icon={BookOpen} title="Módulos em produção editorial">
+          Os 14 módulos da Formação de CFO aparecerão aqui à medida que forem produzidos, revisados e publicados.
         </EmptyState>
       ) : (
         <ol className="space-y-4">
@@ -82,7 +82,7 @@ export default async function TrilhaPage() {
                       </div>
                       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
                         <span className="flex items-center gap-1">
-                          <Layers className="size-4" aria-hidden /> {course.modules.length} módulo(s)
+                          <Layers className="size-4" aria-hidden /> Módulo {String(course.position).padStart(2, "0")}
                         </span>
                         <span className="flex items-center gap-1">
                           <BookOpen className="size-4" aria-hidden /> {lessons.length} aula(s)

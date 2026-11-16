@@ -8,7 +8,7 @@ capa: img:aeroporto-checkin
 leitura: 30
 ---
 :::destaque Como estudar esta aula (30 minutos)
-1. **Escuta primeiro** (5 min) — player acima: sem texto, com texto e shadowing.
+1. **Escuta primeiro** (5 min) — player abaixo: sem texto, com texto e shadowing.
 2. **Foco da aula** (5 min).
 3. **Blocos prontos e pronúncia** (5 min) — em voz alta.
 4. **Prática** (5 min) — exercícios no fim.

@@ -26,13 +26,13 @@ export default async function CertificadosPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Formação Executiva"
+        eyebrow="Formação de CFO"
         title="Certificados"
-        description="Certificados internos de curso livre, emitidos pela Aviks ao concluir cursos e a trilha. Não equivalem a graduação ou pós-graduação."
+        description="Certificados internos de curso livre, emitidos pela Aviks ao concluir módulos e o curso completo. Não equivalem a graduação ou pós-graduação."
       />
       {certificates.length === 0 ? (
         <EmptyState icon={Award} title="Nenhum certificado emitido">
-          Ao concluir um curso, seu certificado interno aparecerá aqui.
+          Ao concluir um módulo, seu certificado interno aparecerá aqui.
         </EmptyState>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">

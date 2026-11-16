@@ -8,7 +8,7 @@ capa: img:sala-reuniao
 leitura: 30
 ---
 :::destaque Como estudar esta aula (30 minutos)
-1. **Escuta primeiro** — player acima. Repita cada fala em voz alta (shadowing).
+1. **Escuta primeiro** — player abaixo. Repita cada fala em voz alta (shadowing).
 2. **Foco da aula** e **blocos prontos**.
 3. **Fluência** — o desafio de falar 1 minuto sem parar.
 4. **Prática**.

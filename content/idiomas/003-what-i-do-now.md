@@ -8,7 +8,7 @@ capa: img:bolsa-sp
 leitura: 30
 ---
 :::destaque Como estudar esta aula (30 minutos)
-1. **Escuta primeiro** — player acima (sem texto → com texto → shadowing).
+1. **Escuta primeiro** — player abaixo (sem texto → com texto → shadowing).
 2. **Foco da aula** — explicação abaixo.
 3. **Blocos prontos e pronúncia** — em voz alta.
 4. **Prática** — exercícios no fim.

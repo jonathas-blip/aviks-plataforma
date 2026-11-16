@@ -8,7 +8,7 @@ capa: img:filosofo-meditacao
 leitura: 25
 ---
 :::destaque Como estudar esta aula (25 minutos — é Natal!)
-1. **Escuta primeiro** — player acima.
+1. **Escuta primeiro** — player abaixo.
 2. **Foco da aula** e **blocos prontos**.
 3. **Fluência** — gratidão em 1 minuto.
 4. **Prática**.

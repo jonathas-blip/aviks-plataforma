@@ -8,6 +8,7 @@ import {
   Award,
   BookOpen,
   ClipboardCheck,
+  Dumbbell,
   GraduationCap,
   Languages,
   LayoutDashboard,
@@ -19,6 +20,8 @@ import {
   PanelLeftOpen,
   Route,
   Settings,
+  Shirt,
+  Trophy,
   ShieldCheck,
   X,
   type LucideIcon,
@@ -31,7 +34,8 @@ import { cn } from "@/lib/cn";
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
 const NAV: NavItem[] = [
-  { href: "/dashboard", label: "Estudo de hoje", icon: LayoutDashboard },
+  { href: "/dashboard", label: "Rotina de hoje", icon: LayoutDashboard },
+  { href: "/treinos", label: "Treinos", icon: Dumbbell },
   { href: "/trilha", label: "Minha Trilha", icon: Route },
   { href: "/cursos", label: "Meus Cursos", icon: GraduationCap },
   { href: "/news", label: "Aviks News", icon: Newspaper },
@@ -39,6 +43,8 @@ const NAV: NavItem[] = [
   { href: "/idiomas", label: "Aviks Idiomas", icon: Languages },
   { href: "/biblioteca", label: "Biblioteca e Materiais", icon: Library },
   { href: "/estrelas", label: "Estrelas e Loja", icon: Star },
+  { href: "/armario", label: "Armário do Vicks", icon: Shirt },
+  { href: "/conquistas", label: "Conquistas", icon: Trophy },
   { href: "/avaliacoes", label: "Avaliações", icon: ClipboardCheck },
   { href: "/certificados", label: "Certificados", icon: Award },
   { href: "/configuracoes", label: "Configurações", icon: Settings },
@@ -82,6 +88,8 @@ export function AppShell({ children, userName, userEmail, roleLabel, isStaff }: 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- sincroniza o menu com a rota
     setMobileOpen(false);
+    // Garante que a página nunca fique travada sem rolagem depois de navegar pelo menu.
+    document.body.style.overflow = "";
   }, [pathname]);
   useEffect(() => {
     if (!mobileOpen) return;
@@ -182,7 +190,7 @@ export function AppShell({ children, userName, userEmail, roleLabel, isStaff }: 
       <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 bg-navy-900 px-3 lg:hidden">
         <div className="flex min-w-0 items-center gap-1">
           {pathname !== "/dashboard" && <BackButton />}
-          <Link href="/dashboard" aria-label="Aviks — ir para o estudo de hoje" className="min-w-0">
+          <Link href="/dashboard" aria-label="Aviks, ir para a rotina de hoje" className="min-w-0">
             <Wordmark compact />
           </Link>
         </div>
@@ -226,7 +234,7 @@ export function AppShell({ children, userName, userEmail, roleLabel, isStaff }: 
       )}
 
       <main id="conteudo" className="min-w-0 flex-1">
-        <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">{children}</div>
+        <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-10 lg:py-10">{children}</div>
       </main>
     </div>
   );

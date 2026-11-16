@@ -10,7 +10,7 @@ leitura: 30
 :::destaque Aula de revisão (30 minutos)
 Hoje não há estrutura nova. O objetivo é **juntar tudo** em uma situação real: uma viagem de negócios em que você faz check-in, chega ao hotel, conversa com um desconhecido e participa de uma entrevista.
 
-1. **Escuta primeiro** — o diálogo longo acima, com shadowing.
+1. **Escuta primeiro** — o diálogo longo logo abaixo, com shadowing.
 2. **Mapa da revisão** — leia e diga cada exemplo em voz alta.
 3. **Prática** — exercícios misturando todas as aulas.
 4. **Missão de conversa** — a viagem completa com a IA.

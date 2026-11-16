@@ -19,7 +19,7 @@ export function CompleteButton({ area, contentId, completed }: { area: Area; con
           <p className="mt-1 text-sm text-sepia">Amanhã esta seção traz o próximo conteúdo.</p>
           <div className="mt-4 flex flex-col items-center gap-2 sm:flex-row sm:justify-center">
             <Link href="/dashboard" className="inline-flex min-h-12 items-center rounded-lg bg-navy-800 px-6 font-semibold text-white hover:bg-navy-700">
-              Voltar para o estudo de hoje
+              Voltar para a rotina de hoje
             </Link>
             <button
               type="button"

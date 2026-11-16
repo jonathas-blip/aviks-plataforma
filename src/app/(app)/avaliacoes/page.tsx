@@ -41,13 +41,13 @@ export default async function AvaliacoesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Formação Executiva"
+        eyebrow="Formação de CFO"
         title="Avaliações"
         description="Uma avaliação final por módulo, com cenários, cálculos e decisões. Depois de enviar, você vê a nota e o gabarito comentado — e pode refazer quantas vezes quiser."
       />
       {items.length === 0 ? (
         <EmptyState icon={ClipboardCheck} title="Nenhuma avaliação publicada">
-          As avaliações aparecem aqui ao fim de cada módulo da Formação Executiva.
+          As avaliações aparecem aqui ao fim de cada módulo da Formação de CFO.
         </EmptyState>
       ) : (
         <>

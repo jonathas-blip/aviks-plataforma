@@ -8,7 +8,7 @@ capa: img:torre-corporativa-rio
 leitura: 30
 ---
 :::destaque Como estudar esta aula (30 minutos)
-1. **Escuta primeiro** (5 min) — use o player acima: ouça sem ler, depois com texto, depois faça o shadowing.
+1. **Escuta primeiro** (5 min) — use o player abaixo: ouça sem ler, depois com texto, depois faça o shadowing.
 2. **Foco da aula** (5 min) — leia a explicação abaixo.
 3. **Blocos prontos e pronúncia** (5 min) — leia em voz alta cada frase.
 4. **Prática** (5 min) — exercícios no fim da página.

@@ -12,9 +12,9 @@ const merriweather = Merriweather({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Aviks — Educação Financeira Estratégica", template: "%s · Aviks" },
+  title: { default: "Aviks Gestão de Rotina", template: "%s · Aviks" },
   description:
-    "Formação executiva para profissionais financeiros e Aviks News, o jornal diário de conhecimento.",
+    "Rotina diária em um só lugar: estudo, fé, inglês, leitura e treinos, com estrelas, conquistas e o Vicks.",
   // Uso restrito: não indexar nem seguir links (complementa o robots.txt e o cabeçalho X-Robots-Tag).
   robots: { index: false, follow: false, nocache: true },
   applicationName: "Aviks",
@@ -30,8 +30,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${manrope.variable} ${merriweather.variable} h-full antialiased`}>
-      <body className="min-h-full">{children}</body>
+    <html lang="pt-BR" className={`${inter.variable} ${manrope.variable} ${merriweather.variable} antialiased`}>
+      <body className="min-h-dvh">{children}</body>
     </html>
   );
 }

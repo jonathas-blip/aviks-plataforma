@@ -8,6 +8,7 @@ import {
   type Tier,
 } from "@/lib/gamificacao/catalogo";
 import { cn } from "@/lib/cn";
+import { GREEN_STAR } from "@/lib/gamificacao/treinos";
 
 /** Estrela do calendário (ouro, prata, bronze ou azul); sem tier = contorno vazio. */
 export function StarIcon({
@@ -15,11 +16,11 @@ export function StarIcon({
   className,
   title,
 }: {
-  tier: Tier | null;
+  tier: Tier | "verde" | null;
   className?: string;
   title?: string;
 }) {
-  const s = tier ? STARS[tier] : null;
+  const s = tier === "verde" ? GREEN_STAR : tier ? STARS[tier] : null;
   return (
     <svg
       viewBox="0 0 24 24"
@@ -345,6 +346,10 @@ const HAT_FIT: Record<string, { dy: number; ds: number }> = {
   "coroa-estrela": { dy: -16, ds: 0.95 },
   cartola: { dy: -14, ds: 0.95 },
   "tiara-rena": { dy: -8, ds: 1 },
+  "faixa-luta": { dy: 8, ds: 0.98 },
+  testeira: { dy: 8, ds: 0.98 },
+  "faixa-cabelo": { dy: 4, ds: 0.98 },
+  viseira: { dy: 0, ds: 0.98 },
 };
 
 function Face({ girl, blink }: { girl: boolean; blink?: boolean }) {
@@ -624,6 +629,7 @@ function Outfit({
         ))}
       </>
     );
+  else if (slug && SPORT_OUTFIT[slug]) content = SPORT_OUTFIT[slug]();
   if (!content) return null;
   return (
     <g>
@@ -637,6 +643,115 @@ function Outfit({
     </g>
   );
 }
+
+/** Número de camisa (contorno escuro para ler bem em qualquer cor). */
+function Num({ n, x = 0, y = 82, fill = "#fff", size = 20 }: { n: string; x?: number; y?: number; fill?: string; size?: number }) {
+  return (
+    <text x={x} y={y} textAnchor="middle" fontFamily="Arial Black, Arial, sans-serif" fontWeight="900" fontSize={size} fill={fill} stroke={INK} strokeWidth="1.2" paintOrder="stroke">
+      {n}
+    </text>
+  );
+}
+
+/** Gola em V e gola redonda, desenhadas a partir do pescoço (y ≈ 40). */
+const VNECK = (fill: string) => <path d="M-16 38 L0 56 L16 38" fill="none" stroke={fill} strokeWidth="6" strokeLinejoin="round" />;
+const CREW = (fill: string) => <path d="M-62 40 Q0 56 62 40" stroke={fill} strokeWidth="7" fill="none" />;
+
+/** Uniformes esportivos (recortados no corpo, como as demais roupas). */
+const SPORT_OUTFIT: Record<string, () => ReactNode> = {
+  "camisa-futebol": () => (
+    <>
+      <rect x="-62" y="38" width="124" height="62" fill="#ffd23f" />
+      <rect x="-62" y="86" width="124" height="14" fill="#1f5fbf" />
+      <path d="M-62 60 h14 M48 60 h14" stroke="#1f8a4c" strokeWidth="5" />
+      {VNECK("#1f8a4c")}
+      <Num n="10" fill="#1f8a4c" />
+    </>
+  ),
+  "regata-academia": () => (
+    <>
+      <path d="M-40 38 Q-30 52 -26 40 L26 40 Q30 52 40 38 L62 38 V100 H-62 V38Z" fill="#3a3f47" />
+      <path d="M-62 74 H62" stroke="#c5a15b" strokeWidth="5" />
+      <path d="M-24 40 Q0 58 24 40" stroke="#2a2e34" strokeWidth="4" fill="none" />
+    </>
+  ),
+  kimono: () => (
+    <>
+      <rect x="-62" y="38" width="124" height="62" fill="#fbfbf8" />
+      <path d="M-30 38 L10 80 M30 38 L-6 74" stroke="#d9dde3" strokeWidth="9" strokeLinecap="round" />
+      <path d="M-30 38 L10 80 M30 38 L-6 74" stroke={INK} strokeWidth="1.2" fill="none" />
+      <rect x="-62" y="72" width="124" height="9" fill="#1d1d1f" />
+      <path d="M-4 80 l-8 14 M4 80 l8 14" stroke="#1d1d1f" strokeWidth="5" strokeLinecap="round" />
+    </>
+  ),
+  "maio-natacao": () => (
+    <>
+      <rect x="-62" y="44" width="124" height="56" fill="#1d6fd1" />
+      <path d="M-62 60 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#7fd3ff" strokeWidth="3.5" fill="none" />
+      <path d="M-62 74 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#7fd3ff" strokeWidth="3.5" fill="none" />
+      <path d="M-62 44 Q0 56 62 44" stroke="#0f4a94" strokeWidth="4" fill="none" />
+    </>
+  ),
+  "camisa-volei": () => (
+    <>
+      <rect x="-62" y="38" width="124" height="62" fill="#ff8a2a" />
+      <path d="M-62 56 L-38 100 M62 56 L38 100" stroke="#fff" strokeWidth="5" />
+      {CREW("#fff")}
+      <Num n="7" />
+    </>
+  ),
+  "regata-beach": () => (
+    <>
+      <path d="M-40 38 Q-30 52 -26 40 L26 40 Q30 52 40 38 L62 38 V100 H-62 V38Z" fill="#fdfdfb" />
+      <path d="M-62 66 H62" stroke="#1ec8c0" strokeWidth="9" />
+      <path d="M-24 40 Q0 58 24 40" stroke="#1ec8c0" strokeWidth="4" fill="none" />
+    </>
+  ),
+  "camiseta-corrida": () => (
+    <>
+      <rect x="-62" y="38" width="124" height="62" fill="#b6f03c" />
+      {CREW("#4b6b12")}
+      <rect x="-17" y="58" width="34" height="22" rx="3" fill="#fff" stroke={INK} strokeWidth="1.4" />
+      <circle cx="-13" cy="62" r="1.4" fill={INK} />
+      <circle cx="13" cy="62" r="1.4" fill={INK} />
+      <Num n="42" y={76} fill={INK} size={13} />
+    </>
+  ),
+  "camisa-ciclismo": () => (
+    <>
+      <rect x="-62" y="38" width="124" height="62" fill="#1d4ed8" />
+      <path d="M-62 58 H62 M-62 66 H62" stroke="#facc15" strokeWidth="4" />
+      <path d="M0 40 V100" stroke="#cbd5e1" strokeWidth="2.5" />
+      {CREW("#0f2f8f")}
+    </>
+  ),
+  "regata-basquete": () => (
+    <>
+      <path d="M-40 38 Q-30 52 -26 40 L26 40 Q30 52 40 38 L62 38 V100 H-62 V38Z" fill="#d62839" />
+      <path d="M-24 40 Q0 58 24 40" stroke="#fff" strokeWidth="4" fill="none" />
+      <path d="M-40 38 Q-30 52 -26 40 M40 38 Q30 52 26 40" stroke="#fff" strokeWidth="3" fill="none" />
+      <Num n="23" />
+    </>
+  ),
+  "top-yoga": () => (
+    <>
+      <rect x="-62" y="38" width="124" height="62" fill="#b9a3e8" />
+      <path d="M-30 40 Q0 64 30 40" fill="#9a7fdc" />
+      <rect x="-62" y="76" width="124" height="24" fill="#6c4fb8" />
+      <path d="M-62 76 H62" stroke="#f5f0ff" strokeWidth="2" />
+    </>
+  ),
+  agasalho: () => (
+    <>
+      <rect x="-62" y="38" width="124" height="62" fill="#1b2d52" />
+      <path d="M0 40 V100" stroke="#cfd6e2" strokeWidth="3" />
+      <path d="M-50 40 V100 M50 40 V100" stroke="#fff" strokeWidth="3" />
+      <path d="M-44 40 V100 M44 40 V100" stroke="#e53935" strokeWidth="3" />
+      <path d="M-14 38 Q0 50 14 38" stroke="#cfd6e2" strokeWidth="5" fill="none" />
+      <circle cx="0" cy="54" r="2.5" fill="#cfd6e2" />
+    </>
+  ),
+};
 
 function Holly({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   return (
@@ -669,9 +784,25 @@ const SLEEVE: Record<string, string> = {
   "vestido-mamae-noel": "#d32f2f",
   "macacao-rena": "#8d5a3b",
   "corpo-neve": "#f5f8fc",
+  "camisa-futebol": "#ffd23f",
+  kimono: "#fbfbf8",
+  "camisa-volei": "#ff8a2a",
+  "camiseta-corrida": "#b6f03c",
+  "camisa-ciclismo": "#1d4ed8",
+  agasalho: "#1b2d52",
 };
 
 const FEET = [-15, 15];
+
+/** Calçados esportivos: cores do cabedal, solado e detalhe lateral. */
+const SPORT_SHOES: Record<string, { upper: string; sole: string; detail: string; studs?: boolean; high?: boolean; buckle?: boolean }> = {
+  chuteiras: { upper: "#1d1d1f", sole: "#1d1d1f", detail: "#fff", studs: true },
+  "tenis-treino": { upper: "#f8fafc", sole: "#cbd5e1", detail: "#2563eb" },
+  "tenis-quadra": { upper: "#f8fafc", sole: "#facc15", detail: "#ff8a2a" },
+  "tenis-corrida": { upper: "#ff6b1a", sole: "#fff", detail: "#b6f03c" },
+  "tenis-cano-alto": { upper: "#d62839", sole: "#f8fafc", detail: "#fff", high: true },
+  "sapatilha-ciclismo": { upper: "#1d1d1f", sole: "#475569", detail: "#facc15", buckle: true },
+};
 
 /** Sapatos nos pezinhos (y ≈ 86…104). */
 function Shoes({ slug }: { slug?: string }) {
@@ -761,6 +892,22 @@ function Shoes({ slug }: { slug?: string }) {
                   strokeWidth="1.2"
                 />
               ))}
+            </g>
+          );
+        const sport = SPORT_SHOES[slug];
+        if (sport)
+          return (
+            <g key={cx}>
+              {/* cano alto (basquete) */}
+              {sport.high && <rect x={cx - 9} y="84" width="18" height="12" rx="4" fill={sport.upper} />}
+              {/* corpo do tênis, com a ponta para fora */}
+              <path d={`M${cx - s * 10} 94 q0 -6 ${s * 8} -6 h${s * 6} q${s * 9} 2 ${s * 10} 10 v4 h${-s * 24}Z`} fill={sport.upper} />
+              <path d={`M${cx - s * 10} 102 h${s * 24}`} stroke={sport.sole} strokeWidth="4" strokeLinecap="round" />
+              <path d={`M${cx - s * 3} 92 l${s * 8} 4`} stroke={sport.detail} strokeWidth="2.6" strokeLinecap="round" />
+              {/* travas da chuteira */}
+              {sport.studs && [-6, 0, 6].map((d) => <rect key={d} x={cx + s * d - 1.5} y="104" width="3" height="3.5" fill="#d9dde3" strokeWidth="0.8" />)}
+              {/* fivela da sapatilha de ciclismo */}
+              {sport.buckle && <rect x={cx - 4} y="88" width="8" height="5" rx="1" fill="#cbd5e1" strokeWidth="1" />}
             </g>
           );
         return null;
@@ -900,6 +1047,117 @@ function Accessory({
         <Holly x={0} y={52} s={0.6} />
       </g>
     );
+  if (slug === "oculos-natacao")
+    return (
+      <g stroke={INK} strokeWidth="2.2" strokeLinejoin="round">
+        <path d="M-44 4 Q-40 -2 -27 2 M44 4 Q40 -2 27 2" stroke="#1d6fd1" strokeWidth="5" fill="none" />
+        <defs>
+          <Lg id={`${u}lens`} from="#7fd3ff" to="#6d28d9" />
+        </defs>
+        {[-14, 14].map((x) => (
+          <ellipse key={x} cx={x} cy="5" rx="12.5" ry="10" fill={`url(#${u}lens)`} />
+        ))}
+        <path d="M-2 4 h4" strokeWidth="3" />
+        {[-14, 14].map((x) => (
+          <path key={x} d={`M${x - 6} 1 q3 -3 7 -2`} stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" />
+        ))}
+      </g>
+    );
+  return null;
+}
+
+/** Equipamento esportivo, na mãozinha esquerda do Vicks (fica visível também quando ele acena com a direita). */
+function Equipment({ slug, u }: { slug?: string; u: string }) {
+  if (!slug) return null;
+  const at = (node: ReactNode) => (
+    <g transform="translate(-64 72)" stroke={INK} strokeWidth="2" strokeLinejoin="round">
+      {node}
+    </g>
+  );
+  if (slug === "bola-futebol")
+    return at(
+      <>
+        <circle r="15" fill="#fff" />
+        <polygon
+          points={[0, 1, 2, 3, 4].map((i) => `${(6.5 * Math.sin((i * 2 * Math.PI) / 5)).toFixed(2)},${(-6.5 * Math.cos((i * 2 * Math.PI) / 5)).toFixed(2)}`).join(" ")}
+          fill="#1d1d1f"
+          strokeWidth="1"
+        />
+        {[0, 72, 144, 216, 288].map((a) => (
+          <path key={a} d="M0 -6.5 L0 -15" transform={`rotate(${a})`} strokeWidth="1.4" />
+        ))}
+      </>,
+    );
+  if (slug === "bola-volei")
+    return at(
+      <>
+        <circle r="15" fill="#fff" />
+        <path d="M-15 0 Q0 -6 8 -13 M-6 14 Q2 0 15 2 M-9 -12 Q-4 2 6 14" fill="none" stroke="#1d6fd1" strokeWidth="3" />
+        <path d="M-15 0 Q0 -6 8 -13" fill="none" stroke="#facc15" strokeWidth="2" transform="translate(2 4)" />
+        <circle r="15" fill="none" />
+      </>,
+    );
+  if (slug === "bola-basquete")
+    return at(
+      <>
+        <circle r="15" fill="#f08a24" />
+        <path d="M-15 0 H15 M0 -15 V15 M-10 -11 Q-4 0 -10 11 M10 -11 Q4 0 10 11" fill="none" strokeWidth="1.6" />
+      </>,
+    );
+  if (slug === "haltere")
+    return at(
+      <>
+        <rect x="-16" y="-2.5" width="32" height="5" rx="2" fill="#94a3b8" />
+        <rect x="-20" y="-10" width="8" height="20" rx="2" fill="#334155" />
+        <rect x="12" y="-10" width="8" height="20" rx="2" fill="#334155" />
+      </>,
+    );
+  if (slug === "luvas-boxe")
+    return (
+      <g stroke={INK} strokeWidth="2" strokeLinejoin="round">
+        {[-1, 1].map((s) => (
+          <g key={s} transform={`translate(${s * 61} 64)`}>
+            <path d="M-9 -2 Q-11 -14 0 -14 Q11 -14 10 -2 Q10 8 0 9 Q-9 8 -9 -2Z" fill="#d62839" />
+            <rect x="-7" y="6" width="14" height="6" rx="2" fill="#fff" />
+            <path d="M-4 -9 q4 -2 8 0" stroke="#fff" strokeOpacity=".6" fill="none" />
+          </g>
+        ))}
+      </g>
+    );
+  if (slug === "raquete-beach")
+    return (
+      <g transform="translate(-64 70) rotate(-28)" stroke={INK} strokeWidth="2" strokeLinejoin="round">
+        <rect x="-3.5" y="2" width="7" height="22" rx="3" fill="#1d1d1f" />
+        <ellipse cx="0" cy="-12" rx="14" ry="17" fill="#1ec8c0" />
+        {[-6, 0, 6].map((x) => (
+          <circle key={x} cx={x} cy="-14" r="1.6" fill="#0f766e" strokeWidth="0" />
+        ))}
+        {[-6, 0, 6].map((x) => (
+          <circle key={`b${x}`} cx={x} cy="-6" r="1.6" fill="#0f766e" strokeWidth="0" />
+        ))}
+        <circle cx="16" cy="-30" r="6" fill="#ff8a2a" />
+      </g>
+    );
+  if (slug === "tapete-yoga")
+    return (
+      <g transform="translate(-66 74) rotate(-12)" stroke={INK} strokeWidth="2" strokeLinejoin="round">
+        <rect x="-8" y="-20" width="16" height="40" rx="8" fill="#4fd1c5" />
+        <ellipse cx="0" cy="-20" rx="8" ry="4" fill="#38b2a6" />
+        <ellipse cx="0" cy="-20" rx="3" ry="1.5" fill="#2c7a73" strokeWidth="1" />
+        <path d="M-8 -4 H8 M-8 8 H8" stroke="#6c4fb8" strokeWidth="3" />
+      </g>
+    );
+  if (slug === "garrafinha")
+    return (
+      <g transform="translate(-64 72)" stroke={INK} strokeWidth="2" strokeLinejoin="round">
+        <defs>
+          <Lg id={`${u}gf`} from="#7fd3ff" to="#1d6fd1" />
+        </defs>
+        <rect x="-7" y="-14" width="14" height="28" rx="5" fill={`url(#${u}gf)`} />
+        <rect x="-4.5" y="-20" width="9" height="7" rx="2" fill="#1d1d1f" />
+        <path d="M-7 -2 H7" stroke="#fff" strokeWidth="2.5" />
+      </g>
+    );
   return null;
 }
 
@@ -1022,8 +1280,61 @@ function HatShape({ slug, u }: { slug?: string; u: string }) {
         <polygon points={starPoints(0, -64, 13)} fill="#fff6c8" />
       </g>
     );
+  const band = HEADBAND[slug ?? ""];
+  if (band)
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <path d="M-76 -2 Q0 -24 76 -2 L76 12 Q0 -10 -76 12Z" fill={band.fill} />
+        <path d="M-60 -2 Q0 -18 60 -2" stroke="#fff" strokeOpacity=".35" strokeWidth="3" fill="none" />
+        {band.knot && (
+          <>
+            <path d="M70 2 q16 6 22 24 q-12 -4 -18 -14Z" fill={band.fill} />
+            <path d="M72 6 q20 -2 30 12 q-14 2 -24 -6Z" fill={band.fill} />
+          </>
+        )}
+        {band.bow && <path d="M38 -10 l-10 -9 v18Z M38 -10 l10 -9 v18Z" fill={band.fill} />}
+      </g>
+    );
+  if (slug === "touca-natacao")
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <defs>
+          <Lg id={`${u}tn`} from="#38bdf8" to="#1d6fd1" />
+        </defs>
+        <path d="M-76 10 C-80 -70 80 -70 76 10 Q0 -4 -76 10Z" fill={`url(#${u}tn)`} />
+        <path d="M-40 -38 C-20 -52 10 -54 28 -48" stroke="#fff" strokeOpacity=".5" strokeWidth="6" fill="none" strokeLinecap="round" />
+      </g>
+    );
+  if (slug === "viseira")
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <path d="M-76 -2 Q0 -24 76 -2 L76 10 Q0 -12 -76 10Z" fill="#1ec8c0" />
+        <path d="M-56 6 Q0 -6 56 6 Q46 17 0 18 Q-46 17 -56 6Z" fill="#14a39c" />
+        <path d="M-36 10 Q0 5 36 10" stroke="#fff" strokeOpacity=".45" strokeWidth="3" fill="none" />
+      </g>
+    );
+  if (slug === "capacete-ciclismo")
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <defs>
+          <Lg id={`${u}cc`} from="#fde047" to="#eab308" />
+        </defs>
+        <path d="M-82 8 C-84 -74 84 -74 82 8 Q0 -6 -82 8Z" fill={`url(#${u}cc)`} />
+        {[-34, -12, 12, 34].map((x) => (
+          <path key={x} d={`M${x} -48 Q${x * 1.15} -26 ${x * 1.25} -10`} stroke="#1d1d1f" strokeWidth="6" strokeLinecap="round" fill="none" />
+        ))}
+        <path d="M-82 8 Q0 -6 82 8" stroke="#1d4ed8" strokeWidth="6" fill="none" />
+      </g>
+    );
   return null;
 }
+
+/** Faixas de cabeça (ficam na testa, abaixo da linha do cabelo). */
+const HEADBAND: Record<string, { fill: string; knot?: boolean; bow?: boolean }> = {
+  "faixa-luta": { fill: "#d62839", knot: true },
+  testeira: { fill: "#b6f03c" },
+  "faixa-cabelo": { fill: "#b9a3e8", bow: true },
+};
 
 /** O Vicks: menino ou menina, penteado, cor do corpo e do cabelo, com cenário e itens. */
 export function Avatar({
@@ -1147,6 +1458,7 @@ export function Avatar({
             </g>
           )}
           <Accessory slug={eq.acessorio} u={u} body={body} outline={outline} />
+          <Equipment slug={eq.equipamento} u={u} />
           {eq.cabeca && (
             <g
               transform={`translate(0 ${hat.y + (HAT_FIT[eq.cabeca]?.dy ?? 0)}) scale(${hat.s * (HAT_FIT[eq.cabeca]?.ds ?? 1)})`}

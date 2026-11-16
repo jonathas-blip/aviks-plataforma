@@ -8,7 +8,7 @@ capa: img:torre-corporativa-rio
 leitura: 30
 ---
 :::destaque Como estudar esta aula (30 minutos)
-1. **Escuta primeiro** — player acima.
+1. **Escuta primeiro** — player abaixo.
 2. **Foco da aula** e **blocos prontos**.
 3. **Fluência** — uma apresentação de 2 minutos.
 4. **Prática**.

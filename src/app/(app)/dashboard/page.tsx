@@ -7,11 +7,9 @@ import {
   BookOpen,
   CheckCircle2,
   Clock,
-  Crown,
   Flame,
   GraduationCap,
   Languages,
-  Lock,
   Medal,
   Newspaper,
   PartyPopper,
@@ -26,11 +24,17 @@ import { firstName, getSessionContext } from "@/lib/auth";
 import { AREA_INFO, BONUS_FULL_DAY, POINTS_PER_SECTION, formatLongDate, getStudyPlan, getStudyStats, getToday, type Area, type TodayItem } from "@/lib/data/plano";
 import { cn } from "@/lib/cn";
 import { getStarSummary } from "@/lib/data/estrelas";
+import { getWorkoutSummary } from "@/lib/data/treinos";
+import { getAchievements, getPresence } from "@/lib/data/conquistas";
+import { PresenceCard } from "../conquistas/presence-card";
+import { ClaimButton } from "../conquistas/reward-controls";
+import { GREEN_COINS, sportBySlug } from "@/lib/gamificacao/treinos";
+import { CheckInButton } from "../treinos/workout-controls";
 import { STARS, tierFor } from "@/lib/gamificacao/catalogo";
 import { Avatar, StarIcon } from "@/components/avatar";
 import { VicksBubble } from "@/components/vicks-bubble";
 
-export const metadata: Metadata = { title: "Estudo de hoje" };
+export const metadata: Metadata = { title: "Rotina de hoje" };
 
 const THEME: Record<Area, { icon: LucideIcon; gradient: string; badge: string; ring: string }> = {
   financeiro: { icon: GraduationCap, gradient: "from-[#10243a] via-[#183653] to-[#2b5a85]", badge: "bg-navy-800 text-gold-500", ring: "ring-navy-800/15" },
@@ -40,19 +44,10 @@ const THEME: Record<Area, { icon: LucideIcon; gradient: string; badge: string; r
 };
 
 const EMPTY: Record<Area, string> = {
-  financeiro: "As próximas aulas da Formação Executiva aparecem aqui assim que forem publicadas.",
+  financeiro: "As próximas aulas da Formação de CFO aparecem aqui assim que forem publicadas.",
   news: "Não há edição nova disponível hoje. A próxima aparece aqui automaticamente.",
   espiritualidade: "O próximo capítulo do Caderno de Formação Bíblica aparece aqui automaticamente.",
   idiomas: "A próxima aula de inglês aparece aqui automaticamente.",
-};
-
-const BADGE_ICON: Record<string, LucideIcon> = {
-  "primeiro-passo": Star,
-  "dia-completo": CheckCircle2,
-  "sequencia-3": Flame,
-  "sequencia-7": Crown,
-  "modulo-1": GraduationCap,
-  leitor: Newspaper,
 };
 
 const WEEKDAYS = ["S", "T", "Q", "Q", "S", "S", "D"];
@@ -67,6 +62,11 @@ export default async function DashboardPage() {
   const { date, items } = await getToday(ctx.userId, plan);
   const stats = await getStudyStats(ctx.userId);
   const stars = await getStarSummary(ctx.userId);
+  const workout = await getWorkoutSummary(ctx.userId);
+  const [achievements, presence] = await Promise.all([getAchievements(ctx.userId), getPresence(ctx.userId)]);
+  const claimable = achievements.filter((a) => a.claimable);
+  const nextGoals = achievements.filter((a) => !a.unlocked).sort((a, b) => b.progress - a.progress).slice(0, 3);
+  const sport = sportBySlug(workout.sport);
   const active = items.filter((i) => i.minutes > 0);
   const done = active.filter((i) => i.completed).length;
   const remaining = active.filter((i) => !i.completed).reduce((s, i) => s + i.minutes, 0);
@@ -101,7 +101,7 @@ export default async function DashboardPage() {
         <div className="relative mt-6 grid grid-cols-3 gap-2 sm:gap-3">
           <StatPill icon={Flame} tone="text-orange-400" value={`${stats.streak}`} label={stats.streak === 1 ? "dia seguido" : "dias seguidos"} />
           <StatPill icon={Star} tone="text-gold-500" value={`Nível ${stats.level}`} label={`${stats.points} pontos`} />
-          <StatPill icon={Trophy} tone="text-gold-500" value={`${stats.badges.filter((b) => b.unlocked).length}/${stats.badges.length}`} label="conquistas" />
+          <StatPill icon={Trophy} tone="text-gold-500" value={`${achievements.filter((a) => a.unlocked).length}/${achievements.length}`} label="conquistas" />
         </div>
 
         <div className="relative mt-4">
@@ -164,6 +164,47 @@ export default async function DashboardPage() {
         <span className="hidden shrink-0 rounded-lg bg-[#b42318] px-3 py-2 text-xs font-bold text-white sm:inline">Loja de Natal</span>
       </Link>
 
+      {/* Treino do dia */}
+      <section className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#0f5132] via-[#1f8a4c] to-[#3fb37a] p-4 text-white shadow-md sm:p-5">
+        <div className="flex items-center justify-between gap-3">
+          <Link href="/treinos" className="min-w-0 hover:underline">
+            <p className="text-xs font-semibold tracking-[0.16em] text-white/80 uppercase">Treino de hoje</p>
+            <p className="mt-0.5 flex items-center gap-2 font-display text-lg leading-tight font-bold">
+              {sport ? (
+                <>
+                  <span aria-hidden>{workout.sports.map((x) => sportBySlug(x)?.emoji).join(" ")}</span>{" "}
+                  {workout.sports.length === 1 ? sport.nome : `${workout.sports.length} esportes`}
+                </>
+              ) : (
+                "Escolha seu esporte e ganhe um kit para o Vicks"
+              )}
+            </p>
+          </Link>
+          <span className="flex shrink-0 items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold">
+            <Flame className="size-3.5" aria-hidden /> {workout.streak}
+          </span>
+        </div>
+        <div className="mt-3 flex items-center justify-between gap-1 rounded-xl bg-white/10 px-2 py-2">
+          {workout.week.map((d, i) => (
+            <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
+              <span className={cn("text-[10px] font-semibold", d.isToday ? "text-white" : "text-white/70")}>{WEEKDAYS[i]}</span>
+              <span className={cn("flex size-7 items-center justify-center rounded-full text-[11px] font-bold", d.sport ? "bg-white/25" : "bg-white/10 text-white/60", d.isToday && "ring-2 ring-white")}>
+                {d.sport ? <StarIcon tier="verde" className="size-5" /> : Number(d.date.slice(8))}
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3">
+          {sport ? (
+            <CheckInButton done={!!workout.todaySport} sports={workout.sports} doneSport={workout.todaySport} />
+          ) : (
+            <Link href="/treinos" className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white text-sm font-bold text-[#1f8a4c] shadow">
+              Escolher modalidade · cada treino vale +{GREEN_COINS} moedas <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          )}
+        </div>
+      </section>
+
       {allDone && (
         <section className="flex items-center gap-4 rounded-2xl border-2 border-gold-500 bg-gold-100 p-4 sm:p-5">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-gold-500 text-navy-950">
@@ -191,40 +232,44 @@ export default async function DashboardPage() {
         </p>
       </div>
 
+      {/* Presença diária e bônus semanal */}
+      <PresenceCard p={presence} />
+
       {/* Conquistas */}
-      <section>
-        <h2 className="mb-3 flex items-center gap-2 font-display text-lg font-bold text-navy-800">
-          <Medal className="size-5 text-gold-600" aria-hidden /> Conquistas
-        </h2>
-        <ul className="grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3">
-          {stats.badges.map((b) => {
-            const Icon = BADGE_ICON[b.id] ?? Award;
-            return (
-              <li
-                key={b.id}
-                title={b.hint}
-                className={cn(
-                  "flex flex-col items-center gap-2 rounded-2xl border p-3 text-center",
-                  b.unlocked ? "border-gold-500/50 bg-gradient-to-b from-gold-100 to-white" : "border-line bg-surface",
-                )}
-              >
-                <span
-                  className={cn(
-                    "relative flex size-12 items-center justify-center rounded-full",
-                    b.unlocked ? "bg-gradient-to-br from-gold-500 to-gold-600 text-white shadow-md" : "bg-mist text-ink-soft/50",
-                  )}
-                >
-                  <Icon className="size-6" aria-hidden />
-                  {!b.unlocked && (
-                    <span className="absolute -right-1 -bottom-1 flex size-5 items-center justify-center rounded-full bg-white shadow">
-                      <Lock className="size-3 text-ink-soft" aria-hidden />
-                    </span>
-                  )}
-                </span>
-                <span className={cn("text-xs leading-tight font-semibold", b.unlocked ? "text-navy-800" : "text-ink-soft")}>{b.label}</span>
-              </li>
-            );
-          })}
+      <section className="rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 font-display text-lg font-bold text-navy-800">
+            <Medal className="size-5 text-gold-600" aria-hidden /> Conquistas
+          </h2>
+          <Link href="/conquistas" className="flex min-h-10 items-center gap-1 text-sm font-semibold text-gold-600 hover:underline">
+            Ver todas <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </div>
+        {claimable.length > 0 && (
+          <div className="mt-3">
+            <ClaimButton count={claimable.length} coins={claimable.reduce((t, a) => t + a.coins, 0)} />
+          </div>
+        )}
+        <ul className="mt-3 space-y-2">
+          {nextGoals.map((a) => (
+            <li key={a.id} className="flex items-center gap-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-mist">
+                <Award className="size-5 text-ink-soft" aria-hidden />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="flex items-center justify-between gap-2 text-sm font-semibold text-navy-800">
+                  <span className="truncate">{a.label}</span>
+                  <span className="shrink-0 text-xs font-bold text-gold-600">+{a.coins}</span>
+                </p>
+                <p className="truncate text-xs text-ink-soft">
+                  {a.hint} · {Math.min(a.value, a.goal)}/{a.goal}
+                </p>
+                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-mist">
+                  <div className="h-full rounded-full bg-gold-500" style={{ width: `${Math.round(a.progress * 100)}%` }} />
+                </div>
+              </div>
+            </li>
+          ))}
         </ul>
       </section>
     </div>

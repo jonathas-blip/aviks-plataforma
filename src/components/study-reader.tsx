@@ -35,6 +35,7 @@ export async function StudyReader({
   const status = await getTodayStatus(ctx.userId, area, content.id);
   const m = MASTHEAD[area];
   const cover = content.extra.cover;
+  const [intro, rest] = splitIntro(content.body_md, !!before);
 
   return (
     <PaperPage>
@@ -61,12 +62,21 @@ export async function StudyReader({
         </figure>
       )}
       {content.extra.chapter && <BibleChapter chapter={content.extra.chapter} />}
+      {/* Instruções de estudo (bloco :::destaque inicial) vêm antes do material extra (ex.: diálogo em áudio). */}
+      {intro && <EditorialBody markdown={intro} className="mt-8" />}
       {before?.(content)}
-      <EditorialBody markdown={content.body_md} className="mt-8" />
+      <EditorialBody markdown={rest} className="mt-8" />
       {children?.(content)}
       {status.isToday && <CompleteButton area={area} contentId={content.id} completed={status.completed} />}
     </PaperPage>
   );
+}
+
+/** Separa o bloco ":::destaque" do início do texto (como estudar), para exibi-lo antes do material extra. */
+function splitIntro(md: string, enabled: boolean): [string | null, string] {
+  if (!enabled) return [null, md];
+  const m = md.match(/^\s*:::destaque[^\n]*\r?\n[\s\S]*?\r?\n:::[ \t]*(\r?\n|$)/);
+  return m ? [m[0], md.slice(m[0].length)] : [null, md];
 }
 
 /** Capítulo completo para ler antes do estudo (palavras entre colchetes = acréscimos do tradutor, em itálico). */

@@ -8,7 +8,7 @@ capa: img:cockpit
 leitura: 30
 ---
 :::destaque Como estudar esta aula (30 minutos)
-1. **Escuta primeiro** — player acima. Preste atenção em como os números são falados.
+1. **Escuta primeiro** — player abaixo. Preste atenção em como os números são falados.
 2. **Foco da aula**.
 3. **Blocos prontos e pronúncia** — leia os números em voz alta.
 4. **Prática** — exercícios no fim.

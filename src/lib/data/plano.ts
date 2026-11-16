@@ -10,7 +10,7 @@ export const AREA_INFO: Record<Area, { label: string; short: string; description
   financeiro: {
     label: "Conhecimento específico",
     short: "Financeiro",
-    description: "Formação Executiva: os 14 cursos da trilha, distribuídos pelo seu tempo diário.",
+    description: "Formação de CFO: um curso com 14 módulos, distribuído pelo seu tempo diário.",
     defaultMinutes: 30,
   },
   news: {
@@ -325,7 +325,7 @@ export const POINTS_PER_LEVEL = 150;
 
 type DayRecord = { date: string; planned: number; done: number };
 
-const addDays = (iso: string, n: number) => {
+export const addDays = (iso: string, n: number) => {
   const d = new Date(`${iso}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);

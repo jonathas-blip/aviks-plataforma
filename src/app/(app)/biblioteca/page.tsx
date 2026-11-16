@@ -38,7 +38,7 @@ export default async function BibliotecaPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Formação Executiva"
+        eyebrow="Formação de CFO"
         title="Biblioteca e Materiais"
         description="Materiais complementares das aulas publicadas: modelos, planilhas, artigos e referências."
       />

@@ -8,7 +8,7 @@ capa: img:times-square
 leitura: 30
 ---
 :::destaque Como estudar esta aula (30 minutos)
-1. **Escuta primeiro** — player acima. Imite o ritmo, não só as palavras.
+1. **Escuta primeiro** — player abaixo. Imite o ritmo, não só as palavras.
 2. **Foco da aula** e **blocos prontos**.
 3. **Fluência** — o grande desafio: 2 minutos sem parar.
 4. **Prática**.

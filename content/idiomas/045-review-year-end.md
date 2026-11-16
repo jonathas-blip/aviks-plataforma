@@ -8,7 +8,7 @@ capa: img:times-square
 leitura: 30
 ---
 :::destaque Como estudar esta aula (30 minutos)
-1. **Escuta primeiro** — player acima: uma semana de trabalho e festas em Nova York.
+1. **Escuta primeiro** — player abaixo: uma semana de trabalho e festas em Nova York.
 2. **Revisão rápida** das aulas 31 a 44.
 3. **Fluência** — a maratona de 5 minutos.
 4. **Prática**.

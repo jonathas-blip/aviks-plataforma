@@ -13,7 +13,7 @@ export function AuthForm({ next }: { next: string }) {
   return (
     <div>
       <h2 className="font-display text-2xl font-bold text-navy-800">Entrar na plataforma</h2>
-      <p className="mt-1 text-sm text-ink-soft">Acesse sua formação e o Aviks News.</p>
+      <p className="mt-1 text-sm text-ink-soft">Acesse sua rotina: estudos, fé, inglês e treinos.</p>
 
       <form action={action} className="mt-6 space-y-4" noValidate>
         <input type="hidden" name="next" value={next} />
