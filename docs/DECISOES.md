@@ -49,5 +49,5 @@ A RLS permite que admin/editor leiam rascunhos. Nas telas de aprendizagem (dashb
 - Arquivos enviados ficam no volume `educacao_storage` e são servidos por `/arquivos/...` só para usuários logados. Entram no backup diário (`arquivos.tar.gz`).
 - Telas de leitura de aula e de edição do News: etapas 3 a 5. Hoje o botão "Continuar aprendendo" leva à trilha e "Ler edição" leva ao arquivo do News.
 - Painel administrativo: hoje só exibe indicadores. CRUD e fluxo de aprovação pela interface ficam na etapa de administração.
-- Avaliações e certificados: schema pronto (P1); telas de resolução e emissão ainda não existem.
+- Avaliações: telas de resolução e resultado prontas. A nota é calculada no banco (`submit_assessment`, security definer); o aluno não lê `is_correct` nem o comentário, e o gabarito comentado (`assessment_key`) só aparece depois do primeiro envio. Refazer é livre; vale a melhor nota. Certificados: só o schema (P1).
 - O teste do banco usa PGlite, executando como `educacao_app`. O Dockerfile foi escrito e o build standalone passa localmente, mas a primeira construção da imagem acontece no servidor: acompanhe os logs.

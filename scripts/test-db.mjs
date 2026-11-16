@@ -252,5 +252,32 @@ await expectError("aluno não lê o gabarito (is_correct)", () =>
 await expectError("aluno não grava a própria nota", () =>
   as(ALUNO, `insert into assessment_attempts (assessment_id, user_id, score) values ($1, $2, 100)`, [asmt, ALUNO]));
 
+console.log("\nAvaliações: correção no servidor e gabarito");
+const q1 = (await su(`select id from questions where assessment_id = $1 and position = 1`, [asmt])).rows[0].id;
+await su(`update questions set explanation = 'Porque sim.' where id = $1`, [q1]);
+const q2 = (await su(`insert into questions (assessment_id, position, prompt, explanation) values ($1, 2, 'Q2?', 'C2') returning id`, [asmt])).rows[0].id;
+const opt = async (q, p, ok) => (await su(`insert into question_options (question_id, position, text, is_correct) values ($1, $2, 'x', $3) returning id`, [q, p, ok])).rows[0].id;
+const q1ok = await opt(q1, 1, true); await opt(q1, 2, false);
+const q2bad = await opt(q2, 1, false); await opt(q2, 2, true);
+await expectError("avaliação em rascunho não aceita envio", () =>
+  as(ALUNO, `select * from submit_assessment($1, $2)`, [asmt, { [q1]: q1ok }]), /indisponível/);
+for (const s of ["em_revisao", "aprovado", "publicado"]) await as(ADMIN, `update assessments set status = $1 where id = $2`, [s, asmt]);
+await expectError("aluno não lê o comentário antes de enviar", () =>
+  as(ALUNO, `select explanation from questions`), /permission denied/);
+await expectEq("aluno sem tentativa não recebe o gabarito", async () =>
+  (await as(ALUNO, `select * from assessment_key($1)`, [asmt])).rows.length, 0);
+await expectEq("correção no servidor: 1 de 2 = 50, reprovado (mínimo 70)", async () => {
+  const r = (await as(ALUNO, `select score, passed, correct, total from submit_assessment($1, $2)`, [asmt, { [q1]: q1ok, [q2]: q2bad, intrusa: "x" }])).rows[0];
+  return [r.score, r.passed, r.correct, r.total];
+}, [50, false, 1, 2]);
+await expectEq("tentativa gravada só com respostas da avaliação", async () =>
+  Object.keys((await as(ALUNO, `select answers from assessment_attempts where user_id = $1`, [ALUNO])).rows[0].answers).length, 2);
+await expectEq("depois do envio o aluno recebe o gabarito comentado", async () =>
+  (await as(ALUNO, `select * from assessment_key($1)`, [asmt])).rows.map((r) => r.explanation), ["Porque sim.", "C2"]);
+await expectEq("outro aluno continua sem gabarito", async () =>
+  (await as(OUTRO, `select * from assessment_key($1)`, [asmt])).rows.length, 0);
+await expectEq("equipe vê o gabarito sem enviar", async () =>
+  (await as(ADMIN, `select * from assessment_key($1)`, [asmt])).rows.length, 2);
+
 console.log(`\n${passed} passaram, ${failed} falharam\n`);
 process.exit(failed ? 1 : 0);

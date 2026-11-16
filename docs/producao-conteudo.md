@@ -40,7 +40,7 @@ Ferramentas de curadoria: `scripts/videos.mjs` (YouTube: título, canal, duraç�
 | 02.10 | Diagnóstico econômico-financeiro integrado | Publicada | Damodaran, Session 6A: Financial Ratios (Examples) (17:07) |
 | 03.1 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
 
-Pendências dos Módulos 01 e 02: avaliação final de cada módulo com gabarito comentado (item 24 do Projeto Pedagógico).
+Avaliações finais (item 24 do Projeto Pedagógico): `content/avaliacoes/MM.md`, uma por módulo, com revisão, questões de aplicação e gabarito comentado. Prontas: Módulo 01 (14 questões) e Módulo 02 (16 questões, caso-base Distribuidora Vale Verde). Próxima: Módulo 03, ao fim das aulas 03.x. Alternativas sem negrito ou itálico (o sync recusa).
 
 Caso-base fictício usado de 02.7 a 02.10: Metalúrgica Horizonte (balanço e DRE na aula 02.7).
 

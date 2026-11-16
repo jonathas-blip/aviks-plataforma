@@ -3,6 +3,7 @@
 //   content/espiritualidade/*.md   Caderno de Formação Bíblica  → study_contents (area espiritualidade)
 //   content/idiomas/*.md           Aviks Idiomas (inglês)       → study_contents (area idiomas)
 //   content/news/*.md              Aviks News                   → news_editions (+ fontes e capa)
+//   content/avaliacoes/*.md        avaliações finais de módulo   → assessments (+ questões)
 //   content/imagens.json           catálogo de imagens (URL, crédito, licença, fonte)
 //
 // Formato: cabeçalho "---" com chave: valor, corpo em Markdown editorial (ver src/components/editorial.tsx).
@@ -276,13 +277,76 @@ async function syncFormacao(sql, root, images) {
   return n;
 }
 
+// ---------------------------------------------------------------------------
+// Avaliações finais de módulo: content/avaliacoes/MM.md (MM = curso da trilha)
+// Corpo = revisão + instruções; questões em ```json questoes```:
+//   [{ "enunciado": md, "alternativas": [..], "correta": índice (0), "comentario": md }]
+// Questões e alternativas são atualizadas pela posição (ids estáveis: tentativas antigas continuam válidas).
+// ---------------------------------------------------------------------------
+async function syncAvaliacoes(sql, root, images) {
+  const dir = join(root, "content", "avaliacoes");
+  if (!existsSync(dir)) return 0;
+  let n = 0;
+  for (const f of readdirSync(dir).filter((x) => x.endsWith(".md")).sort()) {
+    const where = `avaliacoes/${f}`;
+    const { meta, body, blocks } = parseFile(join(dir, f));
+    const coursePos = Number(meta.curso);
+    const questions = blocks.questoes ?? [];
+    if (!coursePos || !meta.titulo) throw new Error(`${where}: curso e titulo são obrigatórios`);
+    if (!questions.length) throw new Error(`${where}: bloco json questoes ausente`);
+    for (const [i, q] of questions.entries()) {
+      const label = `${where}: questão ${i + 1}`;
+      if (!q.enunciado || !q.comentario) throw new Error(`${label} sem enunciado ou comentário`);
+      if (!Array.isArray(q.alternativas) || q.alternativas.length < 2) throw new Error(`${label} precisa de 2 ou mais alternativas`);
+      if (!Number.isInteger(q.correta) || !q.alternativas[q.correta]) throw new Error(`${label}: "correta" fora das alternativas`);
+      // Destaque visual numa alternativa entrega a resposta.
+      if (q.alternativas.some((t) => /\*\*|\*[^*]+\*/.test(t))) throw new Error(`${label}: alternativas não podem ter negrito ou itálico`);
+    }
+    const passing = Number(meta.nota_minima || 70);
+
+    await sql.begin(async (tx) => {
+      const [mod] = await tx`
+        select m.id from public.modules m
+        join public.track_courses tc on tc.course_id = m.course_id
+        join public.tracks t on t.id = tc.track_id and t.slug = 'formacao-executiva'
+        where tc.position = ${coursePos} and m.position = 1`;
+      if (!mod) throw new Error(`${where}: o módulo do curso ${coursePos} ainda não existe (sincronize as aulas antes)`);
+
+      const fields = { title: meta.titulo, instructions: images.resolve(body, where) || null, passing_score: passing };
+      let [a] = await tx`select id, status from public.assessments where module_id = ${mod.id}`;
+      if (a) await tx`update public.assessments set ${tx(fields)} where id = ${a.id}`;
+      else [a] = await tx`insert into public.assessments ${tx({ ...fields, module_id: mod.id, status: "rascunho" })} returning id, status`;
+
+      for (const [i, q] of questions.entries()) {
+        const [question] = await tx`
+          insert into public.questions (assessment_id, position, prompt, explanation)
+          values (${a.id}, ${i + 1}, ${images.resolve(q.enunciado, where)}, ${images.resolve(q.comentario, where)})
+          on conflict (assessment_id, position) do update set prompt = excluded.prompt, explanation = excluded.explanation
+          returning id`;
+        for (const [k, text] of q.alternativas.entries()) {
+          await tx`
+            insert into public.question_options (question_id, position, text, is_correct)
+            values (${question.id}, ${k + 1}, ${text}, ${k === q.correta})
+            on conflict (question_id, position) do update set text = excluded.text, is_correct = excluded.is_correct`;
+        }
+        await tx`delete from public.question_options where question_id = ${question.id} and position > ${q.alternativas.length}`;
+      }
+      await tx`delete from public.questions where assessment_id = ${a.id} and position > ${questions.length}`;
+      await promote(tx, "assessments", a.id, a.status);
+    });
+    n++;
+  }
+  return n;
+}
+
 export async function syncContent(sql, root) {
   const images = makeImageResolver(root);
   const bible = await syncStudy(sql, root, "espiritualidade", images);
   const lang = await syncStudy(sql, root, "idiomas", images);
   const news = await syncNews(sql, root, images);
   const lessons = await syncFormacao(sql, root, images);
+  const exams = await syncAvaliacoes(sql, root, images);
   console.log(
-    `Conteúdo sincronizado: ${lessons} aula(s) da Formação Executiva, ${bible} estudo(s) bíblico(s), ${lang} aula(s) de inglês, ${news} edição(ões) do News.`,
+    `Conteúdo sincronizado: ${lessons} aula(s) da Formação Executiva, ${exams} avaliação(ões), ${bible} estudo(s) bíblico(s), ${lang} aula(s) de inglês, ${news} edição(ões) do News.`,
   );
 }
