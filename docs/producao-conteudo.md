@@ -98,7 +98,7 @@ Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/avik
 ## Espiritualidade — Caderno de Formação Bíblica
 
 - Um capítulo por estudo, na ordem. Provérbios 15 já estudado antes da plataforma.
-- Sequência: Provérbios 16 → 31, depois Eclesiastes 1 → 12, depois Cânticos.
+- Sequência: Provérbios 16 → 31, depois Eclesiastes 1 → 12, Cantares 1 → 8, série de Natal (Isaías 9, Mateus 1, Lucas 1–2, João 1, Mateus 2), Lucas 3 → 6 e Salmo 90 em 31/12. O usuário pede o nome "Cantares" (não "Cânticos").
 - Citações da NVI conferidas no texto da editora; poucos versículos por estudo (limites de citação da Biblica).
 
 | Seq. | Capítulo | Título |
@@ -131,8 +131,25 @@ Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/avik
 | 26 | Eclesiastes 10 | Afie o machado |
 | 27 | Eclesiastes 11 | Plante de manhã e à tarde |
 | 28 | Eclesiastes 12 | Lembre-se do seu Criador |
-| 29 | Cântico dos Cânticos 1 | O amor é melhor do que o vinho |
-| 30 | Cântico dos Cânticos 2 | O inverno passou |
+| 29 | Cantares 1 | O amor é melhor do que o vinho |
+| 30 | Cantares 2 | O inverno passou |
+| 31 | Cantares 3 | Aquele a quem o meu coração ama |
+| 32 | Cantares 4 | Você conquistou o meu coração |
+| 33 | Cantares 5 | Ele se destaca entre dez mil |
+| 34 | Cantares 6 | Eu sou do meu amado |
+| 35 | Cantares 7 | Eu sou do meu amado, e ele me deseja |
+| 36 | Cantares 8 | O amor é forte como a morte |
+| 37 | Isaías 9 (Natal) | Um menino nos nasceu |
+| 38 | Mateus 1 (Natal) | Deus conosco |
+| 39 | Lucas 1 (Natal) | Nada é impossível para Deus |
+| 40 | Lucas 2 (24/12) | Hoje nasceu o Salvador |
+| 41 | João 1 (25/12) | A Palavra tornou-se carne |
+| 42 | Mateus 2 (Natal) | Vimos a sua estrela |
+| 43 | Lucas 3 | Deem frutos que mostrem arrependimento |
+| 44 | Lucas 4 | Nem só de pão viverá o homem |
+| 45 | Lucas 5 | Porque és tu quem está dizendo |
+| 46 | Lucas 6 | Construa sobre a rocha |
+| 47 | Salmo 90 (31/12) | Ensina-nos a contar os nossos dias |
 
 Desde 15/11/2026 cada estudo tem: capítulo completo (Bíblia Livre, CC BY 4.0, content/biblia/blivre.json) → estudo → reflexão → oração final (seção 07).
 

@@ -1,7 +1,7 @@
 ---
 sequencia: 30
 slug: canticos-2
-rotulo: Cântico dos Cânticos 2
+rotulo: Cantares 2
 capitulo: SNG 2
 titulo: O INVERNO PASSOU
 subtitulo: Um amor que protege, espera o tempo certo, cuida das pequenas raposas e se renova como a primavera
@@ -10,7 +10,7 @@ leitura: 11
 ---
 ## 01. Contexto do capítulo
 
-Cântico dos Cânticos 2 continua o diálogo entre a amada e o amado. As imagens vêm da natureza: um lírio entre espinhos, uma macieira entre as árvores da floresta, um cervo saltando pelos montes, as flores que anunciam o fim do inverno.
+Cantares 2 continua o diálogo entre a amada e o amado. As imagens vêm da natureza: um lírio entre espinhos, uma macieira entre as árvores da floresta, um cervo saltando pelos montes, as flores que anunciam o fim do inverno.
 
 O capítulo fala de um amor que **protege**, que **sabe esperar o tempo certo**, que **convida para recomeçar** e que **cuida das pequenas coisas** que podem estragar a relação. E termina com uma das frases mais conhecidas do livro: "O meu amado é meu, e eu sou dele".
 
@@ -22,10 +22,10 @@ O capítulo fala de um amor que **protege**, que **sabe esperar o tempo certo**,
 
 ### 1. Um lírio entre os espinhos
 
-**Referência:** Cântico dos Cânticos 2:1-2
+**Referência:** Cantares 2:1-2
 
 > Como um lírio entre os espinhos é a minha querida entre as jovens.
-> — Cânticos 2:2 (NVI)
+> — Cantares 2:2 (NVI)
 
 **Explicação.** A amada se descreve com simplicidade: "Sou uma flor de Sarom, um lírio dos vales" (v. 1). O amado responde ampliando a imagem: no meio de espinhos, ela se destaca como um lírio.
 
@@ -37,10 +37,10 @@ O amor enxerga o outro como único.
 
 ### 2. Sombra, descanso e um estandarte de amor
 
-**Referência:** Cântico dos Cânticos 2:3-4
+**Referência:** Cantares 2:3-4
 
 > Ele me levou ao salão de banquetes, e o seu estandarte sobre mim é o amor.
-> — Cânticos 2:4 (NVI)
+> — Cantares 2:4 (NVI)
 
 **Explicação.** A amada compara o amado a uma macieira na floresta, à sombra da qual ela tem prazer em sentar-se (v. 3). O "estandarte" era a bandeira que identificava um grupo: sobre ela, a marca é o amor.
 
@@ -52,10 +52,10 @@ Quem ama oferece sombra para o outro descansar.
 
 ### 3. Não desperte o amor antes do tempo
 
-**Referência:** Cântico dos Cânticos 2:7
+**Referência:** Cantares 2:7
 
 > Filhas de Jerusalém, eu as faço jurar pelas gazelas e pelas corças do campo: não despertem nem acordem o amor enquanto ele não o quiser.
-> — Cânticos 2:7 (NVI)
+> — Cantares 2:7 (NVI)
 
 **Explicação.** Este refrão aparece outras vezes no livro. É um conselho de sabedoria: o amor tem o seu tempo. Forçá-lo ou apressá-lo traz sofrimento.
 
@@ -67,10 +67,10 @@ O amor amadurece no tempo certo; não o apresse.
 
 ### 4. O inverno passou
 
-**Referência:** Cântico dos Cânticos 2:10-13
+**Referência:** Cantares 2:10-13
 
 > Veja! O inverno passou; acabaram-se as chuvas e já se foram.
-> — Cânticos 2:11 (NVI)
+> — Cantares 2:11 (NVI)
 
 **Explicação.** O amado chega saltando pelos montes (v. 8) e convida: "Levante-se, minha querida, minha bela, e venha comigo" (v. 10). As flores aparecem, as figueiras dão os primeiros frutos e as vinhas espalham fragrância (v. 12-13). É tempo de recomeço.
 
@@ -82,10 +82,10 @@ Depois do inverno, o amor pode florescer de novo.
 
 ### 5. As pequenas raposas
 
-**Referência:** Cântico dos Cânticos 2:15
+**Referência:** Cantares 2:15
 
 > Apanhem para nós as raposas, essas pequenas raposas que estragam as vinhas, nossas vinhas em flor.
-> — Cânticos 2:15 (NVI)
+> — Cantares 2:15 (NVI)
 
 **Explicação.** As raposas pequenas entravam nas vinhas e destruíam os brotos. Não eram grandes ameaças, mas, somadas, arruinavam a colheita.
 
@@ -97,10 +97,10 @@ Cuide das pequenas coisas antes que destruam o que está florescendo.
 
 ### 6. O meu amado é meu, e eu sou dele
 
-**Referência:** Cântico dos Cânticos 2:16
+**Referência:** Cantares 2:16
 
 > O meu amado é meu, e eu sou dele; ele se alimenta entre os lírios.
-> — Cânticos 2:16 (NVI)
+> — Cantares 2:16 (NVI)
 
 **Explicação.** É uma declaração de pertencimento mútuo. Não se trata de posse, mas de aliança: os dois se entregaram um ao outro.
 
@@ -127,27 +127,27 @@ Amor é aliança: eu sou seu, e você é meu.
 ## 04. Versículos para destacar
 
 > Como um lírio entre os espinhos é a minha querida entre as jovens.
-> — Cânticos 2:2 · Exclusividade
+> — Cantares 2:2 · Exclusividade
 
 > O seu estandarte sobre mim é o amor.
-> — Cânticos 2:4 · Proteção
+> — Cantares 2:4 · Proteção
 
 > Não despertem nem acordem o amor enquanto ele não o quiser.
-> — Cânticos 2:7 · Tempo certo
+> — Cantares 2:7 · Tempo certo
 
 > Veja! O inverno passou; acabaram-se as chuvas e já se foram.
-> — Cânticos 2:11 · Recomeço
+> — Cantares 2:11 · Recomeço
 
 > Apanhem para nós as raposas, essas pequenas raposas que estragam as vinhas.
-> — Cânticos 2:15 · Cuidado
+> — Cantares 2:15 · Cuidado
 
 > O meu amado é meu, e eu sou dele.
-> — Cânticos 2:16 · Aliança
+> — Cantares 2:16 · Aliança
 
 ## 05. Reflexão do dia
 
 :::reflexao Para pensar diante de Deus
-Cântico dos Cânticos 2 é uma primavera em forma de poema. Depois do inverno, o amado chega e convida para recomeçar; as flores aparecem e as vinhas perfumam o ar. Mas, no meio dessa beleza, um aviso: há pequenas raposas que, se ninguém cuidar, destroem a colheita.
+Cantares 2 é uma primavera em forma de poema. Depois do inverno, o amado chega e convida para recomeçar; as flores aparecem e as vinhas perfumam o ar. Mas, no meio dessa beleza, um aviso: há pequenas raposas que, se ninguém cuidar, destroem a colheita.
 
 Todo amor que dura aprende a fazer as duas coisas: celebrar as primaveras e cuidar das pequenas raposas.
 
@@ -156,7 +156,7 @@ Todo amor que dura aprende a fazer as duas coisas: celebrar as primaveras e cuid
 
 ## 06. Resumo para memorizar
 
-:::resumo Cântico dos Cânticos 2 em poucas linhas
+:::resumo Cantares 2 em poucas linhas
 A amada é como um lírio entre espinhos; o amado é como uma macieira cuja sombra traz prazer (v. 1-3). Ele a leva ao banquete, e o estandarte sobre ela é o amor (v. 4-6). O amor não deve ser despertado antes do tempo (v. 7). O amado chega saltando e a convida: o inverno passou, as flores apareceram (v. 8-14). É preciso apanhar as pequenas raposas que estragam as vinhas (v. 15). "O meu amado é meu, e eu sou dele" (v. 16-17).
 
 **Frase para guardar:** *O inverno passa: renove o amor e cuide das pequenas raposas.*
@@ -170,4 +170,4 @@ Senhor, obrigado pelo amor que tu criaste e pelo teu amor por mim. Faz da minha 
 
 ---
 
-*Versículos citados da Bíblia Sagrada, Nova Versão Internacional (NVI), © Biblica, Inc., dentro dos limites de citação da editora. [Ler Cântico dos Cânticos 2 na NVI](https://www.bible.com/pt/bible/129/SNG.2.NVI).*
+*Versículos citados da Bíblia Sagrada, Nova Versão Internacional (NVI), © Biblica, Inc., dentro dos limites de citação da editora. [Ler Cantares 2 na NVI](https://www.bible.com/pt/bible/129/SNG.2.NVI).*

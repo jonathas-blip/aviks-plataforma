@@ -69,6 +69,26 @@
     "alt": "French: L'Angélus The Angeluslabel QS:Les,\"El Ángelus\"label QS:Lca,\"L'Àngelus\"label QS:Lde,\"Das Angelusgebet\"label QS:Lzh,\"晚禱\"label QS:Lit,\"L'Angelus\"label QS:Lfr,\"L'Angélus\"label QS:Lru,\"Анжелюс\"label QS:Lnl,\"Het angelus\"label QS:Len,\"The Angelus\"label QS:Lpt,\"Angelus\"label QS:Luk,\"Анжелюс\"",
     "caption": "O Ângelus, Jean-François Millet (1857–1859): trabalho e oração no mesmo campo."
   },
+  "angelus-millet2": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Jean-Fran%C3%A7ois_Millet_%28II%29_001.jpg/1280px-Jean-Fran%C3%A7ois_Millet_%28II%29_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1064,
+    "credit": "Jean-François Millet / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_(II)_001.jpg",
+    "alt": "French: L'Angélus The Angeluslabel QS:Les,\"El Ángelus\"label QS:Lca,\"L'Àngelus\"label QS:Lde,\"Das Angelusgebet\"label QS:Lzh,\"晚禱\"label QS:Lit,\"L'Angelus\"label QS:Lfr,\"L'Angélus\"label QS:Lru,\"Анжелюс\"label QS:Lnl,\"Het angelus\"label QS:Len,\"The Angelus\"label QS:Lpt,\"Angelus\"label QS:Luk,\"Анжелюс\"",
+    "caption": "O Ângelus, Jean-François Millet"
+  },
+  "anunciacao-angelico": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Fra_Angelico_-_The_Annunciation_-_WGA0455.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1013,
+    "credit": "Fra Angelico / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_-_The_Annunciation_-_WGA0455.jpg",
+    "alt": "Annunciation",
+    "caption": "A Anunciação, Fra Angelico — Museu do Prado"
+  },
   "aperto-de-maos": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Business_agreement_handshake_at_coffee_shop.jpg/1280px-Business_agreement_handshake_at_coffee_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -138,6 +158,26 @@
     "source": "https://commons.wikimedia.org/wiki/File:Bardeen_Shockley_Brattain_1948.JPG",
     "alt": "Bardeen Shockley Brattain 1948",
     "caption": "John Bardeen, William Shockley e Walter Brattain em 1948"
+  },
+  "batismo-piero": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Piero_della_Francesca_-_Battesimo_di_Cristo_%28National_Gallery%2C_London%29.jpg/1280px-Piero_della_Francesca_-_Battesimo_di_Cristo_%28National_Gallery%2C_London%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1839,
+    "credit": "Piero della Francesca / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_-_Battesimo_di_Cristo_(National_Gallery,_London).jpg",
+    "alt": "The Baptism of Christ label QS:Lit,\"Battesimo di Cristo\" label QS:Lfr,\"Le Baptème du Christ\" label QS:Lca,\"El bateig de Crist\" label QS:Lde,\"Taufe Christi\" label QS:Lpt,\"O Batismo de Cristo\" label QS:Lda,\"Kristi dåb\" label QS:Lsl,\"Jezusov krst\" label QS:Lja,\"キリストの洗礼\" label QS:Lno,\"Jesu dåp\" label QS:Lpl,\"Chrzest Jezusa\" label QS:Lnl,\"de Doop van Christus\" label QS:Les,\"Bautismo de Cristo\" label QS:Lsv,\"Dop av Kristus\" label QS:Len,\"The Baptism of Christ\" label QS:Lru,\"Крещение Иисуса\" label QS:Lmk,\"Крштевањето на Исус\" label QS:Lcy,\"Bedydd Crist\"",
+    "caption": "O batismo de Cristo, Piero della Francesca — National Gallery, Londres"
+  },
+  "bem-aventurancas-tissot": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Brooklyn_Museum_-_The_Sermon_of_the_Beatitudes_%28La_sermon_des_b%C3%A9atitudes%29_-_James_Tissot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1844,
+    "credit": "James Tissot / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Sermon_of_the_Beatitudes_(La_sermon_des_b%C3%A9atitudes)_-_James_Tissot.jpg",
+    "alt": "The Sermon of the Beatitudes",
+    "caption": "O sermão das bem-aventuranças, James Tissot — Brooklyn Museum"
   },
   "biblia-salomao-velhice": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/087.King_Solomon_in_Old_Age.jpg/1280px-087.King_Solomon_in_Old_Age.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -268,6 +308,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_Song_of_Songs_(Cantique_des_Cantiques)_-_Google_Art_Project.jpg",
     "alt": "Song of Songs （Cantique des Cantiques）title QS:P1476,en:\"Song of Songs （Cantique des Cantiques）\"label QS:Len,\"Song of Songs （Cantique des Cantiques）\"",
     "caption": "Cântico dos Cânticos, Gustave Moreau, 1893 — Museu Ohara"
+  },
+  "canto-de-amor": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/The_Love_Song_MET_DP323394.jpg/1280px-The_Love_Song_MET_DP323394.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 943,
+    "credit": "Edward Burne-Jones / Wikimedia Commons",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Love_Song_MET_DP323394.jpg",
+    "alt": "The Love Song",
+    "caption": "O canto de amor, Edward Burne-Jones, 1868–1877 — Metropolitan Museum of Art"
   },
   "cardapio-antigo": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/DINNER_MENU_%28held_by%29_A.M._SWEET_%26_SON_HOTEL_%26_RESTAURANT_%28at%29_NEW_YORK%2C_NY_%28HOTEL-REST%3B%29_%28NYPL_Hades-272167-4000007092%29.jpg/1280px-DINNER_MENU_%28held_by%29_A.M._SWEET_%26_SON_HOTEL_%26_RESTAURANT_%28at%29_NEW_YORK%2C_NY_%28HOTEL-REST%3B%29_%28NYPL_Hades-272167-4000007092%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -629,6 +679,16 @@
     "alt": "Irving Fisher 1914",
     "caption": "Irving Fisher, economista da Universidade Yale, em 1914"
   },
+  "isaias-michelangelo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/%27Isaiah_Sistine_Chapel_ceiling%27_by_Michelangelo_JBU36.jpg/1280px-%27Isaiah_Sistine_Chapel_ceiling%27_by_Michelangelo_JBU36.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1920,
+    "credit": "Jörg Bittner Unna / Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%27Isaiah_Sistine_Chapel_ceiling%27_by_Michelangelo_JBU36.jpg",
+    "alt": "'Isaiah Sistine Chapel ceiling' by Michelangelo JBU36",
+    "caption": "O profeta Isaías, Michelangelo — teto da Capela Sistina"
+  },
   "james-watt": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/William_Beechey_%281753-1839%29_-_James_Watt_%281736%E2%80%931819%29_-_1910P6_-_Birmingham_Museums_Trust.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "width": 1280,
@@ -799,6 +859,16 @@
     "alt": "Madonna Enthroned (Ognissanti Madonna) title QS:P1476,en:\"Madonna Enthroned (Ognissanti Madonna) \"label QS:Len,\"Madonna Enthroned (Ognissanti Madonna) \"label QS:Lit,\"Maestà di Ognissanti\"label QS:Lhu,\"Ognissanti Madonna\"label QS:Lde,\"Ognissanti-Madonna\"label QS:Lsr-el,\"Bogorodica Onjisanti\"label QS:Lsr-ec,\"Богородица Оњисанти\"label QS:Lzh,\"聖像 (喬托)\"label QS:Lsr,\"Богородица Оњисанти\"label QS:Lsl,\"Ognissanti Madona\"label QS:Lja,\"オンニサンティの聖母\"label QS:Lru,\"Мадонна Оньиссанти\"label QS:Lpl,\"Madonna z Dzieciątkiem\"label QS:Luk,\"Мадонна Оньїсанті\"label QS:Lnl,\"Ognissanti-madonna\"label QS:Lpt,\"Majestade de Todos os Santos\"label QS:Lca,\"Maestà di Ognissanti\"label QS:Les,\"Maestà di Ognissanti\"label QS:Lfr,\"Vierge d'Ognissanti\"label QS:Lar,\"العذراء المتوجة (لوحة)\"label QS:Lta,\"முடிசூடிய மரியா\"",
     "caption": "Madona de Ognissanti (Giotto, c. 1310): na arte sacra, o halo dourado sinaliza virtude — a palavra que nomeia o viés"
   },
+  "magos-gentile": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Gentile_da_fabriano%2C_adorazione_dei_magi.jpg/1280px-Gentile_da_fabriano%2C_adorazione_dei_magi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 810,
+    "credit": "Gentile da Fabriano / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Gentile_da_fabriano,_adorazione_dei_magi.jpg",
+    "alt": "Adoration of the Magi (detail)",
+    "caption": "Adoração dos magos, Gentile da Fabriano, 1423 — Galeria Uffizi"
+  },
   "maquina-watt": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Lantern_Slide_-_Cross-Section_of_Watt%27s_Rotative_Double-Acting_Condensing_Steam_Engine%2C_Birmingham%2C_England%2C_circa_1782.jpg/1280px-Lantern_Slide_-_Cross-Section_of_Watt%27s_Rotative_Double-Acting_Condensing_Steam_Engine%2C_Birmingham%2C_England%2C_circa_1782.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -929,6 +999,16 @@
     "alt": "Narcissuss title QS:P1476,en:\"Narcissuss \"label QS:Len,\"Narcissuss \"label QS:Les,\"Narciso\"label QS:Lfr,\"Narcisse\"label QS:Lhr,\"Narcis\"label QS:Lru,\"Нарцисс (Караваджо)\"label QS:Lde,\"Narziss\"label QS:Lpt,\"Narciso\"label QS:Lhy,\"Նարցիս (նկար)\"label QS:Ltr,\"Narcissuss\"label QS:Lja,\"ナルキッソス (カラヴァッジョ)\"label QS:Luk,\"Нарцис\"label QS:Lmk,\"Нарцис (Караваџо)\"label QS:Lsv,\"Narkissos\"label QS:Lpl,\"Narcyz\"label QS:Lhe,\"נרקיסוס (קאראווג'ו)\"label QS:Lnl,\"Narcissus\"label QS:Lit,\"Narciso\"label QS:Lavk,\"Narciso (trutca ke Caravaggio)\"label QS:Larz,\"نرجس (لوحه)\"label QS:Lbr,\"Narkis\"label QS:Lth,\"นาร์ซิสซัสหลงเงา\"",
     "caption": "Narciso (atribuído a Caravaggio, c. 1594–1596): olhar apenas para o próprio reflexo"
   },
+  "natividade-botticelli": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Mystic_Nativity%2C_Sandro_Botticelli.jpg/1280px-Mystic_Nativity%2C_Sandro_Botticelli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1854,
+    "credit": "Sandro Botticelli / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Mystic_Nativity,_Sandro_Botticelli.jpg",
+    "alt": "Mystic Nativity label QS:Lit,\"Natività mistica\" label QS:Lfr,\"La Nativité mystique\" label QS:Lsk,\"Mystické narodenie\" label QS:Lru,\"Мистическое Рождество\" label QS:Lde,\"Mystische Geburt\" label QS:Lpt,\"A Natividade Mística\" label QS:Len,\"Mystic Nativity\" label QS:Les,\"Natividad mística\"",
+    "caption": "Natividade mística, Sandro Botticelli, c. 1500 — National Gallery, Londres"
+  },
   "nilo-cairo": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Aerial_view%2C_Cairo_%2820130330-DSC04095%29.jpg/1280px-Aerial_view%2C_Cairo_%2820130330-DSC04095%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -938,6 +1018,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Aerial_view,_Cairo_(20130330-DSC04095).jpg",
     "alt": "Aerial view, Cairo (20130330-DSC04095)",
     "caption": "O Nilo atravessando o Cairo, no Egito"
+  },
+  "noiva-judia": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Rembrandt_-_The_Jewish_Bride_-_WGA19158.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 908,
+    "credit": "Rembrandt / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Jewish_Bride_-_WGA19158.jpg",
+    "alt": "The Jewish Bride label QS:Len,\"Portrait of a couple as figures from the Old Testament, known as ‘The Jewish bride’.\"label QS:Lnl,\"Portret van een paar als Oud-Testamentische figuren, genaamd ‘Het Joodse bruidje’.\"",
+    "caption": "A noiva judia, Rembrandt, c. 1665–1669 — Rijksmuseum"
   },
   "nova-york-manhattan": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/New_York_City_%28New_York%2C_USA%29%2C_Manhattan_--_2012_--_6703.jpg/1280px-New_York_City_%28New_York%2C_USA%29%2C_Manhattan_--_2012_--_6703.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1019,6 +1109,16 @@
     "alt": "Flock of sheep with shepherd in the snow title QS:P1476,en:\"Flock of sheep with shepherd in the snow \"label QS:Len,\"Flock of sheep with shepherd in the snow \"label QS:Lnl,\"Kudde schapen met herder in de sneeuw\"",
     "caption": "Pastor com o rebanho na neve, Anton Mauve: 'Esforce-se para saber bem como as suas ovelhas estão' (Provérbios 27:23)."
   },
+  "pastores-honthorst": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_%281622%29.jpg/1280px-Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_%281622%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1052,
+    "credit": "Gerard van Honthorst / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_(1622).jpg",
+    "alt": "Adoration of the Shepherdslabel QS:Lde,\"Anbetung der Hirten\"label QS:Lit,\"adorazione dei pastori\"label QS:Len,\"Adoration of the Shepherds\"label QS:Lar,\"تمجيد الرعاة للطفل يسوع\"label QS:Lfr,\"Adoration des bergers\"label QS:Lnl,\"Aanbidding van de herders\"",
+    "caption": "Adoração dos pastores, Gerard van Honthorst, 1622"
+  },
   "paulo-escrivaninha-rembrandt": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Saint_Paul_at_his_Writing-Desk%2C_by_Rembrandt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "width": 1280,
@@ -1048,6 +1148,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Penicillia_on_Petri_dish.jpg",
     "alt": "Penicillia on Petri dish",
     "caption": "Colônias de Penicillium em placa de Petri: o fungo que deu origem à penicilina."
+  },
+  "pesca-milagrosa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Raphael_-_The_Miraculous_Draft_of_Fishes_-_Google_Art_Project.jpg/1280px-Raphael_-_The_Miraculous_Draft_of_Fishes_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1033,
+    "credit": "Raphael / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Miraculous_Draft_of_Fishes_-_Google_Art_Project.jpg",
+    "alt": "The Miraculous Draft of Fishestitle QS:P1476,en:\"The Miraculous Draft of Fishes\"label QS:Len,\"The Miraculous Draft of Fishes\"",
+    "caption": "A pesca milagrosa, Rafael, 1515"
   },
   "peter-drucker": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Drucker5789.jpg/1280px-Drucker5789.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1299,6 +1409,26 @@
     "alt": "French: La Siest Noon – Rest from Work (after Millet)label QS:Lfr,\"La Méridienne oú La siesta, d'apres Millet\"label QS:Len,\"Noon – Rest from Work (after Millet)\"",
     "caption": "A sesta (segundo Millet), Vincent van Gogh, 1890 — Musée d'Orsay"
   },
+  "simeao-rembrandt": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Rembrandt_-_Simeon_and_Anna_Recognize_the_Lord_in_Jesus_-_WGA19102.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1603,
+    "credit": "Rembrandt / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Simeon_and_Anna_Recognize_the_Lord_in_Jesus_-_WGA19102.jpg",
+    "alt": "Simeon and Anna Recognize the Lord in Jesus",
+    "caption": "Simeão e Ana reconhecem o Senhor em Jesus, Rembrandt"
+  },
+  "sonho-jose": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Georges_de_La_Tour_-_The_Dream_of_St_Joseph_-_WGA12344.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1436,
+    "credit": "Georges de La Tour / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_-_The_Dream_of_St_Joseph_-_WGA12344.jpg",
+    "alt": "The Dream of Saint Josephlabel QS:Les,\"La aparición del ángel a san José\"label QS:Lja,\"聖ヨセフの夢 (ラ・トゥール)\"label QS:Lfr,\"L'Apparition de l'ange à Joseph\"label QS:Lth,\"ความฝันของนักบุญโยเซฟ (ลา ตูร์)\"label QS:Lpl,\"Sen świętego Józefa\"label QS:Lnl,\"Verschijning van de Engel aan Jozef\"label QS:Lde,\"Erscheinung des Engels beim hl. Josef\"label QS:Len,\"The Dream of Saint Joseph\"label QS:Lgl,\"A aparición do anxo a San Xosé\"label QS:Lhy,\"Հրեշտակը հայտնվում է Սուրբ Հովսեփին\"label QS:Lmk,\"Сонот на Јосиф\"label QS:Lit,\"Apparizione dell'angelo a San Giuseppe\"",
+    "caption": "O sonho de São José, Georges de La Tour"
+  },
   "speke": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/John_Hanning_Speke_%281827-64%29_RMG_F8616_%28cropped%29.jpg/1280px-John_Hanning_Speke_%281827-64%29_RMG_F8616_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -1358,6 +1488,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Go_(13%C3%9713)_--_2021_--_6741.jpg",
     "alt": "Go (13×13) -- 2021 -- 6741",
     "caption": "Pedras pretas e brancas em um tabuleiro de Go: a inspiração do QR Code"
+  },
+  "tentacao-duccio": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Duccio_-_The_Temptation_on_the_Mount.jpg/1280px-Duccio_-_The_Temptation_on_the_Mount.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1203,
+    "credit": "Duccio di Buoninsegna / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Duccio_-_The_Temptation_on_the_Mount.jpg",
+    "alt": "The Temptation of Christ on the Mountainlabel QS:Len,\"The Temptation of Christ on the Mountain\"label QS:Lja,\"山上での誘惑\"label QS:Lde,\"Die Versuchung Christi auf dem Berg\"",
+    "caption": "A tentação no monte, Duccio — Frick Collection"
   },
   "times-square": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/New_York_City_%28New_York%2C_USA%29%2C_Times_Square-Duffy_Square_--_2012_--_6380.jpg/1280px-New_York_City_%28New_York%2C_USA%29%2C_Times_Square-Duffy_Square_--_2012_--_6380.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1438,6 +1578,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Gerard_Dou_-_Old_Woman_Reading_a_Bible_-_WGA06639.jpg",
     "alt": "Old Woman Reading title QS:P1476,en:\"Old Woman Reading \"label QS:Len,\"Old Woman Reading \"label QS:Les,\"Anciana leyendo\"label QS:Lja,\"読書をする老婦人\"label QS:Lfr,\"Vieille Femme lisant un livre\"label QS:Lml,\"ഓൾഡ് വുമൺ റീഡിംഗ്\"label QS:Lnl,\"Lezende oude vrouw\"label QS:Lde,\"Ein Buch lesende alte Frau\"",
     "caption": "Velha lendo a Bíblia, Gerard Dou, c. 1630"
+  },
+  "viajante-friedrich": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/1280px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1639,
+    "credit": "Caspar David Friedrich / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+    "alt": "The hiker above the sea of fog",
+    "caption": "O viajante sobre o mar de névoa, Caspar David Friedrich, c. 1818"
   },
   "visconde-maua": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Irineu-Evangelista-de-Sousa.jpg/1280px-Irineu-Evangelista-de-Sousa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",

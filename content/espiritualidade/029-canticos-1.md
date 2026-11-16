@@ -1,7 +1,7 @@
 ---
 sequencia: 29
 slug: canticos-1
-rotulo: Cântico dos Cânticos 1
+rotulo: Cantares 1
 capitulo: SNG 1
 titulo: O AMOR É MELHOR DO QUE O VINHO
 subtitulo: O início do mais belo poema de amor da Bíblia — admiração, cuidado de si e um nome que perfuma
@@ -10,11 +10,11 @@ leitura: 11
 ---
 ## 01. Contexto do livro e do capítulo
 
-Depois de Eclesiastes, que examina o sentido da vida "debaixo do sol", chegamos ao **Cântico dos Cânticos** — "o mais belo dos cânticos". É uma coleção de poemas de amor entre um homem e uma mulher, com falas da **amada**, do **amado** e de um **coro**. A NVI indica esses interlocutores e observa, em nota, que algumas divisões são discutíveis.
+Depois de Eclesiastes, que examina o sentido da vida "debaixo do sol", chegamos a **Cantares** — também chamado Cântico dos Cânticos, "o mais belo dos cânticos". É uma coleção de poemas de amor entre um homem e uma mulher, com falas da **amada**, do **amado** e de um **coro**. A NVI indica esses interlocutores e observa, em nota, que algumas divisões são discutíveis.
 
 Ao longo da história, o livro foi lido de duas maneiras que se completam. Na leitura **literal**, ele celebra o amor conjugal como presente de Deus: afeto, admiração, desejo e fidelidade. Na leitura **espiritual**, muitos cristãos viram nele uma figura do amor entre Cristo e a igreja. Neste caderno, vamos ler o texto primeiro como ele é — um poema sobre o amor — e, a partir daí, tirar lições para o casamento e para a vida com Deus.
 
-![Cântico dos Cânticos](img:cantico-moreau)
+![Cantares](img:cantico-moreau)
 
 **Mensagem central.** O amor verdadeiro é melhor do que os maiores prazeres. Ele admira, deseja a presença do outro, valoriza o nome e o caráter de quem ama e encontra beleza onde os outros não veem.
 
@@ -22,10 +22,10 @@ Ao longo da história, o livro foi lido de duas maneiras que se completam. Na le
 
 ### 1. Um amor que vale mais que o vinho
 
-**Referência:** Cântico dos Cânticos 1:2-4
+**Referência:** Cantares 1:2-4
 
 > Porque o seu amor é melhor do que o vinho.
-> — Cânticos 1:2 (NVI)
+> — Cantares 1:2 (NVI)
 
 **Explicação.** O vinho era símbolo de alegria e celebração. A amada diz que o amor do seu amado é ainda melhor. O coro confirma: "celebraremos o seu amor mais do que o vinho" (v. 4).
 
@@ -37,10 +37,10 @@ O amor verdadeiro é a maior alegria que se pode celebrar.
 
 ### 2. Um nome como perfume derramado
 
-**Referência:** Cântico dos Cânticos 1:3
+**Referência:** Cantares 1:3
 
 > A fragrância dos seus perfumes é agradável; o seu nome é como perfume derramado. Não é à toa que as jovens o amam!
-> — Cânticos 1:3 (NVI)
+> — Cantares 1:3 (NVI)
 
 **Explicação.** Na Bíblia, o **nome** representa a pessoa, o seu caráter e a sua reputação. A amada diz que o nome do amado se espalha como perfume: quem o conhece percebe o seu valor.
 
@@ -52,10 +52,10 @@ Um bom caráter perfuma o amor.
 
 ### 3. Beleza que não depende da aparência
 
-**Referência:** Cântico dos Cânticos 1:5-6
+**Referência:** Cantares 1:5-6
 
 > Sou morena e bela, ó filhas de Jerusalém; como as tendas de Quedar, como as cortinas de Salomão.
-> — Cânticos 1:5 (NVI)
+> — Cantares 1:5 (NVI)
 
 **Explicação.** A amada tinha a pele queimada pelo sol de quem trabalhava nas vinhas (v. 6) e se sentia observada. Mas ela se reconhece bela. Ela também confessa: "da minha própria vinha, porém, não pude cuidar" — ocupada com as tarefas impostas pelos irmãos, descuidou de si.
 
@@ -67,10 +67,10 @@ Quem cuida só das vinhas dos outros pode perder a própria.
 
 ### 4. Procurar a presença de quem se ama
 
-**Referência:** Cântico dos Cânticos 1:7-8
+**Referência:** Cantares 1:7-8
 
 > Conte-me, você, a quem o meu coração ama, onde você faz pastar o seu rebanho e onde o faz repousar ao meio-dia.
-> — Cânticos 1:7 (NVI)
+> — Cantares 1:7 (NVI)
 
 **Explicação.** A amada quer estar onde o amado está. Ela não quer ficar vagando entre os rebanhos dos outros. O coro responde com uma orientação: siga a trilha das ovelhas (v. 8).
 
@@ -82,10 +82,10 @@ Quem ama procura estar perto.
 
 ### 5. Palavras que admiram
 
-**Referência:** Cântico dos Cânticos 1:15-17
+**Referência:** Cantares 1:15-17
 
 > Como você é linda, minha querida! Ah, como é linda! Os seus olhos são pombas.
-> — Cânticos 1:15 (NVI)
+> — Cantares 1:15 (NVI)
 
 **Explicação.** O capítulo termina num diálogo de admiração mútua. Ele elogia a beleza dela; ela responde: "Como você é belo, meu amado!" (v. 16). E juntos sonham com a casa que é deles (v. 17).
 
@@ -112,21 +112,21 @@ Admiração dita em voz alta alimenta o amor.
 ## 04. Versículos para destacar
 
 > Porque o seu amor é melhor do que o vinho.
-> — Cânticos 1:2 · Alegria
+> — Cantares 1:2 · Alegria
 
 > O seu nome é como perfume derramado.
-> — Cânticos 1:3 · Caráter
+> — Cantares 1:3 · Caráter
 
 > Da minha própria vinha, porém, não pude cuidar.
-> — Cânticos 1:6 · Cuidado de si
+> — Cantares 1:6 · Cuidado de si
 
 > Como você é linda, minha querida! Ah, como é linda!
-> — Cânticos 1:15 · Admiração
+> — Cantares 1:15 · Admiração
 
 ## 05. Reflexão do dia
 
 :::reflexao Para pensar diante de Deus
-O Cântico dos Cânticos nos lembra de que Deus não é contra o amor e o afeto: ele é o autor deles. Num mundo que banaliza os relacionamentos, a Bíblia dedica um livro inteiro a celebrar um amor fiel, admirador e cheio de presença.
+O Cantares nos lembra de que Deus não é contra o amor e o afeto: ele é o autor deles. Num mundo que banaliza os relacionamentos, a Bíblia dedica um livro inteiro a celebrar um amor fiel, admirador e cheio de presença.
 
 Para quem vive uma rotina intensa de trabalho, o capítulo 1 traz um aviso delicado: é possível cuidar de muitas vinhas e esquecer a própria — inclusive o casamento.
 
@@ -135,7 +135,7 @@ Para quem vive uma rotina intensa de trabalho, o capítulo 1 traz um aviso delic
 
 ## 06. Resumo para memorizar
 
-:::resumo Cântico dos Cânticos 1 em poucas linhas
+:::resumo Cantares 1 em poucas linhas
 A amada diz que o amor do amado é melhor que o vinho e que o nome dele é como perfume derramado (v. 1-4). Ela se reconhece bela, apesar do sol que queimou a sua pele, e confessa que não cuidou da própria vinha (v. 5-6). Ela quer saber onde o amado está, e o coro a orienta (v. 7-8). O amado e a amada trocam elogios e sonham com a casa deles (v. 9-17).
 
 **Frase para guardar:** *Celebre o amor, admire em voz alta e não deixe de cuidar da sua própria vinha.*
@@ -149,4 +149,4 @@ Senhor, obrigado por seres o autor do amor. Abençoa o meu casamento e a minha f
 
 ---
 
-*Versículos citados da Bíblia Sagrada, Nova Versão Internacional (NVI), © Biblica, Inc., dentro dos limites de citação da editora. [Ler Cântico dos Cânticos 1 na NVI](https://www.bible.com/pt/bible/129/SNG.1.NVI).*
+*Versículos citados da Bíblia Sagrada, Nova Versão Internacional (NVI), © Biblica, Inc., dentro dos limites de citação da editora. [Ler Cantares 1 na NVI](https://www.bible.com/pt/bible/129/SNG.1.NVI).*
