@@ -11,14 +11,14 @@ export type ShopResult = { ok: boolean; message: string };
 
 /** Garante a linha do avatar e a trava até o fim da transação (compras simultâneas não gastam o mesmo saldo). */
 async function lockAvatar(tx: Tx, userId: string) {
-  await tx`insert into public.avatars (user_id, base, skin, equipped)
-    values (${userId}, ${DEFAULT_LOOK.base}, ${DEFAULT_LOOK.skin}, ${tx.json(DEFAULT_LOOK.equipped)})
+  await tx`insert into public.avatars (user_id, base, hair, skin, equipped)
+    values (${userId}, ${DEFAULT_LOOK.base}, ${DEFAULT_LOOK.hair}, ${DEFAULT_LOOK.skin}, ${tx.json(DEFAULT_LOOK.equipped)})
     on conflict (user_id) do nothing`;
   await tx`select 1 from public.avatars where user_id = ${userId} for update`;
 }
 
 async function saveLook(tx: Tx, userId: string, look: AvatarLook) {
-  await tx`update public.avatars set base = ${look.base}, skin = ${look.skin}, equipped = ${tx.json(look.equipped)} where user_id = ${userId}`;
+  await tx`update public.avatars set base = ${look.base}, hair = ${look.hair}, skin = ${look.skin}, equipped = ${tx.json(look.equipped)} where user_id = ${userId}`;
 }
 
 const done = () => {
@@ -65,16 +65,20 @@ export async function equipItem(slug: string, wear: boolean): Promise<ShopResult
   return result;
 }
 
-const LOOK = z.object({ base: z.enum(["homem", "mulher"]), skin: z.enum(["clara", "media", "morena", "escura"]) });
+const LOOK = z.object({
+  base: z.enum(["homem", "mulher"]),
+  hair: z.enum(["liso", "afro"]),
+  skin: z.enum(["tom1", "tom2", "tom3", "tom4", "tom5"]),
+});
 
-/** Escolhe o avatar (homem/mulher) e o tom de pele. Grátis. */
-export async function setAppearance(base: string, skin: string): Promise<ShopResult> {
+/** Escolhe o avatar (homem/mulher), o cabelo e o tom de pele. Grátis. */
+export async function setAppearance(base: string, hair: string, skin: string): Promise<ShopResult> {
   const ctx = await getSessionContext();
-  const p = LOOK.parse({ base, skin });
+  const p = LOOK.parse({ base, hair, skin });
   await withUser(ctx.userId, async (tx) => {
     await lockAvatar(tx, ctx.userId);
     const look = await readLook(tx, ctx.userId);
-    await saveLook(tx, ctx.userId, { ...look, base: p.base, skin: p.skin });
+    await saveLook(tx, ctx.userId, { ...look, base: p.base, hair: p.hair, skin: p.skin });
   });
   done();
   return { ok: true, message: "Avatar atualizado." };

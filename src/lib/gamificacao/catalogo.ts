@@ -41,8 +41,6 @@ export const LOTES: Lote[] = [
 
 export const ITEMS: Item[] = [
   // Básico (grátis)
-  { slug: "camisa-social", lote: "basico", slot: "roupa", nome: "Camisa social", preco: 0, descricao: "Clássica para o escritório." },
-  { slug: "blazer-executivo", lote: "basico", slot: "roupa", nome: "Blazer executivo", preco: 0, descricao: "Pronto para a reunião do conselho." },
   { slug: "fundo-escritorio", lote: "basico", slot: "fundo", nome: "Escritório", preco: 0, descricao: "Um dia comum de trabalho." },
 
   // Natal 2026
@@ -63,8 +61,15 @@ export const ITEMS: Item[] = [
 export const itemBySlug = (slug: string | undefined | null) => ITEMS.find((i) => i.slug === slug);
 
 export type Base = "homem" | "mulher";
-export type Skin = "clara" | "media" | "morena" | "escura";
-export const SKINS: Record<Skin, string> = { clara: "#f6d7bd", media: "#e0b08a", morena: "#b97f55", escura: "#7a4e2f" };
+export type Hair = "liso" | "afro";
+export type Skin = "tom1" | "tom2" | "tom3" | "tom4" | "tom5";
+/** Amostras dos tons de pele das ilustrações (para os botões de escolha). */
+export const SKINS: Record<Skin, string> = { tom1: "#f9d7b0", tom2: "#f5b783", tom3: "#e3924f", tom4: "#c06a33", tom5: "#84461f" };
+export const HAIRS: Record<Hair, string> = { liso: "Liso", afro: "Afro" };
 
-export type AvatarLook = { base: Base; skin: Skin; equipped: Partial<Record<Slot, string>> };
-export const DEFAULT_LOOK: AvatarLook = { base: "homem", skin: "media", equipped: { roupa: "camisa-social", fundo: "fundo-escritorio" } };
+export type AvatarLook = { base: Base; hair: Hair; skin: Skin; equipped: Partial<Record<Slot, string>> };
+export const DEFAULT_LOOK: AvatarLook = { base: "homem", hair: "liso", skin: "tom2", equipped: { fundo: "fundo-escritorio" } };
+
+/** Arquivo da ilustração em public/avatares (recortada da arte de referência do usuário). */
+export const avatarImage = (look: Pick<AvatarLook, "base" | "hair" | "skin">) =>
+  `/avatares/${look.base}-${look.hair}-${look.skin.replace("tom", "")}.png`;

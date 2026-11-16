@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { Check, Coins, Loader2, Lock, ShoppingBag, Shirt, Sparkles } from "lucide-react";
 import { Avatar } from "@/components/avatar";
-import { ITEMS, LOTES, SKINS, SLOTS, type AvatarLook, type Base, type Item, type Skin } from "@/lib/gamificacao/catalogo";
+import { HAIRS, ITEMS, LOTES, SKINS, SLOTS, type AvatarLook, type Base, type Hair, type Item, type Skin } from "@/lib/gamificacao/catalogo";
 import { cn } from "@/lib/cn";
 import { buyItem, equipItem, setAppearance, type ShopResult } from "./actions";
 
@@ -78,22 +78,35 @@ export function Shop({ look, owned, balance }: { look: AvatarLook; owned: string
                 key={b}
                 type="button"
                 disabled={pending}
-                onClick={() => run(() => setAppearance(b, look.skin))}
+                onClick={() => run(() => setAppearance(b, look.hair, look.skin))}
                 className={cn("min-h-11 rounded-lg border text-sm font-semibold capitalize", look.base === b ? "border-navy-800 bg-navy-800 text-white" : "border-line text-navy-800 hover:bg-mist")}
               >
                 {b}
               </button>
             ))}
           </div>
-          <div className="mt-3 flex justify-between gap-2">
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            {(Object.keys(HAIRS) as Hair[]).map((h) => (
+              <button
+                key={h}
+                type="button"
+                disabled={pending}
+                onClick={() => run(() => setAppearance(look.base, h, look.skin))}
+                className={cn("min-h-11 rounded-lg border text-sm font-semibold", look.hair === h ? "border-navy-800 bg-navy-800 text-white" : "border-line text-navy-800 hover:bg-mist")}
+              >
+                Cabelo {HAIRS[h].toLowerCase()}
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 flex justify-between gap-1.5">
             {(Object.keys(SKINS) as Skin[]).map((s) => (
               <button
                 key={s}
                 type="button"
                 disabled={pending}
-                onClick={() => run(() => setAppearance(look.base, s))}
-                aria-label={`Tom de pele ${s}`}
-                className={cn("size-11 rounded-full border-2", look.skin === s ? "border-navy-800 ring-2 ring-gold-500" : "border-line")}
+                onClick={() => run(() => setAppearance(look.base, look.hair, s))}
+                aria-label={`Tom de pele ${s.replace("tom", "")}`}
+                className={cn("size-10 rounded-full border-2", look.skin === s ? "border-navy-800 ring-2 ring-gold-500" : "border-line")}
                 style={{ background: SKINS[s] }}
               />
             ))}
