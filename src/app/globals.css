@@ -62,3 +62,23 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Vicks animado (bolinha da tela inicial): acena, pisca e balança de leve. */
+@keyframes vicks-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes vicks-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes vicks-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.vicks-bob { animation: vicks-bob 2.4s ease-in-out infinite; }
+.vicks-blink { transform-box: fill-box; transform-origin: center; animation: vicks-blink 4s infinite; }
+.vicks-pop { animation: vicks-pop 0.35s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .vicks-bob, .vicks-blink { animation: none; }
+}

@@ -1,0 +1,85 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { X } from "lucide-react";
+import { Avatar } from "@/components/avatar";
+import type { AvatarLook } from "@/lib/gamificacao/catalogo";
+
+const KEY = "aviks:vicks-fechado";
+
+/**
+ * Bolinha do Vicks no canto da tela inicial: acena e sorri, abre um balão com o recado do dia
+ * e pode ser fechada no X (volta no dia seguinte).
+ */
+export function VicksBubble({ look, name, done, today }: { look: AvatarLook; name: string; done: number; today: string }) {
+  const [visible, setVisible] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    let closed = false;
+    try {
+      closed = localStorage.getItem(KEY) === today;
+    } catch {}
+    if (closed) return;
+    // Aparece logo depois de montar; o balão abre sozinho por alguns segundos.
+    const appear = setTimeout(() => setVisible(true), 300);
+    const show = setTimeout(() => setOpen(true), 1200);
+    const hide = setTimeout(() => setOpen(false), 7500);
+    return () => {
+      clearTimeout(appear);
+      clearTimeout(show);
+      clearTimeout(hide);
+    };
+  }, [today]);
+
+  if (!visible) return null;
+
+  const close = () => {
+    try {
+      localStorage.setItem(KEY, today);
+    } catch {}
+    setVisible(false);
+  };
+
+  const falta = 4 - done;
+  const message =
+    done >= 4
+      ? "Estrela de ouro garantida hoje! Que tal gastar suas moedas na lojinha?"
+      : done === 0
+        ? "Bora começar? Cada seção concluída vira estrela e moeda."
+        : `Faltam ${falta} ${falta === 1 ? "seção" : "seções"} para a estrela de ouro. Você consegue!`;
+
+  return (
+    <div className="fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2 sm:right-6 sm:bottom-6">
+      {open && (
+        <div className="vicks-pop relative max-w-[15rem] rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink shadow-xl" role="status">
+          <p className="font-semibold text-navy-800">Oi, {name}!</p>
+          <p className="mt-0.5 leading-snug text-ink-soft">{message}</p>
+          <Link href={done >= 4 ? "/loja" : "/estrelas"} className="mt-2 inline-block text-xs font-semibold text-gold-600 hover:underline">
+            {done >= 4 ? "Ir para a lojinha" : "Ver minhas estrelas"}
+          </Link>
+          <span aria-hidden className="absolute -bottom-1.5 right-8 size-3 rotate-45 border-r border-b border-line bg-surface" />
+        </div>
+      )}
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-label={open ? "Fechar recado do Vicks" : "Abrir recado do Vicks"}
+          className="block size-16 overflow-hidden rounded-full bg-gradient-to-b from-[#eef4fb] to-[#cfdcec] shadow-lg ring-2 ring-gold-500 transition-transform hover:scale-105 sm:size-[4.5rem]"
+        >
+          <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated crop className="size-full" title="Vicks acenando" />
+        </button>
+        <button
+          type="button"
+          onClick={close}
+          aria-label="Esconder o Vicks até amanhã"
+          className="absolute -top-2 -left-2 flex size-7 items-center justify-center rounded-full border border-line bg-surface text-ink-soft shadow hover:text-navy-800"
+        >
+          <X className="size-3.5" aria-hidden />
+        </button>
+      </div>
+    </div>
+  );
+}

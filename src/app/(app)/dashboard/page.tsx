@@ -28,6 +28,7 @@ import { cn } from "@/lib/cn";
 import { getStarSummary } from "@/lib/data/estrelas";
 import { STARS, tierFor } from "@/lib/gamificacao/catalogo";
 import { Avatar, StarIcon } from "@/components/avatar";
+import { VicksBubble } from "@/components/vicks-bubble";
 
 export const metadata: Metadata = { title: "Estudo de hoje" };
 
@@ -80,6 +81,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      <VicksBubble look={stars.look} name={firstName(ctx)} done={stars.done} today={date} />
       {/* Painel do dia */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b1a2b] via-[#10243a] to-[#1d3f63] p-5 text-white shadow-xl sm:p-7">
         <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-gold-500/10 blur-2xl" />
