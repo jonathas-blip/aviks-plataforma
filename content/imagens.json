@@ -49,6 +49,16 @@
     "alt": "Almond blossomtitle QS:P1476,en:\"Almond blossom\"label QS:Len,\"Almond blossom\"",
     "caption": "Amendoeira em flor, Vincent van Gogh, 1890 — Van Gogh Museum"
   },
+  "amundsen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Roald_Amundsen2.jpg/1280px-Roald_Amundsen2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1973,
+    "credit": "Lomen Bros. / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Roald_Amundsen2.jpg",
+    "alt": "Roald Amundsen2",
+    "caption": "Roald Amundsen"
+  },
   "anciao-lendo-rembrandt": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Rembrandt_-_Portrait_of_an_old_man_reading.jpg/500px-Rembrandt_-_Portrait_of_an_old_man_reading.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -178,6 +188,36 @@
     "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Sermon_of_the_Beatitudes_(La_sermon_des_b%C3%A9atitudes)_-_James_Tissot.jpg",
     "alt": "The Sermon of the Beatitudes",
     "caption": "O sermão das bem-aventuranças, James Tissot — Brooklyn Museum"
+  },
+  "benedicite-chardin": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jean-Baptiste_Simeon_Chardin_Saying_Grace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1604,
+    "credit": "Jean-Baptiste-Siméon Chardin / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Simeon_Chardin_Saying_Grace.jpg",
+    "alt": "French: Le Bénédicité The Prayer before Meallabel QS:Lfr,\"Le Bénédicité\"label QS:Len,\"The Prayer before Meal\"",
+    "caption": "O Benedicite (A oração antes da refeição), de Jean-Siméon Chardin"
+  },
+  "bernoulli": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Jakob_Bernoulli.jpg/1280px-Jakob_Bernoulli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1496,
+    "credit": "Niklaus Bernoulli (1662-1716) / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Jakob_Bernoulli.jpg",
+    "alt": "Jakob Bernoulli",
+    "caption": "Jacob Bernoulli"
+  },
+  "biblia-gutenberg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Gutenberg_Bible_-_Library_of_Congress.jpg/1280px-Gutenberg_Bible_-_Library_of_Congress.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1707,
+    "credit": "APK / Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible_-_Library_of_Congress.jpg",
+    "alt": "Gutenberg Bible - Library of Congress",
+    "caption": "Bíblia de Gutenberg na Biblioteca do Congresso dos EUA"
   },
   "biblia-salomao-velhice": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/087.King_Solomon_in_Old_Age.jpg/1280px-087.King_Solomon_in_Old_Age.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -429,6 +469,16 @@
     "alt": "Cerrado - Parque Nacional Chapada dos veadeiros",
     "caption": "Cerrado no Parque Nacional da Chapada dos Veadeiros, em Goiás"
   },
+  "clavius": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Christopher_Clavius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1852,
+    "credit": "Francesco Villamena / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Christopher_Clavius.jpg",
+    "alt": "Christopher Clavius",
+    "caption": "Christopher Clavius"
+  },
   "cockpit": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/INTERIOR_OF_COCKPIT_T-29_AIRPLANE_SHOWING_INSTRUMENTATION_AND_FLIGHT_INSTRUMENTS_-_NARA_-_17419626.jpg/1280px-INTERIOR_OF_COCKPIT_T-29_AIRPLANE_SHOWING_INSTRUMENTATION_AND_FLIGHT_INSTRUMENTS_-_NARA_-_17419626.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -438,6 +488,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:INTERIOR_OF_COCKPIT_T-29_AIRPLANE_SHOWING_INSTRUMENTATION_AND_FLIGHT_INSTRUMENTS_-_NARA_-_17419626.jpg",
     "alt": "INTERIOR OF COCKPIT T-29 AIRPLANE SHOWING INSTRUMENTATION AND FLIGHT INSTRUMENTS",
     "caption": "Painel de instrumentos de um avião: poucos indicadores certos orientam o voo — como um bom painel de KPIs."
+  },
+  "codigo-barras-upc": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/UPC-A-036000291452.svg/1280px-UPC-A-036000291452.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1101,
+    "credit": "toguro / Wikimedia Commons",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:UPC-A-036000291452.svg",
+    "alt": "UPC-A-036000291452",
+    "caption": "Código de barras no padrão UPC-A"
   },
   "cole-desolacao": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg/1280px-Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -489,6 +549,16 @@
     "alt": "Medicine Drug Pills on Plate",
     "caption": "Comprimidos em um prato"
   },
+  "corrida-manha": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Early_morning_jog%2C_Victoria_Park_-_geograph.org.uk_-_1915813.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 960,
+    "credit": "Robin Stott / Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Early_morning_jog,_Victoria_Park_-_geograph.org.uk_-_1915813.jpg",
+    "alt": "Corrida no começo da manhã",
+    "caption": "Corrida no começo da manhã"
+  },
   "corte-culebra": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Culebra_Cut_-_at_Empire_LCCN2007663263.tif/lossy-page1-1280px-Culebra_Cut_-_at_Empire_LCCN2007663263.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -539,6 +609,16 @@
     "alt": "David and Jonathan",
     "caption": "Davi e Jônatas, por Cima da Conegliano (c. 1505): a amizade que permaneceu fiel na adversidade (1 Samuel 18–20)."
   },
+  "dickens-1842": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Francis_Alexander_-_Charles_Dickens_1842.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1552,
+    "credit": "Francis Alexander / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Francis_Alexander_-_Charles_Dickens_1842.jpeg",
+    "alt": "Francis Alexander - Charles Dickens 1842",
+    "caption": "Charles Dickens em 1842, retrato de Francis Alexander"
+  },
   "dilema-prisioneiro": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Prisoners_dilemma.svg/1280px-Prisoners_dilemma.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -568,6 +648,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Drosophila_melanogaster_-_side_(aka).jpg",
     "alt": "Drosophila melanogaster - side (aka)",
     "caption": "A mosca-das-frutas (Drosophila melanogaster), o pequeno organismo que revelou os genes do relógio biológico."
+  },
+  "eratostenes-diagrama": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Eratosthenes_measure_of_Earth_circumference.svg/1280px-Eratosthenes_measure_of_Earth_circumference.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 853,
+    "credit": "cmglee, David Monniaux, jimht at shaw dot ca / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eratosthenes_measure_of_Earth_circumference.svg",
+    "alt": "Eratosthenes measure of Earth circumference",
+    "caption": "O método de Eratóstenes para medir a circunferência da Terra"
   },
   "escritorio-algodao-degas": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Cotton_Merchants_in_New_Orleans_by_Edgar_Degas_1873.jpeg/1280px-Cotton_Merchants_in_New_Orleans_by_Edgar_Degas_1873.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -599,6 +689,16 @@
     "alt": "The Blacksmith's Shop title QS:P1476,en:\"The Blacksmith's Shop \"label QS:Len,\"The Blacksmith's Shop \"label QS:Lde,\"Die Schmiede\"",
     "caption": "A oficina do ferreiro, Joseph Wright of Derby (1771): 'Como o ferro afia o ferro, assim o homem afia o seu companheiro' (Provérbios 27:17)."
   },
+  "fezziwig": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/A_Christmas_Carol%2C_Mr_Fezziwig%27s_Ball%2C_by_John_Leech.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1511,
+    "credit": "John Leech / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Christmas_Carol,_Mr_Fezziwig%27s_Ball,_by_John_Leech.jpg",
+    "alt": "O baile do Sr. Fezziwig, ilustração de John Leech para Um Conto de Natal (1843)",
+    "caption": "O baile do Sr. Fezziwig, ilustração de John Leech para Um Conto de Natal (1843)"
+  },
   "filho-prodigo-rembrandt": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg/1280px-Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -618,6 +718,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Philosopher_in_Meditation_(cleaned).jpg",
     "alt": "Philosopher in meditation label QS:Lit,\"Filosofo in meditazione\" label QS:Lfr,\"Philosophe en méditation\" label QS:Lnl,\"Mediterende filosoof\" label QS:Lde,\"Meditierender Philosoph\" label QS:Len,\"Philosopher in meditation\" label QS:Les,\"Filosofo en meditacion\" label QS:Lmk,\"Замислениот философ\" label QS:Lvec,\"Filosofo in meditassion\"",
     "caption": "O filósofo em meditação, Rembrandt (1632): desenvolvimento começa pela reflexão sobre si mesmo."
+  },
+  "fusos-horarios": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Standard_time_zones_of_the_world_%282012%29.svg/1280px-Standard_time_zones_of_the_world_%282012%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 655,
+    "credit": "Poulpy / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Standard_time_zones_of_the_world_(2012).svg",
+    "alt": "Standard time zones of the world (2012)",
+    "caption": "Fusos horários do mundo"
   },
   "geografo-vermeer": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg/1280px-Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -659,6 +769,26 @@
     "alt": "Portrait of Col. William C. Gorgas",
     "caption": "Coronel William C. Gorgas, chefe sanitário da construção do Canal do Panamá"
   },
+  "gregorio-xiii": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Lavinia_Fontana_-_Portrait_of_Pope_Gregory_XIII.jpg/1280px-Lavinia_Fontana_-_Portrait_of_Pope_Gregory_XIII.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1535,
+    "credit": "Lavinia Fontana / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Lavinia_Fontana_-_Portrait_of_Pope_Gregory_XIII.jpg",
+    "alt": "Portrait of Pope Gregory XIIIlabel QS:Len,\"Portrait of Pope Gregory XIII\"label QS:Lru,\"Портрет папы Григория XIII\"label QS:Lde,\"Bildnis des Papstes Gregor XIII.\"",
+    "caption": "Papa Gregório XIII, retrato de Lavinia Fontana"
+  },
+  "gresham-mor": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Anthonis_Mor_-_Sir_Thomas_Gresham_-_WGA16185.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1513,
+    "credit": "Autor desconhecido / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Anthonis_Mor_-_Sir_Thomas_Gresham_-_WGA16185.jpg",
+    "alt": "Sir Thomas Gresham, retrato de Anthonis Mor",
+    "caption": "Sir Thomas Gresham, retrato de Anthonis Mor"
+  },
   "gruta-arenito": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Gruta_dos_Palhares.jpg/1280px-Gruta_dos_Palhares.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -669,6 +799,16 @@
     "alt": "Gruta dos Palhares",
     "caption": "Gruta dos Palhares, em Santa Catarina, escavada em arenito — o mesmo tipo de rocha porosa que guarda a água do Aquífero Guarani."
   },
+  "gutenberg-retrato": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Portret_van_Johannes_Gutenberg%2C_RP-P-1914-4009.jpg/1280px-Portret_van_Johannes_Gutenberg%2C_RP-P-1914-4009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1857,
+    "credit": "Rijksmuseum / Wikimedia Commons",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Johannes_Gutenberg,_RP-P-1914-4009.jpg",
+    "alt": "Portret van Johannes Gutenberg, RP-P-1914-4009",
+    "caption": "Retrato de Johannes Gutenberg (gravura)"
+  },
   "hotel-recepcao": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Reception_lobby_of_Hotel_Hindustan_International_Bhubaneswar.jpg/1280px-Reception_lobby_of_Hotel_Hindustan_International_Bhubaneswar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -678,6 +818,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Reception_lobby_of_Hotel_Hindustan_International_Bhubaneswar.jpg",
     "alt": "Reception lobby of Hotel Hindustan International Bhubaneswar",
     "caption": "Recepção de hotel: reservas, horários e pedidos — situações previsíveis, perfeitas para treinar."
+  },
+  "iceberg-antartida": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/00_4461_Tabular_iceberg_in_Antarctica.jpg/1280px-00_4461_Tabular_iceberg_in_Antarctica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 850,
+    "credit": "W. Bulach / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:00_4461_Tabular_iceberg_in_Antarctica.jpg",
+    "alt": "00 4461 Tabular iceberg in Antarctica",
+    "caption": "Iceberg tabular na Antártida"
   },
   "ingles-cafe-conversa": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Kramerbooks_%26_Afterwords%2C_Washington_DC.jpg/1280px-Kramerbooks_%26_Afterwords%2C_Washington_DC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -859,6 +1009,16 @@
     "alt": "Baroneza",
     "caption": "A Baroneza, locomotiva da primeira ferrovia do Brasil, inaugurada por Mauá em 1854."
   },
+  "luzes-natal": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/White_Christmas_Tree_Lights_at_Night.jpg/1280px-White_Christmas_Tree_Lights_at_Night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1707,
+    "credit": "http://www.photos-public-domain.com/ / Wikimedia Commons",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:White_Christmas_Tree_Lights_at_Night.jpg",
+    "alt": "Árvore de Natal iluminada à noite",
+    "caption": "Árvore de Natal iluminada à noite"
+  },
   "macas-cezanne": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg/1280px-Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -898,6 +1058,26 @@
     "source": "https://commons.wikimedia.org/wiki/File:Lantern_Slide_-_Cross-Section_of_Watt%27s_Rotative_Double-Acting_Condensing_Steam_Engine,_Birmingham,_England,_circa_1782.jpg",
     "alt": "Lantern Slide - Cross-Section of Watt's Rotative Double-Acting Condensing Steam Engine, Birmingham, England, circa 1782",
     "caption": "Corte da máquina a vapor rotativa de Watt (c. 1782)."
+  },
+  "mar-morto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Ein_Bokek._Dead_Sea._Israel._08.jpg/1280px-Ein_Bokek._Dead_Sea._Israel._08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 178,
+    "credit": "Staselnik / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ein_Bokek._Dead_Sea._Israel._08.jpg",
+    "alt": "Ein Bokek. Dead Sea. Israel. 08",
+    "caption": "Margem do Mar Morto em Ein Bokek"
+  },
+  "marshmallows": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/White_Marshmallows.jpg/1280px-White_Marshmallows.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 853,
+    "credit": "John Morgan / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:White_Marshmallows.jpg",
+    "alt": "White Marshmallows",
+    "caption": "Marshmallows"
   },
   "medico-fildes": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Luke_Fildes_%281891%29_The_Doctor.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -1059,6 +1239,16 @@
     "alt": "Pedestrians crossing a snowy street in Quebec City at night",
     "caption": "Pedestres atravessam uma rua com neve em Quebec, à noite"
   },
+  "newton-kneller": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Portrait_of_Sir_Isaac_Newton%2C_1689.jpg/1280px-Portrait_of_Sir_Isaac_Newton%2C_1689.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1541,
+    "credit": "Godfrey Kneller / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689.jpg",
+    "alt": "Portrait of Isaac Newton (1642-1727)label QS:Lde,\"Porträt des Isaac Newton (1642-1727)\"label QS:Len,\"Portrait of Isaac Newton (1642-1727)\"label QS:Lfr,\"Portrait de Isaac Newton (1642-1727)\"label QS:Lhe,\"דיוקן אייזק ניוטון\"label QS:Les,\"Retrato de Isaac Newton (1689)\"",
+    "caption": "Isaac Newton em 1689, retrato de Godfrey Kneller"
+  },
   "nilo-cairo": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Aerial_view%2C_Cairo_%2820130330-DSC04095%29.jpg/1280px-Aerial_view%2C_Cairo_%2820130330-DSC04095%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -1148,6 +1338,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Palazzo_Medici_Riccardi.JPG",
     "alt": "Palazzo Medici Riccardi",
     "caption": "Palazzo Medici Riccardi, em Florença"
+  },
+  "pareto": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Vilfredo_Pareto_1870s2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1707,
+    "credit": "Autor desconhecido / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Vilfredo_Pareto_1870s2.jpg",
+    "alt": "Vilfredo Pareto na década de 1870",
+    "caption": "Vilfredo Pareto na década de 1870"
   },
   "partida-xadrez": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/The_Chess_Game_-_Sofonisba_Anguissola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -1299,6 +1499,16 @@
     "alt": "Registan Samarkand Uzbekistan",
     "caption": "A praça do Registan, em Samarcanda: a cidade foi um dos grandes centros comerciais das rotas da seda."
   },
+  "relogio-cesio-essen": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Atomic_Clock-Louis_Essen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 743,
+    "credit": "National Physical Laboratory / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Atomic_Clock-Louis_Essen.jpg",
+    "alt": "Louis Essen e Jack Parry com o primeiro relógio atômico de césio, 1955",
+    "caption": "Louis Essen e Jack Parry com o primeiro relógio atômico de césio, 1955"
+  },
   "relogio-praga": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Czech-2013-Prague-Astronomical_clock_face.jpg/1280px-Czech-2013-Prague-Astronomical_clock_face.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -1369,6 +1579,26 @@
     "alt": "Fireworks in Rio de Janeiro - Copacabana - Brazil - 2012",
     "caption": "Fogos de Réveillon em Copacabana, Rio de Janeiro"
   },
+  "rolo-isaias": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/The_Great_Isaiah_Scroll_MS_A_%281QIsa%29_-_Google_Art_Project.jpg/1280px-The_Great_Isaiah_Scroll_MS_A_%281QIsa%29_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 50,
+    "credit": "Autor desconhecido / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Great_Isaiah_Scroll_MS_A_(1QIsa)_-_Google_Art_Project.jpg",
+    "alt": "O Grande Rolo de Isaías (1QIsa), um dos Manuscritos do Mar Morto",
+    "caption": "O Grande Rolo de Isaías (1QIsa), um dos Manuscritos do Mar Morto"
+  },
+  "royal-exchange": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Royal_Exchange_%28London%29-2.jpg/1280px-Royal_Exchange_%28London%29-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1005,
+    "credit": "Yair Haklai / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Royal_Exchange_(London)-2.jpg",
+    "alt": "Royal Exchange (London)-2",
+    "caption": "Royal Exchange, em Londres, fundada por Thomas Gresham"
+  },
   "rui-barbosa": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Rui_Barbosa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "width": 1280,
@@ -1418,6 +1648,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Tissot_Solomon_Dedicates_the_Temple_at_Jerusalem.jpg",
     "alt": "Tissot Solomon Dedicates the Temple at Jerusalem",
     "caption": "Salomão dedica o templo em Jerusalém, por James Tissot."
+  },
+  "sandford-fleming": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Sir_Sandford_Fleming.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1544,
+    "credit": "John Wycliffe Lowes Forster (1850-1938) / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Sir_Sandford_Fleming.jpg",
+    "alt": "Portrait of Sir Sandford Fleming",
+    "caption": "Sir Sandford Fleming"
   },
   "santos-dumont": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Alberto_Santos-Dumont_by_Nadar.jpg/1280px-Alberto_Santos-Dumont_by_Nadar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1538,6 +1778,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Physicist_Stephen_Hawking_in_Zero_Gravity_NASA.jpg",
     "alt": "Physicist Stephen Hawking in Zero Gravity NASA",
     "caption": "Stephen Hawking em um voo de gravidade zero"
+  },
+  "stonehenge-solsticio": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Stonehenge_at_winter_solstice_sunrise%2C_December_2018.jpg/1280px-Stonehenge_at_winter_solstice_sunrise%2C_December_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1076,
+    "credit": "Moonraker / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stonehenge_at_winter_solstice_sunrise,_December_2018.jpg",
+    "alt": "Stonehenge at winter solstice sunrise, December 2018",
+    "caption": "Nascer do sol no solstício de dezembro em Stonehenge, 2018"
   },
   "summa-pacioli": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Pacioli_-_Summa_de_arithmetica_geometria%2C_1523_-_1363187.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",

@@ -95,7 +95,24 @@ inteiro ≤ 30 min) não é publicado; aula ≤ 45 min (o carregador recusa acim
 | 99 | 12/12/2026 | Grandes Personalidades e Cultura | Santos Dumont | Santos Dumont |
 | 100 | 13/12/2026 | História e Civilizações | Os Medici e o nascimento dos bancos modernos | Cosimo de' Medici |
 | 101 | 14/12/2026 | Ciência e Descobertas | Os buracos negros | Stephen Hawking |
-| 102 | 15/12/2026 | Negócios, Economia e Dinheiro | (próximo lote) | — |
+| 102 | 15/12/2026 | Negócios, Economia e Dinheiro | A Lei de Gresham | Thomas Gresham |
+| 103 | 16/12/2026 | Psicologia e Comportamento Humano | O teste do marshmallow | Walter Mischel |
+| 104 | 17/12/2026 | Geografia, Natureza e Mundo | A Antártida | Roald Amundsen |
+| 105 | 18/12/2026 | Tecnologia e Futuro | O código de barras | Norman Joseph Woodland |
+| 106 | 19/12/2026 | Grandes Personalidades e Cultura | Charles Dickens e Um Conto de Natal | Charles Dickens |
+| 107 | 20/12/2026 | História e Civilizações | Gutenberg e a prensa de tipos móveis | Johannes Gutenberg |
+| 108 | 21/12/2026 | Ciência e Descobertas | O solstício e as estações do ano | Eratóstenes |
+| 109 | 22/12/2026 | Negócios, Economia e Dinheiro | O princípio de Pareto | Vilfredo Pareto |
+| 110 | 23/12/2026 | Psicologia e Comportamento Humano | A ciência da gratidão | Robert A. Emmons |
+| 111 | 24/12/2026 | Geografia, Natureza e Mundo | O Mar Morto e os manuscritos | John C. Trever |
+| 112 | 25/12/2026 | Tecnologia e Futuro | As luzes de Natal | Edward H. Johnson |
+| 113 | 26/12/2026 | Grandes Personalidades e Cultura | Isaac Newton | Isaac Newton |
+| 114 | 27/12/2026 | História e Civilizações | O calendário gregoriano | Christopher Clavius |
+| 115 | 28/12/2026 | Ciência e Descobertas | Os relógios atômicos | Louis Essen |
+| 116 | 29/12/2026 | Negócios, Economia e Dinheiro | Os juros compostos | Jacob Bernoulli |
+| 117 | 30/12/2026 | Psicologia e Comportamento Humano | Hábitos e resoluções de Ano Novo | Wendy Wood |
+| 118 | 31/12/2026 | Geografia, Natureza e Mundo | Os fusos horários e a Linha Internacional de Data | Sandford Fleming |
+| 119 | 01/01/2027 | Tecnologia e Futuro | (próximo lote) | — |
 
 Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/aviks-news.md`, seção 5, mais as linhas acima.
 
