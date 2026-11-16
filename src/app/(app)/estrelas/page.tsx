@@ -91,8 +91,8 @@ export default async function EstrelasPage({ searchParams }: PageProps<"/estrela
             <span className="size-11" />
           )}
           <div className="text-center">
-            <h2 className="font-display text-xl font-bold text-navy-800 capitalize">
-              {MONTHS[m - 1]} de {y}
+            <h2 className="font-display text-xl font-bold text-navy-800">
+              {MONTHS[m - 1][0].toUpperCase() + MONTHS[m - 1].slice(1)} de {y}
             </h2>
             <p className="text-xs text-ink-soft">
               {monthStars.reduce((s, x) => s + x.n, 0)} estrelas · {monthCoins} moedas no mês
