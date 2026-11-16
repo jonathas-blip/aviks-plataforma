@@ -22,9 +22,9 @@ export function StarIcon({ tier, className, title }: { tier: Tier | null; classN
 
 // ---------------------------------------------------------------------------
 // Vicks: um ser de geleia, criado para a Aviks. Coordenadas centradas no corpo.
-// Tela: x −100…100, y −110…104. Corpo alto o bastante para as roupas ficarem abaixo do rosto.
+// Tela: x −100…100, y −110…112. Corpo alto o bastante para as roupas ficarem abaixo do rosto.
 // ---------------------------------------------------------------------------
-const VB = { x: -100, y: -110, w: 200, h: 214 };
+const VB = { x: -100, y: -110, w: 200, h: 222 };
 const BODY = "M-50 24 C-56 -12 -36 -52 0 -52 C38 -52 56 -12 52 24 C56 50 56 72 40 82 C26 90 -4 90 -12 88 C-18 94 -28 92 -30 86 C-50 82 -58 54 -50 24Z";
 const INK = "#1d2b44";
 
@@ -171,16 +171,22 @@ function hairParts(hair: Hair, p: HairPaint): { back: ReactNode; front: ReactNod
   }
 }
 
-/** Altura da aba dos chapéus e escala, conforme o volume do penteado. */
+/** Aba dos chapéus na linha do cabelo (y) e escala, conforme o volume do penteado. */
 const HAT: Record<Hair, { y: number; s: number }> = {
-  mechas: { y: -44, s: 0.78 },
-  repartido: { y: -44, s: 0.78 },
-  cachos: { y: -52, s: 0.84 },
-  "cachos-longos": { y: -52, s: 0.86 },
-  chanel: { y: -50, s: 0.88 },
-  ondas: { y: -44, s: 0.78 },
-  rabo: { y: -44, s: 0.78 },
-  coque: { y: -46, s: 0.8 },
+  mechas: { y: -32, s: 0.74 },
+  repartido: { y: -32, s: 0.74 },
+  cachos: { y: -36, s: 0.8 },
+  "cachos-longos": { y: -36, s: 0.82 },
+  chanel: { y: -36, s: 0.84 },
+  ondas: { y: -32, s: 0.74 },
+  rabo: { y: -32, s: 0.74 },
+  coque: { y: -34, s: 0.76 },
+};
+/** Ajuste por chapéu: alguns ficam no alto da cabeça (coroa, cartola, tiara). */
+const HAT_FIT: Record<string, { dy: number; ds: number }> = {
+  "coroa-estrela": { dy: -16, ds: 0.95 },
+  cartola: { dy: -14, ds: 0.95 },
+  "tiara-rena": { dy: -8, ds: 1 },
 };
 
 function Face({ girl }: { girl: boolean }) {
@@ -219,7 +225,7 @@ function Background({ slug, u }: { slug?: string; u: string }) {
         {[[-66, -80], [30, -96], [80, 10], [-88, 8], [-30, -94]].map(([x, y]) => (
           <path key={`f${x}${y}`} d={`M${x - 4} ${y}h8M${x} ${y - 4}v8M${x - 3} ${y - 3}l6 6M${x + 3} ${y - 3}l-6 6`} stroke="#fff" strokeWidth="1.2" strokeLinecap="round" opacity=".85" />
         ))}
-        <path d="M-100 76 Q-50 64 0 74 T100 70 V104 H-100Z" fill="#e8f1fb" />
+        <path d="M-100 80 Q-50 68 0 78 T100 74 V112 H-100Z" fill="#e8f1fb" />
       </g>
     );
   if (slug === "fundo-arvore")
@@ -230,7 +236,7 @@ function Background({ slug, u }: { slug?: string; u: string }) {
           <Lg id={`${u}tree`} from="#3f8f5f" to="#1f5c3a" />
         </defs>
         <rect {...R} fill={`url(#${u}wall)`} />
-        <rect x="-100" y="80" width="200" height="24" fill="#c9905c" />
+        <rect x="-100" y="88" width="200" height="24" fill="#c9905c" />
         <path d="M-100 -96 Q-75 -84 -50 -96 T0 -96 T50 -96 T100 -96" stroke="#2f6b4f" strokeWidth="5" fill="none" />
         {[-88, -62, -38, -12, 12, 38, 62, 88].map((x, i) => (
           <circle key={x} cx={x} cy={i % 2 ? -88 : -92} r="3.5" fill={["#e53935", "#f9d36b", "#42a5f5", "#ab47bc"][i % 4]} />
@@ -298,6 +304,32 @@ function Outfit({ slug, u, outline }: { slug?: string; u: string; outline: strin
         <rect x="-62" y="78" width="124" height="5" fill="#5d4037" />
       </>
     );
+  else if (slug === "vestido-mamae-noel")
+    content = (
+      <>
+        <rect x="-62" y="40" width="124" height="60" fill="#d32f2f" />
+        <rect x="-20" y="54" width="40" height="40" rx="8" fill="#fff" stroke={INK} strokeWidth="1.5" />
+        <path d="M-12 70 h24 v10 q-12 6 -24 0Z" fill="#f8e1e1" stroke={INK} strokeWidth="1.2" />
+        <rect x="-62" y="82" width="124" height="18" fill="#fff" />
+        <path d="M-62 40 Q0 56 62 40 L62 48 Q0 64 -62 48Z" fill="#fff" />
+      </>
+    );
+  else if (slug === "macacao-rena")
+    content = (
+      <>
+        <rect x="-62" y="40" width="124" height="60" fill="#8d5a3b" />
+        <ellipse cx="0" cy="68" rx="26" ry="20" fill="#d7b48a" />
+        <path d="M-62 42 Q0 56 62 42" stroke="#6d4029" strokeWidth="4" fill="none" />
+      </>
+    );
+  else if (slug === "corpo-neve")
+    content = (
+      <>
+        <rect x="-62" y="40" width="124" height="60" fill="#f5f8fc" />
+        <path d="M30 46 Q44 64 34 86" stroke="#d6e2f0" strokeWidth="8" fill="none" strokeLinecap="round" />
+        {[52, 66, 80].map((y) => <circle key={y} cx="0" cy={y} r="3.6" fill="#2a2a2a" />)}
+      </>
+    );
   if (!content) return null;
   return (
     <g>
@@ -324,7 +356,98 @@ function Holly({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   );
 }
 
-function Accessory({ slug, u }: { slug?: string; u: string }) {
+/** Cor das mangas (braços) de cada roupa. */
+const SLEEVE: Record<string, string> = {
+  "sueter-natalino": "#d32f2f",
+  "traje-noel": "#d32f2f",
+  "colete-elfo": "#d32f2f",
+  "vestido-mamae-noel": "#d32f2f",
+  "macacao-rena": "#8d5a3b",
+  "corpo-neve": "#f5f8fc",
+};
+
+const FEET = [-15, 15];
+
+/** Sapatos nos pezinhos (y ≈ 86…104). */
+function Shoes({ slug }: { slug?: string }) {
+  if (!slug) return null;
+  return (
+    <g stroke={INK} strokeWidth="2" strokeLinejoin="round">
+      {FEET.map((cx) => {
+        const s = cx < 0 ? -1 : 1; // ponta do sapato para fora
+        if (slug === "botas-noel")
+          return (
+            <g key={cx}>
+              <path d={`M${cx - s * 8} 86 h${s * 16} v10 q${s * 10} 0 ${s * 10} 8 h${-s * 26}Z`} fill="#222" />
+              <rect x={cx - 9} y="83" width="18" height="6" rx="3" fill="#fff" />
+            </g>
+          );
+        if (slug === "sapatilhas-vermelhas")
+          return (
+            <g key={cx}>
+              <ellipse cx={cx + s * 2} cy="101" rx="11" ry="5.5" fill="#e53935" />
+              <circle cx={cx} cy="98" r="2.6" fill="#fff" strokeWidth="1" />
+            </g>
+          );
+        if (slug === "sapatos-elfo")
+          return (
+            <g key={cx}>
+              <path d={`M${cx - s * 8} 94 h${s * 14} q${s * 10} 0 ${s * 12} -8 q${s * 3} 8 ${-s * 2} 16 h${-s * 24}Z`} fill="#2e7d32" />
+              <circle cx={cx + s * 18} cy="86" r="3.2" fill="#f9d36b" strokeWidth="1.2" />
+            </g>
+          );
+        if (slug === "cascos-rena")
+          return (
+            <g key={cx}>
+              <rect x={cx - 9} y="91" width="18" height="12" rx="3" fill="#3e2723" />
+              <path d={`M${cx} 94 v9`} stroke="#8d6e63" />
+            </g>
+          );
+        if (slug === "botinhas-neve")
+          return (
+            <g key={cx}>
+              <rect x={cx - 9} y="86" width="18" height="17" rx="5" fill="#42a5f5" />
+              {[-6, 0, 6].map((dx) => <circle key={dx} cx={cx + dx} cy="86" r="4" fill="#fff" strokeWidth="1.2" />)}
+            </g>
+          );
+        return null;
+      })}
+    </g>
+  );
+}
+
+function Accessory({ slug, u, body, outline }: { slug?: string; u: string; body: string; outline: string }) {
+  if (slug === "barba-noel")
+    return (
+      <g stroke="#b8c4d2" strokeWidth="2" strokeLinejoin="round">
+        <path d="M-40 4 Q-48 34 -34 52 Q-24 66 -10 68 Q0 74 10 68 Q24 66 34 52 Q48 34 40 4 Q38 20 26 30 Q14 37 0 36 Q-14 37 -26 30 Q-38 20 -40 4Z" fill="#fff" />
+        <path d="M-30 40 Q-24 50 -16 54 M30 40 Q24 50 16 54 M0 46 V60" stroke="#d6dee8" strokeWidth="2" fill="none" strokeLinecap="round" />
+        <path d="M0 22 Q-9 15 -19 21 Q-12 27 0 23Z M0 22 Q9 15 19 21 Q12 27 0 23Z" fill="#fff" />
+      </g>
+    );
+  if (slug === "oculos-redondos")
+    return (
+      <g fill="#fff" fillOpacity=".2" stroke="#c99a1e" strokeWidth="2.6">
+        <circle cx="-14" cy="6" r="12" />
+        <circle cx="14" cy="6" r="12" />
+        <path d="M-2 4 Q0 2 2 4" fill="none" />
+      </g>
+    );
+  if (slug === "orelhas-elfo")
+    return (
+      <g stroke={outline} strokeWidth="2.5" strokeLinejoin="round">
+        <path d="M-50 -8 L-74 -22 L-52 10Z" fill={body} />
+        <path d="M50 -8 L74 -22 L52 10Z" fill={body} />
+        <path d="M-54 -4 L-66 -14 L-54 4Z M54 -4 L66 -14 L54 4Z" fill="#ff8fa3" stroke="none" opacity=".6" />
+      </g>
+    );
+  if (slug === "nariz-vermelho")
+    return (
+      <g>
+        <circle cx="0" cy="16" r="5.5" fill="#e53935" stroke={INK} strokeWidth="1.5" />
+        <circle cx="-1.8" cy="14" r="1.8" fill="#fff" />
+      </g>
+    );
   if (slug === "cachecol-listrado")
     return (
       <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
@@ -370,7 +493,7 @@ function HatShape({ slug, u }: { slug?: string; u: string }) {
           <Lg id={`${u}gn`} from="#ef5350" to="#b71c1c" />
           <Lg id={`${u}fur`} from="#ffffff" to="#dfe7f0" />
         </defs>
-        <path d="M-66 0 C-62 -56 8 -86 52 -60 C76 -46 90 -20 96 14 L82 16 C76 -10 66 -26 52 -34 C24 -48 -32 -40 -66 0Z" fill={`url(#${u}gn)`} />
+        <path d="M-66 0 C-62 -56 8 -86 52 -60 C76 -46 90 -20 96 14 L82 16 C78 2 72 -8 64 -14 L68 0Z" fill={`url(#${u}gn)`} />
         <path d="M-30 -40 C-10 -58 20 -60 36 -54" stroke="#fff" strokeOpacity=".4" strokeWidth="5" fill="none" strokeLinecap="round" />
         <rect x="-80" y="-14" width="160" height="28" rx="14" fill={`url(#${u}fur)`} />
         <circle cx="92" cy="22" r="14" fill={`url(#${u}fur)`} />
@@ -401,6 +524,27 @@ function HatShape({ slug, u }: { slug?: string; u: string }) {
         <path d="M-64 -4 C-56 -42 -16 -74 46 -88 C62 -92 70 -80 62 -74 C34 -56 50 -28 62 -4Z" fill={`url(#${u}ge)`} />
         <path d="M-74 -10 L-64 6 L-52 -8 L-40 6 L-28 -8 L-16 6 L-4 -8 L8 6 L20 -8 L32 6 L44 -8 L56 6 L68 -8 L74 6 L72 -18 Q0 -34 -72 -18Z" fill="#e53935" />
         <circle cx="64" cy="-78" r="11" fill="#f9d36b" />
+      </g>
+    );
+  if (slug === "touca-mamae-noel")
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <defs>
+          <Lg id={`${u}tm`} from="#ef5350" to="#b71c1c" />
+        </defs>
+        <path d="M-62 2 C-64 -58 64 -58 62 2Z" fill={`url(#${u}tm)`} />
+        {Array.from({ length: 9 }, (_, i) => <circle key={i} cx={-64 + i * 16} cy="2" r="9" fill="#fff" />)}
+        <Holly x={34} y={-22} s={1.1} />
+      </g>
+    );
+  if (slug === "cartola")
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <rect x="-42" y="-62" width="84" height="62" rx="6" fill="#2a2a2a" />
+        <rect x="-42" y="-20" width="84" height="12" fill="#c62828" />
+        <ellipse cx="0" cy="0" rx="72" ry="11" fill="#2a2a2a" />
+        <path d="M-28 -54 V-28" stroke="#fff" strokeOpacity=".25" strokeWidth="6" strokeLinecap="round" />
+        <Holly x={28} y={-18} s={1} />
       </g>
     );
   if (slug === "coroa-estrela")
@@ -437,16 +581,31 @@ export function Avatar({ look, className, title }: { look: AvatarLook; className
       </defs>
       <g clipPath={`url(#${u}frame)`}>
         <Background slug={eq.fundo} u={u} />
-        <ellipse cx="0" cy="94" rx="50" ry="6" fill="#0b1a2b" opacity=".15" />
-        {hair.back}
+        <ellipse cx="0" cy="104" rx="44" ry="5.5" fill="#0b1a2b" opacity=".15" />
+        {!(eq.cabeca && look.hair === "coque") && hair.back}
+        {/* perninhas e pezinhos */}
+        {FEET.map((cx) => (
+          <g key={cx}>
+            <rect x={cx - 7} y="72" width="14" height="28" rx="7" fill={body} stroke={outline} strokeWidth="2.5" />
+            <ellipse cx={cx + (cx < 0 ? -2 : 2)} cy="101" rx="10" ry="5" fill={body} stroke={outline} strokeWidth="2.5" />
+          </g>
+        ))}
+        {/* bracinhos */}
+        {[-1, 1].map((s) => (
+          <g key={s}>
+            <ellipse cx={s * 54} cy="52" rx="8" ry="15" transform={`rotate(${-s * 30} ${s * 54} 52)`} fill={SLEEVE[eq.roupa ?? ""] ?? body} stroke={outline} strokeWidth="2.5" />
+            <circle cx={s * 61} cy="64" r="6.5" fill={body} stroke={outline} strokeWidth="2.5" />
+          </g>
+        ))}
         <path d={BODY} fill={body} stroke={outline} strokeWidth="3" />
         <path d="M-36 -10 C-36 -18 -32 -26 -28 -30" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" opacity=".45" />
         <Outfit slug={eq.roupa} u={u} outline={outline} />
+        <Shoes slug={eq.sapatos} />
         {hair.front}
         <Face girl={look.base === "mulher"} />
-        <Accessory slug={eq.acessorio} u={u} />
+        <Accessory slug={eq.acessorio} u={u} body={body} outline={outline} />
         {eq.cabeca && (
-          <g transform={`translate(0 ${hat.y}) scale(${hat.s})`}>
+          <g transform={`translate(0 ${hat.y + (HAT_FIT[eq.cabeca]?.dy ?? 0)}) scale(${hat.s * (HAT_FIT[eq.cabeca]?.ds ?? 1)})`}>
             <HatShape slug={eq.cabeca} u={u} />
           </g>
         )}

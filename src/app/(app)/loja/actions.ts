@@ -5,7 +5,7 @@ import { z } from "zod";
 import { getSessionContext } from "@/lib/auth";
 import { withUser, type Tx } from "@/lib/db";
 import { readBalance, readLook, readOwned } from "@/lib/data/estrelas";
-import { BASES, BODY_COLORS, DEFAULT_LOOK, HAIR_COLORS, HAIRS, itemBySlug, type AvatarLook, type Base, type BodyColor, type Hair, type HairColor } from "@/lib/gamificacao/catalogo";
+import { BASES, BODY_COLORS, DEFAULT_LOOK, HAIR_COLORS, HAIRS, itemBySlug, kitBySlug, kitPriceFor, type AvatarLook, type Base, type BodyColor, type Hair, type HairColor } from "@/lib/gamificacao/catalogo";
 
 export type ShopResult = { ok: boolean; message: string };
 
@@ -82,6 +82,36 @@ export async function setAppearance(change: Partial<z.infer<typeof LOOK>>): Prom
     if (!p.success) return { ok: false, message: "Opção inválida." };
     await saveLook(tx, ctx.userId, { ...look, ...p.data });
     return { ok: true, message: "Vicks atualizado." };
+  });
+  done();
+  return result;
+}
+
+/** Compra um kit completo (peças que faltam) e veste todas as peças. */
+export async function buyKit(slug: string): Promise<ShopResult> {
+  const ctx = await getSessionContext();
+  const kit = kitBySlug(z.string().max(60).parse(slug));
+  if (!kit) return { ok: false, message: "Kit não encontrado." };
+  const result = await withUser(ctx.userId, async (tx) => {
+    await lockAvatar(tx, ctx.userId);
+    const owned = await readOwned(tx, ctx.userId);
+    const price = kitPriceFor(kit, owned);
+    if (price > 0) {
+      const { balance } = await readBalance(tx);
+      if (balance < price) return { ok: false, message: `Faltam ${price - balance} moedas para o ${kit.nome}.` };
+      await tx`insert into public.avatar_purchases (user_id, item_slug, price) values (${ctx.userId}, ${kit.slug}, ${price})
+        on conflict (user_id, item_slug) do update set price = public.avatar_purchases.price + excluded.price`;
+      for (const s of kit.itens.filter((s) => !owned.has(s)))
+        await tx`insert into public.avatar_purchases (user_id, item_slug, price) values (${ctx.userId}, ${s}, 0) on conflict do nothing`;
+    }
+    const look = await readLook(tx, ctx.userId);
+    const equipped = { ...look.equipped };
+    for (const s of kit.itens) {
+      const item = itemBySlug(s);
+      if (item) equipped[item.slot] = item.slug;
+    }
+    await saveLook(tx, ctx.userId, { ...look, equipped });
+    return { ok: true, message: price > 0 ? `${kit.nome} é seu! Já está vestido.` : `Vestindo o ${kit.nome}.` };
   });
   done();
   return result;

@@ -23,11 +23,12 @@ export function tierFor(done: number): Tier | null {
   return null;
 }
 
-export type Slot = "fundo" | "roupa" | "cabeca" | "acessorio";
+export type Slot = "fundo" | "roupa" | "cabeca" | "acessorio" | "sapatos";
 export const SLOTS: { id: Slot; label: string }[] = [
   { id: "cabeca", label: "Cabeça" },
   { id: "roupa", label: "Roupa" },
   { id: "acessorio", label: "Acessórios" },
+  { id: "sapatos", label: "Sapatos" },
   { id: "fundo", label: "Cenário" },
 ];
 
@@ -54,9 +55,42 @@ export const ITEMS: Item[] = [
   { slug: "cachecol-listrado", lote: "natal-2026", slot: "acessorio", nome: "Cachecol listrado", preco: 10, descricao: "Vermelho e branco, quentinho." },
   { slug: "oculos-estrela", lote: "natal-2026", slot: "acessorio", nome: "Óculos de estrela", preco: 14, descricao: "Armação dourada em forma de estrela." },
   { slug: "gravata-azevinho", lote: "natal-2026", slot: "acessorio", nome: "Gravata-borboleta de azevinho", preco: 8, descricao: "Verde com frutinhas vermelhas." },
+  { slug: "touca-mamae-noel", lote: "natal-2026", slot: "cabeca", nome: "Touca da Mamãe Noel", preco: 15, descricao: "Vermelha, com babado branco e azevinho." },
+  { slug: "cartola", lote: "natal-2026", slot: "cabeca", nome: "Cartola de boneco de neve", preco: 18, descricao: "Preta, com faixa vermelha e azevinho." },
+  { slug: "vestido-mamae-noel", lote: "natal-2026", slot: "roupa", nome: "Vestido da Mamãe Noel", preco: 30, descricao: "Vermelho, com avental e barra branca." },
+  { slug: "macacao-rena", lote: "natal-2026", slot: "roupa", nome: "Macacão de rena", preco: 30, descricao: "Marrom, com barriguinha clara." },
+  { slug: "corpo-neve", lote: "natal-2026", slot: "roupa", nome: "Fantasia de boneco de neve", preco: 28, descricao: "Branquinha, com botões de carvão." },
+  { slug: "barba-noel", lote: "natal-2026", slot: "acessorio", nome: "Barba do Papai Noel", preco: 14, descricao: "Branca e fofinha, com bigode." },
+  { slug: "oculos-redondos", lote: "natal-2026", slot: "acessorio", nome: "Óculos redondinhos", preco: 10, descricao: "Armação dourada, estilo Mamãe Noel." },
+  { slug: "orelhas-elfo", lote: "natal-2026", slot: "acessorio", nome: "Orelhas de elfo", preco: 10, descricao: "Pontudinhas, da cor do seu Vicks." },
+  { slug: "nariz-vermelho", lote: "natal-2026", slot: "acessorio", nome: "Nariz vermelho de rena", preco: 8, descricao: "Brilha no escuro (quase)." },
+  { slug: "botas-noel", lote: "natal-2026", slot: "sapatos", nome: "Botas do Papai Noel", preco: 12, descricao: "Pretas, com punho de pelúcia." },
+  { slug: "sapatilhas-vermelhas", lote: "natal-2026", slot: "sapatos", nome: "Sapatilhas vermelhas", preco: 10, descricao: "Com lacinho branco." },
+  { slug: "sapatos-elfo", lote: "natal-2026", slot: "sapatos", nome: "Sapatos de elfo", preco: 12, descricao: "Bico enrolado com guizo." },
+  { slug: "cascos-rena", lote: "natal-2026", slot: "sapatos", nome: "Cascos de rena", preco: 10, descricao: "Para galopar pelo céu." },
+  { slug: "botinhas-neve", lote: "natal-2026", slot: "sapatos", nome: "Botinhas de neve", preco: 10, descricao: "Azuis, com pelinho branco." },
   { slug: "fundo-neve", lote: "natal-2026", slot: "fundo", nome: "Noite de neve", preco: 22, descricao: "Céu estrelado e flocos caindo." },
   { slug: "fundo-arvore", lote: "natal-2026", slot: "fundo", nome: "Árvore de Natal", preco: 30, descricao: "Pinheiro enfeitado com estrela no topo." },
 ];
+
+/** Kits completos: compram e vestem todas as peças de uma vez (mais em conta que comprar separado). */
+export type Kit = { slug: string; lote: string; nome: string; preco: number; descricao: string; itens: string[] };
+export const KITS: Kit[] = [
+  { slug: "kit-papai-noel", lote: "natal-2026", nome: "Kit Papai Noel", preco: 60, descricao: "Gorro, traje, botas e barba.", itens: ["gorro-noel", "traje-noel", "botas-noel", "barba-noel"] },
+  { slug: "kit-mamae-noel", lote: "natal-2026", nome: "Kit Mamãe Noel", preco: 60, descricao: "Touca, vestido, sapatilhas e óculos.", itens: ["touca-mamae-noel", "vestido-mamae-noel", "sapatilhas-vermelhas", "oculos-redondos"] },
+  { slug: "kit-duende", lote: "natal-2026", nome: "Kit Duende", preco: 50, descricao: "Gorro, colete, sapatos e orelhas de elfo.", itens: ["gorro-elfo", "colete-elfo", "sapatos-elfo", "orelhas-elfo"] },
+  { slug: "kit-rena", lote: "natal-2026", nome: "Kit Rena", preco: 50, descricao: "Tiara, macacão, cascos e nariz vermelho.", itens: ["tiara-rena", "macacao-rena", "cascos-rena", "nariz-vermelho"] },
+  { slug: "kit-boneco-neve", lote: "natal-2026", nome: "Kit Boneco de Neve", preco: 55, descricao: "Cartola, fantasia, botinhas e cachecol.", itens: ["cartola", "corpo-neve", "botinhas-neve", "cachecol-listrado"] },
+];
+export const kitBySlug = (slug: string | undefined | null) => KITS.find((k) => k.slug === slug);
+
+/** Preço do kit para a pessoa: desconta, na proporção, as peças que ela já tem. */
+export function kitPriceFor(kit: Kit, owned: Set<string>) {
+  const value = (s: string) => ITEMS.find((i) => i.slug === s)?.preco ?? 0;
+  const total = kit.itens.reduce((t, s) => t + value(s), 0);
+  const missing = kit.itens.filter((s) => !owned.has(s)).reduce((t, s) => t + value(s), 0);
+  return total ? Math.round((kit.preco * missing) / total) : kit.preco;
+}
 
 export const itemBySlug = (slug: string | undefined | null) => ITEMS.find((i) => i.slug === slug);
 
