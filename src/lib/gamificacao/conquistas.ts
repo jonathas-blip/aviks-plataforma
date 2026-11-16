@@ -1,6 +1,9 @@
 /**
  * Conquistas: cada uma tem uma meta e paga moedas da loja quando é resgatada.
  * Vêm em níveis — quanto mais a pessoa avança, mais moedas cada nova conquista vale.
+ * Economia: as estrelas de estudo são a fonte principal (até 10/dia); conquistas, treinos e o bônus
+ * semanal são complementos (cerca de 30% a mais para quem é muito constante), para a loja ser um
+ * desafio de meses, e não de semanas.
  */
 
 export type Metric =
@@ -55,69 +58,69 @@ function hintFor(metric: Metric, goal: number) {
 
 export const ACHIEVEMENTS: Achievement[] = [
   ...A("estudo", "sections", [
-    ["primeiro-passo", "Primeiro passo", 1, 5],
-    ["secoes-25", "Pegando o ritmo", 25, 15],
-    ["secoes-100", "Cem seções", 100, 40],
-    ["secoes-300", "Estudante incansável", 300, 100],
-    ["secoes-1000", "Lenda dos estudos", 1000, 250],
+    ["primeiro-passo", "Primeiro passo", 1, 2],
+    ["secoes-25", "Pegando o ritmo", 25, 5],
+    ["secoes-100", "Cem seções", 100, 15],
+    ["secoes-300", "Estudante incansável", 300, 40],
+    ["secoes-1000", "Lenda dos estudos", 1000, 100],
   ]),
   ...A("estudo", "fullDays", [
-    ["dia-completo", "Dia completo", 1, 10],
-    ["dias-completos-7", "Semana completa", 7, 25],
-    ["dias-completos-30", "Mês completo", 30, 70],
-    ["dias-completos-100", "Cem dias completos", 100, 200],
+    ["dia-completo", "Dia completo", 1, 3],
+    ["dias-completos-7", "Semana completa", 7, 8],
+    ["dias-completos-30", "Mês completo", 30, 25],
+    ["dias-completos-100", "Cem dias completos", 100, 60],
   ]),
   ...A("estudo", "studyStreak", [
-    ["sequencia-3", "3 dias seguidos", 3, 10],
-    ["sequencia-7", "Semana de ouro", 7, 25],
-    ["sequencia-30", "30 dias seguidos", 30, 80],
-    ["sequencia-100", "100 dias seguidos", 100, 250],
+    ["sequencia-3", "3 dias seguidos", 3, 3],
+    ["sequencia-7", "Semana de ouro", 7, 8],
+    ["sequencia-30", "30 dias seguidos", 30, 30],
+    ["sequencia-100", "100 dias seguidos", 100, 80],
   ]),
   ...A("formacao", "lessons", [
-    ["primeira-aula", "Primeira aula", 1, 5],
-    ["modulo-1", "Módulo 1", 7, 30],
-    ["aulas-25", "25 aulas", 25, 60],
-    ["aulas-50", "Meio caminho", 50, 120],
+    ["primeira-aula", "Primeira aula", 1, 2],
+    ["modulo-1", "Módulo 1", 7, 10],
+    ["aulas-25", "25 aulas", 25, 20],
+    ["aulas-50", "Meio caminho", 50, 40],
   ]),
   ...A("formacao", "assessments", [
-    ["aprovado-1", "Primeira aprovação", 1, 30],
-    ["aprovado-3", "Três módulos aprovados", 3, 80],
-    ["aprovado-7", "Metade da formação", 7, 200],
-    ["aprovado-14", "Pronto para CFO", 14, 500],
+    ["aprovado-1", "Primeira aprovação", 1, 10],
+    ["aprovado-3", "Três módulos aprovados", 3, 25],
+    ["aprovado-7", "Metade da formação", 7, 50],
+    ["aprovado-14", "Pronto para CFO", 14, 120],
   ]),
   ...A("news", "news", [
-    ["leitor-10", "Leitor voraz", 10, 15],
-    ["leitor-30", "Mês de notícias", 30, 40],
-    ["leitor-100", "Cem edições", 100, 120],
+    ["leitor-10", "Leitor voraz", 10, 4],
+    ["leitor-30", "Mês de notícias", 30, 10],
+    ["leitor-100", "Cem edições", 100, 30],
   ]),
   ...A("fe", "bible", [
-    ["biblia-7", "Uma semana na Palavra", 7, 15],
-    ["biblia-30", "Trinta capítulos", 30, 40],
-    ["biblia-100", "Cem capítulos", 100, 120],
+    ["biblia-7", "Uma semana na Palavra", 7, 3],
+    ["biblia-30", "Trinta capítulos", 30, 10],
+    ["biblia-100", "Cem capítulos", 100, 30],
   ]),
   ...A("ingles", "english", [
-    ["ingles-10", "First steps", 10, 15],
-    ["ingles-30", "Getting fluent", 30, 40],
-    ["ingles-60", "Ready for the interview", 60, 100],
+    ["ingles-10", "First steps", 10, 4],
+    ["ingles-30", "Getting fluent", 30, 10],
+    ["ingles-60", "Ready for the interview", 60, 20],
   ]),
   ...A("treino", "workouts", [
-    ["treino-1", "Primeiro treino", 1, 5],
-    ["treino-10", "Dez treinos", 10, 20],
-    ["treino-30", "Trinta treinos", 30, 50],
-    ["treino-100", "Atleta de verdade", 100, 150],
+    ["treino-1", "Primeiro treino", 1, 2],
+    ["treino-10", "Dez treinos", 10, 5],
+    ["treino-30", "Trinta treinos", 30, 12],
+    ["treino-100", "Atleta de verdade", 100, 35],
   ]),
   ...A("treino", "workoutStreak", [
-    ["treino-seguido-3", "3 treinos seguidos", 3, 10],
-    ["treino-seguido-7", "Semana de treinos", 7, 30],
+    ["treino-seguido-7", "Semana de treinos", 7, 5],
+    ["treino-seguido-21", "21 dias treinando", 21, 15],
   ]),
   ...A("presenca", "perfectWeeks", [
-    ["semana-perfeita", "Semana perfeita", 1, 15],
-    ["semanas-4", "Mês de presença", 4, 50],
-    ["semanas-12", "Trimestre de presença", 12, 150],
+    ["semana-perfeita", "Semana perfeita", 1, 3],
+    ["semanas-4", "Mês de presença", 4, 10],
+    ["semanas-12", "Trimestre de presença", 12, 30],
   ]),
   ...A("vicks", "items", [
-    ["armario-5", "Guarda-roupa começando", 5, 10],
-    ["armario-20", "Armário cheio", 20, 40],
+    ["armario-5", "Guarda-roupa começando", 5, 2],
+    ["armario-20", "Armário cheio", 20, 8],
   ]),
 ];
 
@@ -133,4 +136,4 @@ export function evaluate(stats: Stats, claimed: Set<string>) {
 export type EvaluatedAchievement = ReturnType<typeof evaluate>[number];
 
 /** Bônus semanal por presença: cresce a cada semana perfeita seguida e zera se uma semana falhar. */
-export const weeklyBonusFor = (consecutive: number) => Math.min(10 + 5 * (consecutive - 1), 40);
+export const weeklyBonusFor = (consecutive: number) => Math.min(5 + 2 * (consecutive - 1), 15);

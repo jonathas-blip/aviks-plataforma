@@ -4,7 +4,7 @@
  * migration 20261117000100). Ao escolher a modalidade pela primeira vez, a pessoa ganha o kit dela.
  */
 
-export const GREEN_COINS = 3;
+export const GREEN_COINS = 2;
 export const GREEN_STAR = { label: "Estrela verde de treino", fill: "#4ccb7c", stroke: "#1f8a4c" };
 
 export type Sport = { slug: string; nome: string; kit: string; emoji: string };
