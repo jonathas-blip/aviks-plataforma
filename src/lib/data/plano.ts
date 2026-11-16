@@ -1,4 +1,5 @@
 import "server-only";
+import { LESSONS_PER_LEVEL } from "@/lib/ingles/niveis";
 import { withUser, type Tx } from "@/lib/db";
 import { getTrack, courseLessons } from "@/lib/data/formacao";
 import { loadPublishedTrack, packDay, positionOf, type Span } from "@/lib/data/formacao-dia";
@@ -60,7 +61,7 @@ export async function getStudyPlan(userId: string): Promise<StudyPlan | null> {
 // ---------------------------------------------------------------------------
 // Sequência de conteúdos de cada seção
 // ---------------------------------------------------------------------------
-type SeqItem = { id: string };
+type SeqItem = { id: string; sequence?: number };
 
 /** Ordem completa dos conteúdos publicados de uma seção. */
 async function sequenceOf(tx: Tx, userId: string, area: Area): Promise<SeqItem[]> {
@@ -75,7 +76,7 @@ async function sequenceOf(tx: Tx, userId: string, area: Area): Promise<SeqItem[]
       order by edition_number`;
   }
   return tx<SeqItem[]>`
-    select id from public.study_contents where area = ${area} and published order by sequence`;
+    select id, sequence from public.study_contents where area = ${area} and published order by sequence`;
 }
 
 type AssignmentRow = { content_id: string | null; completed_at: Date | null; study_date: string; span?: Span | null };
@@ -130,12 +131,30 @@ async function resolveArea(tx: Tx, userId: string, area: Area, today: string): P
     where user_id = ${userId} and area = ${area} and study_date < ${today} and content_id is not null
     order by study_date desc limit 1`;
 
+  // Inglês: o teste de nivelamento define o ponto de entrada. Vale para quem ainda não tem histórico
+  // ou refez o teste depois da última aula (reposiciona no nível indicado).
+  let placedStart: number | null = null;
+  if (area === "idiomas") {
+    const [e] = await tx<{ start_sequence: number; placed: string }[]>`
+      select start_sequence, to_char(placed_at at time zone 'America/Sao_Paulo', 'YYYY-MM-DD') as placed
+      from public.english_enrollment where user_id = ${userId}`;
+    if (e && (!last || e.placed > last.study_date)) placedStart = e.start_sequence;
+  }
+
   let contentId: string | null;
-  if (!last) contentId = seq[0]?.id ?? null;
+  if (placedStart !== null) contentId = (seq.find((s) => (s.sequence ?? 0) >= placedStart) ?? seq[0])?.id ?? null;
+  else if (!last) contentId = seq[0]?.id ?? null;
   else if (!last.completed_at) contentId = last.content_id;
   else {
     const idx = seq.findIndex((s) => s.id === last.content_id);
-    contentId = idx >= 0 ? (seq[idx + 1]?.id ?? null) : (seq[0]?.id ?? null);
+    const next = idx >= 0 ? seq[idx + 1] : seq[0];
+    contentId = next?.id ?? null;
+    // Inglês: não pula de nível enquanto o nível atual não tiver todas as aulas (ainda em produção).
+    if (area === "idiomas" && idx >= 0 && next?.sequence && seq[idx].sequence) {
+      const cur = seq[idx].sequence!;
+      const curLevel = Math.floor(cur / 1000);
+      if (Math.floor(next.sequence / 1000) > curLevel && cur % 1000 < LESSONS_PER_LEVEL) contentId = null;
+    }
   }
 
   const [row] = await tx<AssignmentRow[]>`
@@ -183,6 +202,22 @@ export async function getToday(userId: string, plan: StudyPlan): Promise<{ date:
       if (plan[area] === 0) {
         items.push(base);
         continue;
+      }
+      // Inglês: quem nunca estudou e ainda não fez o nivelamento começa pelo teste rápido de nível.
+      if (area === "idiomas") {
+        const [st] = await tx<{ enrolled: boolean; history: boolean }[]>`
+          select exists (select 1 from public.english_enrollment where user_id = ${userId}) as enrolled,
+                 exists (select 1 from public.study_assignments where user_id = ${userId} and area = 'idiomas' and content_id is not null) as history`;
+        if (!st.enrolled && !st.history) {
+          items.push({
+            ...base,
+            kicker: "Aviks English · cerca de 10 minutos",
+            title: "Teste rápido de nível",
+            subtitle: "Descubra em que nível do curso de inglês (A1 a C1) você deve começar.",
+            href: "/idiomas/nivelamento",
+          });
+          continue;
+        }
       }
       const a = area === "financeiro" ? await resolveFinance(tx, userId, today, plan.financeiro) : await resolveArea(tx, userId, area, today);
       base.contentId = a.content_id;

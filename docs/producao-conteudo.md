@@ -174,7 +174,19 @@ Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/avik
 
 Desde 15/11/2026 cada estudo tem: capítulo completo (Bíblia Livre, CC BY 4.0, content/biblia/blivre.json) → estudo → reflexão → oração final (seção 07).
 
-## Aviks Idiomas — do básico/intermediário ao avançado (método em docs/objetivo-e-metodo.md)
+## Aviks Idiomas — curso completo Aviks English (proposta e plano em docs/curso-ingles.md)
+
+**Desde 16/11/2026:** curso de 18 meses (A1 → B2) em 6 níveis de 91 aulas + Nível 7 (C1) opcional.
+Numeração: `sequencia = nível × 1000 + aula`; arquivos `content/idiomas/NNNN-slug.md`, slugs do A1 com prefixo `a1-`.
+Teste de nivelamento em `/idiomas/nivelamento` (src/lib/ingles/nivelamento.ts). Unidade = 7 aulas (5 novas, revisão, desafio de fluência).
+As aulas 1–47 abaixo foram renumeradas para 3001–3047 (início do Nível 3, B1).
+
+| Nível | Unidade | Aulas | Tema | Situação |
+|---|---|---|---|---|
+| 1 (A1) | 1 | 1001–1007 | Hello! · Where are you from? · Numbers 0–20 · What do you do? · Spelling · Revisão · Desafio | Publicada |
+| 1 (A1) | 2 | 1008–1014 | Família e dia a dia (dezenas, possessivos, have/has) | Próxima |
+
+### Histórico (antes do curso por níveis)
 
 Aulas reescritas no método novo em 15/11/2026 (substituem as 5 antigas):
 

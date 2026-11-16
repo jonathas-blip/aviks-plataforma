@@ -7,12 +7,17 @@ import { CompleteButton } from "@/components/complete-button";
 import { EditorialBody, Masthead, PaperPage } from "@/components/editorial";
 import { BackLink } from "@/components/back-link";
 
+import { LESSONS_PER_LEVEL, levelOf } from "@/lib/ingles/niveis";
+
 const MASTHEAD: Record<StudyContent["area"], { title: string; accent: string; lines: (c: StudyContent) => string[] }> = {
   espiritualidade: { title: "CADERNO DE", accent: "FORMAÇÃO BÍBLICA", lines: () => ["Estudo bíblico diário", "Conhecimento é poder"] },
   idiomas: {
     title: "Aviks",
     accent: "Idiomas",
-    lines: (c) => ["Do básico ao avançado · Entrevistas e viagens", `Edição nº ${String(c.sequence).padStart(2, "0")} · Conhecimento é poder`],
+    lines: (c) => {
+      const l = levelOf(c.sequence);
+      return ["Aviks English · do básico ao avançado", l ? `Nível ${l.n} (${l.cefr}) · Aula ${c.sequence % 1000} de ${LESSONS_PER_LEVEL}` : "Conhecimento é poder"];
+    },
   },
 };
 
