@@ -184,7 +184,8 @@ As aulas 1–47 abaixo foram renumeradas para 3001–3047 (início do Nível 3, 
 | Nível | Unidade | Aulas | Tema | Situação |
 |---|---|---|---|---|
 | 1 (A1) | 1 | 1001–1007 | Hello! · Where are you from? · Numbers 0–20 · What do you do? · Spelling · Revisão · Desafio | Publicada |
-| 1 (A1) | 2 | 1008–1014 | Família e dia a dia (dezenas, possessivos, have/has) | Próxima |
+| 1 (A1) | 2 | 1008–1014 | Family · Numbers 20–100 · Have/has · Days of the week · What time is it? · Revisão · Desafio | Publicada |
+| 1 (A1) | 3 | 1015–1021 | Comida, compras e o presente simples com he/she (works, goes) | Próxima |
 
 ### Histórico (antes do curso por níveis)
 
