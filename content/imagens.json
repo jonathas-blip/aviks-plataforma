@@ -23,7 +23,7 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Alfred_Wegener_1910.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "width": 1280,
     "height": 1974,
-    "credit": "Unknown authorUnknown author / Wikimedia Commons",
+    "credit": "Autor desconhecido / Wikimedia Commons",
     "license": "Domínio público",
     "source": "https://commons.wikimedia.org/wiki/File:Alfred_Wegener_1910.jpg",
     "alt": "Alfred Wegener 1910",
@@ -69,6 +69,16 @@
     "alt": "French: L'Angélus The Angeluslabel QS:Les,\"El Ángelus\"label QS:Lca,\"L'Àngelus\"label QS:Lde,\"Das Angelusgebet\"label QS:Lzh,\"晚禱\"label QS:Lit,\"L'Angelus\"label QS:Lfr,\"L'Angélus\"label QS:Lru,\"Анжелюс\"label QS:Lnl,\"Het angelus\"label QS:Len,\"The Angelus\"label QS:Lpt,\"Angelus\"label QS:Luk,\"Анжелюс\"",
     "caption": "O Ângelus, Jean-François Millet (1857–1859): trabalho e oração no mesmo campo."
   },
+  "aperto-de-maos": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Business_agreement_handshake_at_coffee_shop.jpg/1280px-Business_agreement_handshake_at_coffee_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 857,
+    "credit": "rawpixel.com / Wikimedia Commons",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Business_agreement_handshake_at_coffee_shop.jpg",
+    "alt": "Business agreement handshake at coffee shop",
+    "caption": "Aperto de mãos depois de um acordo"
+  },
   "armazem-paletes": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Warehouse_filled_with_stacked_pallets_showcasing_efficient_space_usage_during_daytime_operations.jpg/1280px-Warehouse_filled_with_stacked_pallets_showcasing_efficient_space_usage_during_daytime_operations.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -108,6 +118,26 @@
     "source": "https://commons.wikimedia.org/wiki/File:Keys_Scales_Balance_of_Weight_Limassol_Medieval_Museum.jpg",
     "alt": "Keys Scales Balance of Weight Limassol Medieval Museum",
     "caption": "Balança e pesos antigos. Em Israel, o comércio dependia de pesos honestos (Provérbios 16:11)."
+  },
+  "balcao-aluguel-carro": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Enterprise%2C_Alamo_and_National_Car_Rental_Counter.jpg/1280px-Enterprise%2C_Alamo_and_National_Car_Rental_Counter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 960,
+    "credit": "Rusty Clark ~ 100K Photos / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Enterprise,_Alamo_and_National_Car_Rental_Counter.jpg",
+    "alt": "Enterprise, Alamo and National Car Rental Counter",
+    "caption": "Balcão de aluguel de carros em aeroporto"
+  },
+  "bardeen-shockley-brattain": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Bardeen_Shockley_Brattain_1948.JPG/1280px-Bardeen_Shockley_Brattain_1948.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1020,
+    "credit": "AT&T; photographer: Jack St. (last part of name not stamped well enough to read), New York, New York. / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Bardeen_Shockley_Brattain_1948.JPG",
+    "alt": "Bardeen Shockley Brattain 1948",
+    "caption": "John Bardeen, William Shockley e Walter Brattain em 1948"
   },
   "biblia-salomao-velhice": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/087.King_Solomon_in_Old_Age.jpg/1280px-087.King_Solomon_in_Old_Age.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -149,11 +179,31 @@
     "alt": "Col Bradford Parkinson USAF official photo",
     "caption": "Coronel Bradford Parkinson, da Força Aérea dos EUA, arquiteto-chefe do GPS"
   },
+  "bretton-woods-sala": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Gold_Room_Bretton_Woods_5.jpg/1280px-Gold_Room_Bretton_Woods_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 768,
+    "credit": "Barry Livingstone / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gold_Room_Bretton_Woods_5.jpg",
+    "alt": "Gold Room Bretton Woods 5",
+    "caption": "Gold Room do Mount Washington Hotel, em Bretton Woods, onde foram assinados os acordos de 1944"
+  },
+  "buraco-negro-m87": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Black_hole_-_Messier_87.jpg/1280px-Black_hole_-_Messier_87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 746,
+    "credit": "Event Horizon Telescope / Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87.jpg",
+    "alt": "Black hole - Messier 87",
+    "caption": "Primeira imagem de um buraco negro, no centro da galáxia M87 (Event Horizon Telescope, 2019)"
+  },
   "cafe-viena": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Cafe_Schwarzenberg_Vienna-bef_1900.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "width": 1280,
     "height": 832,
-    "credit": "Unknown authorUnknown author / Wikimedia Commons",
+    "credit": "Autor desconhecido / Wikimedia Commons",
     "license": "Domínio público",
     "source": "https://commons.wikimedia.org/wiki/File:Cafe_Schwarzenberg_Vienna-bef_1900.jpg",
     "alt": "Cafe Schwarzenberg Vienna-bef 1900",
@@ -248,6 +298,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Cartes_de_la_Tache_de_selection_de_Wason.png",
     "alt": "Cartes de la Tache de selection de Wason",
     "caption": "As quatro cartas da tarefa de seleção de Wason (1966)"
+  },
+  "casa-rui-barbosa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Casa_de_Rui_Barbosa%2C_Botafogo%2C_Rio_de_Janeiro.jpg/1280px-Casa_de_Rui_Barbosa%2C_Botafogo%2C_Rio_de_Janeiro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1920,
+    "credit": "Romarj / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Casa_de_Rui_Barbosa,_Botafogo,_Rio_de_Janeiro.jpg",
+    "alt": "Casa de Rui Barbosa, Botafogo, Rio de Janeiro",
+    "caption": "Casa de Rui Barbosa, em Botafogo, Rio de Janeiro"
   },
   "cataratas-iguacu": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/A_section_of_the_Foz_do_Igua%C3%A7u_falls_in_Brazil_%28geminiann07008b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -349,6 +409,16 @@
     "alt": "Dutch: De AardappeletersThe Potato Eaterstitle QS:P1476,nl:\"De Aardappeleters\"label QS:Lnl,\"De Aardappeleters\"label QS:Lit,\"I mangiatori di patate\"label QS:Lfr,\"Les Mangeurs de pommes de terre\"label QS:Lca,\"Menjant patates\"label QS:Lde,\"Die Kartoffelesser\"label QS:Lpt,\"Os Comedores de Batata\"label QS:Lfa,\"سیبزمینی خورها\"label QS:Lzh,\":吃馬鈴薯的人\"label QS:Lro,\"Mâncătorii de Cartofi\"label QS:Lnap,\"nap:Magnapatane\"label QS:Lid,\"Pemakan Kentang\"label QS:Lpl,\"Jedzący kartofle\"label QS:Lja,\"ジャガイモを食べる人々\"label QS:Len,\"The Potato Eaters\"label QS:Lsv,\"Potatisätarna\"label QS:Laf,\"Die aartappeleters\"",
     "caption": "Os comedores de batata, Vincent van Gogh (1885): uma mesa simples. 'Melhor é um pedaço de pão seco com paz' (Provérbios 17:1)."
   },
+  "comprimidos": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Medicine_Drug_Pills_on_Plate.png/1280px-Medicine_Drug_Pills_on_Plate.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 963,
+    "credit": "epSos .de / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Medicine_Drug_Pills_on_Plate.png",
+    "alt": "Medicine Drug Pills on Plate",
+    "caption": "Comprimidos em um prato"
+  },
   "corte-culebra": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Culebra_Cut_-_at_Empire_LCCN2007663263.tif/lossy-page1-1280px-Culebra_Cut_-_at_Empire_LCCN2007663263.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -358,6 +428,26 @@
     "source": "https://commons.wikimedia.org/wiki/File:Culebra_Cut_-_at_Empire_LCCN2007663263.tif",
     "alt": "Culebra Cut - at Empire",
     "caption": "O Corte Culebra em obras: a escavação atravessou a cordilheira continental do istmo"
+  },
+  "cosimo-medici": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Pontormo_-_Ritratto_di_Cosimo_il_Vecchio_-_Google_Art_Project.jpg/1280px-Pontormo_-_Ritratto_di_Cosimo_il_Vecchio_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1725,
+    "credit": "Pontormo / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Pontormo_-_Ritratto_di_Cosimo_il_Vecchio_-_Google_Art_Project.jpg",
+    "alt": "Italian: Ritratto di Cosimo il VecchioPortrait of Cosimo de' Medici the Eldertitle QS:P1476,it:\"Ritratto di Cosimo il Vecchio\"label QS:Lit,\"Ritratto di Cosimo il Vecchio\"label QS:Len,\"Portrait of Cosimo de' Medici the Elder\"",
+    "caption": "Cosimo de' Medici, o Velho, retratado por Pontormo"
+  },
+  "csikszentmihalyi": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Mihaly_Csikszentmihalyi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1472,
+    "credit": "Ehirsh / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Mihaly_Csikszentmihalyi.jpg",
+    "alt": "Mihaly Csikszentmihalyi",
+    "caption": "Mihaly Csikszentmihalyi"
   },
   "daniel-kahneman": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Daniel_Kahneman_%283283955327%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -378,6 +468,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Cima_da_Conegliano_-_David_and_Jonathan_-_WGA04912.jpg",
     "alt": "David and Jonathan",
     "caption": "Davi e Jônatas, por Cima da Conegliano (c. 1505): a amizade que permaneceu fiel na adversidade (1 Samuel 18–20)."
+  },
+  "dilema-prisioneiro": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Prisoners_dilemma.svg/1280px-Prisoners_dilemma.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1120,
+    "credit": "cmglee, http://github.com/emojione/emojione/graphs/contributors, http://github.com/twitter/twemoji#committers-and-contri / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Prisoners_dilemma.svg",
+    "alt": "Prisoners dilemma",
+    "caption": "Matriz de resultados do dilema do prisioneiro"
   },
   "dique-rompido-asselijn": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Asselijn_bruch-muiderdeich.jpg/1280px-Asselijn_bruch-muiderdeich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -483,7 +583,7 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Portrait_of_Col._William_C._Gorgas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "width": 1280,
     "height": 1955,
-    "credit": "Unknown authorUnknown author / Wikimedia Commons",
+    "credit": "Autor desconhecido / Wikimedia Commons",
     "license": "Domínio público",
     "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Col._William_C._Gorgas.jpg",
     "alt": "Portrait of Col. William C. Gorgas",
@@ -549,6 +649,16 @@
     "alt": "Sunset view from an airplane window above the clouds",
     "caption": "Vista da janela do avião: a viagem começa antes de chegar."
   },
+  "jantar-mesa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Dinner_at_Meson_923%2C_New_Orleans%2C_2010_Table.jpg/1280px-Dinner_at_Meson_923%2C_New_Orleans%2C_2010_Table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 849,
+    "credit": "Ann Larie Valentine / Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dinner_at_Meson_923,_New_Orleans,_2010_Table.jpg",
+    "alt": "Dinner at Meson 923, New Orleans, 2010 Table",
+    "caption": "Mesa de jantar em restaurante de Nova Orleans"
+  },
   "jerusalem-roberts": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/David_Roberts_%28British%2C_1796-1864%29_-_Jerusalem_-_1927.142_-_Cleveland_Museum_of_Art.jpg/1280px-David_Roberts_%28British%2C_1796-1864%29_-_Jerusalem_-_1927.142_-_Cleveland_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -558,6 +668,26 @@
     "source": "https://commons.wikimedia.org/wiki/File:David_Roberts_(British,_1796-1864)_-_Jerusalem_-_1927.142_-_Cleveland_Museum_of_Art.jpg",
     "alt": "Jerusalem title QS:P1476,en:\"Jerusalem \"label QS:Len,\"Jerusalem \"",
     "caption": "Jerusalém vista por David Roberts no século XIX: a cidade onde a sabedoria de Israel foi reunida e copiada."
+  },
+  "john-nash": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/John_Forbes_Nash%2C_Jr._by_Peter_Badge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1930,
+    "credit": "Peter Badge / Typos1 / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Forbes_Nash,_Jr._by_Peter_Badge.jpg",
+    "alt": "John Forbes Nash, Jr. by Peter Badge",
+    "caption": "John Forbes Nash Jr."
+  },
+  "keynes": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Keynes_1933.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1329,
+    "credit": "Autor desconhecido / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Keynes_1933.jpg",
+    "alt": "Keynes 1933",
+    "caption": "John Maynard Keynes em 1933"
   },
   "kudurru": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Kudurru_of_Ritti-Marduk%2C_from_Sippar%2C_Iraq%2C_1125-1104_BCE._British_Museum_in_London.jpg/1280px-Kudurru_of_Ritti-Marduk%2C_from_Sippar%2C_Iraq%2C_1125-1104_BCE._British_Museum_in_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -799,6 +929,16 @@
     "alt": "Narcissuss title QS:P1476,en:\"Narcissuss \"label QS:Len,\"Narcissuss \"label QS:Les,\"Narciso\"label QS:Lfr,\"Narcisse\"label QS:Lhr,\"Narcis\"label QS:Lru,\"Нарцисс (Караваджо)\"label QS:Lde,\"Narziss\"label QS:Lpt,\"Narciso\"label QS:Lhy,\"Նարցիս (նկար)\"label QS:Ltr,\"Narcissuss\"label QS:Lja,\"ナルキッソス (カラヴァッジョ)\"label QS:Luk,\"Нарцис\"label QS:Lmk,\"Нарцис (Караваџо)\"label QS:Lsv,\"Narkissos\"label QS:Lpl,\"Narcyz\"label QS:Lhe,\"נרקיסוס (קאראווג'ו)\"label QS:Lnl,\"Narcissus\"label QS:Lit,\"Narciso\"label QS:Lavk,\"Narciso (trutca ke Caravaggio)\"label QS:Larz,\"نرجس (لوحه)\"label QS:Lbr,\"Narkis\"label QS:Lth,\"นาร์ซิสซัสหลงเงา\"",
     "caption": "Narciso (atribuído a Caravaggio, c. 1594–1596): olhar apenas para o próprio reflexo"
   },
+  "nilo-cairo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Aerial_view%2C_Cairo_%2820130330-DSC04095%29.jpg/1280px-Aerial_view%2C_Cairo_%2820130330-DSC04095%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1912,
+    "credit": "Matti Blume / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_view,_Cairo_(20130330-DSC04095).jpg",
+    "alt": "Aerial view, Cairo (20130330-DSC04095)",
+    "caption": "O Nilo atravessando o Cairo, no Egito"
+  },
   "nova-york-manhattan": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/New_York_City_%28New_York%2C_USA%29%2C_Manhattan_--_2012_--_6703.jpg/1280px-New_York_City_%28New_York%2C_USA%29%2C_Manhattan_--_2012_--_6703.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -808,6 +948,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:New_York_City_(New_York,_USA),_Manhattan_--_2012_--_6703.jpg",
     "alt": "New York City (New York, USA), Manhattan -- 2012 -- 6703",
     "caption": "Manhattan, Nova York: pedir informações na rua é uma habilidade essencial de viagem."
+  },
+  "onibus-turismo-londres": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Brigit%27s_Bakery_Afternoon_Tea_Sightseeing_tour_of_London_on_an_original_Routemaster_double_decker_London_red_bus_in_front_of_the_London_Eye._02.jpg/1280px-Brigit%27s_Bakery_Afternoon_Tea_Sightseeing_tour_of_London_on_an_original_Routemaster_double_decker_London_red_bus_in_front_of_the_London_Eye._02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1280,
+    "credit": "Brigit's Bakery & Sight Seeing Bus Tours / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brigit%27s_Bakery_Afternoon_Tea_Sightseeing_tour_of_London_on_an_original_Routemaster_double_decker_London_red_bus_in_front_of_the_London_Eye._02.jpg",
+    "alt": "Brigit's Bakery Afternoon Tea Sightseeing tour of London on an original Routemaster double decker London red bus in front of the London Eye. 02",
+    "caption": "Ônibus de turismo em Londres, em frente à London Eye"
   },
   "oracao-anciao-falat": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Fa%C5%82at_Old_man_praying.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -838,6 +988,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:DZ3_0627_A_night_market_stall_in_Sattahip_Thailand_-_vendors_weigh_durians_as_a_young_buyer_uses_his_phone_to_scan_or_pay_while_another_customer_captures_the_scene_on_their_smartphone.jpg",
     "alt": "DZ3 0627 A night market stall in Sattahip Thailand - vendors weigh durians as a young buyer uses his phone to scan or pay while another customer captures the scene on their smartphone",
     "caption": "Pagamento por celular em uma feira noturna: pagamentos instantâneos mudaram o comércio em vários países."
+  },
+  "palazzo-medici": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Palazzo_Medici_Riccardi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1223,
+    "credit": "Sailko / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Palazzo_Medici_Riccardi.JPG",
+    "alt": "Palazzo Medici Riccardi",
+    "caption": "Palazzo Medici Riccardi, em Florença"
   },
   "partida-xadrez": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/The_Chess_Game_-_Sofonisba_Anguissola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -913,7 +1073,7 @@
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Aerial_Photograph_of_the_Golden_Gate_Bridge_being_Constructed_in_San_Francisco%2C_California_-_NARA_-_7455640.jpg/1280px-Aerial_Photograph_of_the_Golden_Gate_Bridge_being_Constructed_in_San_Francisco%2C_California_-_NARA_-_7455640.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
     "height": 995,
-    "credit": "Unknown authorUnknown author or not provided / Wikimedia Commons",
+    "credit": "Autor desconhecido or not provided / Wikimedia Commons",
     "license": "Domínio público",
     "source": "https://commons.wikimedia.org/wiki/File:Aerial_Photograph_of_the_Golden_Gate_Bridge_being_Constructed_in_San_Francisco,_California_-_NARA_-_7455640.jpg",
     "alt": "Aerial Photograph of the Golden Gate Bridge being Constructed in San Francisco, California",
@@ -1029,6 +1189,16 @@
     "alt": "Des Glaneuses",
     "caption": "As respigadoras, Jean-François Millet (1857): a Lei mandava deixar parte da colheita para os pobres."
   },
+  "rui-barbosa": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Rui_Barbosa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1937,
+    "credit": "F. Diaz / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Rui_Barbosa.jpg",
+    "alt": "Rui Barbosa",
+    "caption": "Rui Barbosa (1849–1923)"
+  },
   "rute-boaz-tissot": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Tissot_Drawing_242_Ruth_and_Boaz_Ruth_3_8_for_Brunoff_230_Ruth_et_Booz.jpg/1280px-Tissot_Drawing_242_Ruth_and_Boaz_Ruth_3_8_for_Brunoff_230_Ruth_et_Booz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -1049,6 +1219,16 @@
     "alt": "Money Bag and a Book on a Shelflabel QS:Len,\"Money Bag and a Book on a Shelf\"",
     "caption": "Saco de moedas e livro na estante, Gerard Dou (1647): o dinheiro e o registro dele."
   },
+  "sala-reuniao": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/HUB_Ashdod_accelerator_meeting_room_at_Kivunim_Youth_Centre.jpg/1280px-HUB_Ashdod_accelerator_meeting_room_at_Kivunim_Youth_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 854,
+    "credit": "מקף־עברי / Wikimedia Commons",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:HUB_Ashdod_accelerator_meeting_room_at_Kivunim_Youth_Centre.jpg",
+    "alt": "HUB Ashdod accelerator meeting room at Kivunim Youth Centre",
+    "caption": "Sala de reuniões"
+  },
   "salomao-templo-tissot": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Tissot_Solomon_Dedicates_the_Temple_at_Jerusalem.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "width": 1280,
@@ -1058,6 +1238,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Tissot_Solomon_Dedicates_the_Temple_at_Jerusalem.jpg",
     "alt": "Tissot Solomon Dedicates the Temple at Jerusalem",
     "caption": "Salomão dedica o templo em Jerusalém, por James Tissot."
+  },
+  "santos-dumont": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Alberto_Santos-Dumont_by_Nadar.jpg/1280px-Alberto_Santos-Dumont_by_Nadar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1836,
+    "credit": "Nadar / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Alberto_Santos-Dumont_by_Nadar.jpg",
+    "alt": "Alberto Santos-Dumont by Nadar",
+    "caption": "Alberto Santos-Dumont, fotografado por Nadar"
   },
   "satelite-gps": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/GPS-IIR.jpg/1280px-GPS-IIR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1109,6 +1299,16 @@
     "alt": "French: La Siest Noon – Rest from Work (after Millet)label QS:Lfr,\"La Méridienne oú La siesta, d'apres Millet\"label QS:Len,\"Noon – Rest from Work (after Millet)\"",
     "caption": "A sesta (segundo Millet), Vincent van Gogh, 1890 — Musée d'Orsay"
   },
+  "speke": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/John_Hanning_Speke_%281827-64%29_RMG_F8616_%28cropped%29.jpg/1280px-John_Hanning_Speke_%281827-64%29_RMG_F8616_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 1810,
+    "credit": "S. Hollyer; Southwell Brothers / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Hanning_Speke_(1827-64)_RMG_F8616_(cropped).jpg",
+    "alt": "John Hanning Speke (1827-64) RMG F8616 (cropped)",
+    "caption": "John Hanning Speke"
+  },
   "sputnik": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Replica_of_Sputnik_1%2C_World_Museum_Liverpool_%284%29.JPG/1280px-Replica_of_Sputnik_1%2C_World_Museum_Liverpool_%284%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
@@ -1129,6 +1329,16 @@
     "alt": "The Syndics of the Amsterdam Drapers' Guild, known as the ‘Sampling Officials’",
     "caption": "Os síndicos da guilda dos tecelões, Rembrandt (1662): dirigentes que prestavam contas e zelavam pela qualidade — uma imagem antiga de governança."
   },
+  "stephen-hawking": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Physicist_Stephen_Hawking_in_Zero_Gravity_NASA.jpg/1280px-Physicist_Stephen_Hawking_in_Zero_Gravity_NASA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 853,
+    "credit": "Jim Campbell/Aero-News Network / Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Physicist_Stephen_Hawking_in_Zero_Gravity_NASA.jpg",
+    "alt": "Physicist Stephen Hawking in Zero Gravity NASA",
+    "caption": "Stephen Hawking em um voo de gravidade zero"
+  },
   "summa-pacioli": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Pacioli_-_Summa_de_arithmetica_geometria%2C_1523_-_1363187.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "width": 1280,
@@ -1148,6 +1358,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Go_(13%C3%9713)_--_2021_--_6741.jpg",
     "alt": "Go (13×13) -- 2021 -- 6741",
     "caption": "Pedras pretas e brancas em um tabuleiro de Go: a inspiração do QR Code"
+  },
+  "times-square": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/New_York_City_%28New_York%2C_USA%29%2C_Times_Square-Duffy_Square_--_2012_--_6380.jpg/1280px-New_York_City_%28New_York%2C_USA%29%2C_Times_Square-Duffy_Square_--_2012_--_6380.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1280,
+    "height": 723,
+    "credit": "Dietmar Rabich / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:New_York_City_(New_York,_USA),_Times_Square-Duffy_Square_--_2012_--_6380.jpg",
+    "alt": "New York City (New York, USA), Times Square-Duffy Square -- 2012 -- 6380",
+    "caption": "Times Square, Nova York"
   },
   "torre-babel-bruegel": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_%28Vienna%29_-_Google_Art_Project_-_edited.jpg/1280px-Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_%28Vienna%29_-_Google_Art_Project_-_edited.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1178,6 +1398,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:David_Roberts_-_Citadel_of_Jerusalem,_without_the_Walls,_Tower_of_David_-_1927.96_-_Cleveland_Museum_of_Art.tif",
     "alt": "Citadel of Jerusalem, without the Walls, Tower of David",
     "caption": "A cidadela e a Torre de Davi, em Jerusalém, por David Roberts (século XIX). 'O nome do Senhor é uma torre forte' (Provérbios 18:10)."
+  },
+  "transistor-replica": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Replica-of-first-transistor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 1147,
+    "credit": "Federal employee / Wikimedia Commons",
+    "license": "Domínio público",
+    "source": "https://commons.wikimedia.org/wiki/File:Replica-of-first-transistor.jpg",
+    "alt": "Replica-of-first-transistor",
+    "caption": "Réplica do primeiro transistor, de 1947"
   },
   "van-gogh-terraco-cafe": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Van_Gogh_-_Terrasse_des_Caf%C3%A9s_an_der_Place_du_Forum_in_Arles_am_Abend1.jpeg/1280px-Van_Gogh_-_Terrasse_des_Caf%C3%A9s_an_der_Place_du_Forum_in_Arles_am_Abend1.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1218,6 +1448,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Irineu-Evangelista-de-Sousa.jpg",
     "alt": "Irineu-Evangelista-de-Sousa",
     "caption": "Irineu Evangelista de Sousa, o Visconde de Mauá (1813–1889)."
+  },
+  "voo-14-bis": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Premier_Envol_de_Santos-Dumont%2C_14_bis_%28brightened%29_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1280,
+    "height": 740,
+    "credit": "Cliché ROL / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Premier_Envol_de_Santos-Dumont,_14_bis_(brightened)_(cropped).png",
+    "alt": "Premier Envol de Santos-Dumont, 14 bis (brightened) (cropped)",
+    "caption": "O 14-bis em voo, 1906"
   },
   "zhang-qian-mogao": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/ZhangQianTravels.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",

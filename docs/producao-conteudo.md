@@ -38,11 +38,17 @@ Ferramentas de curadoria: `scripts/videos.mjs` (YouTube: título, canal, duraç�
 | 02.8 | Indicadores de atividade e rentabilidade | Publicada | Accounting Stuff, Financial Ratios, 2:39–8:11 e 10:29–14:52 (capítulos) + Finance Storyteller, DuPont (6:20) |
 | 02.9 | Análise dinâmica do capital de giro | Publicada | Prof. Quintino, Efeito tesoura e NCG, 0:04–15:17 (capítulos) |
 | 02.10 | Diagnóstico econômico-financeiro integrado | Publicada | Damodaran, Session 6A: Financial Ratios (Examples) (17:07) |
-| 03.1 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
+| 03.1 | Fundamentos de FP&A | Publicada | Christian Wattig, What is FP&A? (10:18) |
+| 03.2 | Construção de premissas financeiras | Publicada | Christian Wattig, Driver-Based Forecast (6:50) |
+| 03.3 | Planejamento de receitas | Publicada | CFO Perspective, Driver-Based Forecasting (15:34) |
+| 03.4 | Planejamento de custos e despesas | Publicada | Tony Bell, MA16 Cost Behavior (10:17) |
+| 03.5 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
 
 Avaliações finais (item 24 do Projeto Pedagógico): `content/avaliacoes/MM.md`, uma por módulo, com revisão, questões de aplicação e gabarito comentado. Prontas: Módulo 01 (14 questões) e Módulo 02 (16 questões, caso-base Distribuidora Vale Verde). Próxima: Módulo 03, ao fim das aulas 03.x. Alternativas sem negrito ou itálico (o sync recusa).
 
 Caso-base fictício usado de 02.7 a 02.10: Metalúrgica Horizonte (balanço e DRE na aula 02.7).
+
+Caso-base do Módulo 03: Boa Mesa Alimentos (receita 240; linhas Tradicional e Premium; projeção de 266,6 na aula 03.3; DRE projetada com GAO ≈ 2,8 na aula 03.4).
 
 Regras: teoria autoral completa; vídeo só com metadados conferidos; trecho sem minutagem confirmada (capítulos ou vídeo
 inteiro ≤ 30 min) não é publicado; aula ≤ 45 min (o carregador recusa acima disso).
@@ -75,7 +81,17 @@ inteiro ≤ 30 min) não é publicado; aula ≤ 45 min (o carregador recusa acim
 | 89 | 02/12/2026 | Psicologia e Comportamento Humano | O viés de confirmação | Peter Wason |
 | 90 | 03/12/2026 | Geografia, Natureza e Mundo | O Cerrado | Alysson Paolinelli |
 | 91 | 04/12/2026 | Tecnologia e Futuro | O GPS | Bradford Parkinson |
-| 92 | 05/12/2026 | Grandes Personalidades e Cultura | (próximo lote) | — |
+| 92 | 05/12/2026 | Grandes Personalidades e Cultura | Rui Barbosa (e o Encilhamento) | Rui Barbosa |
+| 93 | 06/12/2026 | História e Civilizações | A Conferência de Bretton Woods | John Maynard Keynes |
+| 94 | 07/12/2026 | Ciência e Descobertas | O efeito placebo | Henry K. Beecher |
+| 95 | 08/12/2026 | Negócios, Economia e Dinheiro | O dilema do prisioneiro | John Nash |
+| 96 | 09/12/2026 | Psicologia e Comportamento Humano | O estado de fluxo | Mihaly Csikszentmihalyi |
+| 97 | 10/12/2026 | Geografia, Natureza e Mundo | O Rio Nilo | John Hanning Speke |
+| 98 | 11/12/2026 | Tecnologia e Futuro | O transistor | John Bardeen |
+| 99 | 12/12/2026 | Grandes Personalidades e Cultura | Santos Dumont | Santos Dumont |
+| 100 | 13/12/2026 | História e Civilizações | Os Medici e o nascimento dos bancos modernos | Cosimo de' Medici |
+| 101 | 14/12/2026 | Ciência e Descobertas | Os buracos negros | Stephen Hawking |
+| 102 | 15/12/2026 | Negócios, Economia e Dinheiro | (próximo lote) | — |
 
 Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/aviks-news.md`, seção 5, mais as linhas acima.
 
@@ -107,6 +123,16 @@ Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/avik
 | 18 | Eclesiastes 2 | O experimento do rei |
 | 19 | Eclesiastes 3 | Tempo para todas as coisas |
 | 20 | Eclesiastes 4 | O cordão de três dobras |
+| 21 | Eclesiastes 5 | O sono do trabalhador é doce |
+| 22 | Eclesiastes 6 | Ter tudo e não desfrutar nada |
+| 23 | Eclesiastes 7 | O bom nome vale mais que perfume |
+| 24 | Eclesiastes 8 | Há uma hora certa para agir |
+| 25 | Eclesiastes 9 | Faça com toda a sua força |
+| 26 | Eclesiastes 10 | Afie o machado |
+| 27 | Eclesiastes 11 | Plante de manhã e à tarde |
+| 28 | Eclesiastes 12 | Lembre-se do seu Criador |
+| 29 | Cântico dos Cânticos 1 | O amor é melhor do que o vinho |
+| 30 | Cântico dos Cânticos 2 | O inverno passou |
 
 Desde 15/11/2026 cada estudo tem: capítulo completo (Bíblia Livre, CC BY 4.0, content/biblia/blivre.json) → estudo → reflexão → oração final (seção 07).
 
@@ -139,5 +165,17 @@ Aulas reescritas no método novo em 15/11/2026 (substituem as 5 antigas):
 | 18 | Viagem | Invitations and Plans | Would you like to…? / How about + -ing / Let's | 19, 21, 25, 32, 48 |
 | 19 | Entrevista | Do You Have Any Questions for Us? | perguntas indiretas; salário e próximos passos | 20, 22, 26, 33, 49 |
 | 20 | Viagem | At the Pharmacy and the Doctor | sintomas; How long have you had…? | 21, 23, 27, 34, 50 |
+| 21 | Entrevista | Talking About My Team | I report to / I'm in charge of; who/that | 22, 24, 28, 35, 51 |
+| 22 | Viagem | Keeping the Conversation Going | reação + comentário + pergunta; So do I / Neither do I | 23, 25, 29, 36, 52 |
+| 23 | Entrevista | Handling Difficult Questions | ganhar tempo; If I were…, I would… | 24, 26, 30, 37, 53 |
+| 24 | Viagem | Renting a Car and Hitting the Road | Is … included?; full to full; gas × petrol | 25, 27, 31, 38, 54 |
+| 25 | Entrevista | Explaining Results in a Meeting | rose/fell/remained stable; due to; The main driver was… | 26, 28, 32, 39, 55 |
+| 26 | Viagem | At a Business Dinner | recomendar, brindar, discordar com educação | 27, 29, 33, 40, 56 |
+| 27 | Entrevista | Negotiating Your Offer | I was hoping for…; Would it be possible to…? | 28, 30, 34, 41, 57 |
+| 28 | Viagem | Sightseeing and Tours | How long does it take?; Is it worth it? | 29, 31, 35, 42, 58 |
+| 29 | Entrevista | My Story in Two Minutes | conectores; passado + present perfect + futuro; eventually | 30, 32, 36, 43, 59 |
+| 30 | Revisão | Review — The Fluency Challenge | aulas 15–29; maratona de 5 minutos | 31, 33, 37, 44, 60 |
+
+Desde a aula 21, toda aula tem a seção **Fluência** (desafio de fala cronometrado de 1 a 5 minutos), atendendo ao pedido de foco em fluência.
 
 Orientação do usuário (15/11/2026): o inglês é para **trabalho e viagem**. Manter a alternância Entrevista/Viagem e reforçar a **fluência** (mais tempo de fala, conversa social e situações de viagem além do essencial) nos próximos lotes.
