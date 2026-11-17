@@ -44,3 +44,18 @@ fala de 2 a 4 minutos.
 | 11 | 3077 | Revisão | Fluency Challenge — The Culture Briefing | leitura (guia cultural) + escuta (feedback) + 3 min | Publicada |
 | 12 | 3078 | Entrevista | Walk Me Through Your CV — Interviewing a Candidate | você entrevista: competência, aprofundar, próximos passos | Publicada |
 | 12 | 3079 | Viagem | I'd Like to Have My Suit Cleaned — Services Abroad | have/get something done; lavanderia, conserto, barbearia | Publicada |
+| 12 | 3080 | Trabalho | We're Gaining Market Share — The Company and the Market | perfil, superlativos, present continuous para tendências, diferencial | Publicada |
+| 12 | 3081 | Viagem | Are There Any Tickets Left? — Games, Shows and Going Out | ingressos, esporte, reações, agradecer | Publicada |
+| 12 | 3082 | Trabalho | I Apologize for the Inconvenience — Client Complaints | L-A-S-T; reconhecer, desculpar, resolver, prevenir | Publicada |
+| 12 | 3083 | Revisão | Review — Candidates, Clients and the Market | aulas 78–82; erros comuns; 3 min | Publicada |
+| 12 | 3084 | Revisão | Fluency Challenge — Investor Day | leitura (relatório de mercado) + escuta (analista) + 4 min | Publicada |
+| 13 | 3085 | Entrevista | Consolidation — The Full Interview | 8 etapas da entrevista; IA dá nota 0–100 | Publicada |
+| 13 | 3086 | Viagem | Consolidation — A Travel Day from Start to Finish | 8 cenas de viagem; narrar 3 min | Publicada |
+| 13 | 3087 | Revisão | Consolidation — The B1 Grammar Clinic | 12 pontos de gramática; teste-diagnóstico | Publicada |
+| 13 | 3088 | Trabalho | Consolidation — Chairing a Problem-Solving Meeting | 7 momentos da reunião; e-mail de resumo | Publicada |
+| 13 | 3089 | Viagem | Consolidation — Stories, Opinions and Small Talk | jantar de networking; 6 momentos; 4 min | Publicada |
+| 13 | 3090 | Revisão | General Review — Everything You Can Do in English Now | mapa do nível, "eu consigo", mini-simulado | Publicada |
+| 13 | 3091 | Prova | Level 3 Final Test — B1 Pre-Intermediate | 20 questões (50) + escrita (25) + fala (25) com rubrica; aprovação 70 | Publicada |
+
+**Nível 3 completo (3001–3091).** Prova: as questões 1–20 valem 2,5 cada; a missão de conversa aplica escrita e
+fala com rubrica (5 critérios × 5 pontos cada parte) e calcula a nota final.
