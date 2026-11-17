@@ -14,7 +14,7 @@ vocabulário de negócios, finanças, tecnologia e atualidades. Unidade = 5 aula
 | 2 | 5008–5014 | Passiva avançada: relatórios, have/get something done, passiva com modais e perfect, reporting passive, processos | Publicada |
 | 3 | 5015–5021 | Discourse markers e argumentação: contraste, causa e efeito, adição, construir argumento, concessão | Publicada |
 | 4 | 5022–5028 | Negociação: preparação, ofertas, barganha com condicionais, impasse, fechamento | Publicada |
-| 5 | 5029–5035 | Números, gráficos e tendências: verbos de tendência, preposições, comparações, apresentar gráfico, variações e projeções | — |
+| 5 | 5029–5035 | Números, gráficos e tendências: verbos de tendência, preposições, comparações, apresentar gráfico, variações e projeções | Publicada |
 | 6 | 5036–5042 | Reuniões difíceis e feedback: conduzir, interromper, dar e receber feedback, más notícias | — |
 | 7 | 5043–5049 | Phrasal verbs e expressões idiomáticas de negócios | — |
 | 8 | 5050–5056 | Entender nativos: contrações, connected speech, sotaques, linguagem vaga, pedir esclarecimento | — |
@@ -41,3 +41,7 @@ vocabulário de negócios, finanças, tecnologia e atualidades. Unidade = 5 aula
   abertura e ofertas tentativas, barganha com provided that / as long as / unless, impasse e táticas de pressão,
   fechamento com resumo e e-mail de confirmação; revisão = renegociação do aluguel do escritório; desafio =
   negociar o próprio salário.
+- **17/11/2026 — Unidade 5 (5029–5035) publicada.** Verbos de tendência (rise × raise), preposições com números,
+  % × pontos percentuais/pontos-base, comparações modificadas e multiplicadores, apresentar gráfico em 5 etapas,
+  orçado × realizado (offset by, excluding one-offs) e previsões com futuro perfeito; revisão = comentário mensal de
+  fundo de investimentos; desafio = apresentação de resultados de 5 minutos + teleconferência com analistas.
