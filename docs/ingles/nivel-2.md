@@ -6,7 +6,7 @@ Aulas 2001 a 2091 em `content/idiomas/`. Plano geral em `docs/curso-ingles.md`. 
 | Unidade | Aulas | Temas | Situação |
 |---|---|---|---|
 | 1 | 2001–2007 | Passado simples: regulares (-ed), irregulares do dia a dia e do trabalho, perguntas com did, negativas com didn't | Publicada |
-| 2 | 2008–2014 | Contar o fim de semana e viagens passadas | — |
+| 2 | 2008–2014 | Fim de semana (How was your weekend?), últimas férias (flew, stayed at, by car), sequência (first, then, after that), adjetivos e bored × boring, imprevistos (lost × missed, couldn't) | Publicada |
 | 3 | 2015–2021 | Futuro com going to (planos) | — |
 | 4 | 2022–2028 | will (previsões, decisões, promessas) | — |
 | 5 | 2029–2035 | Comparativos e superlativos | — |
