@@ -1,0 +1,20 @@
+# Aviks English — Nível 2 (A2 · Elementary)
+
+Aulas 2001 a 2091 em `content/idiomas/`. Plano geral em `docs/curso-ingles.md`. Cada unidade = 5 aulas novas,
+1 revisão da semana e 1 desafio de fluência. A aula 2091 é a Prova do Nível 2 (aprovação 70%).
+
+| Unidade | Aulas | Temas | Situação |
+|---|---|---|---|
+| 1 | 2001–2007 | Passado simples: regulares (-ed), irregulares do dia a dia e do trabalho, perguntas com did, negativas com didn't | Publicada |
+| 2 | 2008–2014 | Contar o fim de semana e viagens passadas | — |
+| 3 | 2015–2021 | Futuro com going to (planos) | — |
+| 4 | 2022–2028 | will (previsões, decisões, promessas) | — |
+| 5 | 2029–2035 | Comparativos e superlativos | — |
+| 6 | 2036–2042 | Contáveis/incontáveis, some/any, much/many, a lot of | — |
+| 7 | 2043–2049 | Present perfect com ever/never (experiências) | — |
+| 8 | 2050–2056 | should, must, have to (conselhos e obrigações) | — |
+| 9 | 2057–2063 | Viagem: aeroporto, hotel, restaurante | — |
+| 10 | 2064–2070 | Mensagens e e-mails simples | — |
+| 11 | 2071–2077 | Saúde e farmácia, descrever pessoas | — |
+| 12 | 2078–2084 | Convites, planos e telefonemas | — |
+| 13 | 2085–2091 | Consolidação, revisão geral e Prova do Nível 2 | — |
