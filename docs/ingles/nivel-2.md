@@ -8,7 +8,7 @@ Aulas 2001 a 2091 em `content/idiomas/`. Plano geral em `docs/curso-ingles.md`. 
 | 1 | 2001–2007 | Passado simples: regulares (-ed), irregulares do dia a dia e do trabalho, perguntas com did, negativas com didn't | Publicada |
 | 2 | 2008–2014 | Fim de semana (How was your weekend?), últimas férias (flew, stayed at, by car), sequência (first, then, after that), adjetivos e bored × boring, imprevistos (lost × missed, couldn't) | Publicada |
 | 3 | 2015–2021 | going to (planos e sinais), perguntas e negativas, expressões de tempo do futuro (next week, in two weeks), presente contínuo para agenda, metas (want to, plan to, hope to, I'd like to) | Publicada |
-| 4 | 2022–2028 | will (previsões, decisões, promessas) | — |
+| 4 | 2022–2028 | will e won't para previsões e o tempo, decisões na hora e ofertas (I'll, Shall I), promessas e pedidos (by Friday, Could you), will × going to × presente contínuo, graus de certeza (definitely, probably, might) | Publicada |
 | 5 | 2029–2035 | Comparativos e superlativos | — |
 | 6 | 2036–2042 | Contáveis/incontáveis, some/any, much/many, a lot of | — |
 | 7 | 2043–2049 | Present perfect com ever/never (experiências) | — |
