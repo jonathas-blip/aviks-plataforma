@@ -21,3 +21,10 @@ fala de 2 a 4 minutos.
 | 8 | 3054 | Trabalho | So, What Brings You Here? — Networking | small talk de evento; apresentação de 20 s; keep in touch | Publicada |
 | 8 | 3055 | Revisão | Review — Calls, Complaints, Meetings and Networking | aulas 50–54; erros comuns; 3 min | Publicada |
 | 8 | 3056 | Revisão | Fluency Challenge — A Day at the Conference | leitura (e-mail) + escuta (painel) + 3 min | Publicada |
+| 9 | 3057 | Trabalho | The Supplier That We Hired — Relative Clauses | who/which/that/where; omissão; vírgulas | Publicada |
+| 9 | 3058 | Viagem | My Suitcase Was Lost — Baggage and the Passive | passiva was/has been/will be + particípio | Publicada |
+| 9 | 3059 | Trabalho | If You Deliver on Time, We'll Sign — First Conditional | if + presente, will; unless; as long as; negociação | Publicada |
+| 9 | 3060 | Viagem | I'd Recommend Trying the Local Food — Gerunds | recommend/suggest/enjoy/avoid + -ing; worth; preposição + -ing | Publicada |
+| 9 | 3061 | Trabalho | We Decided to Postpone — Gerund or Infinitive? | decide/agree/manage + to × consider/finish/avoid + -ing; stop | Publicada |
+| 9 | 3062 | Revisão | Review — Suppliers, Suitcases and Smart Decisions | aulas 57–61; erros comuns; 3 min | Publicada |
+| 9 | 3063 | Revisão | Fluency Challenge — The Supplier Crisis | leitura (e-mail) + escuta (voice mail) + 3 min | Publicada |
