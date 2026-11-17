@@ -9,7 +9,7 @@ semana: 30 s → 1 min → 1 min 30 → 2 min → … → 5 min no fim do nível
 | 1 | 1001–1007 | cumprimentos, origem, números 0–20, profissões, alfabeto e soletrar | Publicada |
 | 2 | 1008–1014 | família e possessivos, números até 100, have/has, dias da semana, horas | Publicada |
 | 3 | 1015–1021 | comida e bebida, pedir no café, presente simples com he/she (-s/-es), does/doesn't, supermercado | Publicada |
-| 4 | 1022–1028 | a casa e os cômodos, there is/are, Is there…?, preposições de lugar, adjetivos | Planejada |
+| 4 | 1022–1028 | a casa e os cômodos, there is/are, Is there…?, preposições de lugar, adjetivos | Publicada |
 | 5 | 1029–1035 | rotina, advérbios de frequência, How often?, perguntas com Wh-, o dia de trabalho | Planejada |
 | 6 | 1036–1042 | like/love/hate + -ing, tempo livre, can/can't (habilidade), Can I/Can you…? (pedidos), pronomes objeto | Planejada |
 | 7 | 1043–1049 | lugares da cidade, direções, transporte, táxi e imperativo, distância | Planejada |
