@@ -28,3 +28,10 @@ fala de 2 a 4 minutos.
 | 9 | 3061 | Trabalho | We Decided to Postpone — Gerund or Infinitive? | decide/agree/manage + to × consider/finish/avoid + -ing; stop | Publicada |
 | 9 | 3062 | Revisão | Review — Suppliers, Suitcases and Smart Decisions | aulas 57–61; erros comuns; 3 min | Publicada |
 | 9 | 3063 | Revisão | Fluency Challenge — The Supplier Crisis | leitura (e-mail) + escuta (voice mail) + 3 min | Publicada |
+| 10 | 3064 | Trabalho | Invoices Are Paid Within 30 Days — Passive in Reports | passiva presente/passado; by; must be approved | Publicada |
+| 10 | 3065 | Viagem | She Said Breakfast Was Included — Reported Speech | said/told/asked; is→was, will→would, can→could; told us to | Publicada |
+| 10 | 3066 | Trabalho | You're on Mute! — Hosting a Global Video Call | fusos, problemas técnicos, participantes, follow-up | Publicada |
+| 10 | 3067 | Viagem | I've Lost My Passport — Emergencies Abroad | furto, delegacia, consulado, bloqueio de cartões | Publicada |
+| 10 | 3068 | Trabalho | Please Find Attached — Writing Business Emails | estrutura do e-mail; I'm writing to; Following up on | Publicada |
+| 10 | 3069 | Revisão | Review — Reports, Messages, Calls and Emergencies | aulas 64–68; erros comuns; 3 min | Publicada |
+| 10 | 3070 | Revisão | Fluency Challenge — The Audit Report | leitura (relatório) + escuta (reunião) + 3 min | Publicada |
