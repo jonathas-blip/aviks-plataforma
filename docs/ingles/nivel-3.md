@@ -35,3 +35,12 @@ fala de 2 a 4 minutos.
 | 10 | 3068 | Trabalho | Please Find Attached — Writing Business Emails | estrutura do e-mail; I'm writing to; Following up on | Publicada |
 | 10 | 3069 | Revisão | Review — Reports, Messages, Calls and Emergencies | aulas 64–68; erros comuns; 3 min | Publicada |
 | 10 | 3070 | Revisão | Fluency Challenge — The Audit Report | leitura (relatório) + escuta (reunião) + 3 min | Publicada |
+| 11 | 3071 | Trabalho | Could You Take Care of This? — Delegating Tasks | Could you…?; Would you mind + -ing; I'd like you to; by; touch base | Publicada |
+| 11 | 3072 | Viagem | Something Came Up — Changing Plans and Running Late | running late; came up; reschedule; push back × move forward | Publicada |
+| 11 | 3073 | Trabalho | One Thing You Could Improve — Giving Feedback | elogio específico; melhoria suave; going forward; receber feedback | Publicada |
+| 11 | 3074 | Viagem | Is It Rude to...? — Culture and Etiquette | supposed to; it's considered; we tend to; don't have to × mustn't | Publicada |
+| 11 | 3075 | Trabalho | The CEO Mentioned That... — Reporting a Meeting | mentioned/explained/pointed out; promised/agreed to; asked us to; suggested + -ing; asked whether | Publicada |
+| 11 | 3076 | Revisão | Review — Leading People, Changing Plans | aulas 71–75; erros comuns; 3 min | Publicada |
+| 11 | 3077 | Revisão | Fluency Challenge — The Culture Briefing | leitura (guia cultural) + escuta (feedback) + 3 min | Publicada |
+| 12 | 3078 | Entrevista | Walk Me Through Your CV — Interviewing a Candidate | você entrevista: competência, aprofundar, próximos passos | Publicada |
+| 12 | 3079 | Viagem | I'd Like to Have My Suit Cleaned — Services Abroad | have/get something done; lavanderia, conserto, barbearia | Publicada |
