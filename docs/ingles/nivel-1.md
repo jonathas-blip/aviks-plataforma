@@ -11,7 +11,7 @@ semana: 30 s → 1 min → 1 min 30 → 2 min → … → 5 min no fim do nível
 | 3 | 1015–1021 | comida e bebida, pedir no café, presente simples com he/she (-s/-es), does/doesn't, supermercado | Publicada |
 | 4 | 1022–1028 | a casa e os cômodos, there is/are, Is there…?, preposições de lugar, adjetivos | Publicada |
 | 5 | 1029–1035 | rotina, advérbios de frequência, How often?, perguntas com Wh-, o dia de trabalho | Publicada |
-| 6 | 1036–1042 | like/love/hate + -ing, tempo livre, can/can't (habilidade), Can I/Can you…? (pedidos), pronomes objeto | Planejada |
+| 6 | 1036–1042 | like/love/hate + -ing, tempo livre, can/can't (habilidade), Can I/Can you…? (pedidos), pronomes objeto | Publicada |
 | 7 | 1043–1049 | lugares da cidade, direções, transporte, táxi e imperativo, distância | Planejada |
 | 8 | 1050–1056 | roupas e cores, this/that/these/those, provador e tamanhos, preços altos, pagamento | Planejada |
 | 9 | 1057–1063 | presente contínuo: agora, -ing, fotos, simples × contínuo, ao telefone | Planejada |
