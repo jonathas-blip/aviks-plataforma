@@ -13,7 +13,7 @@ vocabulário de negócios, finanças, tecnologia e atualidades. Unidade = 5 aula
 | 1 | 5001–5007 | Condicionais e arrependimentos: third conditional, mixed conditionals, wish / if only, I'd rather / it's time, past modals | Publicada |
 | 2 | 5008–5014 | Passiva avançada: relatórios, have/get something done, passiva com modais e perfect, reporting passive, processos | Publicada |
 | 3 | 5015–5021 | Discourse markers e argumentação: contraste, causa e efeito, adição, construir argumento, concessão | Publicada |
-| 4 | 5022–5028 | Negociação: preparação, ofertas, barganha com condicionais, impasse, fechamento | — |
+| 4 | 5022–5028 | Negociação: preparação, ofertas, barganha com condicionais, impasse, fechamento | Publicada |
 | 5 | 5029–5035 | Números, gráficos e tendências: verbos de tendência, preposições, comparações, apresentar gráfico, variações e projeções | — |
 | 6 | 5036–5042 | Reuniões difíceis e feedback: conduzir, interromper, dar e receber feedback, más notícias | — |
 | 7 | 5043–5049 | Phrasal verbs e expressões idiomáticas de negócios | — |
@@ -37,3 +37,7 @@ vocabulário de negócios, finanças, tecnologia e atualidades. Unidade = 5 aula
   (due to, led to, result in/from), adição (furthermore, not only... but also com inversão), PEEL + hedging,
   concessão e refutação; revisão = ensaio de opinião modelo + comitê de investimentos; desafio = semana de 4 dias
   (4 minutos de fala, rubrica B2).
+- **17/11/2026 — Unidade 4 (5022–5028) publicada.** Negociação: preparação (posição × interesse, BATNA, limite),
+  abertura e ofertas tentativas, barganha com provided that / as long as / unless, impasse e táticas de pressão,
+  fechamento com resumo e e-mail de confirmação; revisão = renegociação do aluguel do escritório; desafio =
+  negociar o próprio salário.
