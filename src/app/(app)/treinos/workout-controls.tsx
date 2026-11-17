@@ -56,7 +56,7 @@ export function CheckInButton({ done, sports, doneSport }: { done: boolean; spor
   if (list.length > 1)
     return (
       <div>
-        <p className="mb-2 text-sm font-semibold text-white/90">O que você treinou hoje? (+{GREEN_COINS} moedas)</p>
+        <p className="mb-2 text-sm font-semibold text-white/90">O que você treinou hoje? (+{GREEN_COINS} Vicoins)</p>
         <div className="flex flex-wrap gap-2">
           {list.map((s) => (
             <button
@@ -86,7 +86,7 @@ export function CheckInButton({ done, sports, doneSport }: { done: boolean; spor
         className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-white px-4 text-base font-bold text-[#1f8a4c] shadow-lg transition-transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-70"
       >
         {pending ? <Loader2 className="size-6 animate-spin" aria-hidden /> : <Dumbbell className="size-6" aria-hidden />}
-        Treinei hoje · +{GREEN_COINS} moedas
+        Treinei hoje · +{GREEN_COINS} Vicoins
       </button>
       <Feedback result={result} />
     </div>

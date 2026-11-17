@@ -23,7 +23,7 @@ export function PresenceCard({ p }: { p: Awaited<ReturnType<typeof getPresence>>
               ? "Semana perfeita! Seu bônus está pronto."
               : p.brokeThisWeek
                 ? "Esta semana teve falta — recomece na segunda."
-                : `${done}/7 dias · bônus de ${p.thisWeekBonus} moedas no domingo`}
+                : `${done}/7 dias · bônus de ${p.thisWeekBonus} Vicoins no domingo`}
           </p>
         </div>
         <span className="flex shrink-0 items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold" title="Semanas perfeitas seguidas">
@@ -49,7 +49,7 @@ export function PresenceCard({ p }: { p: Awaited<ReturnType<typeof getPresence>>
       </div>
 
       <p className="mt-2 text-xs text-white/75">
-        Faça check-in todos os dias. Semana sem falta = bônus. Semanas seguidas aumentam o prêmio: {next.slice(0, 4).join(" → ")}… até {next[6]} moedas.
+        Faça check-in todos os dias. Semana sem falta = bônus. Semanas seguidas aumentam o prêmio: {next.slice(0, 4).join(" → ")}… até {next[6]} Vicoins.
       </p>
 
       {(!p.todayChecked || pendingCoins > 0) && (

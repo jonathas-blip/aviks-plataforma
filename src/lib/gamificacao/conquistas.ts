@@ -1,6 +1,6 @@
 /**
- * Conquistas: cada uma tem uma meta e paga moedas da loja quando é resgatada.
- * Vêm em níveis — quanto mais a pessoa avança, mais moedas cada nova conquista vale.
+ * Conquistas: cada uma tem uma meta e paga Vicoins da loja quando é resgatada.
+ * Vêm em níveis — quanto mais a pessoa avança, mais Vicoins cada nova conquista vale.
  * Economia: as estrelas de estudo são a fonte principal (até 10/dia); conquistas, treinos e o bônus
  * semanal são complementos (cerca de 30% a mais para quem é muito constante), para a loja ser um
  * desafio de meses, e não de semanas.

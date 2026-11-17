@@ -16,7 +16,7 @@ export default async function LojaPage() {
       <PageHeader
         eyebrow="Estrelas e recompensas"
         title="Lojinha do avatar"
-        description="Troque as moedas das suas estrelas por roupas, acessórios e cenários. Toque num item para experimentar antes de comprar."
+        description="Troque os Vicoins das suas estrelas por roupas, acessórios e cenários. Toque num item para experimentar antes de comprar."
         actions={
           <Link href="/estrelas" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 text-sm font-semibold text-navy-800 hover:bg-mist">
             <CalendarDays className="size-4" aria-hidden /> Calendário de estrelas

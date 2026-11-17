@@ -1,6 +1,6 @@
 /**
  * Treinos: modalidades, kit grátis do Vicks e a estrela verde.
- * Cada dia com check-in vale uma estrela verde (GREEN_COINS moedas; espelha public.workout_coins,
+ * Cada dia com check-in vale uma estrela verde (GREEN_COINS Vicoins; espelha public.workout_coins,
  * migration 20261117000100). Ao escolher a modalidade pela primeira vez, a pessoa ganha o kit dela.
  */
 

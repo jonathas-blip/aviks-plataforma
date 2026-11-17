@@ -134,7 +134,7 @@ export default async function TreinosPage({ searchParams }: PageProps<"/treinos"
               {MONTHS[m - 1][0].toUpperCase() + MONTHS[m - 1].slice(1)} de {y}
             </h2>
             <p className="text-xs text-ink-soft">
-              {data.monthCount} {data.monthCount === 1 ? "treino" : "treinos"} · {data.monthCount * GREEN_COINS} moedas no mês
+              {data.monthCount} {data.monthCount === 1 ? "treino" : "treinos"} · {data.monthCount * GREEN_COINS} Vicoins no mês
             </p>
           </div>
           {canNext ? (

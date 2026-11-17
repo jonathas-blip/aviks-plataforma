@@ -30,14 +30,14 @@ export default async function ConquistasPage() {
               {unlocked} de {list.length} conquistadas
             </h1>
             <p className="mt-1 flex items-center gap-1.5 text-sm text-white/75">
-              <Coins className="size-4 text-gold-500" aria-hidden /> {earned} moedas já resgatadas
+              <Coins className="size-4 text-gold-500" aria-hidden /> {earned} Vicoins já resgatados
             </p>
           </div>
         </div>
         <div className="relative mt-4 h-2.5 overflow-hidden rounded-full bg-white/10">
           <div className="h-full rounded-full bg-gradient-to-r from-gold-600 to-gold-500" style={{ width: `${Math.round((unlocked / list.length) * 100)}%` }} />
         </div>
-        <p className="relative mt-3 text-sm text-white/75">Cada conquista vale moedas para a loja. Quanto mais você avança, maiores ficam os prêmios.</p>
+        <p className="relative mt-3 text-sm text-white/75">Cada conquista vale Vicoins para a loja. Quanto mais você avança, maiores ficam os prêmios.</p>
         {claimable.length > 0 && (
           <div className="relative mt-4">
             <ClaimButton count={claimable.length} coins={claimable.reduce((s, a) => s + a.coins, 0)} />
@@ -96,7 +96,7 @@ function Badge({ a, color, icon }: { a: EvaluatedAchievement; color: string; ico
         </span>
       )}
       <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-bold", a.claimed ? "bg-success/10 text-success" : "bg-gold-500/15 text-gold-600")}>
-        {a.claimed ? `+${a.coins} recebidas` : `+${a.coins} moedas`}
+        {a.claimed ? `+${a.coins} recebidos` : `+${a.coins} Vicoins`}
       </span>
     </li>
   );

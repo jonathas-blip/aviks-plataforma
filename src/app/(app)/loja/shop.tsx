@@ -59,7 +59,7 @@ export function Shop({ look, owned, balance }: { look: AvatarLook; owned: string
                   Cancelar
                 </button>
               </div>
-              {kitPriceFor(kitPreview, has) > balance && <p className="mt-2 text-xs text-gold-500">Faltam {kitPriceFor(kitPreview, has) - balance} moedas.</p>}
+              {kitPriceFor(kitPreview, has) > balance && <p className="mt-2 text-xs text-gold-500">Faltam {kitPriceFor(kitPreview, has) - balance} Vicoins.</p>}
             </div>
           )}
           {preview && (
@@ -87,7 +87,7 @@ export function Shop({ look, owned, balance }: { look: AvatarLook; owned: string
                 </button>
               </div>
               {!has.has(preview.slug) && balance < preview.preco && (
-                <p className="mt-2 text-xs text-gold-500">Faltam {preview.preco - balance} moedas.</p>
+                <p className="mt-2 text-xs text-gold-500">Faltam {preview.preco - balance} Vicoins.</p>
               )}
             </div>
           )}

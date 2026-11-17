@@ -144,7 +144,7 @@ export default async function DashboardPage() {
         </Link>
       </section>
 
-      {/* Estrelas, moedas e avatar */}
+      {/* Estrelas, Vicoins e avatar */}
       <Link
         href="/estrelas"
         className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-shadow hover:shadow-lg sm:p-5"
@@ -158,7 +158,7 @@ export default async function DashboardPage() {
           </p>
           <p className="mt-1 text-sm text-ink-soft">
             {stars.done < 4 ? `Mais ${4 - stars.done} ${4 - stars.done === 1 ? "seção" : "seções"} para a estrela de ouro · ` : "Ouro garantido! · "}
-            <span className="font-semibold text-gold-600">{stars.balance.balance} moedas</span>
+            <span className="font-semibold text-gold-600">{stars.balance.balance} Vicoins</span>
           </p>
         </div>
         <span className="hidden shrink-0 rounded-lg bg-[#b42318] px-3 py-2 text-xs font-bold text-white sm:inline">Loja de Natal</span>
@@ -199,7 +199,7 @@ export default async function DashboardPage() {
             <CheckInButton done={!!workout.todaySport} sports={workout.sports} doneSport={workout.todaySport} />
           ) : (
             <Link href="/treinos" className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white text-sm font-bold text-[#1f8a4c] shadow">
-              Escolher modalidade · cada treino vale +{GREEN_COINS} moedas <ArrowRight className="size-4" aria-hidden />
+              Escolher modalidade · cada treino vale +{GREEN_COINS} Vicoins <ArrowRight className="size-4" aria-hidden />
             </Link>
           )}
         </div>

@@ -78,7 +78,7 @@ export async function checkIn(slug?: string): Promise<WorkoutResult> {
       insert into public.workout_checkins (user_id, checkin_date, sport) values (${ctx.userId}, ${today}, ${chosen.slug})
       on conflict (user_id, checkin_date) do nothing returning 1`;
     if (!rows.length) return { ok: true, message: "O treino de hoje já está registrado." };
-    return { ok: true, message: `Treino registrado! +1 estrela verde (${GREEN_COINS} moedas).` };
+    return { ok: true, message: `Treino registrado! +1 estrela verde (${GREEN_COINS} Vicoins).` };
   });
   refresh();
   return result;
@@ -89,9 +89,9 @@ export async function undoCheckIn(): Promise<WorkoutResult> {
   const ctx = await getSessionContext();
   const today = todaySP();
   const result = await withUser(ctx.userId, async (tx) => {
-    // As moedas da estrela verde podem já ter sido gastas na loja: nesse caso, não desfaz.
+    // As Vicoins da estrela verde podem já ter sido gastas na loja: nesse caso, não desfaz.
     const { balance } = await readBalance(tx);
-    if (balance < GREEN_COINS) return { ok: false, message: "As moedas deste treino já foram usadas na loja, então o check-in fica registrado." };
+    if (balance < GREEN_COINS) return { ok: false, message: "Os Vicoins deste treino já foram usados na loja, então o check-in fica registrado." };
     await tx`delete from public.workout_checkins where user_id = ${ctx.userId} and checkin_date = ${today}`;
     return { ok: true, message: "Check-in de hoje desfeito." };
   });

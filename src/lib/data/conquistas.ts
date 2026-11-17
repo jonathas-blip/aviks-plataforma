@@ -73,7 +73,7 @@ export async function getAchievements(userId: string) {
 
 /**
  * Semana atual de presença e bônus. Uma semana (segunda a domingo) com check-in nos 7 dias é
- * "perfeita" e rende moedas; semanas perfeitas seguidas aumentam o bônus; uma falha zera a escada.
+ * "perfeita" e rende Vicoins; semanas perfeitas seguidas aumentam o bônus; uma falha zera a escada.
  */
 export async function readPresence(tx: Tx, userId: string) {
   const today = todaySP();

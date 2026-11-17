@@ -50,7 +50,7 @@ export default async function EstrelasPage({ searchParams }: PageProps<"/estrela
             <p className="text-xs font-semibold tracking-[0.18em] text-gold-500 uppercase">Calendário de estrelas</p>
             <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">Cada dia conta</h1>
             <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-gold-500 px-3 py-1.5 font-display text-lg font-bold text-navy-950">
-              <Coins className="size-5" aria-hidden /> {data.balance.balance} moedas
+              <Coins className="size-5" aria-hidden /> {data.balance.balance} Vicoins
             </p>
             <p className="mt-1.5 text-xs text-white/70">
               {data.balance.earned} ganhas · {data.balance.spent} gastas na loja
@@ -106,7 +106,7 @@ export default async function EstrelasPage({ searchParams }: PageProps<"/estrela
               {MONTHS[m - 1][0].toUpperCase() + MONTHS[m - 1].slice(1)} de {y}
             </h2>
             <p className="text-xs text-ink-soft">
-              {monthStars.reduce((s, x) => s + x.n, 0) + monthGreen} estrelas · {monthCoins} moedas no mês
+              {monthStars.reduce((s, x) => s + x.n, 0) + monthGreen} estrelas · {monthCoins} Vicoins no mês
             </p>
           </div>
           {canNext ? (
@@ -154,7 +154,7 @@ export default async function EstrelasPage({ searchParams }: PageProps<"/estrela
           })}
         </div>
         <p className="mt-4 text-center text-xs text-ink-soft">
-          Conclua as 4 seções do dia para ganhar a estrela de ouro e faça o check-in do treino para a estrela verde. As moedas valem na lojinha do avatar.
+          Conclua as 4 seções do dia para ganhar a estrela de ouro e faça o check-in do treino para a estrela verde. Os Vicoins valem na lojinha do avatar.
         </p>
       </section>
     </div>

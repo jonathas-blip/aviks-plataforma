@@ -13,7 +13,7 @@ const refresh = () => {
   for (const p of ["/conquistas", "/dashboard", "/estrelas", "/loja", "/armario"]) revalidatePath(p);
 };
 
-/** Resgata as moedas de todas as conquistas atingidas e ainda não resgatadas (o valor vem do catálogo). */
+/** Resgata os Vicoins de todas as conquistas atingidas e ainda não resgatadas (o valor vem do catálogo). */
 export async function claimAchievements(): Promise<RewardResult> {
   const ctx = await getSessionContext();
   const result = await withUser(ctx.userId, async (tx) => {
@@ -24,7 +24,7 @@ export async function claimAchievements(): Promise<RewardResult> {
       await tx`insert into public.achievement_claims (user_id, badge_id, coins) values (${ctx.userId}, ${a.id}, ${a.coins})
         on conflict (user_id, badge_id) do nothing`;
     const coins = list.reduce((s, a) => s + a.coins, 0);
-    return { ok: true, message: `+${coins} moedas! ${list.length === 1 ? `Conquista "${list[0].label}" resgatada.` : `${list.length} conquistas resgatadas.`}` };
+    return { ok: true, message: `+${coins} Vicoins! ${list.length === 1 ? `Conquista "${list[0].label}" resgatada.` : `${list.length} conquistas resgatadas.`}` };
   });
   refresh();
   return result;
@@ -45,7 +45,7 @@ export async function checkInToday(): Promise<RewardResult> {
       ok: true,
       message: p.brokeThisWeek
         ? "Presença registrada! Esta semana já teve uma falta; na próxima, faça check-in todos os dias para ganhar o bônus."
-        : `Presença registrada! Faltam ${left} ${left === 1 ? "dia" : "dias"} para o bônus de ${p.thisWeekBonus} moedas.`,
+        : `Presença registrada! Faltam ${left} ${left === 1 ? "dia" : "dias"} para o bônus de ${p.thisWeekBonus} Vicoins.`,
     };
   });
   refresh();
@@ -63,7 +63,7 @@ export async function collectWeeklyBonus(): Promise<RewardResult> {
       await tx`insert into public.weekly_bonus (user_id, week_start, coins) values (${ctx.userId}, ${w.week}, ${w.coins})
         on conflict (user_id, week_start) do nothing`;
     const coins = pending.reduce((s, w) => s + w.coins, 0);
-    return { ok: true, message: `+${coins} moedas de bônus semanal! Continue sem falhar para o bônus crescer.` };
+    return { ok: true, message: `+${coins} Vicoins de bônus semanal! Continue sem falhar para o bônus crescer.` };
   });
   refresh();
   return result;

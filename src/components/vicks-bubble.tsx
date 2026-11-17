@@ -45,9 +45,9 @@ export function VicksBubble({ look, name, done, today }: { look: AvatarLook; nam
   const falta = 4 - done;
   const message =
     done >= 4
-      ? "Estrela de ouro garantida hoje! Que tal gastar suas moedas na lojinha?"
+      ? "Estrela de ouro garantida hoje! Que tal gastar seus Vicoins na lojinha?"
       : done === 0
-        ? "Bora começar? Cada seção concluída vira estrela e moeda."
+        ? "Bora começar? Cada seção concluída vira estrela e Vicoin."
         : `Faltam ${falta} ${falta === 1 ? "seção" : "seções"} para a estrela de ouro. Você consegue!`;
 
   return (

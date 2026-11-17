@@ -26,7 +26,7 @@ function Msg({ result, dark }: { result: RewardResult | null; dark?: boolean }) 
   );
 }
 
-/** Botão de resgatar as moedas das conquistas atingidas. */
+/** Botão de resgatar os Vicoins das conquistas atingidas. */
 export function ClaimButton({ count, coins }: { count: number; coins: number }) {
   const { pending, result, run } = useAction();
   if (count === 0 && !result) return null;
@@ -40,7 +40,7 @@ export function ClaimButton({ count, coins }: { count: number; coins: number }) 
           className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gold-500 px-4 text-sm font-bold text-navy-950 shadow transition-transform hover:scale-[1.01] disabled:opacity-70 sm:w-auto"
         >
           {pending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Gift className="size-5" aria-hidden />}
-          Resgatar {count === 1 ? "1 conquista" : `${count} conquistas`} · +{coins} moedas
+          Resgatar {count === 1 ? "1 conquista" : `${count} conquistas`} · +{coins} Vicoins
         </button>
       )}
       <Msg result={result} />
@@ -73,7 +73,7 @@ export function PresenceButtons({ todayChecked, pendingCoins }: { todayChecked: 
             className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-gold-500 px-4 text-sm font-bold text-navy-950 shadow transition-transform hover:scale-[1.01] disabled:opacity-70"
           >
             {pending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Coins className="size-5" aria-hidden />}
-            Coletar bônus · +{pendingCoins} moedas
+            Coletar bônus · +{pendingCoins} Vicoins
           </button>
         )}
       </div>

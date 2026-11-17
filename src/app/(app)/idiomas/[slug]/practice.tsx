@@ -96,16 +96,47 @@ export function Practice({ practice }: { practice: PracticeData }) {
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {practice.conversa && <ConversationButton prompt={practice.conversa} />}
-        <a
-          href="https://www.duolingo.com/learn"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex min-h-14 items-center justify-center gap-2 rounded-xl border border-paper-3 bg-paper-2 px-4 font-semibold text-navy-800 hover:bg-paper-3/60"
-        >
-          <ExternalLink className="size-5" aria-hidden /> Lição do Duolingo
-        </a>
+        <DuolingoButton />
       </div>
     </section>
+  );
+}
+
+const DUOLINGO_WEB = "https://www.duolingo.com/learn";
+
+/**
+ * Abre o Duolingo: no celular, o aplicativo (se não estiver instalado, cai no site / loja);
+ * no computador, o site em nova aba.
+ */
+function DuolingoButton() {
+  function open(e: React.MouseEvent) {
+    const ua = navigator.userAgent;
+    if (/Android/i.test(ua)) {
+      e.preventDefault();
+      window.location.href = `intent://learn#Intent;scheme=duolingo;package=com.duolingo;S.browser_fallback_url=${encodeURIComponent(DUOLINGO_WEB)};end`;
+      return;
+    }
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) {
+      e.preventDefault();
+      // Tenta o app; se ele não abrir em ~1,5 s (não instalado), segue para o site, que oferece a App Store.
+      const fallback = setTimeout(() => {
+        if (document.visibilityState === "visible") window.location.href = DUOLINGO_WEB;
+      }, 1500);
+      document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && clearTimeout(fallback), { once: true });
+      window.location.href = "duolingo://";
+    }
+    // Computador: segue o link normal (site em nova aba).
+  }
+  return (
+    <a
+      href={DUOLINGO_WEB}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={open}
+      className="flex min-h-14 items-center justify-center gap-2 rounded-xl border border-paper-3 bg-paper-2 px-4 font-semibold text-navy-800 hover:bg-paper-3/60"
+    >
+      <ExternalLink className="size-5" aria-hidden /> Lição do Duolingo
+    </a>
   );
 }
 
@@ -290,13 +321,82 @@ function Choice({ exercise, result, onAnswer, onNext }: { exercise: Extract<Exer
   );
 }
 
-type Recognition = { lang: string; interimResults: boolean; maxAlternatives: number; start: () => void; abort: () => void; onresult: ((e: { results: { 0: { transcript: string } }[] }) => void) | null; onerror: (() => void) | null; onend: (() => void) | null };
+type RecognitionAlt = { transcript: string; confidence?: number };
+type RecognitionEvent = { resultIndex: number; results: ArrayLike<ArrayLike<RecognitionAlt> & { isFinal: boolean }> };
+type Recognition = {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  continuous: boolean;
+  start: () => void;
+  stop: () => void;
+  abort: () => void;
+  onresult: ((e: RecognitionEvent) => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
+  onend: (() => void) | null;
+};
+
+/** Formas por extenso, para comparar "I'm" com "I am", "10" com "ten" etc. */
+const EXPAND: Record<string, string> = {
+  "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", "it's": "it is", "we're": "we are", "they're": "they are",
+  "that's": "that is", "what's": "what is", "where's": "where is", "there's": "there is", "let's": "let us",
+  "don't": "do not", "doesn't": "does not", "didn't": "did not", "isn't": "is not", "aren't": "are not", "wasn't": "was not",
+  "can't": "can not", "cannot": "can not", "won't": "will not", "wouldn't": "would not", "i'll": "i will", "i'd": "i would",
+  "i've": "i have", "you've": "you have", "we've": "we have", "o'clock": "oclock",
+};
+const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+const speechWords = (s: string) =>
+  normalize(s)
+    .split(" ")
+    .flatMap((w) => (EXPAND[w] ?? (/^\d+$/.test(w) && Number(w) <= 20 ? NUM[Number(w)] : w)).split(" "))
+    .map((w) => w.replace(/'s$/, "").replace(/'/g, ""))
+    .filter(Boolean);
+
+/** Distância de edição pequena: tolera sotaque ("tree" × "three", "work" × "works"). */
+function close(a: string, b: string) {
+  if (a === b) return true;
+  if (Math.min(a.length, b.length) < 3) return false;
+  const dp: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++) dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return dp[a.length][b.length] <= (Math.max(a.length, b.length) >= 6 ? 2 : 1);
+}
+
+/** Quanto da frase-alvo apareceu no que foi dito (0 a 1). */
+function matchScore(target: string, said: string) {
+  const t = speechWords(target);
+  const pool = speechWords(said);
+  let hits = 0;
+  for (const w of t) {
+    const k = pool.findIndex((p) => close(w, p));
+    if (k >= 0) {
+      hits++;
+      pool.splice(k, 1);
+    }
+  }
+  return t.length ? hits / t.length : 0;
+}
+
+const PASS = 0.7;
+const MAX_TRIES = 3;
+const ERRORS: Record<string, string> = {
+  "not-allowed": "O navegador bloqueou o microfone. Libere o acesso ao microfone nas configurações do site e tente de novo.",
+  "service-not-allowed": "O reconhecimento de voz não está disponível aqui. No iPhone use o Safari; no Android e no computador, o Chrome.",
+  "no-speech": "Não ouvi nada. Toque de novo e fale logo em seguida, perto do microfone.",
+  "audio-capture": "Não encontrei um microfone. Confira se ele está conectado e liberado.",
+  network: "Sem conexão com o serviço de voz. Verifique a internet e tente de novo.",
+};
 
 function Speak({ exercise, result, onAnswer, onNext }: { exercise: Extract<Exercise, { tipo: "falar" }>; result: Result; onAnswer: (ok: boolean) => void; onNext: () => void }) {
   const [supported, setSupported] = useState(true);
   const [listening, setListening] = useState(false);
   const [heard, setHeard] = useState<string | null>(null);
+  const [score, setScore] = useState<number | null>(null);
+  const [tries, setTries] = useState(0);
+  const [error, setError] = useState<string | null>(null);
   const rec = useRef<Recognition | null>(null);
+  const best = useRef<{ text: string; score: number }>({ text: "", score: 0 });
 
   useEffect(() => {
     const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
@@ -308,8 +408,9 @@ function Speak({ exercise, result, onAnswer, onNext }: { exercise: Extract<Exerc
     }
     const r = new Ctor();
     r.lang = "en-US";
-    r.interimResults = false;
-    r.maxAlternatives = 1;
+    r.interimResults = true; // mostra o texto enquanto a pessoa fala
+    r.maxAlternatives = 5; // compara todas as interpretações do reconhecedor
+    r.continuous = false;
     rec.current = r;
     return () => r.abort();
   }, []);
@@ -317,49 +418,93 @@ function Speak({ exercise, result, onAnswer, onNext }: { exercise: Extract<Exerc
   function listen() {
     const r = rec.current;
     if (!r) return;
+    best.current = { text: "", score: 0 };
+    setError(null);
+    setHeard(null);
+    setScore(null);
     r.onresult = (e) => {
-      const said = e.results[0][0].transcript;
-      setHeard(said);
-      const target = new Set(normalize(exercise.en).split(" "));
-      const words = normalize(said).split(" ");
-      const hits = words.filter((w) => target.has(w)).length;
-      onAnswer(hits / target.size >= 0.75);
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const res = e.results[i];
+        for (let k = 0; k < res.length; k++) {
+          const text = res[k].transcript;
+          const sc = matchScore(exercise.en, text);
+          if (sc >= best.current.score) best.current = { text, score: sc };
+        }
+        setHeard(best.current.text || res[0].transcript);
+      }
     };
-    r.onerror = () => setListening(false);
-    r.onend = () => setListening(false);
+    r.onerror = (e) => {
+      setListening(false);
+      if (e.error !== "aborted") setError(ERRORS[e.error] ?? "Não consegui ouvir direito. Tente de novo.");
+    };
+    r.onend = () => {
+      setListening(false);
+      const { text, score: sc } = best.current;
+      if (!text) return;
+      setScore(sc);
+      const n = tries + 1;
+      setTries(n);
+      if (sc >= PASS) onAnswer(true);
+      else if (n >= MAX_TRIES) onAnswer(false);
+    };
     setListening(true);
-    r.start();
+    try {
+      r.start();
+    } catch {
+      setListening(false);
+    }
   }
 
+  const pct = score === null ? null : Math.round(score * 100);
   return (
     <div>
       <p className="text-xs font-bold tracking-[0.14em] text-wine uppercase">Fale em voz alta</p>
-      <p className="mt-3 font-serif text-xl text-navy-800">{exercise.en}</p>
+      <p className="mt-3 font-serif text-xl text-navy-800" lang="en">
+        {exercise.en}
+      </p>
       <p className="mt-1 text-sepia">{exercise.pt}</p>
-      <div className="mt-4 flex gap-2">
+      <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" onClick={() => speak(exercise.en)} className="flex min-h-12 items-center gap-2 rounded-lg border border-paper-3 bg-white px-4 font-semibold text-navy-800 hover:bg-paper-2">
           <Volume2 className="size-5" aria-hidden /> Ouvir
+        </button>
+        <button type="button" onClick={() => speak(exercise.en, 0.7)} className="flex min-h-12 items-center gap-2 rounded-lg border border-paper-3 bg-white px-4 font-semibold text-navy-800 hover:bg-paper-2">
+          <Volume2 className="size-5" aria-hidden /> Devagar
         </button>
       </div>
       {!result &&
         (supported ? (
-          <button
-            type="button"
-            onClick={listen}
-            disabled={listening}
-            className={cn("mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-lg font-semibold text-white", listening ? "animate-pulse bg-wine" : "bg-[#2f6b4f]")}
-          >
-            <Mic className="size-5" aria-hidden /> {listening ? "Ouvindo… fale agora" : "Tocar e falar"}
-          </button>
+          <>
+            <button
+              type="button"
+              onClick={() => (listening ? rec.current?.stop() : listen())}
+              className={cn("mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-lg font-semibold text-white", listening ? "animate-pulse bg-wine" : "bg-[#2f6b4f]")}
+            >
+              <Mic className="size-5" aria-hidden /> {listening ? "Ouvindo… toque para terminar" : tries ? `Tentar de novo (${tries}/${MAX_TRIES})` : "Tocar e falar"}
+            </button>
+            <p className="mt-2 text-center text-xs text-sepia">Fale com calma, a frase inteira, perto do microfone. Sotaque não é problema.</p>
+            {tries > 0 && (
+              <button type="button" onClick={() => onAnswer(true)} className="mt-2 min-h-11 w-full rounded-lg text-sm font-semibold text-sepia hover:bg-paper-2">
+                O reconhecimento falhou, mas eu falei — seguir
+              </button>
+            )}
+          </>
         ) : (
           <div className="mt-5">
-            <p className="text-sm text-sepia">Este navegador não reconhece voz. Leia a frase em voz alta e siga.</p>
+            <p className="text-sm text-sepia">Este navegador não reconhece voz (no iPhone, use o Safari; no Android e no computador, o Chrome). Leia a frase em voz alta e siga.</p>
             <button type="button" onClick={() => onAnswer(true)} className="mt-3 min-h-12 w-full rounded-lg bg-[#2f6b4f] font-semibold text-white">
               Falei em voz alta
             </button>
           </div>
         ))}
-      {heard && <p className="mt-3 text-sm text-sepia">Entendi: “{heard}”</p>}
+      {heard && (
+        <p className="mt-3 text-sm text-sepia" lang="en">
+          Entendi: “{heard}”{pct !== null && ` · ${pct}% da frase`}
+        </p>
+      )}
+      {error && <p className="mt-3 rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">{error}</p>}
+      {!result && pct !== null && pct < PASS * 100 && tries < MAX_TRIES && (
+        <p className="mt-2 text-sm text-sepia">Quase lá! Ouça de novo (pode usar o botão Devagar) e repita a frase inteira.</p>
+      )}
       <Feedback result={result} correct={result === "errado" ? "Tente de novo depois, com calma. Ouça e repita frase por frase." : undefined} onNext={onNext} />
     </div>
   );

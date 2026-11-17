@@ -1,5 +1,5 @@
 /**
- * Gamificação: estrelas do calendário, moedas e catálogo da lojinha de avatares.
+ * Gamificação: estrelas do calendário, Vicoins e catálogo da lojinha de avatares.
  * Os valores das estrelas espelham public.star_coins (migration 20261116000300).
  * Itens novos chegam em LOTES temáticos: basta acrescentar um lote e os itens dele.
  */

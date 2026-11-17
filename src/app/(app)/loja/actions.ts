@@ -27,7 +27,7 @@ const done = () => {
   revalidatePath("/dashboard");
 };
 
-/** Compra um item com moedas-estrela (preço vem do catálogo, nunca do navegador) e já o veste. */
+/** Compra um item com Vicoins (preço vem do catálogo, nunca do navegador) e já o veste. */
 export async function buyItem(slug: string): Promise<ShopResult> {
   const ctx = await getSessionContext();
   const item = itemBySlug(z.string().max(60).parse(slug));
@@ -36,7 +36,7 @@ export async function buyItem(slug: string): Promise<ShopResult> {
     await lockAvatar(tx, ctx.userId);
     if ((await readOwned(tx, ctx.userId)).has(item.slug)) return { ok: true, message: "Você já tem este item." };
     const { balance } = await readBalance(tx);
-    if (balance < item.preco) return { ok: false, message: `Faltam ${item.preco - balance} moedas. Conclua as seções de hoje para ganhar mais estrelas.` };
+    if (balance < item.preco) return { ok: false, message: `Faltam ${item.preco - balance} Vicoins. Conclua as seções de hoje para ganhar mais estrelas.` };
     await tx`insert into public.avatar_purchases (user_id, item_slug, price) values (${ctx.userId}, ${item.slug}, ${item.preco})`;
     const look = await readLook(tx, ctx.userId);
     await saveLook(tx, ctx.userId, { ...look, equipped: { ...look.equipped, [item.slot]: item.slug } });
@@ -98,7 +98,7 @@ export async function buyKit(slug: string): Promise<ShopResult> {
     const price = kitPriceFor(kit, owned);
     if (price > 0) {
       const { balance } = await readBalance(tx);
-      if (balance < price) return { ok: false, message: `Faltam ${price - balance} moedas para o ${kit.nome}.` };
+      if (balance < price) return { ok: false, message: `Faltam ${price - balance} Vicoins para o ${kit.nome}.` };
       await tx`insert into public.avatar_purchases (user_id, item_slug, price) values (${ctx.userId}, ${kit.slug}, ${price})
         on conflict (user_id, item_slug) do update set price = public.avatar_purchases.price + excluded.price`;
       for (const s of kit.itens.filter((s) => !owned.has(s)))
