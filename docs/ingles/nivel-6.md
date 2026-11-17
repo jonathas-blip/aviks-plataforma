@@ -32,3 +32,4 @@ avaliada pela IA). A aula 6091 é a Prova do Nível 6 (nota 0–100, aprovação
 | 1 | 6001–6007 | Publicada |
 | 2 | 6008–6014 | Publicada |
 | 3 | 6015–6021 | Publicada |
+| 4 | 6022–6028 | Publicada |
