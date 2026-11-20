@@ -2,8 +2,10 @@
 sequencia: 1035
 slug: a1-fluency-challenge-unit-5
 rotulo: Nível 1 (A1) · Unidade 5 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — Two Routines
 subtitulo: Ler sobre duas rotinas bem diferentes, comparar com a sua e falar 2 minutos e meio
+lembrete: duas rotinas — *Lucía has lunch at two, but I have lunch at twelve.*
 capa: img:metro-londres
 leitura: 25
 ---

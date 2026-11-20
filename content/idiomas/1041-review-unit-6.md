@@ -2,8 +2,10 @@
 sequencia: 1041
 slug: a1-review-unit-6
 rotulo: Nível 1 (A1) · Unidade 6 · Revisão da semana
+tipo: revisao
 titulo: Review — The Team-Building Weekend
 subtitulo: Revisão das aulas 36 a 40 numa situação nova: um fim de semana de integração com colegas estrangeiros
+lembrete: revisão da Unidade 6 — o fim de semana de integração.
 capa: img:renoir-almoco-barco
 leitura: 25
 ---

@@ -2,8 +2,10 @@
 sequencia: 1046
 slug: a1-take-a-taxi
 rotulo: Nível 1 (A1) · Unidade 7 · Aula 46
+tipo: aula
 titulo: Take a Taxi
 subtitulo: Táxi e aplicativo de carona — dar o endereço, pedir para parar, pagar e dar gorjeta — com o imperativo
+lembrete: *To the airport, please. · You can drop me off here. · Keep the change.*
 capa: img:taxi-nova-york
 leitura: 25
 ---

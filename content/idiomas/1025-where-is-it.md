@@ -2,8 +2,10 @@
 sequencia: 1025
 slug: a1-where-is-it
 rotulo: Nível 1 (A1) · Unidade 4 · Aula 25
+tipo: aula
 titulo: Where Is It?
 subtitulo: Preposições de lugar — in, on, under, next to, between, behind, in front of — para achar qualquer coisa
+lembrete: *in · on · under · next to · between · behind · in front of*
 capa: img:vanitas-claesz
 leitura: 25
 ---

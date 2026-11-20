@@ -2,8 +2,10 @@
 sequencia: 1020
 slug: a1-review-unit-3
 rotulo: Nível 1 (A1) · Unidade 3 · Revisão da semana
+tipo: revisao
 titulo: Review — Lunch with a Colleague
 subtitulo: Revisão das aulas 15 a 19 numa situação nova: almoço com uma colega estrangeira
+lembrete: revisão da Unidade 3 — o almoço com a Megan.
 capa: img:ingles-cafe-conversa
 leitura: 25
 ---

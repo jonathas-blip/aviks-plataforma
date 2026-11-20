@@ -2,8 +2,10 @@
 sequencia: 1050
 slug: a1-colors-and-clothes
 rotulo: Nível 1 (A1) · Unidade 8 · Aula 50
+tipo: aula
 titulo: Colors and Clothes
 subtitulo: Roupas, calçados e cores — e como descrever o que você e os outros estão usando
+lembrete: *a blue shirt · black shoes · I wear a suit to work.*
 capa: img:leiteira-vermeer
 leitura: 25
 ---

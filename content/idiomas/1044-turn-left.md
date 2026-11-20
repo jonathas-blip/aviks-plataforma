@@ -2,8 +2,10 @@
 sequencia: 1044
 slug: a1-turn-left
 rotulo: Nível 1 (A1) · Unidade 7 · Aula 44
+tipo: aula
 titulo: Turn Left, Go Straight
 subtitulo: Pedir e entender direções na rua — go straight, turn left, take the second right, it's on the corner
+lembrete: *Go straight. · Turn left at the traffic light. · It's on the corner.*
 capa: img:caillebotte-rua-chuva
 leitura: 25
 ---

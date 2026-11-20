@@ -2,8 +2,10 @@
 sequencia: 1033
 slug: a1-my-workday
 rotulo: Nível 1 (A1) · Unidade 5 · Aula 33
+tipo: aula
 titulo: My Workday
 subtitulo: A rotina no escritório — e-mails, reuniões, relatórios e pausa para o almoço — em frases simples
+lembrete: *I work in finance. · I check my email. · I have meetings.*
 capa: img:sala-reuniao
 leitura: 25
 ---

@@ -2,8 +2,10 @@
 sequencia: 1055
 slug: a1-review-unit-8
 rotulo: Nível 1 (A1) · Unidade 8 · Revisão da semana
+tipo: revisao
 titulo: Review — Shopping at the Outlet
 subtitulo: Revisão das aulas 50 a 54 numa situação nova: um dia de compras num outlet com a família
+lembrete: revisão da Unidade 8 — o outlet.
 capa: img:caixa-registradora
 leitura: 25
 ---

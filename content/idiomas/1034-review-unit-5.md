@@ -2,8 +2,10 @@
 sequencia: 1034
 slug: a1-review-unit-5
 rotulo: Nível 1 (A1) · Unidade 5 · Revisão da semana
+tipo: revisao
 titulo: Review — A Day in the Life
 subtitulo: Revisão das aulas 29 a 33 numa situação nova: uma entrevista para o blog da empresa
+lembrete: revisão da Unidade 5 — "A Day in the Life".
 capa: img:videoconferencia
 leitura: 25
 ---

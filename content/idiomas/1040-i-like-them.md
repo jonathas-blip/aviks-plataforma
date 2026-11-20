@@ -2,8 +2,10 @@
 sequencia: 1040
 slug: a1-i-like-them
 rotulo: Nível 1 (A1) · Unidade 6 · Aula 40
+tipo: aula
 titulo: I Like Them
 subtitulo: Pronomes objeto — me, you, him, her, it, us, them — para não repetir nomes e soar natural
+lembrete: *I love them. · Call me. · I know him. · I like it.*
 capa: img:renoir-moulin-galette
 leitura: 25
 ---

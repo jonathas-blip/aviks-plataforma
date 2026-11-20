@@ -2,8 +2,10 @@
 sequencia: 1039
 slug: a1-can-you-help-me
 rotulo: Nível 1 (A1) · Unidade 6 · Aula 39
+tipo: aula
 titulo: Can You Help Me?
 subtitulo: can e could para pedir ajuda e permissão — no hotel, no escritório e no avião — com educação
+lembrete: *Could you help me, please? · Can I sit here? — Sure, go ahead.*
 capa: img:aperto-de-maos
 leitura: 25
 ---

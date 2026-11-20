@@ -2,8 +2,10 @@
 sequencia: 1021
 slug: a1-fluency-challenge-unit-3
 rotulo: Nível 1 (A1) · Unidade 3 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — My Food, My Family
 subtitulo: Ler um perfil de comida, ouvir um áudio mais longo e falar 2 minutos sobre você e outra pessoa
+lembrete: desafio da Unidade 3 — *My wife loves fish, but she doesn't eat red meat.*
 capa: img:mercado-municipal-sp
 leitura: 25
 ---

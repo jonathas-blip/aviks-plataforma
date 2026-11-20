@@ -2,8 +2,10 @@
 sequencia: 1026
 slug: a1-a-big-quiet-apartment
 rotulo: Nível 1 (A1) · Unidade 4 · Aula 26
+tipo: aula
 titulo: A Big, Quiet Apartment
 subtitulo: Adjetivos para descrever lugares — e a regra de ouro: o adjetivo vem antes do substantivo
+lembrete: *a big, quiet apartment · It's really nice. · It's too expensive.*
 capa: img:jardim-monet
 leitura: 25
 ---

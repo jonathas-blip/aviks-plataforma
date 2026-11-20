@@ -2,8 +2,10 @@
 sequencia: 1049
 slug: a1-fluency-challenge-unit-7
 rotulo: Nível 1 (A1) · Unidade 7 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — Getting Around London
 subtitulo: Ler um guia de transporte, ouvir instruções longas e explicar por 3 minutos como chegar a lugares da sua cidade
+lembrete: o guia de Londres — *First… then… after that… finally…*
 capa: img:metro-londres
 leitura: 25
 ---

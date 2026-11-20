@@ -2,8 +2,10 @@
 sequencia: 1054
 slug: a1-cash-or-card
 rotulo: Nível 1 (A1) · Unidade 8 · Aula 54
+tipo: aula
 titulo: Cash or Card?
 subtitulo: No caixa — formas de pagamento, impostos na conta, recibo, trocas e devoluções
+lembrete: *Cash or card? · Does it include tax? · I'd like to exchange this.*
 capa: img:pagamento-celular
 leitura: 25
 ---

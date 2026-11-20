@@ -2,8 +2,10 @@
 sequencia: 1027
 slug: a1-review-unit-4
 rotulo: Nível 1 (A1) · Unidade 4 · Revisão da semana
+tipo: revisao
 titulo: Review — A House for the Holidays
 subtitulo: Revisão das aulas 22 a 26 numa situação nova: alugar uma casa de férias para a família
+lembrete: revisão da Unidade 4 — a casa de férias.
 capa: img:cataratas-iguacu
 leitura: 25
 ---

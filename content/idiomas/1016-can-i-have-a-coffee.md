@@ -2,8 +2,10 @@
 sequencia: 1016
 slug: a1-can-i-have-a-coffee
 rotulo: Nível 1 (A1) · Unidade 3 · Aula 16
+tipo: aula
 titulo: Can I Have a Coffee, Please?
 subtitulo: Pedir em cafés e lanchonetes com educação — e entender o que o atendente pergunta
+lembrete: *Can I have a coffee, please? · To go, please. · That's all, thanks.*
 capa: img:cafe-viena
 leitura: 25
 ---

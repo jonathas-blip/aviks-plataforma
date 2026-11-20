@@ -2,8 +2,10 @@
 sequencia: 1018
 slug: a1-does-he-like-fish
 rotulo: Nível 1 (A1) · Unidade 3 · Aula 18
+tipo: aula
 titulo: Does He Like Fish?
 subtitulo: Perguntas e negativas com does e doesn't — e o detalhe que todo brasileiro erra
+lembrete: *Does he eat meat? — No, he doesn't. · She doesn't drink coffee.*
 capa: img:renoir-almoco-barco
 leitura: 25
 ---

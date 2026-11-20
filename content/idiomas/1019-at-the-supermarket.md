@@ -2,8 +2,10 @@
 sequencia: 1019
 slug: a1-at-the-supermarket
 rotulo: Nível 1 (A1) · Unidade 3 · Aula 19
+tipo: aula
 titulo: At the Supermarket
 subtitulo: Encontrar produtos, perguntar preços e entender embalagens — com some, a bottle of, a kilo of
+lembrete: *Where are the eggs? · a bottle of water · How much are the apples?*
 capa: img:supermercado
 leitura: 25
 ---

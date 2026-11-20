@@ -2,8 +2,10 @@
 sequencia: 1030
 slug: a1-always-usually-never
 rotulo: Nível 1 (A1) · Unidade 5 · Aula 30
+tipo: aula
 titulo: Always, Usually, Never
 subtitulo: Advérbios de frequência — com que frequência você faz as coisas — e o lugar certo deles na frase
+lembrete: *I always drink coffee. · I'm never late.*
 capa: img:corrida-manha
 leitura: 25
 ---

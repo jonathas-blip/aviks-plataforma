@@ -2,8 +2,10 @@
 sequencia: 1048
 slug: a1-review-unit-7
 rotulo: Nível 1 (A1) · Unidade 7 · Revisão da semana
+tipo: revisao
 titulo: Review — A Free Afternoon in Chicago
 subtitulo: Revisão das aulas 43 a 47 numa situação nova: uma tarde livre entre reuniões numa cidade desconhecida
+lembrete: revisão da Unidade 7 — a tarde livre em Chicago.
 capa: img:gm-building-detroit
 leitura: 25
 ---

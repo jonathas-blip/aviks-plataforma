@@ -2,8 +2,10 @@
 sequencia: 1043
 slug: a1-places-in-the-city
 rotulo: Nível 1 (A1) · Unidade 7 · Aula 43
+tipo: aula
 titulo: Places in the City
 subtitulo: Os lugares da cidade — banco, farmácia, estação, shopping — e como perguntar se existe um perto daqui
+lembrete: *Is there an ATM near here? · I'm looking for the subway station.*
 capa: img:times-square
 leitura: 25
 ---

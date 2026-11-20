@@ -2,8 +2,10 @@
 sequencia: 1031
 slug: a1-how-often
 rotulo: Nível 1 (A1) · Unidade 5 · Aula 31
+tipo: aula
 titulo: How Often?
 subtitulo: Perguntar e dizer a frequência exata — every day, once a week, twice a month — no fim da frase
+lembrete: *How often do you travel? — Once a month. · twice a week*
 capa: img:fusos-horarios
 leitura: 25
 ---

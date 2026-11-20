@@ -2,8 +2,10 @@
 sequencia: 1038
 slug: a1-can-you-swim
 rotulo: Nível 1 (A1) · Unidade 6 · Aula 38
+tipo: aula
 titulo: Can You Swim?
 subtitulo: can e can't para habilidades — o que você sabe e não sabe fazer — e a pronúncia que confunde todo mundo
+lembrete: *I can swim. · Can you drive? — Yes, I can. · a little / very well*
 capa: img:pesca-milagrosa
 leitura: 25
 ---

@@ -2,8 +2,10 @@
 sequencia: 1047
 slug: a1-is-it-far
 rotulo: Nível 1 (A1) · Unidade 7 · Aula 47
+tipo: aula
 titulo: Is It Far?
 subtitulo: Distâncias e tempo de deslocamento — near, far, a five-minute walk, How far is it? — milhas e quilômetros
+lembrete: *Is it far? — It's a five-minute walk. · too far to walk*
 capa: img:atlas-catalao-caravana
 leitura: 25
 ---

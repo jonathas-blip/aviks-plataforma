@@ -2,8 +2,10 @@
 sequencia: 1037
 slug: a1-free-time
 rotulo: Nível 1 (A1) · Unidade 6 · Aula 37
+tipo: aula
 titulo: Free Time
 subtitulo: Hobbies e esportes com play, go e do — e como falar do seu fim de semana
+lembrete: *I play soccer. · I go running. · She does yoga.*
 capa: img:piquenique-japao
 leitura: 25
 ---

@@ -2,8 +2,10 @@
 sequencia: 1045
 slug: a1-by-bus-or-by-subway
 rotulo: Nível 1 (A1) · Unidade 7 · Aula 45
+tipo: aula
 titulo: By Bus or by Subway?
 subtitulo: Transporte — by car, by bus, on foot — comprar passagem, perguntar qual linha e onde descer
+lembrete: *I go by subway. · It takes thirty minutes. · Where do I get off?*
 capa: img:onibus-turismo-londres
 leitura: 25
 ---

@@ -2,8 +2,10 @@
 sequencia: 1024
 slug: a1-is-there-a-gym
 rotulo: Nível 1 (A1) · Unidade 4 · Aula 24
+tipo: aula
 titulo: Is There a Gym?
 subtitulo: Perguntar o que um hotel ou apartamento tem — Is there…? Are there…? — antes de reservar
+lembrete: *Is there Wi-Fi? — Yes, there is. · How many bedrooms are there?*
 capa: img:hotel-recepcao
 leitura: 25
 ---

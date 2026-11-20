@@ -2,8 +2,10 @@
 sequencia: 1028
 slug: a1-fluency-challenge-unit-4
 rotulo: Nível 1 (A1) · Unidade 4 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — Welcome to My Home
 subtitulo: Ler um anúncio de aluguel, ouvir um tour pela casa e guiar um visitante por 2 minutos
+lembrete: o tour pela sua casa — *Welcome to my home!*
 capa: img:quarto-van-gogh
 leitura: 25
 ---

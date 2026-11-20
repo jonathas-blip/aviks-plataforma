@@ -2,8 +2,10 @@
 sequencia: 1022
 slug: a1-my-home
 rotulo: Nível 1 (A1) · Unidade 4 · Aula 22
+tipo: aula
 titulo: My Home
 subtitulo: Os cômodos da casa, casa ou apartamento, e o verbo live para dizer onde você mora
+lembrete: *I live in an apartment. · It has two bedrooms. · I'm at home.*
 capa: img:casa-rui-barbosa
 leitura: 25
 ---

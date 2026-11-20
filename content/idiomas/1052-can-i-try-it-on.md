@@ -2,8 +2,10 @@
 sequencia: 1052
 slug: a1-can-i-try-it-on
 rotulo: Nível 1 (A1) · Unidade 8 · Aula 52
+tipo: aula
 titulo: Can I Try It On?
 subtitulo: No provador — tamanhos americanos, too big e not big enough, it fits e it suits you
+lembrete: *Can I try it on? · It's too big. · It fits perfectly.*
 capa: img:loja-roupas
 leitura: 25
 ---

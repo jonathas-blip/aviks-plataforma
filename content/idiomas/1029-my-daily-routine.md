@@ -2,8 +2,10 @@
 sequencia: 1029
 slug: a1-my-daily-routine
 rotulo: Nível 1 (A1) · Unidade 5 · Aula 29
+tipo: aula
 titulo: My Daily Routine
 subtitulo: Os verbos da rotina — wake up, get up, take a shower, go to work — do despertador até a cama
+lembrete: *I wake up at six. · I go home at seven. · first, then, after that*
 capa: img:relogio-cesio-essen
 leitura: 25
 ---

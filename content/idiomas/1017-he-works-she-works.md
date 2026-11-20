@@ -2,8 +2,10 @@
 sequencia: 1017
 slug: a1-he-works-she-works
 rotulo: Nível 1 (A1) · Unidade 3 · Aula 17
+tipo: aula
 titulo: He Works, She Works
 subtitulo: O famoso "-s" da terceira pessoa — falar do que outras pessoas fazem, comem e gostam
+lembrete: *She works at a hospital. · He studies. · She watches TV.*
 capa: img:escritorio-algodao-degas
 leitura: 25
 ---

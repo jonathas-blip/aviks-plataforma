@@ -2,8 +2,10 @@
 sequencia: 1036
 slug: a1-i-love-cooking
 rotulo: Nível 1 (A1) · Unidade 6 · Aula 36
+tipo: aula
 titulo: I Love Cooking
 subtitulo: like, love, enjoy, don't mind e hate + verbo com -ing — falar do que você gosta de fazer
+lembrete: *I love cooking. · I don't mind driving. · I hate waiting.*
 capa: img:benedicite-chardin
 leitura: 25
 ---

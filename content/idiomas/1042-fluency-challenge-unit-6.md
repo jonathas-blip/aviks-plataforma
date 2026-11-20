@@ -2,8 +2,10 @@
 sequencia: 1042
 slug: a1-fluency-challenge-unit-6
 rotulo: Nível 1 (A1) · Unidade 6 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — Find a Language Partner
 subtitulo: Ler perfis de um app de intercâmbio de idiomas, ouvir uma apresentação e criar o seu perfil falado de 2 minutos e meio
+lembrete: o seu perfil falado — *I enjoy… · I can…*
 capa: img:ingles-cafe-conversa
 leitura: 25
 ---

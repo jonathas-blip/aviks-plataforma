@@ -2,8 +2,10 @@
 sequencia: 1032
 slug: a1-what-time-do-you-get-up
 rotulo: Nível 1 (A1) · Unidade 5 · Aula 32
+tipo: aula
 titulo: What Time Do You Get Up?
 subtitulo: Perguntas com What, Where, When, What time, Who e How no presente simples — a fórmula que nunca falha
+lembrete: *What time do you start work? · Where does she work? · Why…? — Because…*
 capa: img:professora-chardin
 leitura: 25
 ---

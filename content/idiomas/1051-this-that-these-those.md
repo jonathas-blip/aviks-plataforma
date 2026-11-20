@@ -2,8 +2,10 @@
 sequencia: 1051
 slug: a1-this-that-these-those
 rotulo: Nível 1 (A1) · Unidade 8 · Aula 51
+tipo: aula
 titulo: This, That, These, Those
 subtitulo: Apontar para coisas perto e longe, no singular e no plural — e usar one / ones para não repetir
+lembrete: *How much is this? · Can I see those? · the blue one*
 capa: img:mercado-natal
 leitura: 25
 ---

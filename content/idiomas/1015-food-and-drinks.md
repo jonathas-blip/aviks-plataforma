@@ -2,8 +2,10 @@
 sequencia: 1015
 slug: a1-food-and-drinks
 rotulo: Nível 1 (A1) · Unidade 3 · Aula 15
+tipo: aula
 titulo: Food and Drinks
 subtitulo: Falar do que você come e bebe — e do que gosta ou não — com o presente simples
+lembrete: *I like coffee. · I don't eat meat. · Do you like fish?*
 capa: img:jantar-mesa
 leitura: 25
 ---

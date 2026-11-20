@@ -2,8 +2,10 @@
 sequencia: 1053
 slug: a1-how-much-are-these
 rotulo: Nível 1 (A1) · Unidade 8 · Aula 53
+tipo: aula
 titulo: How Much Are These?
 subtitulo: Números grandes e preços — centenas, milhares, dólares e centavos — e como ler um preço em voz alta
+lembrete: *two hundred dollars · twelve ninety-nine · 30% off*
 capa: img:codigo-barras-upc
 leitura: 25
 ---

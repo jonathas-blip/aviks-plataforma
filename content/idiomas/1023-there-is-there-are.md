@@ -2,8 +2,10 @@
 sequencia: 1023
 slug: a1-there-is-there-are
 rotulo: Nível 1 (A1) · Unidade 4 · Aula 23
+tipo: aula
 titulo: There Is, There Are
 subtitulo: O "tem / há" do inglês — descrever o que existe numa casa, num hotel ou num bairro
+lembrete: *There's a bakery on my street. · There aren't any restaurants.*
 capa: img:quarto-van-gogh
 leitura: 25
 ---

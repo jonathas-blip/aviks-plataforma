@@ -2,8 +2,10 @@
 sequencia: 1056
 slug: a1-fluency-challenge-unit-8
 rotulo: Nível 1 (A1) · Unidade 8 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — Packing for a Trip
 subtitulo: Ler uma lista de bagagem, ouvir uma consultora de compras e falar 3 minutos sobre a sua mala e o seu orçamento
+lembrete: a mala da Rachel — *two pairs of dark pants · I always keep the receipts.*
 capa: img:aeroporto-checkin
 leitura: 25
 ---
