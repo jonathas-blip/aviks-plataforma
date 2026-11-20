@@ -2,8 +2,10 @@
 sequencia: 1014
 slug: a1-fluency-challenge-unit-2
 rotulo: Nível 1 (A1) · Unidade 2 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — A Week in My Life
 subtitulo: Ler a agenda de outra pessoa, ouvir um áudio mais longo e falar 1 minuto e meio sobre a sua semana
+lembrete: uma semana da minha vida — *On Monday, I… at eight o'clock.*
 capa: img:nova-york-manhattan
 leitura: 25
 ---

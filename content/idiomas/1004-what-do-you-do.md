@@ -2,8 +2,10 @@
 sequencia: 1004
 slug: a1-what-do-you-do
 rotulo: Nível 1 (A1) · Unidade 1 · Aula 4
+tipo: aula
 titulo: What Do You Do?
 subtitulo: Dizer a sua profissão e perguntar a dos outros — com os artigos a e an
+lembrete: *What do you do? — I'm a manager. · a doctor · an accountant*
 capa: img:sala-reuniao
 leitura: 25
 ---
@@ -104,7 +106,7 @@ Em português dizemos "sou professor", sem artigo. Em inglês, o artigo é **obr
     { "tipo": "escolher", "pergunta": "\"What do you do?\" significa:", "opcoes": ["O que você está fazendo agora?", "Qual é a sua profissão?", "O que você quer?"], "correta": 1 },
     { "tipo": "montar", "pt": "Sou engenheiro.", "en": "I'm an engineer", "extras": ["a", "is"] },
     { "tipo": "ouvir", "en": "I work in finance.", "pt": "Trabalho em finanças." },
-    { "tipo": "montar", "pt": "O que ela faz?", "en": "What does she do", "extras": ["do", "is"] },
+    { "tipo": "montar", "pt": "O que ela faz?", "en": "What does she do", "extras": ["are", "is"] },
     { "tipo": "falar", "en": "I'm a finance manager. I work for a big company.", "pt": "Sou gerente financeiro. Trabalho para uma empresa grande." }
   ],
   "conversa": "You are my English teacher. I am a Brazilian adult beginner (level A1). Speak slowly with short sentences; explain in Portuguese if needed. Play a person I meet at a business event. Ask my name, where I'm from and what I do. Then tell me about your job and the jobs of two friends. Make me use 'What do you do?', 'I'm a / I'm an ___', 'I work in ___', 'I work for ___', 'That's interesting!' and 'What does he/she do?'. Check that I always use 'a' or 'an' before jobs. Correct me gently with 'Tip: you could say ...'. Finish with 2 compliments and 1 thing to practice, in Portuguese."

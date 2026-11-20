@@ -2,8 +2,10 @@
 sequencia: 1011
 slug: a1-days-of-the-week
 rotulo: Nível 1 (A1) · Unidade 2 · Aula 11
+tipo: aula
 titulo: Monday to Sunday
 subtitulo: Os dias da semana e a rotina com o presente simples — I work, I study, I go to church
+lembrete: *I work on Monday. · on Mondays · on weekends*
 capa: img:corrida-manha
 leitura: 25
 ---

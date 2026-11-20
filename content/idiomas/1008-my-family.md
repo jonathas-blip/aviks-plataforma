@@ -2,8 +2,10 @@
 sequencia: 1008
 slug: a1-my-family
 rotulo: Nível 1 (A1) · Unidade 2 · Aula 8
+tipo: aula
 titulo: This Is My Family
 subtitulo: Apresentar a família e usar os possessivos my, your, his, her, our e their
+lembrete: *This is my wife, Paula. · These are my kids. · Her name is Laura.*
 capa: img:ceia-natal-larsson
 leitura: 25
 ---

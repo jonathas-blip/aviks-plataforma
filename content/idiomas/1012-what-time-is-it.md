@@ -2,8 +2,10 @@
 sequencia: 1012
 slug: a1-what-time-is-it
 rotulo: Nível 1 (A1) · Unidade 2 · Aula 12
+tipo: aula
 titulo: What Time Is It?
 subtitulo: Dizer as horas, marcar compromissos e entender horários de voos, reuniões e restaurantes
+lembrete: *What time is it? — It's ten o'clock. · It's half past seven.*
 capa: img:relogio-praga
 leitura: 25
 ---

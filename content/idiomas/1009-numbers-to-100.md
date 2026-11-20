@@ -2,8 +2,10 @@
 sequencia: 1009
 slug: a1-numbers-to-100
 rotulo: Nível 1 (A1) · Unidade 2 · Aula 9
+tipo: aula
 titulo: Numbers 20 to 100
 subtitulo: Dezenas, idades e preços — e a diferença que salva viagens entre fifteen e fifty
+lembrete: *I'm forty-two. · How much is it? — It's thirty dollars.*
 capa: img:mercado-municipal-sp
 leitura: 25
 ---

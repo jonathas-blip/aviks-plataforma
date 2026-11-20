@@ -2,8 +2,10 @@
 sequencia: 1013
 slug: a1-review-unit-2
 rotulo: Nível 1 (A1) · Unidade 2 · Revisão da semana
+tipo: revisao
 titulo: Review — My Life, My Week
 subtitulo: Revisão das aulas 8 a 12 numa situação nova: conhecendo um vizinho estrangeiro
+lembrete: revisão da Unidade 2 — minha vida, minha semana.
 capa: img:cafe-viena
 leitura: 25
 ---

@@ -2,8 +2,10 @@
 sequencia: 1002
 slug: a1-where-are-you-from
 rotulo: Nível 1 (A1) · Unidade 1 · Aula 2
+tipo: aula
 titulo: Where Are You From?
 subtitulo: Dizer de onde você é, perguntar a origem dos outros e conhecer o verbo to be completo
+lembrete: *Where are you from? — I'm from Brazil. · Are you from Brazil? — Yes, I am.*
 capa: img:aeroporto-checkin
 leitura: 25
 ---

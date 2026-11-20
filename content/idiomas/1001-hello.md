@@ -2,8 +2,10 @@
 sequencia: 1001
 slug: a1-hello
 rotulo: Nível 1 (A1) · Unidade 1 · Aula 1
+tipo: aula
 titulo: Hello! I'm…
 subtitulo: Cumprimentar, dizer o seu nome e perguntar o da outra pessoa — as primeiras frases de qualquer conversa em inglês
+lembrete: *Hello! I'm Paulo. · Nice to meet you. · Good morning.*
 capa: img:aperto-de-maos
 leitura: 25
 ---
@@ -20,6 +22,14 @@ leitura: 25
 Este é o primeiro dia do **Nível 1 (A1)**. Aqui você não precisa saber nada de inglês: vamos construir tudo, uma aula por dia. Em três meses, você vai conseguir se apresentar, pedir comida, perguntar preços e direções e entender frases simples.
 
 Uma regra para o curso inteiro: **fale em voz alta**. Ler em silêncio ajuda, mas é falando que a língua "sai". Ninguém está ouvindo — pode errar à vontade.
+
+### Dois aplicativos para treinar fora da aula
+Baixe hoje mesmo, no celular, dois apoios gratuitos para usar junto com o curso:
+
+- 🦉 **Duolingo** — [duolingo.com](https://www.duolingo.com) (ou "Duolingo" na App Store / Google Play). Faça 5 a 10 minutos por dia para fixar vocabulário e manter a sequência de estudo. Ele **complementa** o Aviks English; não substitui as aulas.
+- 💬 **ChatGPT** — [chatgpt.com](https://chatgpt.com) (ou "ChatGPT", da OpenAI, na App Store / Google Play). Use o **modo de voz** para conversar em inglês. No fim de cada aula, peça: *"I'm a beginner (A1). Let's practice [o tema da aula]. Use simple English and correct my mistakes."* — ele faz o papel do seu parceiro de conversa e corrige você.
+
+Dica: confira se o desenvolvedor é **Duolingo** e **OpenAI** antes de instalar, para não baixar cópias falsas.
 
 ## Foco da aula: cumprimentar e dizer o nome
 

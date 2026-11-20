@@ -2,8 +2,10 @@
 sequencia: 1003
 slug: a1-numbers
 rotulo: Nível 1 (A1) · Unidade 1 · Aula 3
+tipo: aula
 titulo: Numbers 0 to 20
 subtitulo: Os números do dia a dia — idade, telefone, quarto de hotel e portão de embarque
+lembrete: *How old are you? — I'm forty. · What's your phone number?*
 capa: img:painel-voos
 leitura: 25
 ---

@@ -2,8 +2,10 @@
 sequencia: 1007
 slug: a1-fluency-challenge-unit-1
 rotulo: Nível 1 (A1) · Unidade 1 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — Who Am I?
 subtitulo: Uma leitura curta em inglês, uma escuta mais longa e o seu primeiro minuto inteiro falando inglês
+lembrete: quem sou eu — *Hi, I'm… I'm from… I'm a…*
 capa: img:times-square
 leitura: 25
 ---

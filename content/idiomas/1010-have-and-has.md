@@ -2,8 +2,10 @@
 sequencia: 1010
 slug: a1-have-and-has
 rotulo: Nível 1 (A1) · Unidade 2 · Aula 10
+tipo: aula
 titulo: I Have, She Has
 subtitulo: Falar do que você tem — filhos, carro, cachorro, tempo — com have e has
+lembrete: *I have two kids. · Does she have a car? — Yes, she does.*
 capa: img:jantar-mesa
 leitura: 25
 ---

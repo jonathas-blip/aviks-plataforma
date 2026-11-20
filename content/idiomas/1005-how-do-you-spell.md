@@ -2,8 +2,10 @@
 sequencia: 1005
 slug: a1-how-do-you-spell
 rotulo: Nível 1 (A1) · Unidade 1 · Aula 5
+tipo: aula
 titulo: How Do You Spell That?
 subtitulo: O alfabeto em inglês para soletrar o seu nome e o seu e-mail — no hotel, no aeroporto e ao telefone
+lembrete: *How do you spell that? · Can you repeat, please?*
 capa: img:hotel-recepcao
 leitura: 25
 ---

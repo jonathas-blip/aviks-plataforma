@@ -2,8 +2,10 @@
 sequencia: 1006
 slug: a1-review-unit-1
 rotulo: Nível 1 (A1) · Unidade 1 · Revisão da semana
+tipo: revisao
 titulo: Review — Meeting People
 subtitulo: Revisão das aulas 1 a 5 numa situação nova: o primeiro dia num curso internacional
+lembrete: revisão da Unidade 1 — conhecendo pessoas.
 capa: img:ingles-cafe-conversa
 leitura: 25
 ---

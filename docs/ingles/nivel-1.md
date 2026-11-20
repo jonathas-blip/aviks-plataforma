@@ -18,17 +18,13 @@ semana: 30 s → 1 min → 1 min 30 → 2 min → … → 5 min no fim do nível
 | 10 | 1064–1070 | tempo (clima), meses e estações, ordinais, datas, convites com datas | Publicada |
 | 11 | 1071–1077 | was/were, negativas e perguntas, yesterday/last/ago, onde nasceu, there was/were e viagens | Publicada |
 | 12 | 1078–1084 | passado regular (-ed), pronúncia do -ed, irregulares comuns, did/didn't, contar uma história | Publicada |
-| 13 | 1085–1091 | consolidação (to be, presente, perguntas, passado, kit de viagem), revisão geral, **Prova do Nível 1** | Planejada |
+| 13 | 1085–1091 | consolidação (to be, presente, perguntas, passado, kit de viagem), revisão geral, **Prova do Nível 1** | Publicada |
 
-## Onde parou (20/11/2026)
+## Situação (20/11/2026): Nível 1 concluído
 
-Unidades 10, 11 e 12 publicadas no formato enxuto (`tipo` + `lembrete`). Pausado com 46% da janela de 5 h
-(teto comum de 50%; a Unidade 13 passaria do limite). **Próximo passo: Unidade 13 (aulas 1085–1091)** — consolidação
-(to be, presente, perguntas, passado, kit de viagem), revisão geral e a **Prova do Nível 1** (1091, `tipo: prova`:
-leitura + escuta + gramática em 10–12 exercícios; escrita e fala na `conversa` com rubrica, nota 0–100, aprovação 70). Fala de 5 min.
-
-Observação: o `sync-content` local pode falhar por conflito de slug em `espiritualidade` (banco local compartilhado com
-outras sessões, que renumeraram os estudos); não afeta o servidor. Valide as aulas com o validador e publique.
+As 91 aulas (1001–1091) estão publicadas, e a Prova do Nível 1 é a aula 1091 (`tipo: prova`: 12 exercícios valem 50 pontos e a conversa
+com rubrica vale outros 50; aprovação com 70). As aulas 1001–1014 ganharam `lembrete`, e a 1001 agora orienta o aluno a instalar o Duolingo e o
+ChatGPT (links oficiais) para treinar fora da aula. **Próximo passo do curso:** Nível 2 (A2), aulas 2001–2091.
 
 ## Imagens novas cadastradas para o Nível 1
 
