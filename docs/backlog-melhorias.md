@@ -4,11 +4,11 @@ Fonte única da lista. Toda sessão nova começa por aqui e atualiza o status ao
 Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 conferir se já está pronto
 
 ## Rotina e painel
-- 🔨 **Painel superior com 6 seções**: esporte e leitura contam como seção, além de Financeiro, News, Bíblia e Inglês.
-- 🔨 **Rotina personalizada no cadastro**: a pessoa informa o tempo disponível. O app mostra as seções do catálogo que
+- ✅ **Painel superior com 6 seções**: esporte e leitura contam como seção, além de Financeiro, News, Bíblia e Inglês.
+- ✅ **Rotina personalizada no cadastro**: a pessoa informa o tempo disponível. O app mostra as seções do catálogo que
   cabem nesse tempo (sem baixar o mínimo de cada uma), a rotina ideal para o conteúdo completo, e explica que ela pode
   fazer cada etapa em um momento diferente do dia.
-- 🔨 **Inglês na trilha inicial**: quem escolhe inglês faz o exame de proficiência logo depois de montar a rotina.
+- ✅ **Inglês na trilha inicial**: quem escolhe inglês faz o exame de proficiência logo depois de montar a rotina.
 - ⬜ Conhecimento específico: ao escolher, a pessoa escolhe o curso na lista de cursos específicos.
 - ⬜ Curso livre amarra a rotina ao curso. Trocar de curso salva o progresso, retoma o outro de onde parou e custa Vicoins.
 - ⬜ Lição não feita repete no dia seguinte com frase de incentivo do Vicks ("Poxa, vi que você não treinou ontem…").
