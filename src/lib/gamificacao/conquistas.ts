@@ -20,11 +20,13 @@ export type Metric =
   | "perfectWeeks" // semanas com presença nos 7 dias
   | "items" // peças no armário do Vicks
   | "books" // livros concluídos
-  | "readingStreak"; // maior sequência de dias com a meta de leitura
+  | "readingStreak" // maior sequência de dias com a meta de leitura
+  | "level"; // nível da pessoa (pontos de estudo)
 
 export type Family = { id: string; nome: string; icone: string; cor: string };
 
 export const FAMILIES: Family[] = [
+  { id: "nivel", nome: "Subida de nível", icone: "⭐", cor: "#b8860b" },
   { id: "estudo", nome: "Constância nos estudos", icone: "📚", cor: "#1d3f63" },
   { id: "formacao", nome: "Curso de Formação de CFO", icone: "🎓", cor: "#183653" },
   { id: "news", nome: "Aviks News", icone: "📰", cor: "#8a6a2f" },
@@ -58,10 +60,21 @@ function hintFor(metric: Metric, goal: number) {
     case "items": return `Ter ${n("peça", "peças")} no armário do Vicks`;
     case "books": return `Concluir ${n("livro", "livros")}`;
     case "readingStreak": return `Cumprir a meta de leitura ${goal} dias seguidos`;
+    case "level": return `Chegar ao nível ${goal}`;
   }
 }
 
 export const ACHIEVEMENTS: Achievement[] = [
+  // Subida de nível: um agrado a cada marco (um dia de ouro rende 10 Vicoins; o nível 2 sai em ~4 dias).
+  ...A("nivel", "level", [
+    ["nivel-2", "Nível 2", 2, 5],
+    ["nivel-3", "Nível 3", 3, 6],
+    ["nivel-5", "Nível 5", 5, 10],
+    ["nivel-10", "Nível 10", 10, 20],
+    ["nivel-15", "Nível 15", 15, 30],
+    ["nivel-20", "Nível 20", 20, 45],
+    ["nivel-30", "Nível 30", 30, 70],
+  ]),
   ...A("estudo", "sections", [
     ["primeiro-passo", "Primeiro passo", 1, 2],
     ["secoes-25", "Pegando o ritmo", 25, 5],
@@ -152,3 +165,6 @@ export type EvaluatedAchievement = ReturnType<typeof evaluate>[number];
 
 /** Bônus semanal por presença: cresce a cada semana perfeita seguida e zera se uma semana falhar. */
 export const weeklyBonusFor = (consecutive: number) => Math.min(5 + 2 * (consecutive - 1), 15);
+
+/** Presente do mês: com MONTH_GIFT_CHECKINS check-ins de presença no mês, uma roupa ou um cenário da loja de graça. */
+export const MONTH_GIFT_CHECKINS = 23;

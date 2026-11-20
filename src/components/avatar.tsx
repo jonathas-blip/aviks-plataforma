@@ -219,6 +219,26 @@ function hairParts(
           </>
         ),
       };
+    case "topete":
+      return {
+        back: null,
+        front: (
+          <>
+            <path
+              d="M-51 -4 C-56 -34 -40 -54 -16 -58 C-14 -80 8 -94 32 -86 C48 -80 54 -66 46 -56 C54 -44 56 -24 51 -4 C46 -22 32 -34 12 -36 C-10 -38 -34 -28 -51 -4Z"
+              fill={p.h}
+              {...stroke}
+            />
+            {lines("M-12 -58 C-6 -74 10 -84 28 -80 M-2 -50 C6 -66 22 -72 38 -66 M-30 -44 Q-20 -52 -8 -54")}
+            <path d="M-6 -76 C4 -86 18 -88 30 -84" stroke="#fff" strokeOpacity=".35" strokeWidth="4" fill="none" strokeLinecap="round" />
+          </>
+        ),
+      };
+    case "careca":
+      return {
+        back: null,
+        front: <ellipse cx="-20" cy="-44" rx="12" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 -20 -44)" />,
+      };
     case "cachos":
       return { back: null, front: curlCap };
     case "cachos-longos":
@@ -335,6 +355,8 @@ function hairParts(
 const HAT: Record<Hair, { y: number; s: number }> = {
   mechas: { y: -32, s: 0.74 },
   repartido: { y: -32, s: 0.74 },
+  topete: { y: -38, s: 0.78 },
+  careca: { y: -28, s: 0.72 },
   cachos: { y: -36, s: 0.8 },
   "cachos-longos": { y: -36, s: 0.82 },
   chanel: { y: -36, s: 0.84 },
@@ -1243,6 +1265,71 @@ function HatShape({ slug, u }: { slug?: string; u: string }) {
           <circle key={i} cx={-64 + i * 16} cy="2" r="9" fill="#fff" />
         ))}
         <Holly x={34} y={-22} s={1.1} />
+      </g>
+    );
+  if (slug === "bone-aviks" || slug === "bone-aba-reta") {
+    const navy = slug === "bone-aviks";
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <defs>
+          <Lg id={`${u}bn`} from={navy ? "#2b5a85" : "#ef5350"} to={navy ? "#10243a" : "#b71c1c"} />
+        </defs>
+        <path d="M-64 2 C-64 -62 64 -62 64 2Z" fill={`url(#${u}bn)`} />
+        <path d="M0 -46 V0 M-34 -38 Q-30 -18 -32 0 M34 -38 Q30 -18 32 0" stroke={INK} strokeOpacity=".35" strokeWidth="2" fill="none" />
+        <circle cx="0" cy="-46" r="5" fill={navy ? "#c5a15b" : "#fff"} />
+        {navy && (
+          <text x="0" y="-14" textAnchor="middle" fontSize="26" fontWeight="800" fill="#c5a15b" stroke="none" fontFamily="Georgia, serif">
+            A
+          </text>
+        )}
+        {navy ? (
+          <path d="M-58 0 Q0 28 58 0 Q0 12 -58 0Z" fill="#0b1a2b" />
+        ) : (
+          <rect x="-74" y="-4" width="148" height="11" rx="4" fill="#1a1a1a" />
+        )}
+      </g>
+    );
+  }
+  if (slug === "chapeu-panama")
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <ellipse cx="0" cy="0" rx="84" ry="13" fill="#e8d5a3" />
+        <path d="M-46 0 C-48 -40 -36 -54 0 -54 C36 -54 48 -40 46 0Z" fill="#efdfb4" />
+        <path d="M-46 -14 C-16 -10 16 -10 46 -14 L46 -2 C16 2 -16 2 -46 -2Z" fill="#2a2a2a" />
+        <path d="M-18 -50 Q0 -42 18 -50" stroke="#a88b4f" strokeWidth="2.5" fill="none" />
+        <path d="M-60 6 Q-40 2 -20 4 M20 4 Q40 2 60 6" stroke="#a88b4f" strokeWidth="2" fill="none" />
+      </g>
+    );
+  if (slug === "chapeu-cowboy")
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <defs>
+          <Lg id={`${u}cb`} from="#a0673b" to="#5d3a1e" />
+        </defs>
+        <path d="M-92 -18 C-80 4 -40 10 0 10 C40 10 80 4 92 -18 C76 -6 50 -2 0 -2 C-50 -2 -76 -6 -92 -18Z" fill={`url(#${u}cb)`} />
+        <path d="M-44 -2 C-50 -40 -34 -60 -14 -56 Q0 -46 14 -56 C34 -60 50 -40 44 -2Z" fill={`url(#${u}cb)`} />
+        <path d="M-44 -14 C-14 -8 14 -8 44 -14 L44 -4 C14 2 -14 2 -44 -4Z" fill="#3b2412" />
+        <circle cx="30" cy="-9" r="4" fill="#c5a15b" />
+      </g>
+    );
+  if (slug === "boina")
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <defs>
+          <Lg id={`${u}bo`} from="#a23b4f" to="#5a1a28" />
+        </defs>
+        <path d="M-70 2 C-80 -34 -30 -58 20 -52 C62 -46 84 -22 70 2 Q0 12 -70 2Z" fill={`url(#${u}bo)`} transform="rotate(-6)" />
+        <path d="M2 -54 q2 -10 8 -12" stroke={INK} strokeWidth="4" fill="none" strokeLinecap="round" />
+        <path d="M-40 -30 C-20 -44 10 -46 30 -40" stroke="#fff" strokeOpacity=".25" strokeWidth="5" fill="none" strokeLinecap="round" />
+      </g>
+    );
+  if (slug === "chapeu-pescador")
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <path d="M-80 12 L-50 -8 L50 -8 L80 12 Q0 24 -80 12Z" fill="#cbb98e" />
+        <path d="M-50 -6 L-42 -48 Q0 -58 42 -48 L50 -6Z" fill="#ddcca2" />
+        <path d="M-48 -16 L48 -16" stroke="#8c7a52" strokeWidth="2" />
+        <path d="M-66 8 Q0 18 66 8" stroke="#8c7a52" strokeWidth="2" strokeDasharray="5 4" fill="none" />
       </g>
     );
   if (slug === "cartola")

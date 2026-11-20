@@ -203,6 +203,8 @@ export default async function DashboardPage() {
         <QuickRewards
           days={presence.days}
           nextGoal={nextGoals[0] ?? null}
+          monthCount={presence.monthCount}
+          giftAvailable={presence.monthCount >= 23 && !presence.giftTaken}
           checkedIn={presence.todayChecked}
           weeklyCoins={presence.pending.reduce((s, w) => s + w.coins, 0)}
           claimCount={claimable.length}

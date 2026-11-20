@@ -3,6 +3,8 @@ import Link from "next/link";
 import { CalendarDays } from "lucide-react";
 import { getSessionContext } from "@/lib/auth";
 import { getShop } from "@/lib/data/estrelas";
+import { getPresence } from "@/lib/data/conquistas";
+import { MONTH_GIFT_CHECKINS } from "@/lib/gamificacao/conquistas";
 import { PageHeader } from "@/components/ui";
 import { Shop } from "./shop";
 
@@ -10,9 +12,21 @@ export const metadata: Metadata = { title: "Lojinha do avatar" };
 
 export default async function LojaPage() {
   const ctx = await getSessionContext();
-  const shop = await getShop(ctx.userId);
+  const [shop, presence] = await Promise.all([getShop(ctx.userId), getPresence(ctx.userId)]);
+  const gift = presence.monthCount >= MONTH_GIFT_CHECKINS && !presence.giftTaken;
   return (
     <>
+      {gift && (
+        <p className="mb-4 flex items-center gap-3 rounded-2xl border-2 border-[#1f8a4c]/50 bg-[#f2fbf5] p-4 text-sm text-[#16683a]">
+          <span className="text-2xl" aria-hidden>
+            🎁
+          </span>
+          <span>
+            <strong>Presente do mês liberado!</strong> Você fez {presence.monthCount} check-ins este mês. Toque numa roupa ou num cenário e escolha
+            &quot;Pegar de presente&quot;.
+          </span>
+        </p>
+      )}
       <PageHeader
         eyebrow="Estrelas e recompensas"
         title="Lojinha do avatar"
@@ -23,7 +37,7 @@ export default async function LojaPage() {
           </Link>
         }
       />
-      <Shop look={shop.look} owned={shop.owned} balance={shop.balance.balance} />
+      <Shop look={shop.look} owned={shop.owned} balance={shop.balance.balance} gift={gift} />
     </>
   );
 }

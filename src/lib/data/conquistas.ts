@@ -61,6 +61,8 @@ export async function readStats(tx: Tx, userId: string): Promise<Stats> {
     items: c.items,
     books: c.books,
     readingStreak: bestRun(readingDays.map((d) => d.date)),
+    // Mesma conta do nível em getStudyStats (plano.ts): 10 pontos por seção + 20 por dia completo, 150 por nível.
+    level: Math.floor((days.reduce((s, d) => s + d.done, 0) * 10 + days.filter((d) => d.planned > 0 && d.done >= d.planned).length * 20) / 150) + 1,
   };
 }
 
@@ -117,9 +119,14 @@ export async function readPresence(tx: Tx, userId: string) {
     .sort()
     .map((w) => ({ week: w, coins: weeklyBonusFor(ladder(w)) }));
 
+  const month = today.slice(0, 7);
+  const monthCount = rows.filter((r) => r.date.startsWith(month)).length;
+  const [gift] = await tx<{ item_slug: string }[]>`select item_slug from public.monthly_gifts where user_id = ${userId} and month = ${month}`;
   return {
     today,
     monday,
+    monthCount,
+    giftTaken: gift?.item_slug ?? null,
     days,
     todayChecked: dates.has(today),
     brokeThisWeek,

@@ -39,6 +39,7 @@ export type Lote = { slug: string; titulo: string; descricao: string; destaque: 
 export const LOTES: Lote[] = [
   { slug: "basico", titulo: "Guarda-roupa básico", descricao: "Peças do dia a dia, grátis para começar.", destaque: "#1d3f63" },
   { slug: "natal-2026", titulo: "Lote de Natal 2026", descricao: "Edição especial de fim de ano: troque suas estrelas por peças natalinas.", destaque: "#b42318" },
+  { slug: "chapeus", titulo: "Chapéus e bonés", descricao: "Um toque de estilo para o Vicks, do boné ao panamá.", destaque: "#8a6a2f" },
   { slug: "esportes", titulo: "Lote Esportes", descricao: "Uniformes e equipamentos para o Vicks treinar com você. O kit da sua modalidade sai de graça.", destaque: "#1f8a4c" },
 ];
 
@@ -107,6 +108,14 @@ export const ITEMS: Item[] = [
   { slug: "tapete-yoga", lote: "esportes", slot: "equipamento", nome: "Tapete de yoga", preco: 8, descricao: "Enroladinho, verde-água." },
   { slug: "agasalho", lote: "esportes", slot: "roupa", nome: "Agasalho esportivo", preco: 12, descricao: "Azul-marinho, com zíper e listras." },
   { slug: "garrafinha", lote: "esportes", slot: "equipamento", nome: "Garrafinha de água", preco: 6, descricao: "Hidratação em primeiro lugar." },
+
+  // Chapéus e bonés
+  { slug: "bone-aviks", lote: "chapeus", slot: "cabeca", nome: "Boné Aviks", preco: 10, descricao: "Azul-marinho, com o A dourado na frente." },
+  { slug: "bone-aba-reta", lote: "chapeus", slot: "cabeca", nome: "Boné de aba reta", preco: 12, descricao: "Vermelho, estilo street." },
+  { slug: "chapeu-panama", lote: "chapeus", slot: "cabeca", nome: "Chapéu panamá", preco: 16, descricao: "Palha clara com faixa preta. Elegância de verão." },
+  { slug: "chapeu-cowboy", lote: "chapeus", slot: "cabeca", nome: "Chapéu de cowboy", preco: 18, descricao: "Couro marrom, aba curvada." },
+  { slug: "boina", lote: "chapeus", slot: "cabeca", nome: "Boina", preco: 12, descricao: "Vinho, com um charme parisiense." },
+  { slug: "chapeu-pescador", lote: "chapeus", slot: "cabeca", nome: "Chapéu de pescador", preco: 10, descricao: "Bege, aba caída, perfeito para o sol." },
 ];
 
 /** Kits completos: compram e vestem todas as peças de uma vez (mais em conta que comprar separado). */
@@ -145,10 +154,12 @@ export type Base = "homem" | "mulher";
 export const BASES: Record<Base, string> = { homem: "Menino", mulher: "Menina" };
 
 /** Penteados do Vicks (qualquer Vicks pode usar qualquer um). */
-export type Hair = "mechas" | "repartido" | "cachos" | "cachos-longos" | "chanel" | "ondas" | "rabo" | "coque";
+export type Hair = "mechas" | "repartido" | "topete" | "careca" | "cachos" | "cachos-longos" | "chanel" | "ondas" | "rabo" | "coque";
 export const HAIRS: Record<Hair, string> = {
   mechas: "Franja de lado",
   repartido: "Repartido",
+  topete: "Topete",
+  careca: "Careca",
   cachos: "Cachinhos",
   "cachos-longos": "Cacheado longo",
   chanel: "Chanel",

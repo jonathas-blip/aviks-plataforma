@@ -43,13 +43,14 @@ vendas para estética → vídeos de impulso → novos cursos iniciais.
   não entrar pela metade. Os novos vêm primeiro na sequência; quem já estuda segue de onde está.
 
 ## Gamificação e Vicks
+- ✅ Subida de nível bonificada: conquistas de nível 2, 3, 5, 10, 15, 20 e 30 (+5 a +70 Vicoins), coletadas no painel do topo.
 - ✅ Atalhos no bloco azul do topo do painel: coletar recompensas de conquistas e fazer o check-in de presença (mini quadrados, sutis).
 - ✅ Leitura (meta do dia) e esporte (check-in) também geram a estrela azul de participação do dia, com os Vicoins dela.
-- ⬜ Presença: média mínima de acessos no mês, prêmios crescentes; 23 check-ins no mês = roupinha ou fundo da loja.
+- ✅ Presença: 23 check-ins no mês = presente do mês (roupa ou cenário grátis, escolhido na loja); bônus semanal crescente já existia. Original: média mínima de acessos no mês, prêmios crescentes; 23 check-ins no mês = roupinha ou fundo da loja.
 - ⬜ Vicks como bichinho virtual: barras de energia, alegria, saúde e fome; loja com mercado (comida), farmácia
   (remédios) e brincar (joguinho simples, ex.: chute a gol).
-- ⬜ Cabelos novos do Vicks: topete e careca.
-- ⬜ Chapéus e bonés na loja.
+- ✅ Cabelos novos do Vicks: topete e careca.
+- ✅ Chapéus e bonés na loja (lote Chapéus e bonés: boné Aviks, aba reta, panamá, cowboy, boina, pescador).
 
 ## Já entregue
 - ✅ Livro cadastrado aparece na rotina do painel, com botão "Leitura realizada" que gera os Vicoins do dia.

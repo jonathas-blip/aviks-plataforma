@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Check, Coins, Loader2, Lock, ShoppingBag, Shirt, Sparkles } from "lucide-react";
+import { Check, Coins, Gift, Loader2, Lock, ShoppingBag, Shirt, Sparkles } from "lucide-react";
 import { Avatar } from "@/components/avatar";
 import { BASES, BODY_COLORS, HAIR_COLORS, HAIRS, ITEMS, KITS, LOTES, SLOTS, itemBySlug, kitPriceFor, type Kit, type AvatarLook, type Base, type BodyColor, type Hair, type HairColor, type Item } from "@/lib/gamificacao/catalogo";
 import { cn } from "@/lib/cn";
-import { buyItem, buyKit, equipItem, setAppearance, type ShopResult } from "./actions";
+import { buyItem, buyKit, claimMonthlyGift, equipItem, setAppearance, type ShopResult } from "./actions";
 
-export function Shop({ look, owned, balance }: { look: AvatarLook; owned: string[]; balance: number }) {
+export function Shop({ look, owned, balance, gift = false }: { look: AvatarLook; owned: string[]; balance: number; gift?: boolean }) {
   const [preview, setPreview] = useState<Item | null>(null);
   const [kitPreview, setKitPreview] = useState<Kit | null>(null);
   const [msg, setMsg] = useState<ShopResult | null>(null);
@@ -70,6 +70,16 @@ export function Shop({ look, owned, balance }: { look: AvatarLook; owned: string
                 {has.has(preview.slug) ? (
                   <button type="button" disabled={pending} onClick={() => run(() => equipItem(preview.slug, true))} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-gold-500 px-4 text-sm font-bold text-navy-950 hover:bg-gold-600 hover:text-white">
                     <Shirt className="size-4" aria-hidden /> Vestir
+                  </button>
+                ) : gift && (preview.slot === "roupa" || preview.slot === "fundo") ? (
+                  <button
+                    type="button"
+                    disabled={pending}
+                    onClick={() => run(() => claimMonthlyGift(preview.slug))}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#1f8a4c] px-4 text-sm font-bold text-white hover:bg-[#16683a]"
+                  >
+                    {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Gift className="size-4" aria-hidden />}
+                    Pegar de presente
                   </button>
                 ) : (
                   <button

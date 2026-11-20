@@ -24,6 +24,8 @@ export function QuickRewards({
   unlocked,
   total,
   nextGoal,
+  monthCount,
+  giftAvailable,
 }: {
   days: Day[];
   checkedIn: boolean;
@@ -33,6 +35,8 @@ export function QuickRewards({
   unlocked: number;
   total: number;
   nextGoal: Goal | null;
+  monthCount: number;
+  giftAvailable: boolean;
 }) {
   const [pending, start] = useTransition();
   const [busy, setBusy] = useState<string | null>(null);
@@ -80,7 +84,14 @@ export function QuickRewards({
             </div>
           ))}
         </div>
-        <div className="mt-3 space-y-2">
+        <div className="mt-3 flex items-center gap-2 text-[11px] text-white/75">
+          <Gift className="size-3.5 shrink-0 text-gold-500" aria-hidden />
+          <span className="shrink-0">Presente do mês</span>
+          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+            <span className="block h-full rounded-full bg-gold-500" style={{ width: `${Math.min(100, Math.round((monthCount / 23) * 100))}%` }} />
+          </span>
+          <span className="shrink-0 font-semibold">{Math.min(monthCount, 23)}/23</span>
+        </div>        <div className="mt-3 space-y-2">
           {checkedIn ? (
             <p className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white/10 text-sm font-semibold text-white">
               <Check className="size-4 text-gold-500" aria-hidden /> Presença de hoje registrada
@@ -90,6 +101,11 @@ export function QuickRewards({
               {busy === "checkin" ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <CalendarCheck className="size-5" aria-hidden />}
               Fazer check-in de hoje
             </button>
+          )}
+          {giftAvailable && (
+            <Link href="/loja" className={cn(btn, "bg-[#1f8a4c] text-white")}>
+              <Gift className="size-5" aria-hidden /> Escolher meu presente do mês
+            </Link>
           )}
           {weeklyCoins > 0 && (
             <button type="button" disabled={pending} onClick={() => run("bonus", "presenca", collectWeeklyBonus)} className={cn(btn, "bg-white text-navy-900")}>

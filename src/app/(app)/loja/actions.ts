@@ -5,6 +5,8 @@ import { z } from "zod";
 import { getSessionContext } from "@/lib/auth";
 import { withUser, type Tx } from "@/lib/db";
 import { readBalance, readLook, readOwned } from "@/lib/data/estrelas";
+import { readPresence } from "@/lib/data/conquistas";
+import { MONTH_GIFT_CHECKINS } from "@/lib/gamificacao/conquistas";
 import { BASES, BODY_COLORS, DEFAULT_LOOK, HAIR_COLORS, HAIRS, itemBySlug, kitBySlug, kitPriceFor, type AvatarLook, type Base, type BodyColor, type Hair, type HairColor } from "@/lib/gamificacao/catalogo";
 
 export type ShopResult = { ok: boolean; message: string };
@@ -26,6 +28,27 @@ const done = () => {
   revalidatePath("/estrelas");
   revalidatePath("/dashboard");
 };
+
+/** Presente do mês: com 23 check-ins de presença no mês, uma roupa ou um cenário de graça (um por mês). */
+export async function claimMonthlyGift(slug: string): Promise<ShopResult> {
+  const ctx = await getSessionContext();
+  const item = itemBySlug(z.string().max(60).parse(slug));
+  if (!item || (item.slot !== "roupa" && item.slot !== "fundo")) return { ok: false, message: "O presente do mês vale para uma roupa ou um cenário." };
+  const result = await withUser(ctx.userId, async (tx) => {
+    await lockAvatar(tx, ctx.userId);
+    const p = await readPresence(tx, ctx.userId);
+    if (p.giftTaken) return { ok: false, message: "Você já escolheu o presente deste mês." };
+    if (p.monthCount < MONTH_GIFT_CHECKINS) return { ok: false, message: `Faltam ${MONTH_GIFT_CHECKINS - p.monthCount} check-ins neste mês para ganhar o presente.` };
+    if ((await readOwned(tx, ctx.userId)).has(item.slug)) return { ok: false, message: "Você já tem este item. Escolha outro." };
+    await tx`insert into public.avatar_purchases (user_id, item_slug, price) values (${ctx.userId}, ${item.slug}, 0)`;
+    await tx`insert into public.monthly_gifts (user_id, month, item_slug) values (${ctx.userId}, ${p.today.slice(0, 7)}, ${item.slug})`;
+    const look = await readLook(tx, ctx.userId);
+    await saveLook(tx, ctx.userId, { ...look, equipped: { ...look.equipped, [item.slot]: item.slug } });
+    return { ok: true, message: `Presente do mês: ${item.nome} é seu! Já está no seu Vicks.` };
+  });
+  done();
+  return result;
+}
 
 /** Compra um item com Vicoins (preço vem do catálogo, nunca do navegador) e já o veste. */
 export async function buyItem(slug: string): Promise<ShopResult> {
