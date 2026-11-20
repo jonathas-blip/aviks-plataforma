@@ -24,7 +24,7 @@ export function TopHero({ look, balance, tier, done }: { look: AvatarLook; balan
     <>
       <section className="grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-3xl border border-line bg-gradient-to-r from-[#eef4fb] via-surface to-[#fff8e6] px-3 py-2 shadow-sm">
         {/* Vicks de corpo inteiro (sem zoom), para aparecerem os pezinhos */}
-        <Link href="/armario" aria-label="Armário do Vicks" className="block h-[5.5rem] w-[4.5rem] shrink-0">
+        <Link href="/vicks" aria-label="Cuidar do Vicks" className="block h-[5.5rem] w-[4.5rem] shrink-0">
           <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated className="size-full" title="Vicks" />
         </Link>
 

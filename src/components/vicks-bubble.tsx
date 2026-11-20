@@ -21,6 +21,7 @@ export function VicksBubble({
   missed = [],
   remaining = 0,
   newsOn = false,
+  petAlert = null,
 }: {
   look: AvatarLook;
   name: string;
@@ -29,6 +30,7 @@ export function VicksBubble({
   missed?: Missed[];
   remaining?: number;
   newsOn?: boolean;
+  petAlert?: string | null;
 }) {
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
@@ -36,7 +38,7 @@ export function VicksBubble({
 
   // De vez em quando o recado muda: o que ficou para trás, o lembrete das edições ou as estrelas.
   // O que ficou para trás ontem tem prioridade; sem isso, alterna o lembrete das edições e o recado das estrelas.
-  const optionsKey = (missed.length ? missed.map(missedPhrase) : remaining > 0 && newsOn ? [RELEASE_REMINDER, ""] : []).join("\n");
+  const optionsKey = (petAlert ? [petAlert] : missed.length ? missed.map(missedPhrase) : remaining > 0 && newsOn ? [RELEASE_REMINDER, ""] : []).join("\n");
 
   useEffect(() => {
     let closed = false;
@@ -85,8 +87,11 @@ export function VicksBubble({
         <div className="vicks-pop relative max-w-[17rem] rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink shadow-xl" role="status">
           <p className="font-semibold text-navy-800">Oi, {name}!</p>
           <p className="mt-0.5 leading-snug text-ink-soft">{message}</p>
-          <Link href={done >= 4 ? "/loja" : "/estrelas"} className="mt-2 inline-block text-xs font-semibold text-gold-600 hover:underline">
-            {done >= 4 ? "Ir para a lojinha" : "Ver minhas estrelas"}
+          <Link
+            href={petAlert && recado === petAlert ? "/vicks" : done >= 4 ? "/loja" : "/estrelas"}
+            className="mt-2 inline-block text-xs font-semibold text-gold-600 hover:underline"
+          >
+            {petAlert && recado === petAlert ? "Cuidar do Vicks" : done >= 4 ? "Ir para a lojinha" : "Ver minhas estrelas"}
           </Link>
           <span aria-hidden className="absolute -bottom-1.5 right-8 size-3 rotate-45 border-r border-b border-line bg-surface" />
         </div>
