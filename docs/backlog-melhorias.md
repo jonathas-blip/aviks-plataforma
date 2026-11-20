@@ -3,6 +3,27 @@
 Fonte única da lista. Toda sessão nova começa por aqui e atualiza o status ao terminar um item.
 Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 conferir se já está pronto
 
+## ▶ PLANO EM ANDAMENTO (20/11/2026, fim do dia) — fazer nesta ordem
+Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
+1. ⬜ **Bolinha do Vicks desconfigurada**: está "voando" fora do canto; voltar para o canto da tela e um pouco maior
+   (src/components/vicks-bubble.tsx).
+2. ⬜ **Vicks novo: corpo um pouco maior e roupa em duas peças (blusa + calça)**. As roupas atuais viram blusas (só a
+   parte de cima); calças/bermudas aparecem nas perninhas maiores; conjuntos completos seguem cobrindo tudo.
+   Vicks novo começa **careca** e com blusa + calça básicas grátis.
+3. ⬜ **Cabelos pagos**: cada penteado custa 2 a 5 Vicoins (careca grátis). Quem já usa um penteado fica com ele
+   (ganha de graça na migração). Compra na aba Cabelo e cor.
+4. ⬜ **Bonés nas cores dos 4 times** (tricolor, verde e branco, alvinegro, preto e branco listrado), sem escudo.
+5. ⬜ **Lote de calças e bermudas** (jeans, moletom, bermuda, saia/legging etc.), aproveitando o corpo novo.
+6. ⬜ **Canal de sugestões dos amigos**: botão "Avaliar e sugerir" no menu (nota de 1 a 5, sugestão de melhoria,
+   ideia de curso), salvo no banco e lista para o admin. O convite enviado aos amigos promete isso.
+7. ⬜ **Inglês: aula de abertura** ("o que vamos aprender") orientando a baixar o **Duolingo** e o **ChatGPT**
+   (para treinar conversação), com links.
+Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
+8. ⬜ CFO (próxima 06.4) · Inglês Nível 1 (Unidade 13) e demais níveis · Provérbios (cap. 3–15) · Vendas (03-01;
+   confirmar vídeos das aulas 03-03 e 04-04) · Impulso (01-06).
+9. ⬜ **Curso "Claude do básico ao avançado"**: começa assim que Vendas para Estética terminar (ver Cursos abaixo).
+10. ⬜ Mais cursos iniciais (temas a escolher com o usuário).
+
 ## Rotina e painel
 - ✅ **Painel superior com 6 seções**: esporte e leitura contam como seção, além de Financeiro, News, Bíblia e Inglês.
 - ✅ **Rotina personalizada no cadastro**: a pessoa informa o tempo disponível. O app mostra as seções do catálogo que
