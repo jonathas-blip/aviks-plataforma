@@ -17,8 +17,8 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
 ## Aviks News
 - ✅ Renumerar as edições: a primeira feita aqui vira a nº 1, e todo usuário novo começa por ela.
 - ✅ Não mostrar edições futuras: só as já lidas (consulta) e a do dia. Sem concluir, a próxima não libera.
-- ⬜ News e Bíblia: card com frase curta impactante + logo Aviks + botão de compartilhar no Instagram.
-- ⬜ News e Bíblia: botão de compartilhar o estudo em PDF (WhatsApp).
+- ✅ News e Bíblia: card com frase curta impactante + logo Aviks + botão de compartilhar no Instagram.
+- ✅ News e Bíblia: botão de compartilhar o estudo em PDF (WhatsApp).
 
 ## Cursos, trilha e avaliações
 - ✅ Meus cursos: primeiro a caixa do curso; o clique abre os detalhes (/cursos/formacao-cfo).

@@ -5,6 +5,7 @@ import { getSessionContext } from "@/lib/auth";
 import { getEdition } from "@/lib/data/news";
 import { getTodayStatus } from "@/lib/data/plano";
 import { CompleteButton } from "@/components/complete-button";
+import { ShareButtons } from "@/components/share-buttons";
 import { EditorialBody, PaperPage } from "@/components/editorial";
 import { BackLink } from "@/components/back-link";
 
@@ -121,6 +122,7 @@ export default async function EdicaoPage({ params }: PageProps<"/news/[numero]">
         </section>
       )}
 
+      <ShareButtons imageUrl={`/compartilhar/news/${e.edition_number}`} fileName={`aviks-news-${e.edition_number}`} title={`Aviks News · ${e.title}`} />
       {status.isToday && <CompleteButton area="news" contentId={e.id} completed={status.completed} />}
     </PaperPage>
   );

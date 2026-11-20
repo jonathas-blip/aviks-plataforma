@@ -4,6 +4,7 @@ import { getSessionContext } from "@/lib/auth";
 import { getStudyContent, type StudyContent } from "@/lib/data/estudos";
 import { getTodayStatus, wasAssigned } from "@/lib/data/plano";
 import { CompleteButton } from "@/components/complete-button";
+import { ShareButtons } from "@/components/share-buttons";
 import { EditorialBody, Masthead, PaperPage } from "@/components/editorial";
 import { BackLink } from "@/components/back-link";
 
@@ -72,6 +73,9 @@ export async function StudyReader({
       {before?.(content)}
       <EditorialBody markdown={rest} className="mt-8" />
       {children?.(content)}
+      {area === "espiritualidade" && (
+        <ShareButtons imageUrl={`/compartilhar/biblia/${content.slug}`} fileName={`aviks-${content.slug}`} title={content.title} />
+      )}
       {status.isToday && <CompleteButton area={area} contentId={content.id} completed={status.completed} />}
     </PaperPage>
   );
