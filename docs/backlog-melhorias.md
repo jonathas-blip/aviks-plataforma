@@ -83,6 +83,8 @@ vendas para estética → vídeos de impulso → novos cursos iniciais.
 - ✅ Loja organizada em abas de categoria (SHOP_CATEGORIES em catalogo.ts): Conjuntos completos (com os kits),
   Camisetas e blusas, Calças e bermudas (em breve), Bonés e chapéus, Acessórios, Sapatos, Equipamentos, Cenários e
   Cabelo e cor. O clique mostra só os itens da categoria; cada peça mostra o lote de origem.
+- ✅ Bonés preto e branco (copa funda, cobrem mais a cabeça) e lote "Paixão pelo futebol" com 4 camisas nas cores
+  do futebol paulista (tricolor, verde e branca, alvinegra, listrada preta e branca), sem escudo, nome ou patrocínio.
 - ⬜ Lote de calças e bermudas: o desenho do Vicks precisa de um espaço novo para a parte de baixo (slot e migration).
 - ✅ Chapéus e bonés na loja (lote Chapéus e bonés: boné Aviks, aba reta, panamá, cowboy, boina, pescador).
 

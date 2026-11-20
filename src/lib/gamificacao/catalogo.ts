@@ -62,6 +62,7 @@ export const LOTES: Lote[] = [
   { slug: "basico", titulo: "Guarda-roupa básico", descricao: "Peças do dia a dia, grátis para começar.", destaque: "#1d3f63" },
   { slug: "natal-2026", titulo: "Lote de Natal 2026", descricao: "Edição especial de fim de ano: troque suas estrelas por peças natalinas.", destaque: "#b42318" },
   { slug: "chapeus", titulo: "Chapéus e bonés", descricao: "Um toque de estilo para o Vicks, do boné ao panamá.", destaque: "#8a6a2f" },
+  { slug: "futebol", titulo: "Paixão pelo futebol", descricao: "Camisas nas cores clássicas do futebol paulista para torcer com o Vicks.", destaque: "#17803d" },
   { slug: "esportes", titulo: "Lote Esportes", descricao: "Uniformes e equipamentos para o Vicks treinar com você. O kit da sua modalidade sai de graça.", destaque: "#1f8a4c" },
 ];
 
@@ -137,6 +138,14 @@ export const ITEMS: Item[] = [
   { slug: "chapeu-panama", lote: "chapeus", slot: "cabeca", nome: "Chapéu panamá", preco: 16, descricao: "Palha clara com faixa preta. Elegância de verão." },
   { slug: "chapeu-cowboy", lote: "chapeus", slot: "cabeca", nome: "Chapéu de cowboy", preco: 18, descricao: "Couro marrom, aba curvada." },
   { slug: "boina", lote: "chapeus", slot: "cabeca", nome: "Boina", preco: 12, descricao: "Vinho, com um charme parisiense." },
+  { slug: "bone-preto", lote: "chapeus", slot: "cabeca", nome: "Boné preto", preco: 12, descricao: "Copa funda e aba curva: cobre bem a cabeça." },
+  { slug: "bone-branco", lote: "chapeus", slot: "cabeca", nome: "Boné branco", preco: 12, descricao: "Clássico, com faixa e botão pretos." },
+
+  // Paixão pelo futebol (só as cores; sem escudo, nome ou patrocínio de clube)
+  { slug: "camisa-tricolor", lote: "futebol", slot: "roupa", nome: "Camisa tricolor", preco: 14, descricao: "Branca, com faixa vermelha, branca e preta no peito." },
+  { slug: "camisa-verde", lote: "futebol", slot: "roupa", nome: "Camisa verde e branca", preco: 14, descricao: "Verde, com gola e detalhes brancos." },
+  { slug: "camisa-alvinegra", lote: "futebol", slot: "roupa", nome: "Camisa alvinegra", preco: 14, descricao: "Branca, com gola e detalhes pretos." },
+  { slug: "camisa-listrada-pb", lote: "futebol", slot: "roupa", nome: "Camisa listrada preta e branca", preco: 14, descricao: "Listras verticais em preto e branco." },
   { slug: "chapeu-pescador", lote: "chapeus", slot: "cabeca", nome: "Chapéu de pescador", preco: 10, descricao: "Bege, aba caída, perfeito para o sol." },
 ];
 

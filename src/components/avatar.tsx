@@ -646,6 +646,9 @@ const HAT_FIT: Record<string, { dy: number; ds: number }> = {
   testeira: { dy: 8, ds: 0.98 },
   "faixa-cabelo": { dy: 4, ds: 0.98 },
   viseira: { dy: 0, ds: 0.98 },
+  // Bonés grandes: copa funda, cobrem mais a cabeça.
+  "bone-preto": { dy: 15, ds: 1.12 },
+  "bone-branco": { dy: 15, ds: 1.12 },
 };
 
 const LINE = { stroke: INK, strokeWidth: 2.6, fill: "none", strokeLinecap: "round" as const };
@@ -1185,6 +1188,42 @@ const SPORT_OUTFIT: Record<string, () => ReactNode> = {
       <Num n="10" fill="#1f8a4c" />
     </>
   ),
+  // Camisas nas cores do futebol paulista: só cores e listras, sem escudo, nome ou patrocinador de clube.
+  "camisa-tricolor": () => (
+    <>
+      <rect x="-62" y="38" width="124" height="62" fill="#f8fafc" />
+      <rect x="-62" y="58" width="124" height="6" fill="#d62839" />
+      <rect x="-62" y="64" width="124" height="5" fill="#f8fafc" />
+      <rect x="-62" y="69" width="124" height="6" fill="#1d1d1f" />
+      {CREW("#1d1d1f")}
+      <Num n="9" y={94} fill="#d62839" size={16} />
+    </>
+  ),
+  "camisa-verde": () => (
+    <>
+      <rect x="-62" y="38" width="124" height="62" fill="#17803d" />
+      <path d="M-62 60 h14 M48 60 h14" stroke="#f8fafc" strokeWidth="5" />
+      {CREW("#f8fafc")}
+      <Num n="10" fill="#f8fafc" />
+    </>
+  ),
+  "camisa-alvinegra": () => (
+    <>
+      <rect x="-62" y="38" width="124" height="62" fill="#f8fafc" />
+      <path d="M-62 60 h14 M48 60 h14" stroke="#1d1d1f" strokeWidth="5" />
+      {CREW("#1d1d1f")}
+      <Num n="7" fill="#1d1d1f" />
+    </>
+  ),
+  "camisa-listrada-pb": () => (
+    <>
+      <rect x="-62" y="38" width="124" height="62" fill="#f8fafc" />
+      {[-56, -32, -8, 16, 40].map((x) => (
+        <rect key={x} x={x} y="38" width="12" height="62" fill="#1d1d1f" />
+      ))}
+      {CREW("#f8fafc")}
+    </>
+  ),
   "regata-academia": () => (
     <>
       <path d="M-40 38 Q-30 52 -26 40 L26 40 Q30 52 40 38 L62 38 V100 H-62 V38Z" fill="#3a3f47" />
@@ -1302,6 +1341,10 @@ const SLEEVE: Record<string, string> = {
   "macacao-rena": "#8d5a3b",
   "corpo-neve": "#f5f8fc",
   "camisa-futebol": "#ffd23f",
+  "camisa-tricolor": "#f8fafc",
+  "camisa-verde": "#17803d",
+  "camisa-alvinegra": "#f8fafc",
+  "camisa-listrada-pb": "#1d1d1f",
   kimono: "#fbfbf8",
   "camisa-volei": "#ff8a2a",
   "camiseta-corrida": "#b6f03c",
@@ -1781,6 +1824,22 @@ function HatShape({ slug, u }: { slug?: string; u: string }) {
         ) : (
           <rect x="-74" y="-4" width="148" height="11" rx="4" fill="#1a1a1a" />
         )}
+      </g>
+    );
+  }
+  if (slug === "bone-preto" || slug === "bone-branco") {
+    const black = slug === "bone-preto";
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <defs>
+          <Lg id={`${u}bnpb`} from={black ? "#3a3a3d" : "#ffffff"} to={black ? "#0f0f10" : "#d5dbe3"} />
+        </defs>
+        {/* copa funda: desce mais nas laterais */}
+        <path d="M-70 10 C-74 -74 74 -74 70 10Z" fill={`url(#${u}bnpb)`} />
+        <path d="M0 -60 V8 M-38 -48 Q-34 -20 -36 8 M38 -48 Q34 -20 36 8" stroke={black ? "#fff" : INK} strokeOpacity={black ? 0.18 : 0.3} strokeWidth="2" fill="none" />
+        <path d="M-66 -6 Q0 -16 66 -6" stroke={black ? "#fff" : "#1d1d1f"} strokeWidth="3" fill="none" />
+        <circle cx="0" cy="-60" r="5.5" fill={black ? "#f8fafc" : "#1d1d1f"} />
+        <path d="M-64 8 Q0 38 64 8 Q0 20 -64 8Z" fill={black ? "#0b0b0c" : "#e5e9ef"} />
       </g>
     );
   }
