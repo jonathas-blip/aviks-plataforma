@@ -8,6 +8,7 @@ import {
   Award,
   BookOpen,
   ClipboardCheck,
+  BookMarked,
   Dumbbell,
   GraduationCap,
   Languages,
@@ -36,6 +37,7 @@ type NavItem = { href: string; label: string; icon: LucideIcon };
 const NAV: NavItem[] = [
   { href: "/dashboard", label: "Rotina de hoje", icon: LayoutDashboard },
   { href: "/treinos", label: "Treinos", icon: Dumbbell },
+  { href: "/leitura", label: "Leitura Diária", icon: BookMarked },
   { href: "/trilha", label: "Minha Trilha", icon: Route },
   { href: "/cursos", label: "Meus Cursos", icon: GraduationCap },
   { href: "/news", label: "Aviks News", icon: Newspaper },

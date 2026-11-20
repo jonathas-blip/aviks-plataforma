@@ -51,6 +51,60 @@ function makeImageResolver(root) {
   return { get, resolve };
 }
 
+// ---------------------------------------------------------------------------
+// Inglês: partes fixas geradas automaticamente (economiza texto repetido nas aulas).
+// Se a aula NÃO tiver o bloco ":::destaque", ele é criado conforme `tipo` (aula | revisao | desafio | prova).
+// Se uma aula do tipo "aula" NÃO tiver "## Revisão espaçada", a seção é montada com o campo `lembrete`
+// das aulas D-1, D-3, D-7, D-14 e D-30 do mesmo nível.
+// ---------------------------------------------------------------------------
+const INTRO = {
+  aula: (min) => `:::destaque Como estudar esta aula (${min} minutos)
+1. **Escuta primeiro** — ouça o diálogo logo abaixo: primeiro sem ler, depois lendo, depois repetindo junto (*shadowing*).
+2. **Foco da aula** — leia a explicação com calma.
+3. **Blocos prontos e pronúncia** — leia cada frase em voz alta, três vezes.
+4. **Prática** — exercícios no fim da página.
+5. **Missão de conversa** — converse com a IA usando o roteiro pronto.
+:::`,
+  revisao: (min) => `:::destaque Como estudar esta revisão (${min} minutos)
+1. **Escuta primeiro** — o diálogo logo abaixo junta tudo o que você aprendeu na semana.
+2. **Revisão rápida** — as frases-chave de cada aula.
+3. **Autoavaliação** — o que já está fácil e o que precisa de mais treino.
+4. **Prática** — mini-teste no fim da página.
+5. **Missão de conversa** — a conversa de revisão com a IA.
+:::`,
+  desafio: (min) => `:::destaque Como fazer o desafio (${min} minutos)
+1. **Escuta longa** — ouça o áudio logo abaixo três vezes: sem texto, com texto e repetindo junto.
+2. **Leitura** — leia em inglês e tente entender antes de traduzir.
+3. **Desafio de fala** — grave você falando, sem ler.
+4. **Prática** — exercícios no fim da página.
+5. **Missão de conversa** — com a IA.
+:::`,
+  prova: (min) => `:::destaque Como fazer a prova (${min} minutos)
+1. **Escuta** — ouça o áudio logo abaixo uma vez, sem texto, e depois mais uma vez.
+2. **Leitura e uso da língua** — responda às questões no fim da página sem consultar as aulas.
+3. **Escrita e fala** — faça as tarefas com a IA, que avalia com a rubrica e dá uma nota de 0 a 100.
+4. **Aprovação** — 70 pontos ou mais. Abaixo disso, revise as aulas indicadas e refaça.
+:::`,
+};
+const AGO = (d) => (d === 1 ? "ontem" : `há ${d} dias`);
+
+function englishBoilerplate(meta, body, seq, lembretes) {
+  let out = body;
+  const tipo = meta.tipo ?? "aula";
+  const min = Number(meta.leitura) || 25;
+  const hasIntro = out.includes(":::destaque");
+  if (tipo === "aula" && !out.includes("## Revisão espaçada")) {
+    const level = Math.floor(seq / 1000);
+    const lines = [30, 14, 7, 3, 1]
+      .map((d) => [d, seq - d])
+      .filter(([, s]) => Math.floor(s / 1000) === level && s % 1000 > 0 && lembretes.get(s))
+      .map(([d, s]) => `- Aula ${s % 1000} (${AGO(d)}): ${lembretes.get(s)}`);
+    if (lines.length) out = `## Revisão espaçada\n\n${lines.join("\n")}\n\n${out}`;
+  }
+  if (!hasIntro && INTRO[tipo]) out = `${INTRO[tipo](min)}\n\n${out}`;
+  return out;
+}
+
 const words = (s) => (s.trim() ? s.trim().split(/\s+/).length : 0);
 const plainWords = (md) => words(md.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/[#>*_:\-]/g, " "));
 
@@ -58,11 +112,20 @@ async function syncStudy(sql, root, area, images) {
   const dir = join(root, "content", area);
   if (!existsSync(dir)) return 0;
   let n = 0;
-  for (const f of readdirSync(dir).filter((x) => x.endsWith(".md")).sort()) {
+  const files = readdirSync(dir).filter((x) => x.endsWith(".md")).sort();
+  // Inglês: frase de lembrete de cada aula (para montar a revisão espaçada das seguintes).
+  const lembretes = new Map();
+  if (area === "idiomas")
+    for (const f of files) {
+      const { meta } = parseFile(join(dir, f));
+      if (meta.lembrete) lembretes.set(Number(meta.sequencia), meta.lembrete);
+    }
+  for (const f of files) {
     const where = `${area}/${f}`;
-    const { meta, body, blocks } = parseFile(join(dir, f));
+    const { meta, body: rawBody, blocks } = parseFile(join(dir, f));
     const seq = Number(meta.sequencia);
     if (!seq || !meta.slug || !meta.titulo) throw new Error(`${where}: sequencia, slug e titulo são obrigatórios`);
+    const body = area === "idiomas" ? englishBoilerplate(meta, rawBody, seq, lembretes) : rawBody;
     const md = images.resolve(body, where);
     const minutes = Number(meta.leitura) || Math.max(1, Math.round(plainWords(md) / 200));
     const extra = { ...(blocks.pratica ? { practice: blocks.pratica } : {}), ...(meta.capa ? { cover: images.get(meta.capa.replace(/^img:/, ""), where) } : {}) };

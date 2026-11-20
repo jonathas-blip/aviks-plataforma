@@ -9,6 +9,7 @@ import {
 } from "@/lib/gamificacao/catalogo";
 import { cn } from "@/lib/cn";
 import { GREEN_STAR } from "@/lib/gamificacao/treinos";
+import { READING_STAR } from "@/lib/gamificacao/leitura";
 
 /** Estrela do calendário (ouro, prata, bronze ou azul); sem tier = contorno vazio. */
 export function StarIcon({
@@ -16,11 +17,11 @@ export function StarIcon({
   className,
   title,
 }: {
-  tier: Tier | "verde" | null;
+  tier: Tier | "verde" | "leitura" | null;
   className?: string;
   title?: string;
 }) {
-  const s = tier === "verde" ? GREEN_STAR : tier ? STARS[tier] : null;
+  const s = tier === "verde" ? GREEN_STAR : tier === "leitura" ? READING_STAR : tier ? STARS[tier] : null;
   return (
     <svg
       viewBox="0 0 24 24"

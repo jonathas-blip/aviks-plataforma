@@ -18,7 +18,9 @@ export type Metric =
   | "workouts" // treinos com check-in
   | "workoutStreak" // maior sequência de dias treinando
   | "perfectWeeks" // semanas com presença nos 7 dias
-  | "items"; // peças no armário do Vicks
+  | "items" // peças no armário do Vicks
+  | "books" // livros concluídos
+  | "readingStreak"; // maior sequência de dias com a meta de leitura
 
 export type Family = { id: string; nome: string; icone: string; cor: string };
 
@@ -29,6 +31,7 @@ export const FAMILIES: Family[] = [
   { id: "fe", nome: "Espiritualidade", icone: "📖", cor: "#7a2232" },
   { id: "ingles", nome: "Inglês", icone: "🗣️", cor: "#2f6b4f" },
   { id: "treino", nome: "Treinos", icone: "🏅", cor: "#1f8a4c" },
+  { id: "leitura", nome: "Leitura", icone: "📚", cor: "#6d28d9" },
   { id: "presenca", nome: "Presença", icone: "📅", cor: "#5b3fb0" },
   { id: "vicks", nome: "Vicks", icone: "👕", cor: "#b42318" },
 ];
@@ -53,6 +56,8 @@ function hintFor(metric: Metric, goal: number) {
     case "workoutStreak": return `Treinar ${goal} dias seguidos`;
     case "perfectWeeks": return `Fazer check-in todos os dias por ${n("semana", "semanas")}`;
     case "items": return `Ter ${n("peça", "peças")} no armário do Vicks`;
+    case "books": return `Concluir ${n("livro", "livros")}`;
+    case "readingStreak": return `Cumprir a meta de leitura ${goal} dias seguidos`;
   }
 }
 
@@ -117,6 +122,16 @@ export const ACHIEVEMENTS: Achievement[] = [
     ["semana-perfeita", "Semana perfeita", 1, 3],
     ["semanas-4", "Mês de presença", 4, 10],
     ["semanas-12", "Trimestre de presença", 12, 30],
+  ]),
+  ...A("leitura", "readingStreak", [
+    ["leitura-7", "Semana de leitura", 7, 5],
+    ["leitura-30", "Mês de leitura", 30, 25],
+    ["leitura-100", "Cem dias lendo", 100, 80],
+  ]),
+  ...A("leitura", "books", [
+    ["livro-1", "Primeiro livro", 1, 10],
+    ["livros-5", "Estante crescendo", 5, 30],
+    ["livros-12", "Um livro por mês", 12, 80],
   ]),
   ...A("vicks", "items", [
     ["armario-5", "Guarda-roupa começando", 5, 2],

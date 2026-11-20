@@ -106,3 +106,7 @@ Quem já estudava antes do nivelamento (histórico existente) continua de onde p
 
 Ritmo sugerido de produção: uma unidade (7 aulas) por sessão de trabalho, sempre adiantada em relação ao aluno
 mais avançado em cada nível.
+
+## Economia de produção (20/11/2026)
+
+Use a skill `.claude/skills/aula-ingles/SKILL.md`. O sincronizador gera sozinho o bloco "Como estudar" (campo `tipo`) e a "Revisão espaçada" (campo `lembrete` das aulas anteriores); publicar a cada 2 unidades.

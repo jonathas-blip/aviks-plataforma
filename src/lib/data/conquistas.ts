@@ -25,7 +25,7 @@ export async function readStats(tx: Tx, userId: string): Promise<Stats> {
            count(*) filter (where completed_at is not null)::int as done
     from public.study_assignments where user_id = ${userId}
     group by study_date order by study_date`;
-  const [c] = await tx<{ lessons: number; news: number; bible: number; english: number; assessments: number; items: number }[]>`
+  const [c] = await tx<{ lessons: number; news: number; bible: number; english: number; assessments: number; items: number; books: number }[]>`
     select
       (select count(*)::int from public.lesson_progress where user_id = ${userId} and status = 'concluida') as lessons,
       (select count(distinct content_id)::int from public.study_assignments where user_id = ${userId} and area = 'news' and completed_at is not null) as news,
@@ -34,7 +34,11 @@ export async function readStats(tx: Tx, userId: string): Promise<Stats> {
       (select count(*)::int from public.assessments a
          where exists (select 1 from public.assessment_attempts t
                        where t.assessment_id = a.id and t.user_id = ${userId} and t.submitted_at is not null and t.score >= a.passing_score)) as assessments,
-      (select count(*)::int from public.avatar_purchases where user_id = ${userId}) as items`;
+      (select count(*)::int from public.avatar_purchases where user_id = ${userId}) as items,
+      (select count(*)::int from public.reading_books where user_id = ${userId} and status = 'concluido') as books`;
+  const readingDays = await tx<{ date: string }[]>`
+    select to_char(log_date, 'YYYY-MM-DD') as date from public.reading_logs where user_id = ${userId}
+    group by log_date having sum(pages) >= max(goal) order by log_date`;
   const workouts = await tx<{ date: string }[]>`
     select to_char(checkin_date, 'YYYY-MM-DD') as date from public.workout_checkins where user_id = ${userId} order by checkin_date`;
   const presence = await tx<{ date: string }[]>`
@@ -55,6 +59,8 @@ export async function readStats(tx: Tx, userId: string): Promise<Stats> {
     workoutStreak: bestRun(workouts.map((w) => w.date)),
     perfectWeeks: [...weeks.values()].filter((n) => n >= 7).length,
     items: c.items,
+    books: c.books,
+    readingStreak: bestRun(readingDays.map((d) => d.date)),
   };
 }
 
