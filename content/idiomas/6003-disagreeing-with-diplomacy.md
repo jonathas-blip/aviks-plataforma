@@ -4,6 +4,7 @@ slug: b2p-disagreeing-with-diplomacy
 rotulo: Nível 6 (B2+) · Unidade 1 · Aula 3
 titulo: With Respect... — Disagreeing with Diplomacy
 subtitulo: Discordar de um superior, recusar um pedido e dizer "não" sem queimar pontes — a polidez avançada do inglês
+lembrete: *I take your point, but ... · I agree up to a point.*
 capa: img:partida-xadrez
 leitura: 30
 ---

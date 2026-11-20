@@ -4,6 +4,7 @@ slug: b2p-signposting-a-long-presentation
 rotulo: Nível 6 (B2+) · Unidade 5 · Aula 29
 titulo: Where We're Going — Structuring and Signposting a Long Presentation
 subtitulo: Abertura que prende, roteiro claro, transições e um fechamento memorável para apresentações de 20 a 40 minutos
+lembrete: *That brings me to my second point. · To recap what we've seen so far ...*
 capa: img:sala-reuniao
 leitura: 30
 ---

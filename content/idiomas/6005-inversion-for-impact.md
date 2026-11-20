@@ -4,6 +4,7 @@ slug: b2p-inversion-for-impact
 rotulo: Nível 6 (B2+) · Unidade 1 · Aula 5
 titulo: Never Have We Seen... — Inversion for Impact
 subtitulo: "Not only..., but also", "Rarely", "Under no circumstances": a inversão que dá peso a discursos, relatórios e cartas formais
+lembrete: *Never have we ... · Not only did we ..., but we also ...*
 capa: img:times-square
 leitura: 30
 ---

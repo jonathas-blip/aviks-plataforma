@@ -4,6 +4,7 @@ slug: b2p-adjective-and-adverb-collocations
 rotulo: Nível 6 (B2+) · Unidade 2 · Aula 9
 titulo: Highly Likely, Deeply Concerned — Adjective and Adverb Collocations
 subtitulo: Troque "very" por intensificadores precisos e descreva números, riscos e pessoas como um executivo
+lembrete: *highly unlikely · fully aware · fierce competition*
 capa: img:bolsa-sp
 leitura: 30
 ---

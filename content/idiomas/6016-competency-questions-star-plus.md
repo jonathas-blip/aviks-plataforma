@@ -4,6 +4,7 @@ slug: b2p-competency-questions-star-plus
 rotulo: Nível 6 (B2+) · Unidade 3 · Aula 16
 titulo: Tell Me About a Time When... — Competency Questions with STAR+
 subtitulo: O método STAR com um passo extra (a reflexão) e os tempos verbais que fazem a sua história soar fluente e convincente
+lembrete: *One example that comes to mind is ... · Looking back, ...*
 capa: img:staalmeesters
 leitura: 30
 ---

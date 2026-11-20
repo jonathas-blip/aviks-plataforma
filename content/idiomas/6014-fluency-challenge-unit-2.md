@@ -4,6 +4,7 @@ slug: b2p-fluency-challenge-unit-2
 rotulo: Nível 6 (B2+) · Unidade 2 · Aula 14 · Desafio de fluência
 titulo: Fluency Challenge — The Story Behind the Numbers
 subtitulo: Uma leitura sobre o mercado de café, 5 minutos comentando dados e um resumo escrito estilo IELTS Task 1
+lembrete: *The outlook remains up in the air.*
 capa: img:colheita-soja
 leitura: 30
 ---

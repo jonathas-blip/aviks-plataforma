@@ -4,6 +4,7 @@ slug: b2p-presenting-data-and-visuals
 rotulo: Nível 6 (B2+) · Unidade 5 · Aula 30
 titulo: As You Can See... — Presenting Data and Visuals
 subtitulo: Como apresentar um slide: orientar o público, destacar o que importa, comparar e tirar a conclusão — sem ler o slide
+lembrete: *What I'd like you to notice here is ... · What this tells us is ...*
 capa: img:bolsa-amsterda
 leitura: 30
 ---

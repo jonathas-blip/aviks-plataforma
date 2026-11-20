@@ -4,6 +4,7 @@ slug: b2p-review-unit-5
 rotulo: Nível 6 (B2+) · Unidade 5 · Aula 34 · Revisão da semana
 titulo: Review — Long Presentations
 subtitulo: As aulas 29 a 33 numa situação nova: a apresentação de um projeto de expansão para investidores
+lembrete: *Every chart needs a "so what?".*
 capa: img:canal-panama-miraflores
 leitura: 30
 ---

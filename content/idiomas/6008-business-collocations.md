@@ -4,6 +4,7 @@ slug: b2p-business-collocations
 rotulo: Nível 6 (B2+) · Unidade 2 · Aula 8
 titulo: Reach a Decision, Meet a Deadline — Business Collocations
 subtitulo: As combinações de palavras que soam naturais (e as traduções literais que denunciam o brasileiro)
+lembrete: *reach a decision · raise a concern · take steps to address the issue*
 capa: img:livro-razao
 leitura: 30
 ---

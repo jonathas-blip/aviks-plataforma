@@ -4,6 +4,7 @@ slug: b2p-negotiating-the-package
 rotulo: Nível 6 (B2+) · Unidade 4 · Aula 23
 titulo: Is There Any Flexibility? — Negotiating Salary and Package
 subtitulo: Expectativa salarial, bônus, ações, mudança de país e data de início: negociar o pacote com firmeza e elegância
+lembrete: *Is there any flexibility on the base salary?*
 capa: img:saco-moedas-dou
 leitura: 30
 ---

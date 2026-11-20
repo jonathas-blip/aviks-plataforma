@@ -4,6 +4,7 @@ slug: b2p-describing-trends-precisely
 rotulo: Nível 6 (B2+) · Unidade 2 · Aula 10
 titulo: Soar, Plummet, Level Off — Describing Trends with Precision
 subtitulo: Verbos de tendência, preposições by/to/at/of e o vocabulário que todo relatório e todo exame (IELTS Task 1) exigem
+lembrete: *rose by 10% to $5m · peaked at · levelled off*
 capa: img:multidao-nyse-1929
 leitura: 30
 ---

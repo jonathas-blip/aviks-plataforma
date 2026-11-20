@@ -4,6 +4,7 @@ slug: b2p-handling-q-and-a
 rotulo: Nível 6 (B2+) · Unidade 5 · Aula 32
 titulo: That's a Fair Question — Handling Q&A with Confidence
 subtitulo: Perguntas hostis, longas, fora do tema ou que você não sabe responder: como manter o controle da sessão de perguntas
+lembrete: *If I understand you correctly, ... · Could we take that offline?*
 capa: img:experimento-asch
 leitura: 30
 ---

@@ -4,6 +4,7 @@ slug: b2p-tricky-questions
 rotulo: Nível 6 (B2+) · Unidade 4 · Aula 24
 titulo: Why Should We Hire You? — Handling Tricky Questions
 subtitulo: Lacunas no currículo, por que você está saindo, "você não é qualificado demais?" e perguntas inadequadas — respostas honestas e estratégicas
+lembrete: *I see why you might think that. · I've reached a point where ...*
 capa: img:dilema-prisioneiro
 leitura: 30
 ---

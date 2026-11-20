@@ -4,6 +4,7 @@ slug: b2p-business-idioms
 rotulo: Nível 6 (B2+) · Unidade 2 · Aula 12
 titulo: Back to the Drawing Board — Business Idioms That Natives Really Use
 subtitulo: "Ballpark figure", "the bottom line", "on the same page": expressões idiomáticas do mundo corporativo, quando usar e quando evitar
+lembrete: *a ballpark figure · the bottom line · on the same page*
 capa: img:tabuleiro-go
 leitura: 30
 ---

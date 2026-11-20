@@ -4,6 +4,7 @@ slug: b2p-the-ninety-second-pitch
 rotulo: Nível 6 (B2+) · Unidade 3 · Aula 15
 titulo: Tell Me About Yourself — The Ninety-Second Pitch
 subtitulo: A primeira pergunta de toda entrevista, agora em nível avançado: presente, passado, futuro e a sua proposta de valor
+lembrete: *In a nutshell, I'm a ... · That's what drew me to this role.*
 capa: img:aperto-de-maos
 leitura: 30
 ---

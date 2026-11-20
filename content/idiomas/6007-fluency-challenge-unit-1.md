@@ -4,6 +4,7 @@ slug: b2p-fluency-challenge-unit-1
 rotulo: Nível 6 (B2+) · Unidade 1 · Aula 7 · Desafio de fluência
 titulo: Fluency Challenge — One Message, Three Audiences
 subtitulo: Uma leitura de nível avançado, 5 minutos de fala gravada e um e-mail formal avaliado pela IA
+lembrete: *What this means in practice is ...*
 capa: img:mercador-gisze
 leitura: 30
 ---

@@ -4,6 +4,7 @@ slug: b2p-fluency-challenge-unit-3
 rotulo: Nível 6 (B2+) · Unidade 3 · Aula 21 · Desafio de fluência
 titulo: Fluency Challenge — Six Minutes in the Hot Seat
 subtitulo: Uma leitura sobre o que os recrutadores realmente avaliam, 6 minutos de entrevista gravada e uma carta de apresentação corrigida pela IA
+lembrete: *I would welcome the opportunity to discuss ...*
 capa: img:nova-york-manhattan
 leitura: 30
 ---

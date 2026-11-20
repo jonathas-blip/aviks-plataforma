@@ -4,6 +4,7 @@ slug: b2p-formal-and-informal-register
 rotulo: Nível 6 (B2+) · Unidade 1 · Aula 1
 titulo: Reading the Room — Formal and Informal Register
 subtitulo: A mesma mensagem em três tons: com o CEO, com um colega e com um amigo. Bem-vindo ao Nível 6
+lembrete: *I was wondering if ... · Would it be possible to ...?*
 capa: img:sala-reuniao
 leitura: 30
 ---

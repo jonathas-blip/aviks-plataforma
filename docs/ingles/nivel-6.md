@@ -34,3 +34,6 @@ avaliada pela IA). A aula 6091 é a Prova do Nível 6 (nota 0–100, aprovação
 | 3 | 6015–6021 | Publicada |
 | 4 | 6022–6028 | Publicada |
 | 5 | 6029–6035 | Publicada |
+| 6 | 6036–6042 | Publicada (formato enxuto: tipo + lembrete) |
+
+**Pausado em 60% (20/11/2026):** próxima unidade é a 7 (6043–6049, escrita profissional I). As aulas 6001–6035 receberam `lembrete` para a revisão espaçada automática.

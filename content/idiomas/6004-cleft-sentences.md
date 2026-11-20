@@ -4,6 +4,7 @@ slug: b2p-cleft-sentences
 rotulo: Nível 6 (B2+) · Unidade 1 · Aula 4
 titulo: What Really Matters Is... — Cleft Sentences for Emphasis
 subtitulo: "O que precisamos é...", "Foi a Ana quem..." — como destacar a informação certa em reuniões e entrevistas
+lembrete: *What we need is ... · It was ... that ...*
 capa: img:monet-impressao
 leitura: 30
 ---

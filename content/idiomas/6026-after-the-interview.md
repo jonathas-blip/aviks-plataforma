@@ -4,6 +4,7 @@ slug: b2p-after-the-interview
 rotulo: Nível 6 (B2+) · Unidade 4 · Aula 26
 titulo: After the Interview — Thank-You Notes, Offers and Rejections
 subtitulo: E-mail de agradecimento, aceitar ou recusar uma oferta, pedir feedback depois de um "não" e pedir demissão com elegância
+lembrete: *Thank you for taking the time ... · I look forward to hearing from you.*
 capa: img:paulo-escrivaninha-rembrandt
 leitura: 30
 ---

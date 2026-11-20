@@ -4,6 +4,7 @@ slug: b2p-review-unit-2
 rotulo: Nível 6 (B2+) · Unidade 2 · Aula 13 · Revisão da semana
 titulo: Review — Precise Vocabulary
 subtitulo: As aulas 8 a 12 numa situação nova: a teleconferência de resultados com investidores
+lembrete: *We've taken steps to diversify suppliers.*
 capa: img:videoconferencia
 leitura: 30
 ---

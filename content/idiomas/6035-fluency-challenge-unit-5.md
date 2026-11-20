@@ -4,6 +4,7 @@ slug: b2p-fluency-challenge-unit-5
 rotulo: Nível 6 (B2+) · Unidade 5 · Aula 35 · Desafio de fluência
 titulo: Fluency Challenge — Your Six-Minute Talk
 subtitulo: Uma leitura sobre o que torna uma apresentação memorável, uma palestra de 6 minutos gravada e um resumo executivo escrito
+lembrete: *If there's one thing I'd like you to take away, it's this.*
 capa: img:times-square
 leitura: 30
 ---

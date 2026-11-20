@@ -4,6 +4,7 @@ slug: b2p-closing-the-interview
 rotulo: Nível 6 (B2+) · Unidade 4 · Aula 25
 titulo: Do You Have Any Questions for Us? — Strategic Questions and a Strong Close
 subtitulo: As perguntas que mostram visão de negócio, como descobrir o que realmente importa para a empresa e como encerrar deixando a melhor impressão
+lembrete: *What would success look like after the first year?*
 capa: img:geografo-vermeer
 leitura: 30
 ---

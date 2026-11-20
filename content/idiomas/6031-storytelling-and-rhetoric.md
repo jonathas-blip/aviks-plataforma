@@ -4,6 +4,7 @@ slug: b2p-storytelling-and-rhetoric
 rotulo: Nível 6 (B2+) · Unidade 5 · Aula 31
 titulo: Not Just Numbers — Storytelling and Rhetorical Devices
 subtitulo: Regra de três, perguntas retóricas, contraste e uma história real: as ferramentas dos grandes oradores aplicadas a apresentações de trabalho
+lembrete: *This is not a cost; it's an investment. · So why does this matter?*
 capa: img:rui-barbosa
 leitura: 30
 ---

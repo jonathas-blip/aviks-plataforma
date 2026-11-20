@@ -4,6 +4,7 @@ slug: b2p-fluency-challenge-unit-4
 rotulo: Nível 6 (B2+) · Unidade 4 · Aula 28 · Desafio de fluência
 titulo: Fluency Challenge — From Final Round to Signed Offer
 subtitulo: Uma leitura sobre negociação de ofertas, 6 minutos de rodada final gravada e um e-mail de contraproposta corrigido pela IA
+lembrete: *Having met the whole panel, I'm even more convinced ...*
 capa: img:aperto-de-maos
 leitura: 30
 ---

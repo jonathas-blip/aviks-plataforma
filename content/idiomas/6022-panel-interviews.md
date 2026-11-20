@@ -4,6 +4,7 @@ slug: b2p-panel-interviews
 rotulo: Nível 6 (B2+) · Unidade 4 · Aula 22
 titulo: Facing the Panel — Multiple Interviewers, Interruptions and Curveballs
 subtitulo: Como falar com três entrevistadores ao mesmo tempo, lidar com interrupções e ganhar tempo sem parecer perdido
+lembrete: *I'll come to that in a second, if I may.*
 capa: img:staalmeesters
 leitura: 30
 ---

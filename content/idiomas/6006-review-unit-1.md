@@ -4,6 +4,7 @@ slug: b2p-review-unit-1
 rotulo: Nível 6 (B2+) · Unidade 1 · Aula 6 · Revisão da semana
 titulo: Review — Register and Nuance
 subtitulo: As aulas 1 a 5 numa situação nova: uma crise com um cliente importante, do e-mail formal ao café com o colega
+lembrete: *Should you require any further information, ...*
 capa: img:aperto-de-maos
 leitura: 30
 ---

@@ -4,6 +4,7 @@ slug: b2p-review-unit-3
 rotulo: Nível 6 (B2+) · Unidade 3 · Aula 20 · Revisão da semana
 titulo: Review — The Full Interview, Part One
 subtitulo: As aulas 15 a 19 numa situação nova: uma entrevista por vídeo para uma vaga regional em Londres
+lembrete: *Could I ask a clarifying question first?*
 capa: img:metro-londres
 leitura: 30
 ---

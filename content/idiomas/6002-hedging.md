@@ -4,6 +4,7 @@ slug: b2p-hedging
 rotulo: Nível 6 (B2+) · Unidade 1 · Aula 2
 titulo: It Would Seem That... — Hedging Like a Professional
 subtitulo: Como afirmar com cautela, sem parecer inseguro: a arte do hedging em reuniões, relatórios e entrevistas
+lembrete: *It would seem that ... · It's too early to say for certain.*
 capa: img:balanca-antiga
 leitura: 30
 ---

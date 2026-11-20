@@ -4,6 +4,7 @@ slug: b2p-word-formation-and-nominalisation
 rotulo: Nível 6 (B2+) · Unidade 2 · Aula 11
 titulo: The Decision to Restructure — Word Formation and Nominalisation
 subtitulo: Prefixos, sufixos e a transformação de verbos em substantivos que deixa relatórios e e-mails com cara de alto nível
+lembrete: *The decision to restructure ... · Failure to comply ...*
 capa: img:summa-pacioli
 leitura: 30
 ---

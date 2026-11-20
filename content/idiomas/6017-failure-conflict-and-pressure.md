@@ -4,6 +4,7 @@ slug: b2p-failure-conflict-and-pressure
 rotulo: Nível 6 (B2+) · Unidade 3 · Aula 17
 titulo: When Things Went Wrong — Failure, Conflict and Pressure Questions
 subtitulo: Como falar de um erro, de um conflito com o chefe e de pressão extrema sem se prejudicar — e mostrando maturidade
+lembrete: *I should have flagged the risk earlier. · We didn't see eye to eye.*
 capa: img:dique-rompido-asselijn
 leitura: 30
 ---

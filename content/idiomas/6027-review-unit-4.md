@@ -4,6 +4,7 @@ slug: b2p-review-unit-4
 rotulo: Nível 6 (B2+) · Unidade 4 · Aula 27 · Revisão da semana
 titulo: Review — The Full Interview, Part Two
 subtitulo: As aulas 22 a 26 numa situação nova: a rodada final com o painel, a oferta e o e-mail de aceite
+lembrete: *If the base is fixed, could we look at ...?*
 capa: img:torre-corporativa-rio
 leitura: 30
 ---

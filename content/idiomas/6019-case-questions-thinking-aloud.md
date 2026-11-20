@@ -4,6 +4,7 @@ slug: b2p-case-questions-thinking-aloud
 rotulo: Nível 6 (B2+) · Unidade 3 · Aula 19
 titulo: Let Me Break This Down — Case Questions and Thinking Aloud
 subtitulo: "Our margin fell 5 points. What would you do?" — como estruturar o raciocínio em voz alta, fazer perguntas e recomendar
+lembrete: *Let me break this down. · My initial hypothesis would be ...*
 capa: img:cartas-wason
 leitura: 30
 ---

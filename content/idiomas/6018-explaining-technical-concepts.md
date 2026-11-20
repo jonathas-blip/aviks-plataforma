@@ -4,6 +4,7 @@ slug: b2p-explaining-technical-concepts
 rotulo: Nível 6 (B2+) · Unidade 3 · Aula 18
 titulo: Put Simply... — Explaining Technical Concepts in an Interview
 subtitulo: Perguntas técnicas: explicar EBITDA, capital de giro ou qualquer conceito da sua área com clareza, exemplo e analogia
+lembrete: *Put simply, ... · Does that make sense?*
 capa: img:pacioli
 leitura: 30
 ---

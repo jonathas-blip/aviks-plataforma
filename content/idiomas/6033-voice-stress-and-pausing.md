@@ -4,6 +4,7 @@ slug: b2p-voice-stress-and-pausing
 rotulo: Nível 6 (B2+) · Unidade 5 · Aula 33
 titulo: The Power of the Pause — Stress, Chunking and Intonation
 subtitulo: Como soar seguro e claro em inglês: acento de frase, blocos de sentido, pausas estratégicas e entonação que não pergunta quando afirma
+lembrete: *Last year | our margin fell | by two points.*
 capa: img:canto-de-amor
 leitura: 30
 ---
