@@ -59,8 +59,9 @@ export const hurtChance = (energia: number) => (energia < 25 ? 0.1 : 1 / 30);
 const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n * 10) / 10));
 
 /** Estado atual a partir do último registro (as barras mudam com as horas que passaram). */
-export function advance(s: PetState, now = new Date()): PetState {
+export function advance(s: PetState, now = new Date(), onHour?: (at: Date, hours: number, wellbeing: number) => void): PetState {
   let h = Math.max(0, (now.getTime() - new Date(s.updatedAt).getTime()) / 3_600_000);
+  let at = new Date(s.updatedAt).getTime();
   const b: Bars = { fome: s.fome, energia: s.energia, alegria: s.alegria, saude: s.saude };
   let sick = s.sick;
   // Avança de hora em hora. A saúde cai com descuido (fome, sem dormir, sem brincar) e volta sozinha quando ele
@@ -74,9 +75,30 @@ export function advance(s: PetState, now = new Date()): PetState {
     b.saude += bad ? -bad * step : b.fome > 50 && b.energia > 40 && b.alegria > 40 ? 1 * step : 0;
     for (const k of Object.keys(b) as (keyof Bars)[]) b[k] = clamp(b[k]);
     if (b.saude < SICK_AT) sick = true;
+    onHour?.(new Date(at), step, wellbeing(b, sick, s.hurt));
+    at += step * 3_600_000;
     h -= step;
   }
   return { ...b, sleeping: s.sleeping && b.energia < 100, hurt: s.hurt, sick, updatedAt: now.toISOString() };
+}
+
+/** Bem-estar de 0 a 100 numa hora: média das barras, com desconto se doente ou machucado. Base da nota semanal. */
+export function wellbeing(b: Bars, sick: boolean, hurt: boolean) {
+  const avg = (b.fome + b.energia + b.alegria + b.saude) / 4;
+  return Math.max(0, Math.min(100, avg - (sick ? 25 : 0) - (hurt ? 10 : 0)));
+}
+
+/** Prêmio semanal do cuidado (pago às segundas): até 10 Vicoins para um cuidado perfeito. */
+export const CARE_MAX_COINS = 10;
+export const careCoins = (score: number) => Math.max(0, Math.min(CARE_MAX_COINS, Math.round(score / 10)));
+
+/** Recado ao tutor conforme a nota da semana. */
+export function careMessage(score: number): { emoji: string; title: string; text: string } {
+  if (score >= 90) return { emoji: "🏆", title: "Cuidado perfeito!", text: "O Vicks passou a semana feliz, alimentado e descansado. Você é o melhor tutor que ele poderia ter!" };
+  if (score >= 75) return { emoji: "🥰", title: "Muito bem cuidado!", text: "Foi uma ótima semana para o Vicks. Mais um pouquinho de atenção e chega na nota máxima." };
+  if (score >= 55) return { emoji: "🙂", title: "Bom cuidado", text: "O Vicks ficou bem na maior parte do tempo, mas sentiu fome ou sono em alguns momentos. Dá para melhorar!" };
+  if (score >= 35) return { emoji: "🥺", title: "O Vicks sentiu sua falta", text: "Ele passou alguns dias com fome, cansado ou entediado. Uma visitinha por dia já faz muita diferença." };
+  return { emoji: "😢", title: "Semana difícil para o Vicks", text: "Ele ficou muito tempo sozinho e sem cuidados. Que tal recomeçar? Comida, sono e uma brincadeira por dia." };
 }
 
 export function apply(b: Bars, delta: Partial<Bars>): Bars {

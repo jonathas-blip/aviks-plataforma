@@ -31,6 +31,10 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
   (`getFinanceBlockProgress(userId, track)`); o bloco Cursos da trilha abre o curso escolhido.
 - ✅ Página de detalhes de Vendas para Estética (/cursos/vendas-estetica): 7 módulos, aulas, etapas e progresso, como a do CFO.
 - ⬜ Mais cursos na lista de cursos iniciais.
+- ⬜ **Curso "Claude do básico ao avançado"** (pedido de 20/11/2026): entra na fila de produção logo depois de terminar
+  Vendas para Estética. Ensinar os usuários a usar o Claude desde o básico (conversa, bons pedidos, arquivos e
+  imagens, Projetos, artefatos, pesquisa, uso no trabalho, até recursos avançados), no formato das aulas de vendas,
+  com vídeos de apoio verificados. Nova trilha + caixa em Meus Cursos + opção em COURSES (src/lib/rotina.ts).
 - 🔨 Curso de vendas para estética (esposa): NO AR com os Módulos 01 e 02 (10 aulas, publicado em 20/11/2026); próxima aula 03-01 (ver docs/cursos/vendas-estetica.md). Produção segue aos poucos, até 50%. em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
   (só autoridades e escolas renomadas) e um módulo de como usar o Claude para vender mais.
 - ✅ Vídeos de impulso (20/11/2026): seção **/impulso** no menu (ícone foguete), trilha `impulso` (migration
@@ -47,7 +51,7 @@ Próxima janela (renova 20/11 às 17h30): retomar juntas CFO (06.4), inglês Ní
 Os itens de conteúdo grande (curso de vendas para estética, mais cursos iniciais, vídeos de impulso e Provérbios)
 são produzidos pelo mesmo sistema das aulas de inglês: skill `aula-ingles` + regras de economia da `melhoria-plataforma`,
 parada automática em 50% e ponto de parada registrado aqui. Fila: inglês (níveis em andamento) → Curso de Formação de CFO → Provérbios → curso de
-vendas para estética → vídeos de impulso → novos cursos iniciais.
+vendas para estética → (ao terminar vendas) curso Claude do básico ao avançado → vídeos de impulso → novos cursos iniciais.
 
 - ⬜ **Curso de Formação de CFO (continuação)**: subtarefa exclusiva de produção, até 50% da janela. Curso longo, com profundidade de pós-graduação (14 módulos da matriz em docs/especificacoes/ e registro em docs/producao-conteudo.md; hoje 42 aulas publicadas; ponto de parada em 20/11/2026 (pausa perto de 50% da janela): 06.3 publicada; próxima 06.4 CAPM e risco, do Módulo 06 Finanças corporativas e valuation). Mesmo formato de content/formacao/MM-AA.md (teoria, vídeo de apoio verificado, aplicação, caso, síntese, referências).
 
@@ -85,7 +89,14 @@ vendas para estética → vídeos de impulso → novos cursos iniciais.
   Cabelo e cor. O clique mostra só os itens da categoria; cada peça mostra o lote de origem.
 - ✅ Bonés preto e branco (copa funda, cobrem mais a cabeça) e lote "Paixão pelo futebol" com 4 camisas nas cores
   do futebol paulista (tricolor, verde e branca, alvinegra, listrada preta e branca), sem escudo, nome ou patrocínio.
-- ⬜ Lote de calças e bermudas: o desenho do Vicks precisa de um espaço novo para a parte de baixo (slot e migration).
+- ✅ Calção de jogador preto e branco (nova parte de baixo, slot `calca`, aba Calças e bermudas).
+- ✅ Brincadeiras do Vicks numa aba só (Brincar → escolher Chute a gol ou Chuva de frutas); Vicks sem o quadro de fundo
+  na Chuva de frutas (prop `bare` do Avatar).
+- ✅ Conquistas de brincar com o Vicks (1, 10, 30 e 100 partidas; +2 a +20 Vicoins).
+- ✅ Nota semanal do cuidado: bem-estar do Vicks somado hora a hora (vicks_care_days); às segundas sobe um pop-up com a
+  nota de 0 a 100, estrelas, recado ao tutor e o botão de resgate (até 10 Vicoins, nota/10; vicks_care_rewards entra
+  no star_balance).
+- ⬜ Lote de calças e bermudas (mais peças): o desenho do Vicks precisa de um espaço novo para a parte de baixo (slot e migration).
 - ✅ Chapéus e bonés na loja (lote Chapéus e bonés: boné Aviks, aba reta, panamá, cowboy, boina, pescador).
 
 ## Já entregue

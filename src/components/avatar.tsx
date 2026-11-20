@@ -1164,6 +1164,37 @@ function Outfit({
   );
 }
 
+/** Parte de baixo (calções/bermudas): faixa na base do corpo, recortada como as roupas, com barra nas perninhas. */
+const BOTTOMS: Record<string, { fill: string; stripe: string; band: string }> = {
+  "calcao-pb": { fill: "#1d1d1f", stripe: "#f8fafc", band: "#f8fafc" },
+};
+function Bottoms({ slug, u, outline }: { slug?: string; u: string; outline: string }) {
+  const b = slug ? BOTTOMS[slug] : undefined;
+  if (!b) return null;
+  return (
+    <g>
+      <defs>
+        <clipPath id={`${u}bodyb`}>
+          <path d={BODY} />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${u}bodyb)`}>
+        <rect x="-62" y="71" width="124" height="34" fill={b.fill} />
+        <rect x="-62" y="71" width="124" height="4" fill={b.band} />
+        <path d="M-44 75 V104 M44 75 V104" stroke={b.stripe} strokeWidth="4" />
+      </g>
+      <path d={BODY} fill="none" stroke={outline} strokeWidth="3" />
+      {/* perninhas do calção sobre as pernas */}
+      {FEET.map((cx) => (
+        <g key={cx}>
+          <rect x={cx - 10} y="80" width="20" height="10" rx="3" fill={b.fill} stroke={outline} strokeWidth="2.5" />
+          <path d={`M${cx + (cx < 0 ? -6 : 6)} 81 V89`} stroke={b.stripe} strokeWidth="3" />
+        </g>
+      ))}
+    </g>
+  );
+}
+
 /** Número de camisa (contorno escuro para ler bem em qualquer cor). */
 function Num({ n, x = 0, y = 82, fill = "#fff", size = 20 }: { n: string; x?: number; y?: number; fill?: string; size?: number }) {
   return (
@@ -1196,7 +1227,7 @@ const SPORT_OUTFIT: Record<string, () => ReactNode> = {
       <rect x="-62" y="64" width="124" height="5" fill="#f8fafc" />
       <rect x="-62" y="69" width="124" height="6" fill="#1d1d1f" />
       {CREW("#1d1d1f")}
-      <Num n="9" y={94} fill="#d62839" size={16} />
+      <Num n="9" y={90} fill="#d62839" size={14} />
     </>
   ),
   "camisa-verde": () => (
@@ -1204,7 +1235,7 @@ const SPORT_OUTFIT: Record<string, () => ReactNode> = {
       <rect x="-62" y="38" width="124" height="62" fill="#17803d" />
       <path d="M-62 60 h14 M48 60 h14" stroke="#f8fafc" strokeWidth="5" />
       {CREW("#f8fafc")}
-      <Num n="10" fill="#f8fafc" />
+      <Num n="10" y={68} size={15} fill="#f8fafc" />
     </>
   ),
   "camisa-alvinegra": () => (
@@ -1212,7 +1243,7 @@ const SPORT_OUTFIT: Record<string, () => ReactNode> = {
       <rect x="-62" y="38" width="124" height="62" fill="#f8fafc" />
       <path d="M-62 60 h14 M48 60 h14" stroke="#1d1d1f" strokeWidth="5" />
       {CREW("#1d1d1f")}
-      <Num n="7" fill="#1d1d1f" />
+      <Num n="7" y={68} size={15} fill="#1d1d1f" />
     </>
   ),
   "camisa-listrada-pb": () => (
@@ -1827,22 +1858,34 @@ function HatShape({ slug, u }: { slug?: string; u: string }) {
       </g>
     );
   }
-  if (slug === "bone-preto" || slug === "bone-branco") {
-    const black = slug === "bone-preto";
+  if (slug === "bone-preto")
+    // Todo preto, copa alta e estruturada, aba reta (estilo street/New Era, sem logotipo).
     return (
       <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
         <defs>
-          <Lg id={`${u}bnpb`} from={black ? "#3a3a3d" : "#ffffff"} to={black ? "#0f0f10" : "#d5dbe3"} />
+          <Lg id={`${u}bnne`} from="#2e2e31" to="#0b0b0c" />
+        </defs>
+        <path d="M-66 8 L-64 -36 C-60 -70 60 -70 64 -36 L66 8Z" fill={`url(#${u}bnne)`} />
+        <path d="M0 -66 V6 M-36 -58 Q-34 -24 -36 6 M36 -58 Q34 -24 36 6" stroke="#fff" strokeOpacity=".1" strokeWidth="2" fill="none" />
+        <circle cx="0" cy="-66" r="5" fill="#141416" />
+        <rect x="-78" y="4" width="156" height="11" rx="3" fill="#111113" />
+        <path d="M-74 9 H74" stroke="#fff" strokeOpacity=".12" strokeWidth="1.5" />
+      </g>
+    );
+  if (slug === "bone-branco")
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <defs>
+          <Lg id={`${u}bnpb`} from="#ffffff" to="#d5dbe3" />
         </defs>
         {/* copa funda: desce mais nas laterais */}
         <path d="M-70 10 C-74 -74 74 -74 70 10Z" fill={`url(#${u}bnpb)`} />
-        <path d="M0 -60 V8 M-38 -48 Q-34 -20 -36 8 M38 -48 Q34 -20 36 8" stroke={black ? "#fff" : INK} strokeOpacity={black ? 0.18 : 0.3} strokeWidth="2" fill="none" />
-        <path d="M-66 -6 Q0 -16 66 -6" stroke={black ? "#fff" : "#1d1d1f"} strokeWidth="3" fill="none" />
-        <circle cx="0" cy="-60" r="5.5" fill={black ? "#f8fafc" : "#1d1d1f"} />
-        <path d="M-64 8 Q0 38 64 8 Q0 20 -64 8Z" fill={black ? "#0b0b0c" : "#e5e9ef"} />
+        <path d="M0 -60 V8 M-38 -48 Q-34 -20 -36 8 M38 -48 Q34 -20 36 8" stroke={INK} strokeOpacity={0.3} strokeWidth="2" fill="none" />
+        <path d="M-66 -6 Q0 -16 66 -6" stroke="#1d1d1f" strokeWidth="3" fill="none" />
+        <circle cx="0" cy="-60" r="5.5" fill="#1d1d1f" />
+        <path d="M-64 8 Q0 38 64 8 Q0 20 -64 8Z" fill="#e5e9ef" />
       </g>
     );
-  }
   if (slug === "chapeu-panama")
     return (
       <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
@@ -1986,6 +2029,7 @@ export function Avatar({
   crop = false,
   expression,
   treat,
+  bare = false,
 }: {
   look: AvatarLook;
   className?: string;
@@ -1998,6 +2042,8 @@ export function Avatar({
   expression?: Expression;
   /** Emoji da comida mostrado na expressão "comendo". */
   treat?: string;
+  /** Sem o quadro de fundo (para jogos e cenas onde o Vicks anda solto). */
+  bare?: boolean;
 }) {
   const expr = expression ?? "normal";
   const wave = animated && (expr === "normal" || expr === "feliz");
@@ -2025,8 +2071,8 @@ export function Avatar({
           <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} rx="26" />
         </clipPath>
       </defs>
-      <g clipPath={`url(#${u}frame)`}>
-        <Background slug={eq.fundo} u={u} />
+      <g clipPath={bare ? undefined : `url(#${u}frame)`}>
+        {!bare && <Background slug={eq.fundo} u={u} />}
         <ellipse
           cx="0"
           cy="104"
@@ -2102,6 +2148,7 @@ export function Avatar({
             opacity=".45"
           />
           <Outfit slug={eq.roupa} u={u} outline={outline} />
+          <Bottoms slug={eq.calca} u={u} outline={outline} />
           <Shoes slug={eq.sapatos} />
           {hair.front}
           {expr === "doente" && <ellipse cx="0" cy="8" rx="44" ry="34" fill="#9ccc65" opacity=".22" />}

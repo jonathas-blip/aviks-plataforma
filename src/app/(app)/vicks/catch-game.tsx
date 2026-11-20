@@ -50,7 +50,8 @@ export function CatchGame({ look, disabled, reason, onFinish }: { look: AvatarLo
       const keep: Drop[] = [];
       for (const d of s.drops) {
         d.y += d.speed * dt;
-        if (d.y >= 74 && d.y <= 90 && Math.abs(d.x - s.x) < 0.13) {
+        // Pega na altura do cestinho (topo da cabeça do Vicks).
+        if (d.y >= 54 && d.y <= 70 && Math.abs(d.x - s.x) < 0.13) {
           if (d.rock) {
             s.score = Math.max(0, s.score - 2);
             hit("ouch");
@@ -126,7 +127,11 @@ export function CatchGame({ look, disabled, reason, onFinish }: { look: AvatarLo
         ))}
         <div className="absolute bottom-0 h-6 w-full bg-[#6cc24a]" />
         <div className="absolute bottom-1 h-24 w-20 transition-[left] duration-75" style={{ left: `calc(${x * 100}% - 2.5rem)` }}>
-          <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated expression={flash === "ouch" ? "triste" : flash === "yum" ? "feliz" : "normal"} className="size-full" title="Vicks" />
+          {/* cestinho na cabeça para pegar as frutas */}
+          <span aria-hidden className="absolute -top-6 left-1/2 z-10 -translate-x-1/2 text-[2.6rem] leading-none drop-shadow">
+            🧺
+          </span>
+          <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated expression={flash === "ouch" ? "triste" : flash === "yum" ? "feliz" : "normal"} bare className="size-full" title="Vicks" />
         </div>
         {flash && (
           <span className={cn("absolute inset-x-0 top-1/3 text-center font-display text-2xl font-black drop-shadow", flash === "yum" ? "text-[#e0457b]" : "text-navy-800")}>

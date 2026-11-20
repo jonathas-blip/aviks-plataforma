@@ -21,7 +21,8 @@ export type Metric =
   | "items" // peças no armário do Vicks
   | "books" // livros concluídos
   | "readingStreak" // maior sequência de dias com a meta de leitura
-  | "level"; // nível da pessoa (pontos de estudo)
+  | "level" // nível da pessoa (pontos de estudo)
+  | "vicksPlays"; // partidas jogadas com o Vicks (chute a gol e chuva de frutas)
 
 export type Family = { id: string; nome: string; icone: string; cor: string };
 
@@ -61,6 +62,7 @@ function hintFor(metric: Metric, goal: number) {
     case "books": return `Concluir ${n("livro", "livros")}`;
     case "readingStreak": return `Cumprir a meta de leitura ${goal} dias seguidos`;
     case "level": return `Chegar ao nível ${goal}`;
+    case "vicksPlays": return `Brincar ${goal === 1 ? "pela primeira vez" : `${goal} vezes`} com o Vicks`;
   }
 }
 
@@ -149,6 +151,12 @@ export const ACHIEVEMENTS: Achievement[] = [
   ...A("vicks", "items", [
     ["armario-5", "Guarda-roupa começando", 5, 2],
     ["armario-20", "Armário cheio", 20, 8],
+  ]),
+  ...A("vicks", "vicksPlays", [
+    ["brincar-1", "Primeira brincadeira", 1, 2],
+    ["brincar-10", "Parceiro de jogo", 10, 4],
+    ["brincar-30", "Melhores amigos", 30, 8],
+    ["brincar-100", "Campeão das brincadeiras", 100, 20],
   ]),
 ];
 

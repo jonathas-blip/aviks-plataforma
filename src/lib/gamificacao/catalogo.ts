@@ -23,10 +23,11 @@ export function tierFor(done: number): Tier | null {
   return null;
 }
 
-export type Slot = "fundo" | "roupa" | "cabeca" | "acessorio" | "sapatos" | "equipamento";
+export type Slot = "fundo" | "roupa" | "calca" | "cabeca" | "acessorio" | "sapatos" | "equipamento";
 export const SLOTS: { id: Slot; label: string }[] = [
   { id: "cabeca", label: "Cabeça" },
   { id: "roupa", label: "Roupa" },
+  { id: "calca", label: "Calças e bermudas" },
   { id: "acessorio", label: "Acessórios" },
   { id: "sapatos", label: "Sapatos" },
   { id: "equipamento", label: "Equipamento" },
@@ -38,7 +39,7 @@ export type Item = { slug: string; lote: string; slot: Slot; nome: string; preco
 /** Roupas que vestem o Vicks inteiro (vão para "Conjuntos completos" na loja; as demais são camisetas e blusas). */
 export const FULL_OUTFITS = new Set(["traje-noel", "vestido-mamae-noel", "macacao-rena", "corpo-neve", "kimono", "maio-natacao", "top-yoga"]);
 
-/** Categorias da loja (abas). "calcas" ainda não tem itens: o desenho do Vicks ganha pernas de roupa num lote futuro. */
+/** Categorias da loja (abas). */
 export type ShopCategory = "conjuntos" | "camisetas" | "calcas" | "chapeus" | "acessorios" | "sapatos" | "equipamentos" | "cenarios" | "visual";
 export const SHOP_CATEGORIES: { id: ShopCategory; label: string; emoji: string }[] = [
   { id: "conjuntos", label: "Conjuntos completos", emoji: "🧥" },
@@ -54,7 +55,7 @@ export const SHOP_CATEGORIES: { id: ShopCategory; label: string; emoji: string }
 
 export function categoryOf(item: Item): ShopCategory {
   if (item.slot === "roupa") return FULL_OUTFITS.has(item.slug) ? "conjuntos" : "camisetas";
-  return ({ cabeca: "chapeus", acessorio: "acessorios", sapatos: "sapatos", equipamento: "equipamentos", fundo: "cenarios" } as const)[item.slot];
+  return ({ calca: "calcas", cabeca: "chapeus", acessorio: "acessorios", sapatos: "sapatos", equipamento: "equipamentos", fundo: "cenarios" } as const)[item.slot];
 }
 export type Lote = { slug: string; titulo: string; descricao: string; destaque: string };
 
@@ -138,7 +139,7 @@ export const ITEMS: Item[] = [
   { slug: "chapeu-panama", lote: "chapeus", slot: "cabeca", nome: "Chapéu panamá", preco: 16, descricao: "Palha clara com faixa preta. Elegância de verão." },
   { slug: "chapeu-cowboy", lote: "chapeus", slot: "cabeca", nome: "Chapéu de cowboy", preco: 18, descricao: "Couro marrom, aba curvada." },
   { slug: "boina", lote: "chapeus", slot: "cabeca", nome: "Boina", preco: 12, descricao: "Vinho, com um charme parisiense." },
-  { slug: "bone-preto", lote: "chapeus", slot: "cabeca", nome: "Boné preto", preco: 12, descricao: "Copa funda e aba curva: cobre bem a cabeça." },
+  { slug: "bone-preto", lote: "chapeus", slot: "cabeca", nome: "Boné preto aba reta", preco: 12, descricao: "Todo preto, copa alta e aba reta, estilo street." },
   { slug: "bone-branco", lote: "chapeus", slot: "cabeca", nome: "Boné branco", preco: 12, descricao: "Clássico, com faixa e botão pretos." },
 
   // Paixão pelo futebol (só as cores; sem escudo, nome ou patrocínio de clube)
@@ -146,6 +147,7 @@ export const ITEMS: Item[] = [
   { slug: "camisa-verde", lote: "futebol", slot: "roupa", nome: "Camisa verde e branca", preco: 14, descricao: "Verde, com gola e detalhes brancos." },
   { slug: "camisa-alvinegra", lote: "futebol", slot: "roupa", nome: "Camisa alvinegra", preco: 14, descricao: "Branca, com gola e detalhes pretos." },
   { slug: "camisa-listrada-pb", lote: "futebol", slot: "roupa", nome: "Camisa listrada preta e branca", preco: 14, descricao: "Listras verticais em preto e branco." },
+  { slug: "calcao-pb", lote: "futebol", slot: "calca", nome: "Calção de jogador", preco: 8, descricao: "Preto, com cós e faixas laterais brancas." },
   { slug: "chapeu-pescador", lote: "chapeus", slot: "cabeca", nome: "Chapéu de pescador", preco: 10, descricao: "Bege, aba caída, perfeito para o sol." },
 ];
 

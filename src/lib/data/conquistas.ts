@@ -25,7 +25,7 @@ export async function readStats(tx: Tx, userId: string): Promise<Stats> {
            count(*) filter (where completed_at is not null)::int as done
     from public.study_assignments where user_id = ${userId}
     group by study_date order by study_date`;
-  const [c] = await tx<{ lessons: number; news: number; bible: number; english: number; assessments: number; items: number; books: number }[]>`
+  const [c] = await tx<{ lessons: number; news: number; bible: number; english: number; assessments: number; items: number; books: number; plays: number }[]>`
     select
       (select count(*)::int from public.lesson_progress where user_id = ${userId} and status = 'concluida') as lessons,
       (select count(distinct content_id)::int from public.study_assignments where user_id = ${userId} and area = 'news' and completed_at is not null) as news,
@@ -35,7 +35,8 @@ export async function readStats(tx: Tx, userId: string): Promise<Stats> {
          where exists (select 1 from public.assessment_attempts t
                        where t.assessment_id = a.id and t.user_id = ${userId} and t.submitted_at is not null and t.score >= a.passing_score)) as assessments,
       (select count(*)::int from public.avatar_purchases where user_id = ${userId}) as items,
-      (select count(*)::int from public.reading_books where user_id = ${userId} and status = 'concluido') as books`;
+      (select count(*)::int from public.reading_books where user_id = ${userId} and status = 'concluido') as books,
+      (select coalesce(max(play_count), 0)::int from public.vicks_state where user_id = ${userId}) as plays`;
   const readingDays = await tx<{ date: string }[]>`
     select to_char(log_date, 'YYYY-MM-DD') as date from public.reading_logs where user_id = ${userId}
     group by log_date having sum(pages) >= max(goal) order by log_date`;
@@ -61,6 +62,7 @@ export async function readStats(tx: Tx, userId: string): Promise<Stats> {
     items: c.items,
     books: c.books,
     readingStreak: bestRun(readingDays.map((d) => d.date)),
+    vicksPlays: c.plays,
     // Mesma conta do nível em getStudyStats (plano.ts): 10 pontos por seção + 20 por dia completo, 150 por nível.
     level: Math.floor((days.reduce((s, d) => s + d.done, 0) * 10 + days.filter((d) => d.planned > 0 && d.done >= d.planned).length * 20) / 150) + 1,
   };

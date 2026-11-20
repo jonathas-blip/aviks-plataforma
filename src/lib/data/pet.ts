@@ -1,26 +1,47 @@
 import "server-only";
 import { withUser, type Tx } from "@/lib/db";
-import { START, advance, type PetState } from "@/lib/gamificacao/pet";
+import { START, advance, careCoins, type PetState } from "@/lib/gamificacao/pet";
 
 type Row = { fome: string; energia: string; alegria: string; saude: string; sleeping: boolean; hurt: boolean; sick: boolean; updated_at: Date };
 
-/** Estado atual do Vicks (cria na primeira vez). Com `lock`, trava a linha até o fim da transação. */
-export async function readPet(tx: Tx, userId: string, lock = false): Promise<PetState> {
+const spDay = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" });
+
+/**
+ * Estado atual do Vicks (cria na primeira vez). Trava a linha, avança as barras até agora, grava o estado e soma o
+ * bem-estar de cada hora em vicks_care_days (base da nota semanal). Como grava sempre, nenhuma hora conta duas vezes.
+ */
+export async function readPet(tx: Tx, userId: string): Promise<PetState> {
   await tx`insert into public.vicks_state (user_id, fome, energia, alegria, saude)
     values (${userId}, ${START.fome}, ${START.energia}, ${START.alegria}, ${START.saude}) on conflict (user_id) do nothing`;
-  const [r] = lock
-    ? await tx<Row[]>`select fome, energia, alegria, saude, sleeping, hurt, sick, updated_at from public.vicks_state where user_id = ${userId} for update`
-    : await tx<Row[]>`select fome, energia, alegria, saude, sleeping, hurt, sick, updated_at from public.vicks_state where user_id = ${userId}`;
-  return advance({
-    fome: Number(r.fome),
-    energia: Number(r.energia),
-    alegria: Number(r.alegria),
-    saude: Number(r.saude),
-    sleeping: r.sleeping,
-    hurt: r.hurt,
-    sick: r.sick,
-    updatedAt: r.updated_at.toISOString(),
-  });
+  const [r] = await tx<Row[]>`select fome, energia, alegria, saude, sleeping, hurt, sick, updated_at from public.vicks_state where user_id = ${userId} for update`;
+  const days = new Map<string, { hours: number; sum: number }>();
+  const pet = advance(
+    {
+      fome: Number(r.fome),
+      energia: Number(r.energia),
+      alegria: Number(r.alegria),
+      saude: Number(r.saude),
+      sleeping: r.sleeping,
+      hurt: r.hurt,
+      sick: r.sick,
+      updatedAt: r.updated_at.toISOString(),
+    },
+    new Date(),
+    (at, hours, score) => {
+      const d = spDay.format(at);
+      const cur = days.get(d) ?? { hours: 0, sum: 0 };
+      cur.hours += hours;
+      cur.sum += hours * score;
+      days.set(d, cur);
+    },
+  );
+  for (const [day, v] of days) {
+    if (v.hours <= 0) continue;
+    await tx`insert into public.vicks_care_days (user_id, day, hours, score_sum) values (${userId}, ${day}, ${v.hours}, ${v.sum})
+      on conflict (user_id, day) do update set hours = vicks_care_days.hours + excluded.hours, score_sum = vicks_care_days.score_sum + excluded.score_sum`;
+  }
+  await savePet(tx, userId, pet);
+  return pet;
 }
 
 export async function savePet(tx: Tx, userId: string, s: PetState) {
@@ -30,4 +51,32 @@ export async function savePet(tx: Tx, userId: string, s: PetState) {
 
 export async function getPet(userId: string) {
   return withUser(userId, (tx) => readPet(tx, userId));
+}
+
+/** Segunda-feira da semana passada (São Paulo), no formato AAAA-MM-DD. */
+function lastWeekStart(now = new Date()) {
+  const today = new Date(`${spDay.format(now)}T12:00:00Z`);
+  const dow = (today.getUTCDay() + 6) % 7; // 0 = segunda
+  today.setUTCDate(today.getUTCDate() - dow - 7);
+  return today.toISOString().slice(0, 10);
+}
+
+export type CareReport = { weekStart: string; score: number; coins: number };
+
+/** Nota do cuidado da semana passada, se ainda não foi resgatada (null se não há horas registradas). */
+export async function readCareReport(tx: Tx, userId: string): Promise<CareReport | null> {
+  const weekStart = lastWeekStart();
+  const [done] = await tx`select 1 from public.vicks_care_rewards where user_id = ${userId} and week_start = ${weekStart}`;
+  if (done) return null;
+  const [w] = await tx<{ hours: string | null; sum: string | null }[]>`
+    select sum(hours) as hours, sum(score_sum) as sum from public.vicks_care_days
+    where user_id = ${userId} and day >= ${weekStart}::date and day < ${weekStart}::date + 7`;
+  const hours = Number(w?.hours ?? 0);
+  if (hours < 1) return null;
+  const score = Math.round(Number(w.sum) / hours);
+  return { weekStart, score, coins: careCoins(score) };
+}
+
+export async function getCareReport(userId: string) {
+  return withUser(userId, (tx) => readCareReport(tx, userId));
 }

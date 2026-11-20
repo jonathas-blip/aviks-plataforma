@@ -13,7 +13,8 @@ import { CatchGame } from "./catch-game";
 
 const fmtWait = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h${String(min % 60).padStart(2, "0")}` : `${min} min`);
 
-type Tab ="mercado" | "farmacia" | "brincar" | "frutas";
+type Tab = "mercado" | "farmacia" | "brincar";
+type Game = "chute" | "frutas";
 
 export function PetRoom({ initial, look, balance }: { initial: PetState; look: AvatarLook; balance: number }) {
   const [pet, setPet] = useState(initial);
@@ -23,6 +24,7 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
   const [pending, start] = useTransition();
   const [lightsKey, setLightsKey] = useState(0);
   const [tip, setTip] = useState(false);
+  const [game, setGame] = useState<Game>("chute");
   const [reaction, setReaction] = useState<{ expr: Expression; treat?: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const m = mood(pet);
@@ -165,13 +167,12 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
       </section>
 
       {/* Abas */}
-      <div className="grid grid-cols-4 gap-1.5" role="tablist">
+      <div className="grid grid-cols-3 gap-2" role="tablist">
         {(
           [
             ["mercado", "🛒 Mercado"],
             ["farmacia", "💊 Farmácia"],
-            ["brincar", "⚽ Chute"],
-            ["frutas", "🍓 Frutas"],
+            ["brincar", "🎮 Brincar"],
           ] as [Tab, string][]
         ).map(([id, label]) => (
           <button
@@ -180,21 +181,14 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
             aria-selected={tab === id}
             type="button"
             onClick={() => setTab(id)}
-            className={cn("min-h-12 rounded-xl px-1 text-xs font-bold sm:text-sm", tab === id ? "bg-navy-800 text-white" : "border border-line bg-surface text-navy-800")}
+            className={cn("min-h-12 rounded-xl px-1 text-sm font-bold", tab === id ? "bg-navy-800 text-white" : "border border-line bg-surface text-navy-800")}
           >
             {label}
           </button>
         ))}
       </div>
 
-      {tab === "frutas" ? (
-        <CatchGame
-          look={look}
-          disabled={!!playBlock}
-          reason={playBlock}
-          onFinish={(score) => run(() => finishCatch(score), 0, () => score >= 5 && react({ expr: "feliz" }))}
-        />
-      ) : tab !== "brincar" ? (
+      {tab !== "brincar" ? (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {CONSUMABLES.filter((c) => c.tipo === tab).map((c) => (
             <button
@@ -224,11 +218,46 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
           ))}
         </div>
       ) : (
-        <PenaltyGame
-          disabled={!!playBlock}
-          reason={playBlock}
-          onFinish={(goals) => run(() => finishMatch(goals), 0, () => goals >= 2 && react({ expr: "feliz" }))}
-        />
+        <div className="space-y-3">
+          {/* Escolha do jogo */}
+          <div className="grid grid-cols-2 gap-2">
+            {(
+              [
+                ["chute", "⚽", "Chute a gol", "Escolha o canto e vença o goleiro"],
+                ["frutas", "🍓", "Chuva de frutas", "Pegue as frutas e fuja das pedras"],
+              ] as [Game, string, string, string][]
+            ).map(([id, emoji, name, hint]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={game === id}
+                onClick={() => setGame(id)}
+                className={cn(
+                  "flex items-center gap-2 rounded-2xl border-2 p-3 text-left transition-colors",
+                  game === id ? "border-navy-800 bg-navy-800 text-white shadow" : "border-line bg-surface text-navy-800 hover:bg-mist",
+                )}
+              >
+                <span className="text-3xl" aria-hidden>
+                  {emoji}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold">{name}</span>
+                  <span className={cn("block text-[11px] leading-tight", game === id ? "text-white/75" : "text-ink-soft")}>{hint}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+          {game === "chute" ? (
+            <PenaltyGame disabled={!!playBlock} reason={playBlock} onFinish={(goals) => run(() => finishMatch(goals), 0, () => goals >= 2 && react({ expr: "feliz" }))} />
+          ) : (
+            <CatchGame
+              look={look}
+              disabled={!!playBlock}
+              reason={playBlock}
+              onFinish={(score) => run(() => finishCatch(score), 0, () => score >= 5 && react({ expr: "feliz" }))}
+            />
+          )}
+        </div>
       )}
     </div>
   );
