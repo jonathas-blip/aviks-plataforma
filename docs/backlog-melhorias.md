@@ -64,12 +64,16 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
   (vídeo primeiro, depois teoria, prática, caso e síntese) com botão "Marcar impulso como concluído". Módulo 01 "Mente
   que cresce" com 5 aulas, vídeos TED conferidos no YouTube (legenda pt-BR): 01 Carol Dweck (o poder do "ainda"),
   02 Angela Duckworth (garra), 03 Simon Sinek (comece pelo porquê), 04 Simon Sinek (líderes e segurança),
-  05 Eduardo Briceño (zona de aprendizado). **Próxima: 01-06** (ideia: Josh Kaufman, "The first 20 hours", TEDxCSU,
-  id 5MgBikgcWnY, 19:27, já verificado) — preferir também vídeos em português.
+  05 Eduardo Briceño (zona de aprendizado), 06 Josh Kaufman (as primeiras 20 horas), 07 Joel Moraes (mini-hábitos,
+  TEDxSantos, em português). **Próxima: 01-08.** Candidatos em português já conferidos (TEDx Talks, título/duração/id
+  em 20/11): Kau Mascarenhas "Como reiniciar a sua mente e praticar bons hábitos" (crXlh_maURY, 14:07), Milena Brentan
+  "À propósito, vamos falar de propósito" (Z6vo5I8eN8w, 18:05), Murilo Gun "Escolas matam a aprendizagem"
+  (WauIURFTpEc, 15:49). A transcrição do YouTube não abre pela ferramenta: escrever a aula pelo tema e pedir ao aluno
+  que anote as ideias do vídeo, sem atribuir falas ao palestrante.
 
 ## Produção de conteúdo (sessões simultâneas, até 5, com teto comum de 50% da janela de 5h)
 Próxima janela (renova 20/11 às 17h30): retomar juntas CFO (06.4), inglês Nível 1 (Unidade 13, 1085–1091), Provérbios
-(caps. 3–15), vendas para estética (03-01) e vídeos de impulso (01-06).
+(caps. 3–15), vendas para estética (03-01) e vídeos de impulso (01-08).
 Os itens de conteúdo grande (curso de vendas para estética, mais cursos iniciais, vídeos de impulso e Provérbios)
 são produzidos pelo mesmo sistema das aulas de inglês: skill `aula-ingles` + regras de economia da `melhoria-plataforma`,
 parada automática em 50% e ponto de parada registrado aqui. Fila: inglês (níveis em andamento) → Curso de Formação de CFO → Provérbios → curso de
