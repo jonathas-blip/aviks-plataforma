@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
-import { Loader2, Moon, ShoppingBag, Sun } from "lucide-react";
+import { Loader2, Moon, Pencil, ShoppingBag, Sun } from "lucide-react";
 import { Avatar } from "@/components/avatar";
 import { VicoinIcon } from "@/components/vicoin";
 import { cn } from "@/lib/cn";
@@ -121,6 +121,15 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
           </>
         )}
         <div className="relative isolate mx-auto mt-2 h-56 w-44">
+          {/* Lápis: editar o básico do Vicks (menino ou menina, cabelo e cores) */}
+          <Link
+            href="/loja?aba=visual"
+            aria-label="Editar o Vicks: menino ou menina, cabelo e cores"
+            title="Editar o Vicks"
+            className="absolute -top-1 -right-3 z-20 flex size-11 items-center justify-center rounded-full bg-white text-navy-800 shadow-lg ring-2 ring-gold-500 transition-transform hover:scale-105"
+          >
+            <Pencil className="size-5" aria-hidden />
+          </Link>
           <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated expression={expr} treat={reaction?.treat} className="relative size-full" title={`Vicks: ${m.text}`} />
           {pet.sleeping && (
             // Caminha: cabeceira atrás, cobertor por cima das perninhas.

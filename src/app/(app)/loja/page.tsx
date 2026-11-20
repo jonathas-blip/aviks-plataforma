@@ -5,13 +5,17 @@ import { getSessionContext } from "@/lib/auth";
 import { getShop } from "@/lib/data/estrelas";
 import { getPresence } from "@/lib/data/conquistas";
 import { MONTH_GIFT_CHECKINS } from "@/lib/gamificacao/conquistas";
+import { SHOP_CATEGORIES } from "@/lib/gamificacao/catalogo";
 import { PageHeader } from "@/components/ui";
 import { Shop } from "./shop";
 
 export const metadata: Metadata = { title: "Lojinha do avatar" };
 
-export default async function LojaPage() {
+export default async function LojaPage({ searchParams }: PageProps<"/loja">) {
   const ctx = await getSessionContext();
+  // ?aba=visual abre direto em "Cabelo e cor" (lápis do quadrinho do Vicks).
+  const aba = (await searchParams).aba;
+  const initialTab = SHOP_CATEGORIES.find((c) => c.id === aba)?.id ?? "conjuntos";
   const [shop, presence] = await Promise.all([getShop(ctx.userId), getPresence(ctx.userId)]);
   const gift = presence.monthCount >= MONTH_GIFT_CHECKINS && !presence.giftTaken;
   return (
@@ -37,7 +41,7 @@ export default async function LojaPage() {
           </Link>
         }
       />
-      <Shop look={shop.look} owned={shop.owned} balance={shop.balance.balance} gift={gift} />
+      <Shop look={shop.look} owned={shop.owned} balance={shop.balance.balance} gift={gift} initialTab={initialTab} />
     </>
   );
 }

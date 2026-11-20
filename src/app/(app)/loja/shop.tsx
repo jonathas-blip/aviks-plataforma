@@ -31,11 +31,23 @@ import { buyItem, buyKit, claimMonthlyGift, equipItem, setAppearance, type ShopR
 const LOTE_ORDER = new Map([...LOTES].reverse().map((l, i) => [l.slug, i]));
 const loteOf = (slug: string) => LOTES.find((l) => l.slug === slug);
 
-export function Shop({ look, owned, balance, gift = false }: { look: AvatarLook; owned: string[]; balance: number; gift?: boolean }) {
+export function Shop({
+  look,
+  owned,
+  balance,
+  gift = false,
+  initialTab = "conjuntos",
+}: {
+  look: AvatarLook;
+  owned: string[];
+  balance: number;
+  gift?: boolean;
+  initialTab?: ShopCategory;
+}) {
   const [preview, setPreview] = useState<Item | null>(null);
   const [kitPreview, setKitPreview] = useState<Kit | null>(null);
   const [msg, setMsg] = useState<ShopResult | null>(null);
-  const [tab, setTab] = useState<ShopCategory>("conjuntos");
+  const [tab, setTab] = useState<ShopCategory>(initialTab);
   const [pending, start] = useTransition();
   const has = new Set(owned);
 
