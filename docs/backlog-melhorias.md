@@ -80,6 +80,10 @@ vendas para estética → vídeos de impulso → novos cursos iniciais.
   tempo restante na tela.
 - ✅ Tela Cuidar do Vicks com botão para a loja (roupas, cabelos e cenários).
 - ✅ Cabelos novos do Vicks: topete e careca.
+- ✅ Loja organizada em abas de categoria (SHOP_CATEGORIES em catalogo.ts): Conjuntos completos (com os kits),
+  Camisetas e blusas, Calças e bermudas (em breve), Bonés e chapéus, Acessórios, Sapatos, Equipamentos, Cenários e
+  Cabelo e cor. O clique mostra só os itens da categoria; cada peça mostra o lote de origem.
+- ⬜ Lote de calças e bermudas: o desenho do Vicks precisa de um espaço novo para a parte de baixo (slot e migration).
 - ✅ Chapéus e bonés na loja (lote Chapéus e bonés: boné Aviks, aba reta, panamá, cowboy, boina, pescador).
 
 ## Já entregue

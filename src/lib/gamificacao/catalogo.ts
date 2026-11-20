@@ -34,6 +34,28 @@ export const SLOTS: { id: Slot; label: string }[] = [
 ];
 
 export type Item = { slug: string; lote: string; slot: Slot; nome: string; preco: number; descricao: string };
+
+/** Roupas que vestem o Vicks inteiro (vão para "Conjuntos completos" na loja; as demais são camisetas e blusas). */
+export const FULL_OUTFITS = new Set(["traje-noel", "vestido-mamae-noel", "macacao-rena", "corpo-neve", "kimono", "maio-natacao", "top-yoga"]);
+
+/** Categorias da loja (abas). "calcas" ainda não tem itens: o desenho do Vicks ganha pernas de roupa num lote futuro. */
+export type ShopCategory = "conjuntos" | "camisetas" | "calcas" | "chapeus" | "acessorios" | "sapatos" | "equipamentos" | "cenarios" | "visual";
+export const SHOP_CATEGORIES: { id: ShopCategory; label: string; emoji: string }[] = [
+  { id: "conjuntos", label: "Conjuntos completos", emoji: "🧥" },
+  { id: "camisetas", label: "Camisetas e blusas", emoji: "👕" },
+  { id: "calcas", label: "Calças e bermudas", emoji: "👖" },
+  { id: "chapeus", label: "Bonés e chapéus", emoji: "🧢" },
+  { id: "acessorios", label: "Acessórios", emoji: "🕶️" },
+  { id: "sapatos", label: "Sapatos", emoji: "👟" },
+  { id: "equipamentos", label: "Equipamentos", emoji: "⚽" },
+  { id: "cenarios", label: "Cenários", emoji: "🏞️" },
+  { id: "visual", label: "Cabelo e cor", emoji: "💇" },
+];
+
+export function categoryOf(item: Item): ShopCategory {
+  if (item.slot === "roupa") return FULL_OUTFITS.has(item.slug) ? "conjuntos" : "camisetas";
+  return ({ cabeca: "chapeus", acessorio: "acessorios", sapatos: "sapatos", equipamento: "equipamentos", fundo: "cenarios" } as const)[item.slot];
+}
 export type Lote = { slug: string; titulo: string; descricao: string; destaque: string };
 
 export const LOTES: Lote[] = [
