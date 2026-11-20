@@ -7,7 +7,9 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
 Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
 1. ✅ **Bolinha do Vicks desconfigurada**: agora desenhada direto no body (portal), presa ao canto com a área segura do
    iPhone, um pouco maior; html/body/main com overflow-x: clip para a página não "afastar" no iPhone.
-   (Causa exata não confirmada na tela do usuário: conferir no celular.)
+   Não resolveu no iPhone (app da Tela de Início deslocava o fixo, aparentemente pelo teclado "fantasma").
+   Decisão do usuário: **bolinha flutuante removida**; o recado do Vicks virou um balão no topo da tela inicial
+   (dentro da página, X esconde até amanhã).
 2. ⬜ **Vicks novo: corpo um pouco maior e roupa em duas peças (blusa + calça)**. As roupas atuais viram blusas (só a
    parte de cima); calças/bermudas aparecem nas perninhas maiores; conjuntos completos seguem cobrindo tudo.
    Vicks novo começa **careca** e com blusa + calça básicas grátis.
