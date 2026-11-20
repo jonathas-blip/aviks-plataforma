@@ -73,8 +73,9 @@ Objetivo: precificar com segurança, montar pacotes e planos de manutenção e f
 |---|---|---|---|
 | 04-01 | Quanto custa a sua hora: precificar serviços | [Como definir preço de venda — passo a passo](https://www.youtube.com/watch?v=l4zraPJbcPw) (Sebrae PR, 11:34) | 0:45–10:39 |
 | 04-02 | Pacotes, protocolos e planos de manutenção | [Venda mais de uma vez para o mesmo cliente](https://www.youtube.com/watch?v=qNIXBtXEwiw) (Sebrae PR, 6:36) | 0:00–6:36 |
-| 04-03 | Descontos, promoções e condições de pagamento | [Como definir o preço do meu produto ou serviço? — Sebrae, Me Explica](https://www.youtube.com/watch?v=4McVGNGz5fs) (Sebrae SP, 3:39) | 0:00–3:39 |
+| 04-03 | Descontos, promoções e condições de pagamento | [Até onde vale dar desconto no seu negócio? Desconto inteligente x desespero](https://www.youtube.com/watch?v=Cdt8Ti5jcs0) (Sebrae, 5:16) | 0:00–5:16 |
 | 04-04 | Fechamento: pedir a decisão com naturalidade | [How to Close a Deal, The Basics of Closing a Deal](https://www.youtube.com/watch?v=SJU7ZIaHuFU) (HubSpot Marketing, 4:51, EN) | 1:00–2:54 (capítulos "The Question Close" a "Summary Close"; evitar "Takeaway Close") |
+
 | 04-05 | Converter quem "só está olhando" | [Como vender para quem só olha? 6 dicas](https://www.youtube.com/watch?v=lZK0nDV-ayA) (Sebrae PR, 6:40) | 0:00–6:40 |
 
 ### Módulo 05 — Pós-venda, fidelização e indicação
@@ -135,11 +136,12 @@ Produzir por módulo; registrar aqui o ponto de parada.
 | 01-05 | pronta (vídeo confirmado) |
 | 02-01 a 02-05 | prontas (vídeos confirmados); commitadas, aguardando publicação |
 | 03-01 a 03-05 | prontas (vídeos confirmados); commitadas no branch, aguardando publicação |
-| 04-01 a 07-07 | a escrever (vídeos de 05-05, 06-02, 06-04, 07-06, 07-07 a confirmar; trechos de 05-04 e 06-03 a escolher) |
+| 04-01 a 04-05 | prontas (vídeos confirmados; 04-03 trocou para o vídeo do Sebrae sobre descontos); commitadas no branch, aguardando publicação |
+| 05-01 a 07-07 | a escrever (vídeos de 05-05, 06-02, 06-04, 07-06, 07-07 a confirmar; trechos de 05-04 e 06-03 a escolher) |
 
-**Ponto de parada (20/11/2026, 3ª sessão):** Módulos 01, 02 e 03 completos (15 aulas). Próximo: aula 04-01 (vídeo de
-04-04 já confirmado). Módulo 03 escrito com a janela de 19% → ~40% (5 produções juntas). Publicação do Módulo 03
-pendente: push bloqueado nesta sessão; commits no branch `claude/curso-vendas-estetica-b6ff88`.
+**Ponto de parada (20/11/2026, 3ª sessão):** Módulos 01 a 04 completos (20 aulas). Próximo: aula 05-01. Módulos 03 e
+04 escritos com a janela de 19% → ~41% (5 produções juntas). Publicação dos Módulos 03 e 04 pendente: push bloqueado
+nesta sessão; commits no branch `claude/curso-vendas-estetica-b6ff88`.
 
 Histórico — 2ª sessão: Módulo 02 (publicado pela sessão principal).
 
