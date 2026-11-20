@@ -33,11 +33,9 @@ export async function getStarMonth(userId: string, month: string) {
   const last = `${month}-${String(daysInMonth).padStart(2, "0")}`;
 
   return withUser(userId, async (tx) => {
+    // day_stars: seções de estudo do dia; treino ou meta de leitura garantem ao menos a estrela azul.
     const rows = await tx<{ date: string; done: number }[]>`
-      select to_char(study_date, 'YYYY-MM-DD') as date, count(*) filter (where completed_at is not null)::int as done
-      from public.study_assignments
-      where user_id = ${userId} and study_date between ${first} and ${last}
-      group by study_date`;
+      select to_char(day, 'YYYY-MM-DD') as date, done from public.day_stars() where day between ${first} and ${last}`;
     const byDate = new Map(rows.map((r) => [r.date, r.done]));
     const days: StarDay[] = Array.from({ length: daysInMonth }, (_, i) => {
       const date = `${month}-${String(i + 1).padStart(2, "0")}`;
@@ -45,14 +43,10 @@ export async function getStarMonth(userId: string, month: string) {
       return { date, done, tier: tierFor(done) };
     });
     const [all] = await tx<{ ouro: number; prata: number; bronze: number; azul: number; first_month: string | null }[]>`
-      with d as (
-        select study_date, count(*) filter (where completed_at is not null)::int as done
-        from public.study_assignments where user_id = ${userId} group by study_date
-      )
       select count(*) filter (where done >= 4)::int as ouro, count(*) filter (where done = 3)::int as prata,
              count(*) filter (where done = 2)::int as bronze, count(*) filter (where done = 1)::int as azul,
-             to_char(min(study_date), 'YYYY-MM') as first_month
-      from d`;
+             to_char(min(day), 'YYYY-MM') as first_month
+      from public.day_stars()`;
     return {
       today,
       days,
@@ -68,9 +62,7 @@ export async function getStarMonth(userId: string, month: string) {
 export async function getStarSummary(userId: string) {
   const today = todaySP();
   return withUser(userId, async (tx) => {
-    const [r] = await tx<{ done: number }[]>`
-      select count(*) filter (where completed_at is not null)::int as done
-      from public.study_assignments where user_id = ${userId} and study_date = ${today}`;
+    const [r] = await tx<{ done: number }[]>`select done from public.day_stars() where day = ${today}`;
     return { today: tierFor(r?.done ?? 0), done: r?.done ?? 0, balance: await readBalance(tx), look: await readLook(tx, userId) };
   });
 }

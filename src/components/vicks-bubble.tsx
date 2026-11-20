@@ -35,7 +35,8 @@ export function VicksBubble({
   const [recado, setRecado] = useState<string | null>(null);
 
   // De vez em quando o recado muda: o que ficou para trás, o lembrete das edições ou as estrelas.
-  const optionsKey = [...missed.map(missedPhrase), ...(remaining > 0 && newsOn ? [RELEASE_REMINDER] : [])].join("\n");
+  // O que ficou para trás ontem tem prioridade; sem isso, alterna o lembrete das edições e o recado das estrelas.
+  const optionsKey = (missed.length ? missed.map(missedPhrase) : remaining > 0 && newsOn ? [RELEASE_REMINDER, ""] : []).join("\n");
 
   useEffect(() => {
     let closed = false;
@@ -46,11 +47,11 @@ export function VicksBubble({
     // Aparece logo depois de montar; o balão abre sozinho por alguns segundos.
     const appear = setTimeout(() => {
       const options = optionsKey ? optionsKey.split("\n") : [];
-      setRecado(options.length && Math.random() < 0.75 ? options[Math.floor(Math.random() * options.length)] : null);
+      setRecado(options.length ? options[Math.floor(Math.random() * options.length)] || null : null);
       setVisible(true);
     }, 300);
     const show = setTimeout(() => setOpen(true), 1200);
-    const hide = setTimeout(() => setOpen(false), 7500);
+    const hide = setTimeout(() => setOpen(false), optionsKey ? 12000 : 7500);
     return () => {
       clearTimeout(appear);
       clearTimeout(show);
