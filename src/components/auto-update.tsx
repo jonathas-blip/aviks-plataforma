@@ -24,11 +24,16 @@ export function AutoUpdate() {
       if (document.visibilityState === "visible") void check();
     };
     void check();
+    // iPhone (app da Tela de Início): ao fechar o teclado, força o recálculo da tela; sem isso ela pode continuar
+    // "encolhida" e o que é fixo (bolinha do Vicks, janelas) fica flutuando no meio.
+    const onFocusOut = () => setTimeout(() => window.scrollTo(window.scrollX, window.scrollY), 80);
+    document.addEventListener("focusout", onFocusOut);
     document.addEventListener("visibilitychange", onVisible);
     window.addEventListener("pageshow", onVisible);
     const timer = setInterval(check, 10 * 60 * 1000);
     return () => {
       document.removeEventListener("visibilitychange", onVisible);
+      document.removeEventListener("focusout", onFocusOut);
       window.removeEventListener("pageshow", onVisible);
       clearInterval(timer);
     };
