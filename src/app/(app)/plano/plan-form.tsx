@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { Check, Clock, Lightbulb, Loader2, Lock, Minus, Plus, Sparkles } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { COURSES, IDEAL_MINUTES, LANGUAGES, ROUTINE, ROUTINE_KEYS, fmtMinutes, suggestRoutine, type RoutineKey } from "@/lib/rotina";
+import { COURSES, COURSE_SWITCH_PRICE, IDEAL_MINUTES, LANGUAGES, ROUTINE, ROUTINE_KEYS, fmtMinutes, suggestRoutine, type RoutineKey } from "@/lib/rotina";
 import { savePlan, type PlanState } from "./actions";
 
 const PRESETS = [30, 45, 60, 90, 120, 150, 180];
@@ -198,6 +198,12 @@ export function PlanForm({
                         );
                       })}
                     </div>
+                    {k === "financeiro" && !firstTime && course !== initialCourse && (
+                      <p className="mt-2 rounded-lg bg-gold-100 px-3 py-2 text-xs text-navy-800">
+                        Trocar de curso custa <strong>{COURSE_SWITCH_PRICE} Vicoins</strong>. O progresso do curso atual fica guardado e, se voltar, você
+                        continua de onde parou.
+                      </p>
+                    )}
                   </fieldset>
                 )}
               </div>

@@ -12,6 +12,7 @@ import { READING_COINS } from "@/lib/gamificacao/leitura";
 import { cn } from "@/lib/cn";
 
 const ORDER: Tier[] = ["azul", "bronze", "prata", "ouro"];
+const NAME: Record<Tier, string> = { azul: "Azul", bronze: "Bronze", prata: "Prata", ouro: "Ouro" };
 
 /** Faixa do topo: Vicks animado, saldo em Vicoins e a estrela do dia (toque para ver como funciona). */
 export function TopHero({ look, balance, tier, done }: { look: AvatarLook; balance: number; tier: Tier | null; done: number }) {
@@ -21,27 +22,37 @@ export function TopHero({ look, balance, tier, done }: { look: AvatarLook; balan
 
   return (
     <>
-      <section className="flex items-center gap-3 rounded-3xl border border-line bg-surface px-3 py-2 shadow-sm">
-        <Link href="/armario" aria-label="Armário do Vicks" className="shrink-0">
-          <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated crop className="size-[4.5rem]" title="Vicks" />
+      <section className="grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-3xl border border-line bg-gradient-to-r from-[#eef4fb] via-surface to-[#fff8e6] px-3 py-2 shadow-sm">
+        {/* Vicks de corpo inteiro (sem zoom), para aparecerem os pezinhos */}
+        <Link href="/armario" aria-label="Armário do Vicks" className="block h-[5.5rem] w-[4.5rem] shrink-0">
+          <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated className="size-full" title="Vicks" />
         </Link>
 
-        <Link href="/loja" className="flex min-h-11 items-center gap-1.5 rounded-full bg-[#eaf3fd] py-1 pr-3 pl-1 ring-1 ring-[#3f88d6]/30" aria-label={`${balance} Vicoins, abrir a loja`}>
-          <VicoinIcon className="size-8" />
-          <span className="font-display text-lg font-bold text-[#1f5a9e] tabular-nums">{balance}</span>
+        {/* Saldo */}
+        <Link
+          href="/loja"
+          aria-label={`${balance} Vicoins, abrir a loja`}
+          className="flex flex-col items-center justify-center gap-0.5 justify-self-center rounded-2xl px-3 py-1.5 hover:bg-white/70"
+        >
+          <span className="flex items-center gap-1.5">
+            <VicoinIcon className="size-9" />
+            <span className="font-display text-2xl leading-none font-bold text-[#1f5a9e] tabular-nums">{balance}</span>
+          </span>
+          <span className="text-[11px] font-semibold text-ink-soft">Vicoins</span>
         </Link>
 
+        {/* Estrela do dia */}
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="ml-auto flex items-center gap-2 rounded-2xl px-2 py-1 text-right hover:bg-mist"
           aria-label="Estrela de hoje: ver como funcionam as estrelas"
+          className="flex w-24 flex-col items-center gap-0.5 rounded-2xl px-1 py-1.5 text-center hover:bg-white/70"
         >
-          <span className="min-w-0">
-            <span className="block text-[11px] font-semibold tracking-[0.12em] text-gold-600 uppercase">Estrela de hoje</span>
-            <span className="block text-xs text-ink-soft">{next ? `${STARS[next].sections - done} p/ ${STARS[next].label.replace("Estrela ", "").replace(" de consideração", "")}` : "Ouro garantido!"}</span>
+          <StarIcon tier={tier} className={cn("size-12 drop-shadow", !tier && "opacity-40 grayscale")} />
+          <span className="text-[11px] leading-tight font-bold text-navy-800">{tier ? `Estrela ${NAME[tier]}` : "Estrela de hoje"}</span>
+          <span className="text-[10px] leading-tight text-ink-soft">
+            {next ? `+${STARS[next].sections - done} ${STARS[next].sections - done === 1 ? "seção" : "seções"} p/ ${NAME[next].toLowerCase()}` : "Ouro garantido!"}
           </span>
-          <StarIcon tier={tier} className={cn("size-14 shrink-0 drop-shadow", !tier && "opacity-40 grayscale")} />
         </button>
       </section>
 

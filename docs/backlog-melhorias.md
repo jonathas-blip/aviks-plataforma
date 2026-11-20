@@ -10,7 +10,7 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
   fazer cada etapa em um momento diferente do dia.
 - ✅ **Inglês na trilha inicial**: quem escolhe inglês faz o exame de proficiência logo depois de montar a rotina.
 - ✅ Seção "Cursos" (antes Financeiro): a pessoa escolhe um curso por vez na lista (COURSES em src/lib/rotina.ts; vendas para estética aparece como em breve). Idiomas segue a mesma lógica, um idioma por vez (espanhol e francês em breve). Falta: o painel e a trilha usarem o curso escolhido quando houver mais de um curso ativo.
-- ⬜ Curso livre amarra a rotina ao curso. Trocar de curso salva o progresso, retoma o outro de onde parou e custa Vicoins.
+- ✅ Curso livre amarra a rotina ao curso (troca custa 20 Vicoins, COURSE_SWITCH_PRICE). Trocar de curso salva o progresso, retoma o outro de onde parou e custa Vicoins.
 - ✅ Lição não feita repete no dia seguinte com frase de incentivo do Vicks ("Poxa, vi que você não treinou ontem…").
 - ✅ Lembrete do Vicks na página inicial: concluir as tarefas do dia libera as próximas edições.
 

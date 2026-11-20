@@ -6,7 +6,7 @@ import { z } from "zod";
 import { getSessionContext } from "@/lib/auth";
 import { withUser } from "@/lib/db";
 import { finishedLessonsOfToday, todaySP, type Area } from "@/lib/data/plano";
-import { COURSES, LANGUAGES, ROUTINE, ROUTINE_KEYS, fmtMinutes, type RoutineKey } from "@/lib/rotina";
+import { COURSES, COURSE_SWITCH_PRICE, LANGUAGES, ROUTINE, ROUTINE_KEYS, fmtMinutes, type RoutineKey } from "@/lib/rotina";
 
 export type PlanState = { error?: string };
 
@@ -36,8 +36,24 @@ export async function savePlan(_: PlanState, formData: FormData): Promise<PlanSt
   if (total > p.available) return { error: `A rotina soma ${fmtMinutes(total)}, mais que os ${fmtMinutes(p.available)} disponíveis. Tire uma seção ou aumente seu tempo.` };
 
   let placement = false;
+  let blocked: string | null = null;
   try {
     placement = await withUser(ctx.userId, async (tx) => {
+      // Troca de curso com o atual já em andamento custa Vicoins (o progresso de cada curso fica guardado).
+      const [prev] = await tx<{ course: string }[]>`select course_slug as course from public.study_plans where user_id = ${ctx.userId} for update`;
+      if (prev && prev.course !== p.course && p.financeiro > 0) {
+        const [started] = await tx<{ ok: boolean }[]>`
+          select exists (select 1 from public.study_assignments where user_id = ${ctx.userId} and area = 'financeiro' and completed_at is not null) as ok`;
+        if (started.ok) {
+          const [b] = await tx<{ balance: number }[]>`select balance from public.star_balance()`;
+          if (b.balance < COURSE_SWITCH_PRICE) {
+            blocked = `Trocar de curso custa ${COURSE_SWITCH_PRICE} Vicoins e você tem ${b.balance}. Que tal concluir o curso atual?`;
+            return false;
+          }
+          await tx`insert into public.course_switches (user_id, from_course, to_course, price)
+            values (${ctx.userId}, ${prev.course}, ${p.course}, ${COURSE_SWITCH_PRICE})`;
+        }
+      }
       await tx`
         insert into public.study_plans (user_id, financeiro_minutes, news_minutes, espiritualidade_minutes, idiomas_minutes,
                                         esporte_minutes, leitura_minutes, available_minutes, course_slug, language)
@@ -58,6 +74,7 @@ export async function savePlan(_: PlanState, formData: FormData): Promise<PlanSt
   } catch {
     return { error: "Não foi possível salvar. Tente novamente." };
   }
+  if (blocked) return { error: blocked };
   revalidatePath("/dashboard");
   redirect(placement ? "/idiomas/nivelamento?inicio=1" : "/dashboard");
 }

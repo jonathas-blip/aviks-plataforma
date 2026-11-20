@@ -57,6 +57,9 @@ export const COURSES = [
   { slug: "vendas-estetica", nome: "Vendas para Estética", emoji: "💆", ativo: true, track: "vendas-estetica" },
 ] as const;
 
+/** Trocar o curso em andamento por outro custa Vicoins (incentivo a concluir o que começou). */
+export const COURSE_SWITCH_PRICE = 20;
+
 /** Trilha (tracks.slug) do curso escolhido; padrão: Formação de CFO. */
 export const trackOf = (course: string | null | undefined) => COURSES.find((c) => c.slug === course)?.track ?? "formacao-executiva";
 export const courseName = (course: string | null | undefined) => COURSES.find((c) => c.slug === course)?.nome ?? COURSES[0].nome;
