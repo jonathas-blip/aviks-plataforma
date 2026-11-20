@@ -201,7 +201,262 @@ function hairParts(
       <path d={CURL_FILL} fill={p.h} />
     </>
   );
+  const CAP = "M-51 -2 C-56 -40 -28 -62 0 -62 C30 -62 56 -40 51 -2 C40 -22 20 -30 0 -30 C-20 -30 -40 -22 -51 -2Z";
+  const shaved = <path d="M-47 -8 C-51 -36 -26 -54 0 -54 C26 -54 51 -36 47 -8 C36 -22 18 -27 0 -27 C-18 -27 -36 -22 -47 -8Z" fill={p.h} opacity=".45" />;
+  const longBack = (
+    <path d="M-60 -20 C-62 -60 -30 -74 0 -74 C30 -74 62 -60 60 -20 L62 58 Q48 66 38 52 L-38 52 Q-48 66 -62 58Z" fill={p.h} {...stroke} />
+  );
   switch (hair) {
+    // ---------- Menino ----------
+    case "espetado":
+      return {
+        back: null,
+        front: (
+          <>
+            <path
+              d="M-52 -4 L-64 -28 L-46 -34 L-58 -60 L-30 -52 L-26 -86 L-6 -62 L8 -94 L18 -62 L44 -82 L38 -52 L64 -54 L50 -30 L62 -10 L46 -14 C40 -24 24 -30 0 -32 C-22 -30 -40 -22 -52 -4Z"
+              fill={p.h}
+              {...stroke}
+            />
+            {lines("M-26 -50 L-14 -38 M8 -60 L6 -42 M30 -54 L22 -40")}
+            {shine}
+          </>
+        ),
+      };
+    case "moicano":
+      return {
+        back: null,
+        front: (
+          <>
+            {shaved}
+            <path d="M-14 -56 C-20 -78 -8 -100 2 -106 C10 -98 22 -78 14 -56 C8 -50 -8 -50 -14 -56Z" fill={p.h} {...stroke} />
+            {lines("M0 -98 L0 -60 M-8 -84 L-6 -62 M8 -84 L6 -62")}
+          </>
+        ),
+      };
+    case "undercut":
+      return {
+        back: null,
+        front: (
+          <>
+            {shaved}
+            <path d="M-46 -22 C-52 -54 -22 -72 8 -70 C36 -68 56 -52 52 -30 C46 -40 32 -44 14 -42 C-6 -40 -30 -34 -46 -22Z" fill={p.h} {...stroke} />
+            {lines("M-30 -50 C-10 -62 20 -62 40 -50 M-36 -36 C-14 -48 16 -50 44 -40")}
+            {shine}
+          </>
+        ),
+      };
+    case "afro":
+      return {
+        back: <circle cx="0" cy="-40" r="72" fill={p.h} stroke={p.o} strokeWidth="2.5" />,
+        front: (
+          <>
+            <path d="M-54 -6 C-58 -30 -46 -48 -26 -54 C-8 -48 8 -48 26 -54 C46 -48 58 -30 54 -6 C44 -24 24 -32 0 -32 C-24 -32 -44 -24 -54 -6Z" fill={p.h} {...stroke} />
+            {lines("M-40 -70 q6 -6 12 0 M24 -80 q6 -6 12 0 M-8 -92 q6 -6 12 0 M44 -52 q6 -6 12 0 M-58 -44 q6 -6 12 0")}
+          </>
+        ),
+      };
+    case "dreads":
+      return {
+        back: (
+          <g fill={p.h} stroke={p.o} strokeWidth="2.5">
+            {[-62, -52, -42, 42, 52, 62].map((x, i) => (
+              <rect key={x} x={x - 5} y={-34 + (i % 2) * 6} width="10" height={58 - (i % 3) * 8} rx="5" />
+            ))}
+          </g>
+        ),
+        front: (
+          <>
+            <path d={CAP} fill={p.h} {...stroke} />
+            {lines("M-36 -52 L-30 -34 M-14 -60 L-12 -34 M8 -60 L8 -34 M30 -54 L26 -34")}
+          </>
+        ),
+      };
+    case "samurai":
+      return {
+        back: (
+          <>
+            <circle cx="0" cy="-78" r="13" fill={p.h} stroke={p.o} strokeWidth="2.5" />
+            <rect x="-9" y="-68" width="18" height="6" rx="3" fill="#b42318" stroke={INK} strokeWidth="2" />
+          </>
+        ),
+        front: (
+          <>
+            <path d={CAP} fill={p.h} {...stroke} />
+            {lines("M-40 -30 C-30 -50 -12 -60 0 -62 M40 -30 C30 -50 12 -60 0 -62")}
+            {shine}
+          </>
+        ),
+      };
+    case "tigela":
+      return {
+        back: null,
+        front: (
+          <>
+            <path d="M-57 -6 C-62 -50 -30 -68 0 -68 C30 -68 62 -50 57 -6 L57 -16 C40 -18 -40 -18 -57 -16Z" fill={p.h} {...stroke} />
+            {lines("M-40 -18 L-38 -40 M-20 -18 L-18 -50 M0 -18 L0 -54 M20 -18 L18 -50 M40 -18 L38 -40")}
+            {shine}
+          </>
+        ),
+      };
+    case "emo":
+      return {
+        back: null,
+        front: (
+          <>
+            <path
+              d="M-51 -2 C-56 -40 -28 -64 2 -64 C32 -64 56 -40 52 -2 C54 14 46 26 34 28 C30 10 18 -6 -4 -16 C-24 -24 -42 -16 -51 -2Z"
+              fill={p.h}
+              {...stroke}
+            />
+            {lines("M-4 -52 C14 -40 28 -18 32 14 M-22 -46 C-2 -36 14 -18 20 6")}
+            {shine}
+          </>
+        ),
+      };
+    // ---------- Menina ----------
+    case "chiquinhas":
+      return {
+        back: (
+          <g fill={p.h} stroke={p.o} strokeWidth="2.5">
+            <path d="M-50 -40 C-86 -40 -96 0 -84 40 C-80 54 -70 62 -62 58 C-74 30 -70 -6 -50 -22Z" />
+            <path d="M50 -40 C86 -40 96 0 84 40 C80 54 70 62 62 58 C74 30 70 -6 50 -22Z" />
+          </g>
+        ),
+        front: (
+          <>
+            {girlFringe}
+            {shine}
+            <circle cx="-50" cy="-36" r="7" fill="#ec4899" stroke={INK} strokeWidth="2" />
+            <circle cx="50" cy="-36" r="7" fill="#ec4899" stroke={INK} strokeWidth="2" />
+          </>
+        ),
+      };
+    case "tranca":
+      return {
+        back: null,
+        front: (
+          <>
+            {girlFringe}
+            <g fill={p.h} stroke={p.o} strokeWidth="2.5">
+              {[
+                [44, -6],
+                [50, 8],
+                [54, 22],
+                [56, 36],
+                [56, 50],
+              ].map(([x, y]) => (
+                <ellipse key={y} cx={x} cy={y} rx="10" ry="8" />
+              ))}
+            </g>
+            <rect x="48" y="58" width="16" height="7" rx="3" fill="#e9c46a" stroke={INK} strokeWidth="2" />
+            {shine}
+          </>
+        ),
+      };
+    case "liso-longo":
+      return {
+        back: longBack,
+        front: (
+          <>
+            {girlFringe}
+            {lines("M-52 -4 L-56 40 M52 -4 L56 40")}
+            {shine}
+          </>
+        ),
+      };
+    case "hime":
+      return {
+        back: longBack,
+        front: (
+          <>
+            <path d="M-52 -14 C-56 -48 -28 -66 0 -66 C28 -66 56 -48 52 -14 L52 -18 C30 -20 -30 -20 -52 -18Z" fill={p.h} {...stroke} />
+            <path d="M-56 -16 L-44 -16 L-44 30 L-56 30Z M56 -16 L44 -16 L44 30 L56 30Z" fill={p.h} {...stroke} />
+            {lines("M-30 -20 L-30 -46 M0 -20 L0 -54 M30 -20 L30 -46")}
+            {shine}
+          </>
+        ),
+      };
+    case "coque-duplo":
+      return {
+        back: (
+          <g fill={p.h} stroke={p.o} strokeWidth="2.5">
+            <circle cx="-42" cy="-62" r="17" />
+            <circle cx="42" cy="-62" r="17" />
+          </g>
+        ),
+        front: (
+          <>
+            {girlFringe}
+            {lines("M-50 -66 q8 -8 16 0 M34 -66 q8 -8 16 0")}
+            {shine}
+          </>
+        ),
+      };
+    case "afro-puff":
+      return {
+        back: <circle cx="0" cy="-84" r="28" fill={p.h} stroke={p.o} strokeWidth="2.5" />,
+        front: (
+          <>
+            <path d={CAP} fill={p.h} {...stroke} />
+            <rect x="-14" y="-62" width="28" height="7" rx="3.5" fill="#f2c94c" stroke={INK} strokeWidth="2" />
+            {lines("M-14 -98 q6 -6 12 0 M6 -92 q6 -6 12 0")}
+          </>
+        ),
+      };
+    case "pixie":
+      return {
+        back: null,
+        front: (
+          <>
+            <path
+              d="M-51 -6 C-56 -42 -26 -64 2 -62 C32 -62 56 -40 50 -8 C40 -18 26 -26 10 -22 C-2 -30 -20 -30 -30 -22 C-40 -22 -46 -14 -51 -6Z"
+              fill={p.h}
+              {...stroke}
+            />
+            {lines("M-20 -50 C-8 -40 4 -30 10 -24 M8 -54 C20 -44 30 -32 36 -20")}
+            <circle cx="38" cy="-30" r="5" fill="#ec4899" stroke={INK} strokeWidth="1.5" />
+            {shine}
+          </>
+        ),
+      };
+    case "rabo-alto":
+      return {
+        back: (
+          <path
+            d="M8 -68 C40 -100 82 -84 76 -42 C72 -18 64 4 54 16 C58 -10 58 -36 42 -50 C32 -58 20 -62 8 -62Z"
+            fill={p.h}
+            stroke={p.o}
+            strokeWidth="2.5"
+          />
+        ),
+        front: (
+          <>
+            {girlFringe}
+            <rect x="0" y="-74" width="16" height="10" rx="4" fill="#ec4899" stroke={INK} strokeWidth="2" transform="rotate(-30 8 -69)" />
+            {shine}
+          </>
+        ),
+      };
+    case "volumoso":
+      return {
+        back: (
+          <>
+            <Curls pts={CURL_SIDES} r={18} p={p} />
+            <Curls
+              pts={[
+                [-64, 50],
+                [64, 50],
+                [-36, -62],
+                [36, -62],
+              ]}
+              r={16}
+              p={p}
+            />
+          </>
+        ),
+        front: curlCap,
+      };
     case "repartido":
       return {
         back: null,
@@ -357,6 +612,23 @@ const HAT: Record<Hair, { y: number; s: number }> = {
   repartido: { y: -32, s: 0.74 },
   topete: { y: -38, s: 0.78 },
   careca: { y: -28, s: 0.72 },
+  espetado: { y: -40, s: 0.84 },
+  moicano: { y: -34, s: 0.76 },
+  undercut: { y: -36, s: 0.76 },
+  afro: { y: -56, s: 1.05 },
+  dreads: { y: -32, s: 0.8 },
+  samurai: { y: -32, s: 0.74 },
+  tigela: { y: -36, s: 0.82 },
+  emo: { y: -32, s: 0.76 },
+  chiquinhas: { y: -32, s: 0.76 },
+  tranca: { y: -32, s: 0.74 },
+  "liso-longo": { y: -36, s: 0.84 },
+  hime: { y: -34, s: 0.8 },
+  "coque-duplo": { y: -40, s: 0.86 },
+  "afro-puff": { y: -32, s: 0.74 },
+  pixie: { y: -32, s: 0.74 },
+  "rabo-alto": { y: -34, s: 0.76 },
+  volumoso: { y: -40, s: 0.9 },
   cachos: { y: -36, s: 0.8 },
   "cachos-longos": { y: -36, s: 0.82 },
   chanel: { y: -36, s: 0.84 },

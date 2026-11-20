@@ -154,18 +154,42 @@ export type Base = "homem" | "mulher";
 export const BASES: Record<Base, string> = { homem: "Menino", mulher: "Menina" };
 
 /** Penteados do Vicks (qualquer Vicks pode usar qualquer um). */
-export type Hair = "mechas" | "repartido" | "topete" | "careca" | "cachos" | "cachos-longos" | "chanel" | "ondas" | "rabo" | "coque";
+/** Penteados do Vicks, em dois grupos (menino e menina), inspirados em desenhos e animes. */
+export const HAIR_GROUPS = {
+  menino: ["mechas", "repartido", "topete", "careca", "cachos", "espetado", "moicano", "undercut", "afro", "dreads", "samurai", "tigela", "emo"],
+  menina: ["chanel", "ondas", "rabo", "coque", "cachos-longos", "chiquinhas", "tranca", "liso-longo", "hime", "coque-duplo", "afro-puff", "pixie", "rabo-alto", "volumoso"],
+} as const;
+
+export type Hair = (typeof HAIR_GROUPS)["menino"][number] | (typeof HAIR_GROUPS)["menina"][number];
+
 export const HAIRS: Record<Hair, string> = {
   mechas: "Franja de lado",
   repartido: "Repartido",
   topete: "Topete",
   careca: "Careca",
   cachos: "Cachinhos",
-  "cachos-longos": "Cacheado longo",
+  espetado: "Espetado (anime)",
+  moicano: "Moicano",
+  undercut: "Undercut",
+  afro: "Black power",
+  dreads: "Dreads",
+  samurai: "Coque samurai",
+  tigela: "Tigelinha",
+  emo: "Franjão emo",
   chanel: "Chanel",
   ondas: "Ondulado",
   rabo: "Rabo de cavalo",
   coque: "Meio preso",
+  "cachos-longos": "Cacheado longo",
+  chiquinhas: "Maria-chiquinha (anime)",
+  tranca: "Trança lateral",
+  "liso-longo": "Liso longo",
+  hime: "Franja reta (hime)",
+  "coque-duplo": "Coque duplo",
+  "afro-puff": "Afro puff",
+  pixie: "Pixie",
+  "rabo-alto": "Rabo alto",
+  volumoso: "Cacheado volumoso",
 };
 
 /** Cores do corpo do Vicks. */
