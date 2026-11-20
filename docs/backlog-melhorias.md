@@ -35,8 +35,10 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
 ## Produção de conteúdo (sessões de produção, uma por vez, até 50% da janela de 5h)
 Os itens de conteúdo grande (curso de vendas para estética, mais cursos iniciais, vídeos de impulso e Provérbios)
 são produzidos pelo mesmo sistema das aulas de inglês: skill `aula-ingles` + regras de economia da `melhoria-plataforma`,
-parada automática em 50% e ponto de parada registrado aqui. Fila: inglês (níveis em andamento) → Provérbios → curso de
+parada automática em 50% e ponto de parada registrado aqui. Fila: inglês (níveis em andamento) → Curso de Formação de CFO → Provérbios → curso de
 vendas para estética → vídeos de impulso → novos cursos iniciais.
+
+- ⬜ **Curso de Formação de CFO (continuação)**: subtarefa exclusiva de produção, até 50% da janela. Curso longo, com profundidade de pós-graduação (14 módulos da matriz em docs/especificacoes/ e registro em docs/producao-conteudo.md; hoje 25 aulas publicadas). Mesmo formato de content/formacao/MM-AA.md (teoria, vídeo de apoio verificado, aplicação, caso, síntese, referências).
 
 ## Espiritualidade
 - ⬜ Curso de Provérbios desde o capítulo 1: produzir os capítulos que faltam antes do ponto atual, para quem começa
@@ -58,4 +60,4 @@ vendas para estética → vídeos de impulso → novos cursos iniciais.
 - ✅ Leitura Diária (livro, capa, meta de páginas, sequência, bônus, lista de lidos).
 - ✅ Duolingo abre o aplicativo no celular e o site no computador.
 - ✅ Reconhecimento de voz em inglês mais tolerante.
-- 🔎 Gravador de voz em inglês: confirmar com o usuário se melhorou no celular.
+- ✅ Gravador de voz em inglês: o usuário confirmou que melhorou no celular.

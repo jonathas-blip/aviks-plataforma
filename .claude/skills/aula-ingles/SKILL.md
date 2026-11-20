@@ -75,7 +75,8 @@ Inglês 100% correto e natural (americano, nota britânica quando útil); toda f
 
 ## Limite de uso: no máximo 50% de cada janela (regra do usuário)
 
-Vale para **toda produção de conteúdo**, não só inglês: Provérbios desde o cap. 1, curso de vendas para estética (com vídeos de apoio curados), novos cursos iniciais e vídeos de impulso são submódulos desta mesma tarefa. Uma sessão de produção por vez; a fila e o ponto de parada de cada conteúdo ficam em `docs/backlog-melhorias.md` (seção Produção de conteúdo).
+Vale para **toda produção de conteúdo**, não só inglês: continuação do Curso de Formação de CFO (subtarefa exclusiva,
+profundidade de pós-graduação), Provérbios desde o cap. 1, curso de vendas para estética (com vídeos de apoio curados), novos cursos iniciais e vídeos de impulso são submódulos desta mesma tarefa. Uma sessão de produção por vez; a fila e o ponto de parada de cada conteúdo ficam em `docs/backlog-melhorias.md` (seção Produção de conteúdo).
 **Economia de tokens é obrigatória em toda sessão de produção**: siga também as seções 3 e 4 da skill
 `.claude/skills/melhoria-plataforma/SKILL.md` (busca sempre com `path`, nunca na raiz; não reler; PowerShell; chamadas
 em paralelo) e publique com `powershell -File scripts/publicar.ps1`. Para conteúdos que não são inglês, use o mesmo
