@@ -227,7 +227,11 @@ export function Shop({
                 key={b}
                 type="button"
                 disabled={pending}
-                onClick={() => run(() => setAppearance({ base: b }))}
+                onClick={() => {
+                  // Cada base tem os próprios penteados: ao trocar, o cabelo vira o primeiro do grupo se não servir.
+                  const group = HAIR_GROUPS[b === "mulher" ? "menina" : "menino"] as readonly Hair[];
+                  run(() => setAppearance(group.includes(look.hair) ? { base: b } : { base: b, hair: group[0] }));
+                }}
                 className={cn(
                   "min-h-11 rounded-lg border text-sm font-semibold",
                   look.base === b
@@ -245,7 +249,9 @@ export function Shop({
               ["menino", "Penteados · Menino"],
               ["menina", "Penteados · Menina"],
             ] as const
-          ).map(([group, title]) => (
+          )
+            .filter(([group]) => group === (look.base === "mulher" ? "menina" : "menino"))
+            .map(([group, title]) => (
             <div key={group}>
               <p className="mt-4 text-xs font-bold tracking-[0.14em] text-ink-soft uppercase">
                 {title}

@@ -5,9 +5,25 @@ import { z } from "zod";
 import { getSessionContext } from "@/lib/auth";
 import { withUser } from "@/lib/db";
 import { readPet, savePet } from "@/lib/data/pet";
-import { GOAL_JOY, KICKS, PLAY_ENERGY, apply, consumableBySlug, type PetState } from "@/lib/gamificacao/pet";
+import { CATCH_MAX, CURED_HEALTH, GOAL_JOY, KICKS, PLAY_ENERGY, apply, catchReward, consumableBySlug, hurtChance, type PetState } from "@/lib/gamificacao/pet";
 
 export type PetResult = { ok: boolean; message: string; pet?: PetState };
+
+/** Motivo para não brincar agora (ou null). */
+function cannotPlay(pet: PetState): string | null {
+  if (pet.sleeping) return "O Vicks está dormindo.";
+  if (pet.sick) return "O Vicks está doente. Dê o remédio da farmácia antes de brincar.";
+  if (pet.hurt) return "O Vicks está machucado. Um curativo da farmácia e ele volta a brincar.";
+  if (pet.energia < PLAY_ENERGY) return "O Vicks está sem energia para brincar. Deixe ele dormir um pouco.";
+  return null;
+}
+
+/** Depois de brincar: a energia de antes decide o risco de se machucar (azar). */
+function maybeHurt(next: PetState, energiaAntes: number, message: string): string {
+  if (Math.random() >= hurtChance(energiaAntes)) return message;
+  next.hurt = true;
+  return `${message} Mas… ai! O Vicks se machucou brincando. 🤕 Passa na farmácia para um curativo.`;
+}
 
 const refresh = () => {
   for (const p of ["/vicks", "/dashboard", "/loja", "/estrelas"]) revalidatePath(p);
@@ -22,12 +38,25 @@ export async function giveItem(slug: string): Promise<PetResult> {
     const pet = await readPet(tx, ctx.userId, true);
     if (pet.sleeping) return { ok: false, message: "Shhh… o Vicks está dormindo. Acorde ele primeiro." };
     if (item.tipo === "mercado" && pet.fome >= 98) return { ok: false, message: "O Vicks está de barriga cheia!" };
+    if (item.cura === "machucado" && !pet.hurt) return { ok: false, message: "O Vicks não está machucado. O curativo é só para quando ele se machucar." };
+    if (item.cura === "doente" && !pet.sick) return { ok: false, message: "O Vicks não está doente. O remédio é só para quando ele ficar dodói." };
     const [b] = await tx<{ balance: number }[]>`select balance from public.star_balance()`;
     if (b.balance < item.preco) return { ok: false, message: `Faltam ${item.preco - b.balance} Vicoins para ${item.nome.toLowerCase()}.` };
     await tx`insert into public.vicks_uses (user_id, item_slug, price) values (${ctx.userId}, ${item.slug}, ${item.preco})`;
-    const next = { ...pet, ...apply(pet, item.efeito) };
+    const next: PetState = { ...pet, ...apply(pet, item.efeito) };
+    if (item.cura === "machucado") next.hurt = false;
+    if (item.cura === "doente") {
+      next.sick = false;
+      next.saude = Math.max(next.saude, CURED_HEALTH);
+    }
     await savePet(tx, ctx.userId, next);
-    return { ok: true, message: `${item.emoji} Nham! Obrigado pelo ${item.nome.toLowerCase()}!`, pet: next };
+    const message =
+      item.cura === "machucado"
+        ? "🩹 Pronto, sarou! Obrigado pelo curativo."
+        : item.cura === "doente"
+          ? "🧴 Que alívio! O remédio me curou. Agora é cuidar direitinho para não ficar doente de novo."
+          : `${item.emoji} Nham! Obrigado pelo ${item.nome.toLowerCase()}!`;
+    return { ok: true, message, pet: next };
   });
   refresh();
   return r;
@@ -46,17 +75,35 @@ export async function toggleSleep(): Promise<PetResult> {
   return r;
 }
 
+/** Fim de uma rodada da chuva de frutas: frutas pegas viram alegria (e um pouco de comida). */
+export async function finishCatch(score: number): Promise<PetResult> {
+  const ctx = await getSessionContext();
+  const s = z.number().int().min(0).max(CATCH_MAX).parse(score);
+  const r = await withUser(ctx.userId, async (tx) => {
+    const pet = await readPet(tx, ctx.userId, true);
+    const no = cannotPlay(pet);
+    if (no) return { ok: false, message: no };
+    const next: PetState = { ...pet, ...apply(pet, catchReward(s)) };
+    const message = maybeHurt(next, pet.energia, s >= 15 ? `Uau, ${s} frutas! O Vicks está nas nuvens!` : `${s} ${s === 1 ? "fruta" : "frutas"}! Que delícia de brincadeira.`);
+    await savePet(tx, ctx.userId, next);
+    return { ok: true, message, pet: next };
+  });
+  refresh();
+  return r;
+}
+
 /** Fim de uma partida de chute a gol: gols viram alegria, a partida gasta energia. */
 export async function finishMatch(goals: number): Promise<PetResult> {
   const ctx = await getSessionContext();
   const g = z.number().int().min(0).max(KICKS).parse(goals);
   const r = await withUser(ctx.userId, async (tx) => {
     const pet = await readPet(tx, ctx.userId, true);
-    if (pet.sleeping) return { ok: false, message: "O Vicks está dormindo." };
-    if (pet.energia < PLAY_ENERGY) return { ok: false, message: "O Vicks está sem energia para jogar. Deixe ele dormir um pouco." };
-    const next = { ...pet, ...apply(pet, { energia: -PLAY_ENERGY, alegria: g * GOAL_JOY + 3 }) };
+    const no = cannotPlay(pet);
+    if (no) return { ok: false, message: no };
+    const next: PetState = { ...pet, ...apply(pet, { energia: -PLAY_ENERGY, alegria: g * GOAL_JOY + 3 }) };
+    const message = maybeHurt(next, pet.energia, g >= 4 ? `Golaço! ${g} gols, o Vicks está radiante!` : `${g} ${g === 1 ? "gol" : "gols"}! O Vicks adorou brincar.`);
     await savePet(tx, ctx.userId, next);
-    return { ok: true, message: g >= 4 ? `Golaço! ${g} gols, o Vicks está radiante!` : `${g} ${g === 1 ? "gol" : "gols"}! O Vicks adorou brincar.`, pet: next };
+    return { ok: true, message, pet: next };
   });
   refresh();
   return r;

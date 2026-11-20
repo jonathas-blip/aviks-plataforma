@@ -37,7 +37,7 @@ import { VicksBubble } from "@/components/vicks-bubble";
 import { ReadingDoneButton } from "./reading-done-button";
 import { TopHero } from "./top-hero";
 import { getPet } from "@/lib/data/pet";
-import { mood } from "@/lib/gamificacao/pet";
+import { expressionOf, mood } from "@/lib/gamificacao/pet";
 import { QuickRewards } from "./quick-rewards";
 
 export const metadata: Metadata = { title: "Rotina de hoje" };
@@ -120,7 +120,8 @@ export default async function DashboardPage() {
     select exists (select 1 from public.workout_checkins where user_id = ${ctx.userId} and checkin_date = ${yesterday}) as trained,
            exists (select 1 from public.reading_logs where user_id = ${ctx.userId} and log_date = ${yesterday}
                    group by log_date having sum(pages) >= max(goal)) as read`);
-  const petMood = mood(await getPet(ctx.userId));
+  const pet = await getPet(ctx.userId);
+  const petMood = mood(pet);
   const missed: Missed[] = [
     ...items.filter((i) => i.minutes > 0 && i.repeated && !i.completed && i.title).map((i) => ({ area: i.area as MissedArea, title: i.title! })),
     ...(sportOn && sport && !prev.trained && !sportDone ? [{ area: "esporte" as const, title: `${sport.emoji} ${sport.nome}` }] : []),
@@ -138,7 +139,7 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6">
       <VicksBubble look={stars.look} name={firstName(ctx)} done={stars.done} today={date} missed={missed} remaining={total - done} newsOn={plan.news > 0} petAlert={petMood.alert ? petMood.text : null} />
-      <TopHero look={stars.look} balance={stars.balance.balance} tier={stars.today} done={stars.done} />
+      <TopHero look={stars.look} balance={stars.balance.balance} tier={stars.today} done={stars.done} expression={expressionOf(pet)} moodEmoji={petMood.emoji} />
       {/* Painel do dia */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b1a2b] via-[#10243a] to-[#1d3f63] p-4 text-white shadow-xl sm:p-6">
         <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-gold-500/10 blur-2xl" />

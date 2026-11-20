@@ -10,6 +10,7 @@ import {
 import { cn } from "@/lib/cn";
 import { GREEN_STAR } from "@/lib/gamificacao/treinos";
 import { READING_STAR } from "@/lib/gamificacao/leitura";
+import type { Expression } from "@/lib/gamificacao/pet";
 
 /** Estrela do calendário (ouro, prata, bronze ou azul); sem tier = contorno vazio. */
 export function StarIcon({
@@ -647,32 +648,55 @@ const HAT_FIT: Record<string, { dy: number; ds: number }> = {
   viseira: { dy: 0, ds: 0.98 },
 };
 
-function Face({ girl, blink }: { girl: boolean; blink?: boolean }) {
+const LINE = { stroke: INK, strokeWidth: 2.6, fill: "none", strokeLinecap: "round" as const };
+
+/** Rosto do Vicks. `expr` muda sobrancelhas, olhos e boca (bichinho virtual). */
+function Face({ girl, blink, expr = "normal" }: { girl: boolean; blink?: boolean; expr?: Expression }) {
+  const brows =
+    expr === "triste" || expr === "doente" || expr === "fome" || expr === "machucado"
+      ? "M-23 -7 Q-15 -9 -7 -14 M7 -14 Q15 -9 23 -7"
+      : expr === "entediado" || expr === "sono"
+        ? "M-23 -8 L-7 -8 M7 -8 L23 -8"
+        : "M-23 -9 Q-15 -13 -7 -9 M7 -9 Q15 -13 23 -9";
+  const arcs = expr === "feliz" || expr === "remedio" || expr === "comendo";
+  const closed = expr === "dormindo";
+  const half = expr === "sono" || expr === "entediado" || expr === "doente";
+  const look = expr === "entediado" ? 3 : 0;
+  // Menina: bochechas mais rosadas e maiores, boca rosinha, sobrancelha fina e cílios. Menino: sobrancelha mais grossa.
+  const cheek = expr === "doente" ? "#7cb342" : girl ? "#ff5c9a" : "#ff6f91";
+  const blush = (expr === "feliz" ? 0.25 : 0) + (girl ? 0.55 : 0.32);
   return (
     <g>
-      <path
-        d="M-23 -9 Q-15 -13 -7 -9 M7 -9 Q15 -13 23 -9"
-        stroke={INK}
-        strokeWidth="2.6"
-        fill="none"
-        strokeLinecap="round"
-      />
-      {[-14, 14].map((x) => (
-        <g key={x} className={blink ? "vicks-blink" : undefined}>
-          <ellipse cx={x} cy="6" rx="8.5" ry="10.5" fill={INK} />
-          <circle cx={x + 3} cy="2" r="3.3" fill="#fff" />
-          <circle cx={x - 2} cy="10" r="1.4" fill="#fff" />
+      <path d={brows} {...LINE} strokeWidth={girl ? 2 : 3.3} />
+      {[-14, 14].map((x) =>
+        expr === "machucado" && x > 0 ? (
+          // olhinho apertado de dor ( > )
+          <path key={x} d={`M${x - 7} -1 L${x + 6} 6 L${x - 7} 13`} {...LINE} strokeWidth={3.2} />
+        ) : arcs ? (
+          <path key={x} d={`M${x - 8} 9 Q${x} -3 ${x + 8} 9`} {...LINE} strokeWidth={3.2} />
+        ) : closed ? (
+          <path key={x} d={`M${x - 8} 6 Q${x} 13 ${x + 8} 6`} {...LINE} strokeWidth={3} />
+        ) : half ? (
+          <g key={x}>
+            <path d={`M${x - 8.5} 6 A8.5 10.5 0 0 0 ${x + 8.5} 6 Z`} fill={INK} />
+            <path d={`M${x - 9.5} 6 L${x + 9.5} 6`} {...LINE} strokeWidth={3} />
+            <circle cx={x + 2 + look} cy="10" r="2.2" fill="#fff" />
+          </g>
+        ) : (
+          <g key={x} className={blink ? "vicks-blink" : undefined}>
+            <ellipse cx={x} cy="6" rx="8.5" ry="10.5" fill={INK} />
+            <circle cx={x + 3} cy="2" r={expr === "triste" ? 4 : 3.3} fill="#fff" />
+            <circle cx={x - 2} cy="10" r="1.4" fill="#fff" />
+          </g>
+        ),
+      )}
+      {[-29, 29].map((cx) => (
+        <g key={cx}>
+          <ellipse cx={cx} cy="18" rx={girl ? 8.5 : 7} ry={girl ? 5 : 4} fill={cheek} opacity={blush} />
+          {girl && expr !== "doente" && <circle cx={cx + 3} cy="16" r="1.4" fill="#fff" opacity=".8" />}
         </g>
       ))}
-      <ellipse cx="-29" cy="18" rx="7" ry="4" fill="#ff6f91" opacity=".4" />
-      <ellipse cx="29" cy="18" rx="7" ry="4" fill="#ff6f91" opacity=".4" />
-      <path
-        d="M-8 22 Q1 30 10 22"
-        stroke={INK}
-        strokeWidth="2.6"
-        fill="none"
-        strokeLinecap="round"
-      />
+      <Mouth expr={expr} girl={girl} />
       {girl && (
         <path
           d="M-23 6 l-5 -3 M-22 2 l-3 -5 M23 6 l5 -3 M22 2 l3 -5"
@@ -684,6 +708,204 @@ function Face({ girl, blink }: { girl: boolean; blink?: boolean }) {
     </g>
   );
 }
+
+function Mouth({ expr, girl }: { expr: Expression; girl: boolean }) {
+  switch (expr) {
+    case "feliz":
+    case "remedio":
+      return (
+        <g>
+          <path d="M-11 20 Q1 38 13 20 Z" fill={INK} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+          <ellipse cx="1" cy="28" rx="5" ry="2.8" fill="#ff8fa3" />
+        </g>
+      );
+    case "fome":
+      return (
+        <g>
+          <ellipse cx="1" cy="25" rx="6" ry="7" fill={INK} />
+          {/* baba escorrendo */}
+          <path d="M6 29 q3 4 0 7 q-3 -3 0 -7" fill="#9fd8ff" stroke="#5aa9e6" strokeWidth="1">
+            <animateTransform attributeName="transform" type="translate" values="0 0; 0 7; 0 0" dur="1.8s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="1;1;0;0;1" dur="1.8s" repeatCount="indefinite" />
+          </path>
+        </g>
+      );
+    case "comendo":
+      return (
+        <ellipse cx="1" cy="25" rx="7" ry="3" fill={INK}>
+          <animate attributeName="ry" values="2;6;2" dur="0.45s" repeatCount="indefinite" />
+        </ellipse>
+      );
+    case "sono":
+      return (
+        <ellipse cx="1" cy="26" rx="6" ry="3" fill={INK}>
+          <animate attributeName="ry" values="2.5;2.5;9;9;2.5" keyTimes="0;0.4;0.6;0.85;1" dur="3.5s" repeatCount="indefinite" />
+        </ellipse>
+      );
+    case "dormindo":
+      return <ellipse cx="1" cy="25" rx="3.5" ry="2.8" fill={INK} />;
+    case "entediado":
+      return <path d="M-6 25 L10 23" {...LINE} />;
+    case "triste":
+    case "machucado":
+      return <path d="M-8 28 Q1 19 10 28" {...LINE} />;
+    case "doente":
+      return <path d="M-10 25 q2.5 -3 5 0 t5 0 t5 0 t5 0" {...LINE} />;
+    default:
+      return girl ? (
+        <path d="M-7 22 Q1 30 9 22 Q1 26 -7 22 Z" fill="#e8577f" stroke="#c2185b" strokeWidth="2.2" strokeLinejoin="round" />
+      ) : (
+        <path d="M-8 22 Q1 30 10 22" {...LINE} />
+      );
+  }
+}
+
+/** Efeitos em volta do Vicks conforme o humor (Zzz, corações, balão de pensamento, lágrima, suor…). */
+function MoodFx({ expr, treat }: { expr: Expression; treat?: string }) {
+  const float = (i: number, dur = 2.4) => (
+    <>
+      <animateTransform attributeName="transform" type="translate" values="0 6; 0 -14" dur={`${dur}s`} begin={`${i * (dur / 3)}s`} repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;1;1;0" dur={`${dur}s`} begin={`${i * (dur / 3)}s`} repeatCount="indefinite" />
+    </>
+  );
+  const z = (x: number, y: number, size: number, i: number) => (
+    <text key={i} x={x} y={y} fontSize={size} fontWeight="900" fontFamily="Arial, sans-serif" fill="#7d9bff" stroke="#fff" strokeWidth="1.2" paintOrder="stroke" opacity="0">
+      Z{float(i, 3)}
+    </text>
+  );
+  switch (expr) {
+    case "dormindo":
+      return <g>{[z(48, -46, 14, 0), z(62, -64, 18, 1), z(76, -84, 23, 2)]}</g>;
+    case "sono":
+      return <g>{[z(54, -52, 13, 0), z(68, -70, 16, 1)]}</g>;
+    case "fome":
+      return (
+        <g>
+          <circle cx="40" cy="-44" r="3" fill="#fff" stroke={INK} strokeWidth="1.5" />
+          <circle cx="50" cy="-56" r="5" fill="#fff" stroke={INK} strokeWidth="1.5" />
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0 0; 0 -3; 0 0" dur="1.6s" repeatCount="indefinite" />
+            <ellipse cx="70" cy="-80" rx="23" ry="18" fill="#fff" stroke={INK} strokeWidth="1.8" />
+            <text x="70" y="-73" fontSize="20" textAnchor="middle">🍗</text>
+          </g>
+          {/* barriga roncando */}
+          {[-1, 1].map((s, i) => (
+            <path key={s} d={`M${s * 30} 60 q${s * 4} -3 ${s * 8} 0 t${s * 8} 0`} stroke="#f59e0b" strokeWidth="2.2" fill="none" strokeLinecap="round" opacity="0">
+              <animate attributeName="opacity" values="0;1;0" dur="1.2s" begin={`${i * 0.3}s`} repeatCount="indefinite" />
+            </path>
+          ))}
+        </g>
+      );
+    case "triste":
+      return (
+        <g>
+          <path d="M-20 16 q4 6 0 9 q-4 -3 0 -9" fill="#9fd8ff" stroke="#5aa9e6" strokeWidth="1">
+            <animateTransform attributeName="transform" type="translate" values="0 0; 0 22" dur="1.6s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="1;1;0" dur="1.6s" repeatCount="indefinite" />
+          </path>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="-3 0; 3 0; -3 0" dur="4s" repeatCount="indefinite" />
+            <ellipse cx="62" cy="-86" rx="18" ry="10" fill="#9aa5b8" />
+            <circle cx="52" cy="-90" r="9" fill="#9aa5b8" />
+            <circle cx="70" cy="-94" r="11" fill="#9aa5b8" />
+            {[50, 60, 70].map((x, i) => (
+              <path key={x} d={`M${x} -76 l-2 7`} stroke="#5aa9e6" strokeWidth="2" strokeLinecap="round">
+                <animateTransform attributeName="transform" type="translate" values="0 0; -1 8" dur="0.7s" begin={`${i * 0.2}s`} repeatCount="indefinite" />
+                <animate attributeName="opacity" values="1;0" dur="0.7s" begin={`${i * 0.2}s`} repeatCount="indefinite" />
+              </path>
+            ))}
+          </g>
+        </g>
+      );
+    case "entediado":
+      return (
+        <g>
+          <rect x="44" y="-92" width="44" height="24" rx="12" fill="#fff" stroke={INK} strokeWidth="1.8" />
+          <circle cx="44" cy="-62" r="3" fill="#fff" stroke={INK} strokeWidth="1.5" />
+          {[56, 66, 76].map((x, i) => (
+            <circle key={x} cx={x} cy="-80" r="3.2" fill={INK}>
+              <animate attributeName="opacity" values="0.2;1;0.2" dur="1.5s" begin={`${i * 0.25}s`} repeatCount="indefinite" />
+            </circle>
+          ))}
+        </g>
+      );
+    case "doente":
+      return (
+        <g>
+          {/* termômetro na boca */}
+          <g transform="rotate(25 10 25)">
+            <rect x="8" y="22" width="30" height="6" rx="3" fill="#fff" stroke={INK} strokeWidth="1.5" />
+            <circle cx="38" cy="25" r="4.5" fill="#ef4444" stroke={INK} strokeWidth="1.5" />
+            <rect x="20" y="24" width="16" height="2" fill="#ef4444" />
+          </g>
+          {[
+            [-34, -22],
+            [32, -28],
+          ].map(([x, y], i) => (
+            <path key={x} d={`M${x} ${y} q4 6 0 9 q-4 -3 0 -9`} fill="#bfe6ff" stroke="#5aa9e6" strokeWidth="1">
+              <animateTransform attributeName="transform" type="translate" values="0 0; 0 12" dur="1.4s" begin={`${i * 0.7}s`} repeatCount="indefinite" />
+              <animate attributeName="opacity" values="1;0" dur="1.4s" begin={`${i * 0.7}s`} repeatCount="indefinite" />
+            </path>
+          ))}
+          <text x="66" y="-70" fontSize="18" textAnchor="middle">🤒</text>
+        </g>
+      );
+    case "feliz":
+    case "remedio":
+      return (
+        <g>
+          {[
+            [-62, -20, "♥", "#ff5c8a", 18],
+            [62, -36, "♥", "#ff5c8a", 22],
+            [70, -6, expr === "remedio" ? "✚" : "✦", expr === "remedio" ? "#10b981" : "#f2c94c", 16],
+          ].map(([x, y, ch, color, size], i) => (
+            <text key={i} x={x} y={y} fontSize={size} textAnchor="middle" fill={color as string} opacity="0">
+              {ch}
+              {float(i, 2.1)}
+            </text>
+          ))}
+        </g>
+      );
+    case "machucado":
+      return (
+        <g>
+          {/* esparadrapo em X na testa e estrelinhas de "ai!" girando */}
+          <g transform="translate(-22 -22)">
+            <rect x="-13" y="-4" width="26" height="8" rx="3" fill="#f5c9a0" stroke="#c99a6e" strokeWidth="1.2" transform="rotate(35)" />
+            <rect x="-13" y="-4" width="26" height="8" rx="3" fill="#f5c9a0" stroke="#c99a6e" strokeWidth="1.2" transform="rotate(-35)" />
+          </g>
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="0 0 -40; 360 0 -40" dur="3s" repeatCount="indefinite" />
+            {[0, 120, 240].map((a) => (
+              <text key={a} x={Math.cos((a * Math.PI) / 180) * 34} y={-40 + Math.sin((a * Math.PI) / 180) * 8} fontSize="11" textAnchor="middle" fill="#f2c94c" stroke={INK} strokeWidth=".6">
+                ★
+              </text>
+            ))}
+          </g>
+        </g>
+      );
+    case "comendo":
+      return treat ? (
+        <text x="22" y="44" fontSize="22" textAnchor="middle">
+          {treat}
+          <animateTransform attributeName="transform" type="translate" values="0 0; -3 -3; 0 0" dur="0.45s" repeatCount="indefinite" />
+        </text>
+      ) : null;
+    default:
+      return null;
+  }
+}
+
+const BODY_MOTION: Partial<Record<Expression, string>> = {
+  feliz: "vicks-jump",
+  remedio: "vicks-jump",
+  doente: "vicks-shiver",
+  machucado: "vicks-sway",
+  triste: "vicks-sway",
+  entediado: "vicks-sway",
+  sono: "vicks-sway",
+  dormindo: "vicks-breathe",
+};
 
 function Background({ slug, u }: { slug?: string; u: string }) {
   const R = { x: VB.x, y: VB.y, width: VB.w, height: VB.h };
@@ -1703,6 +1925,8 @@ export function Avatar({
   title,
   animated = false,
   crop = false,
+  expression,
+  treat,
 }: {
   look: AvatarLook;
   className?: string;
@@ -1711,7 +1935,14 @@ export function Avatar({
   animated?: boolean;
   /** Enquadra só a cabeça e o tronco, para ícones redondos. */
   crop?: boolean;
+  /** Humor do bichinho virtual: muda o rosto, os efeitos e o jeito de se mexer. */
+  expression?: Expression;
+  /** Emoji da comida mostrado na expressão "comendo". */
+  treat?: string;
 }) {
+  const expr = expression ?? "normal";
+  const wave = animated && (expr === "normal" || expr === "feliz");
+  const motion = animated ? (BODY_MOTION[expr] ?? "vicks-bob") : undefined;
   const u = `a${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const eq = look.equipped;
   const body = (BODY_COLORS[look.color] ?? BODY_COLORS.azul).fill;
@@ -1745,12 +1976,12 @@ export function Avatar({
           fill="#0b1a2b"
           opacity=".15"
         />
-        <g className={animated ? "vicks-bob" : undefined}>
+        <g className={motion}>
           {!(eq.cabeca && look.hair === "coque") && hair.back}
           {/* perninhas e pezinhos */}
           {FEET.map((cx) => (
             <g key={cx}>
-              {animated && (
+              {wave && (
                 // Pezinhos marchando: um sobe enquanto o outro desce.
                 <animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="0.9s" begin={cx < 0 ? "0s" : "0.45s"} repeatCount="indefinite" />
               )}
@@ -1776,9 +2007,9 @@ export function Avatar({
             </g>
           ))}
           {/* bracinhos */}
-          {(animated ? [-1] : [-1, 1]).map((s) => (
+          {(wave ? [-1] : [-1, 1]).map((s) => (
             <g key={s}>
-              {animated && (
+              {wave && (
                 // Bracinho esquerdo balançando junto com o aceno.
                 <animateTransform attributeName="transform" type="rotate" values="0 -46 40; 14 -46 40; 0 -46 40" dur="1.1s" repeatCount="indefinite" />
               )}
@@ -1814,8 +2045,9 @@ export function Avatar({
           <Outfit slug={eq.roupa} u={u} outline={outline} />
           <Shoes slug={eq.sapatos} />
           {hair.front}
-          <Face girl={look.base === "mulher"} blink={animated} />
-          {animated && (
+          {expr === "doente" && <ellipse cx="0" cy="8" rx="44" ry="34" fill="#9ccc65" opacity=".22" />}
+          <Face girl={look.base === "mulher"} blink={animated} expr={expr} />
+          {wave && (
             // Braço direito acenando: gira a partir do ombro (animação SVG).
             <g transform="translate(46 34)">
               <g>
@@ -1834,7 +2066,10 @@ export function Avatar({
               <HatShape slug={eq.cabeca} u={u} />
             </g>
           )}
+          {expr === "comendo" && <MoodFx expr={expr} treat={treat} />}
+          {(expr === "doente" || expr === "machucado") && <MoodFx expr={expr} />}
         </g>
+        {expr !== "comendo" && expr !== "doente" && expr !== "machucado" && <MoodFx expr={expr} />}
       </g>
     </svg>
   );

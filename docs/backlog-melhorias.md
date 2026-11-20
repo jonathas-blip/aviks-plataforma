@@ -51,6 +51,23 @@ vendas para estética → vídeos de impulso → novos cursos iniciais.
 - ✅ Presença: 23 check-ins no mês = presente do mês (roupa ou cenário grátis, escolhido na loja); bônus semanal crescente já existia. Original: média mínima de acessos no mês, prêmios crescentes; 23 check-ins no mês = roupinha ou fundo da loja.
 - ✅ (v1) Vicks como bichinho virtual (tela /vicks; regras em src/lib/gamificacao/pet.ts): barras de energia, alegria, saúde e fome; loja com mercado (comida), farmácia
   (remédios) e brincar (joguinho simples, ex.: chute a gol).
+- ✅ Vicks com expressões animadas conforme as barras, como um bichinho virtual (estilo Pou): fome (baba e balão de comida),
+  entediado (olhar de lado e "…"), sono (bocejo), dormindo (Zzz e respiração), triste (lágrima e nuvenzinha), doente
+  (verde, termômetro, suor, tremendo), feliz (pulos e corações), comendo e tomando remédio. Tocar no Vicks do topo da
+  tela inicial abre Cuidar do Vicks (o Vicks do topo mostra o humor dele).
+- ✅ Preços do Vicks proporcionais ao ganho diário: itens de 1 a 3 Vicoins e barras caindo mais devagar (manter o Vicks
+  custa ~1 a 2 Vicoins por dia; o dia rende até ~14), para sobrar para roupas.
+- ✅ Loja: escolher menino mostra só penteados de menino (e menina só de menina); trocar de base troca o cabelo se não servir.
+- ✅ Rosto da menina mais diferente: bochechas rosadas maiores com brilho, boca rosinha, sobrancelha fina (menino: mais grossa).
+- ✅ Segunda brincadeira: Chuva de frutas (arrastar o Vicks para pegar frutas e fugir das pedras; 30 s).
+- ✅ Faixa do topo com título "Cuide do seu Vicks"; a faixa inteira leva à tela de cuidados.
+- ✅ Animação de dormir: a luz apaga, lua e estrelinhas piscando, caminha com cobertor subindo.
+- ✅ Farmácia não dá vida: só cura condições. Curativo = machucado (azar ao brincar: 1 em 30 partidas, 1 em 10 se
+  cansado). Remédio = doente (saúde abaixo de 30 por descuido: sem dormir, sem brincar, com fome). Doente ou machucado
+  não brinca e a alegria cai mais rápido. Vitaminas saíram.
+- ✅ Sono balanceado: 40 de energia por hora dormindo (barra vazia enche em 2h30, dentro do pedido de 2h30 a 3h), com o
+  tempo restante na tela.
+- ✅ Tela Cuidar do Vicks com botão para a loja (roupas, cabelos e cenários).
 - ✅ Cabelos novos do Vicks: topete e careca.
 - ✅ Chapéus e bonés na loja (lote Chapéus e bonés: boné Aviks, aba reta, panamá, cowboy, boina, pescador).
 

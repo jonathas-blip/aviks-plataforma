@@ -79,8 +79,51 @@ body {
 .vicks-bob { animation: vicks-bob 2.4s ease-in-out infinite; }
 .vicks-blink { transform-box: fill-box; transform-origin: center; animation: vicks-blink 4s infinite; }
 .vicks-pop { animation: vicks-pop 0.35s ease-out both; }
+/* Humor do Vicks (bichinho virtual) */
+@keyframes vicks-jump {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  15% { transform: translateY(0) scaleY(0.94); }
+  45% { transform: translateY(-10px) scaleY(1.03); }
+  75% { transform: translateY(0) scaleY(0.97); }
+}
+@keyframes vicks-shiver {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-1.4px); }
+  75% { transform: translateX(1.4px); }
+}
+@keyframes vicks-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes vicks-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.025, 0.97); }
+}
+.vicks-jump, .vicks-shiver, .vicks-sway, .vicks-breathe { transform-box: fill-box; transform-origin: 50% 100%; }
+.vicks-jump { animation: vicks-jump 0.9s ease-in-out infinite; }
+.vicks-shiver { animation: vicks-shiver 0.18s linear infinite; }
+.vicks-sway { animation: vicks-sway 3.2s ease-in-out infinite; }
+.vicks-breathe { animation: vicks-breathe 3.4s ease-in-out infinite; }
+/* Hora de dormir: a luz apaga (escurece e volta à meia-luz), estrelas piscam, o cobertor sobe. */
+@keyframes vicks-lights-off {
+  0% { opacity: 0; }
+  20% { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+@keyframes vicks-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes vicks-blanket {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.vicks-lights-off { opacity: 0; animation: vicks-lights-off 1.6s ease-out both; }
+.vicks-twinkle { animation: vicks-twinkle 2.2s ease-in-out infinite; }
+.vicks-blanket { animation: vicks-blanket 0.9s 0.4s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .vicks-bob, .vicks-blink { animation: none; }
+  .vicks-twinkle, .vicks-blanket, .vicks-lights-off { animation: none; }
+  .vicks-bob, .vicks-blink, .vicks-jump, .vicks-shiver, .vicks-sway, .vicks-breathe { animation: none; }
 }
 
 /* PDF do estudo (Imprimir → Salvar como PDF): só o conteúdo, sem menu, botões ou o Vicks flutuante. */

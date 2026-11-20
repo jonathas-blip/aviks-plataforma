@@ -1,14 +1,19 @@
 /**
  * Vicks bichinho virtual: quatro barras de 0 a 100 que mudam com o tempo e com os cuidados.
- * - Fome (100 = de barriga cheia): cai 4/h. Comida do mercado repõe.
- * - Energia: cai 3/h acordado e sobe 12/h dormindo. Brincar gasta energia.
- * - Alegria: cai 3/h. Brincar e algumas comidas repõem.
- * - Saúde: cai quando fome, energia ou alegria ficam muito baixas; só remédio da farmácia repõe bem.
- * Economia: cuidar custa poucos Vicoins (2 a 8), para o Vicks ser um carinho diário, sem drenar a loja.
+ * - Fome (100 = de barriga cheia): cai 1,5/h (~36 por dia). Comida do mercado repõe.
+ * - Energia: cai 1/h acordado e sobe 40/h dormindo (vazia → cheia em 2h30). Brincar gasta 10.
+ * - Alegria: cai 1,2/h. Brincar (grátis) e algumas comidas repõem.
+ * - Saúde: cai com descuido (fome, sem dormir, sem brincar) e volta sozinha quando ele está bem cuidado.
+ * Condições (a farmácia não dá vida, só cura): saúde < SICK_AT = doente (remédio); azar ao brincar = machucado (curativo).
+ * Doente ou machucado, o Vicks não brinca e a alegria cai mais rápido até ser tratado.
+ * Economia: itens de 1 a 3 Vicoins; manter o Vicks bem custa ~1 a 2 Vicoins por dia (o dia rende até ~14),
+ * para sobrar para roupas e cenários.
  */
 
 export type Bars = { fome: number; energia: number; alegria: number; saude: number };
-export type PetState = Bars & { sleeping: boolean; updatedAt: string };
+/** Condições especiais: machucado (azar ao brincar) e doente (mal cuidado). Só a farmácia cura. */
+export type Condition = "machucado" | "doente";
+export type PetState = Bars & { sleeping: boolean; hurt: boolean; sick: boolean; updatedAt: string };
 
 export const BAR_INFO: Record<keyof Bars, { label: string; emoji: string; color: string }> = {
   fome: { label: "Fome", emoji: "🍎", color: "#f59e0b" },
@@ -17,40 +22,61 @@ export const BAR_INFO: Record<keyof Bars, { label: string; emoji: string; color:
   saude: { label: "Saúde", emoji: "❤️", color: "#10b981" },
 };
 
-export type Consumable = { slug: string; tipo: "mercado" | "farmacia"; nome: string; emoji: string; preco: number; efeito: Partial<Bars>; descricao: string };
+export type Consumable = {
+  slug: string;
+  tipo: "mercado" | "farmacia";
+  nome: string;
+  emoji: string;
+  preco: number;
+  efeito: Partial<Bars>;
+  descricao: string;
+  /** Farmácia: a condição que o item cura (só pode ser usado quando o Vicks está assim). */
+  cura?: Condition;
+};
 
 export const CONSUMABLES: Consumable[] = [
-  { slug: "maca", tipo: "mercado", nome: "Maçã", emoji: "🍎", preco: 2, efeito: { fome: 20, saude: 2 }, descricao: "Docinha e crocante." },
-  { slug: "banana", tipo: "mercado", nome: "Banana", emoji: "🍌", preco: 2, efeito: { fome: 20, energia: 5 }, descricao: "Energia rápida." },
-  { slug: "sanduiche", tipo: "mercado", nome: "Sanduíche", emoji: "🥪", preco: 4, efeito: { fome: 40 }, descricao: "Uma refeição de verdade." },
-  { slug: "sopa", tipo: "mercado", nome: "Sopinha", emoji: "🍲", preco: 5, efeito: { fome: 45, saude: 5 }, descricao: "Quentinha, faz bem." },
-  { slug: "bolo", tipo: "mercado", nome: "Bolo", emoji: "🍰", preco: 6, efeito: { fome: 30, alegria: 15 }, descricao: "Para os dias especiais." },
-  { slug: "vitamina", tipo: "farmacia", nome: "Vitaminas", emoji: "💊", preco: 4, efeito: { saude: 15, energia: 10 }, descricao: "Reforço para o dia a dia." },
-  { slug: "xarope", tipo: "farmacia", nome: "Xarope", emoji: "🧴", preco: 6, efeito: { saude: 35 }, descricao: "Para quando o Vicks fica dodói." },
-  { slug: "curativo", tipo: "farmacia", nome: "Curativo", emoji: "🩹", preco: 3, efeito: { saude: 10, alegria: 5 }, descricao: "Com carinho, dói menos." },
+  { slug: "maca", tipo: "mercado", nome: "Maçã", emoji: "🍎", preco: 1, efeito: { fome: 25, saude: 2 }, descricao: "Docinha e crocante." },
+  { slug: "banana", tipo: "mercado", nome: "Banana", emoji: "🍌", preco: 1, efeito: { fome: 20, energia: 10 }, descricao: "Energia rápida." },
+  { slug: "sanduiche", tipo: "mercado", nome: "Sanduíche", emoji: "🥪", preco: 2, efeito: { fome: 55 }, descricao: "Uma refeição de verdade." },
+  { slug: "sopa", tipo: "mercado", nome: "Sopinha", emoji: "🍲", preco: 2, efeito: { fome: 45, saude: 10 }, descricao: "Quentinha, faz bem." },
+  { slug: "bolo", tipo: "mercado", nome: "Bolo", emoji: "🍰", preco: 3, efeito: { fome: 35, alegria: 25 }, descricao: "Para os dias especiais." },
+  { slug: "curativo", tipo: "farmacia", nome: "Curativo", emoji: "🩹", preco: 1, efeito: { alegria: 5 }, descricao: "Para quando o Vicks se machuca brincando.", cura: "machucado" },
+  { slug: "xarope", tipo: "farmacia", nome: "Remédio", emoji: "🧴", preco: 2, efeito: {}, descricao: "Para quando o Vicks fica doente por falta de cuidado.", cura: "doente" },
 ];
 
 export const consumableBySlug = (slug: string) => CONSUMABLES.find((c) => c.slug === slug);
 
 export const START: Bars = { fome: 80, energia: 80, alegria: 80, saude: 100 };
+/** Saúde abaixo disto = doente. Ao tomar o remédio, a saúde volta a pelo menos CURED_HEALTH (para não recair na hora). */
+export const SICK_AT = 30;
+/** Sono: 40 pontos de energia por hora (barra vazia enche em 2h30; 15 min = 1 brincadeira). Acorda sozinho no 100. */
+export const SLEEP_PER_HOUR = 40;
+/** Minutos de sono que faltam para a energia encher. */
+export const minutesToFull = (energia: number) => Math.ceil(((100 - energia) / SLEEP_PER_HOUR) * 60);
+export const CURED_HEALTH = 45;
+/** Azar ao brincar: 1 em 30 partidas; cansado (energia < 25) o risco sobe para 1 em 10. */
+export const hurtChance = (energia: number) => (energia < 25 ? 0.1 : 1 / 30);
 const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n * 10) / 10));
 
 /** Estado atual a partir do último registro (as barras mudam com as horas que passaram). */
 export function advance(s: PetState, now = new Date()): PetState {
   let h = Math.max(0, (now.getTime() - new Date(s.updatedAt).getTime()) / 3_600_000);
   const b: Bars = { fome: s.fome, energia: s.energia, alegria: s.alegria, saude: s.saude };
-  // Avança de hora em hora (a saúde depende de como as outras barras estão).
+  let sick = s.sick;
+  // Avança de hora em hora. A saúde cai com descuido (fome, sem dormir, sem brincar) e volta sozinha quando ele
+  // está bem cuidado. Saúde abaixo de SICK_AT = fica doente, e só o remédio cura.
   while (h > 0) {
     const step = Math.min(1, h);
-    b.fome -= 4 * step;
-    b.alegria -= 3 * step;
-    b.energia += (s.sleeping ? 12 : -3) * step;
-    const bad = (b.fome < 25 ? 2 : 0) + (b.energia < 15 ? 1.5 : 0) + (b.alegria < 20 ? 1 : 0);
-    b.saude += bad ? -bad * step : b.fome > 50 && b.energia > 50 && b.alegria > 50 ? 0.5 * step : 0;
+    b.fome -= 1.5 * step;
+    b.alegria -= (1.2 + (s.hurt ? 1 : 0) + (sick ? 1 : 0)) * step;
+    b.energia += (s.sleeping ? SLEEP_PER_HOUR : -1) * step;
+    const bad = (b.fome < 25 ? 2 : 0) + (b.energia < 15 ? 1.5 : 0) + (b.alegria < 20 ? 1 : 0) + (sick ? 1 : 0);
+    b.saude += bad ? -bad * step : b.fome > 50 && b.energia > 40 && b.alegria > 40 ? 1 * step : 0;
     for (const k of Object.keys(b) as (keyof Bars)[]) b[k] = clamp(b[k]);
+    if (b.saude < SICK_AT) sick = true;
     h -= step;
   }
-  return { ...b, sleeping: s.sleeping && b.energia < 100, updatedAt: now.toISOString() };
+  return { ...b, sleeping: s.sleeping && b.energia < 100, hurt: s.hurt, sick, updatedAt: now.toISOString() };
 }
 
 export function apply(b: Bars, delta: Partial<Bars>): Bars {
@@ -65,15 +91,42 @@ export function apply(b: Bars, delta: Partial<Bars>): Bars {
 /** Como o Vicks está, em uma frase (para a tela e para o balão da tela inicial). */
 export function mood(s: PetState): { emoji: string; text: string; alert: boolean } {
   if (s.sleeping) return { emoji: "😴", text: "Zzz… o Vicks está dormindo e recuperando energia.", alert: false };
-  if (s.saude < 35) return { emoji: "🤒", text: "Estou dodói… um remedinho da farmácia ajudaria muito.", alert: true };
+  if (s.sick) return { emoji: "🤒", text: "Fiquei doente… acho que faltou cuidado. Um remédio da farmácia me cura!", alert: true };
+  if (s.hurt) return { emoji: "🤕", text: "Ai, me machuquei brincando! Um curativo da farmácia ajuda.", alert: true };
   if (s.fome < 25) return { emoji: "😋", text: "Estou com fome! Passa no mercado para mim?", alert: true };
   if (s.energia < 20) return { emoji: "🥱", text: "Que soninho… me coloca para dormir?", alert: true };
-  if (s.alegria < 25) return { emoji: "🥺", text: "Estou meio tristinho. Bora jogar uma bola?", alert: true };
+  if (s.alegria < 15) return { emoji: "🥺", text: "Estou meio tristinho. Bora jogar uma bola?", alert: true };
+  if (s.alegria < 35) return { emoji: "😑", text: "Que tédio… vamos brincar de chute a gol?", alert: true };
   if (s.fome > 70 && s.energia > 70 && s.alegria > 70 && s.saude > 70) return { emoji: "🤩", text: "Estou ótimo! Obrigado por cuidar de mim.", alert: false };
   return { emoji: "🙂", text: "Tudo bem por aqui. Que tal um carinho?", alert: false };
+}
+
+/** Expressão animada do Vicks (rosto, efeitos e jeito de se mexer). "comendo" e "remedio" são reações rápidas. */
+export type Expression = "normal" | "feliz" | "fome" | "sono" | "dormindo" | "entediado" | "triste" | "doente" | "machucado" | "comendo" | "remedio";
+
+/** Mesma prioridade da frase de humor: dormir > doente > machucado > fome > sono > triste > entediado > feliz. */
+export function expressionOf(s: PetState): Expression {
+  if (s.sleeping) return "dormindo";
+  if (s.sick) return "doente";
+  if (s.hurt) return "machucado";
+  if (s.fome < 25) return "fome";
+  if (s.energia < 20) return "sono";
+  if (s.alegria < 15) return "triste";
+  if (s.alegria < 35) return "entediado";
+  if (s.fome > 70 && s.energia > 70 && s.alegria > 70 && s.saude > 70) return "feliz";
+  return "normal";
 }
 
 /** Brincar: cada gol vale alegria; a partida gasta energia. */
 export const PLAY_ENERGY = 10;
 export const GOAL_JOY = 5;
 export const KICKS = 5;
+
+/** Chuva de frutas: 30 s pegando frutas (desviando das pedras). Frutas viram alegria e matam um pouco a fome. */
+export const CATCH_SECONDS = 30;
+export const CATCH_MAX = 60;
+export const catchReward = (score: number) => ({
+  energia: -PLAY_ENERGY,
+  alegria: Math.min(25, 3 + score),
+  fome: Math.min(10, Math.floor(score / 3)),
+});

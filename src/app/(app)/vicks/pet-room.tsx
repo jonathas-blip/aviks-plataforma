@@ -2,15 +2,18 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
-import { Loader2, Moon, Sun } from "lucide-react";
+import { Loader2, Moon, ShoppingBag, Sun } from "lucide-react";
 import { Avatar } from "@/components/avatar";
 import { VicoinIcon } from "@/components/vicoin";
 import { cn } from "@/lib/cn";
 import type { AvatarLook } from "@/lib/gamificacao/catalogo";
-import { BAR_INFO, CONSUMABLES, KICKS, PLAY_ENERGY, mood, type Bars, type PetState } from "@/lib/gamificacao/pet";
-import { finishMatch, giveItem, toggleSleep, type PetResult } from "./actions";
+import { BAR_INFO, CONSUMABLES, KICKS, PLAY_ENERGY, SLEEP_PER_HOUR, expressionOf, minutesToFull, mood, type Bars, type Expression, type PetState } from "@/lib/gamificacao/pet";
+import { finishCatch, finishMatch, giveItem, toggleSleep, type PetResult } from "./actions";
+import { CatchGame } from "./catch-game";
 
-type Tab = "mercado" | "farmacia" | "brincar";
+const fmtWait = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h${String(min % 60).padStart(2, "0")}` : `${min} min`);
+
+type Tab ="mercado" | "farmacia" | "brincar" | "frutas";
 
 export function PetRoom({ initial, look, balance }: { initial: PetState; look: AvatarLook; balance: number }) {
   const [pet, setPet] = useState(initial);
@@ -18,14 +21,35 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
   const [tab, setTab] = useState<Tab>("mercado");
   const [msg, setMsg] = useState<PetResult | null>(null);
   const [pending, start] = useTransition();
+  const [lightsKey, setLightsKey] = useState(0);
+  const [reaction, setReaction] = useState<{ expr: Expression; treat?: string } | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const m = mood(pet);
+  const expr = reaction?.expr ?? expressionOf(pet);
+  const playBlock = pet.sleeping
+    ? "O Vicks está dormindo."
+    : pet.sick
+      ? "O Vicks está doente: dê o remédio da farmácia antes de brincar."
+      : pet.hurt
+        ? "O Vicks está machucado: um curativo da farmácia e ele volta a brincar."
+        : pet.energia < PLAY_ENERGY
+          ? "Sem energia para brincar: deixe o Vicks dormir um pouco."
+          : null;
 
-  const run = (fn: () => Promise<PetResult>, cost = 0) =>
+  const react = (r: { expr: Expression; treat?: string }) => {
+    clearTimeout(timer.current);
+    setReaction(r);
+    timer.current = setTimeout(() => setReaction(null), 2800);
+  };
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const run = (fn: () => Promise<PetResult>, cost = 0, onOk?: () => void) =>
     start(async () => {
       const r = await fn();
       setMsg(r);
       if (r.pet) setPet(r.pet);
       if (r.ok && cost) setCoins((c) => c - cost);
+      if (r.ok) onOk?.();
     });
 
   return (
@@ -48,9 +72,35 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
             <VicoinIcon className="size-7" /> {coins}
           </Link>
         </div>
-        <div className="relative mx-auto mt-2 h-56 w-44">
-          <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated={!pet.sleeping} className="size-full" title="Vicks" />
-          {pet.sleeping && <span className="absolute top-2 right-0 animate-pulse font-display text-2xl font-bold text-white/80">Zzz</span>}
+        {pet.sleeping && (
+          <>
+            {/* Noite: a luz apaga, lua e estrelinhas piscando */}
+            <div key={`off-${lightsKey}`} aria-hidden className="vicks-lights-off pointer-events-none absolute inset-0 bg-black" />
+            <span aria-hidden className="absolute top-14 left-5 text-4xl drop-shadow-[0_0_12px_rgba(255,240,180,.8)]">🌙</span>
+            {[
+              [18, 30, 0],
+              [70, 18, 0.6],
+              [84, 40, 1.2],
+              [30, 52, 0.9],
+              [60, 34, 1.6],
+              [12, 70, 0.3],
+              [90, 62, 1.1],
+            ].map(([l, t, d], i) => (
+              <span key={i} aria-hidden className="vicks-twinkle absolute text-xs text-yellow-100" style={{ left: `${l}%`, top: `${t}%`, animationDelay: `${d}s` }}>
+                ✦
+              </span>
+            ))}
+          </>
+        )}
+        <div className="relative isolate mx-auto mt-2 h-56 w-44">
+          <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated expression={expr} treat={reaction?.treat} className="relative size-full" title={`Vicks: ${m.text}`} />
+          {pet.sleeping && (
+            // Caminha: cabeceira atrás, cobertor por cima das perninhas.
+            <>
+              <div aria-hidden className="absolute -inset-x-4 bottom-0 -z-10 h-20 rounded-t-3xl bg-[#6b4a2b] opacity-90" />
+              <div aria-hidden className="vicks-blanket absolute -inset-x-5 bottom-0 h-[38%] rounded-t-[2rem] border-t-4 border-white/70 bg-[repeating-linear-gradient(45deg,#5b7bd5_0_10px,#6f8ee6_10px_20px)] shadow-[0_-4px_12px_rgba(0,0,0,.35)]" />
+            </>
+          )}
         </div>
         <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2">
           {(Object.keys(BAR_INFO) as (keyof Bars)[]).map((k) => (
@@ -70,12 +120,26 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
         <button
           type="button"
           disabled={pending}
-          onClick={() => run(toggleSleep)}
+          onClick={() => run(toggleSleep, 0, () => setLightsKey((k) => k + 1))}
           className={cn("mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold shadow", pet.sleeping ? "bg-gold-500 text-navy-950" : "bg-navy-800 text-white")}
         >
           {pet.sleeping ? <Sun className="size-5" aria-hidden /> : <Moon className="size-5" aria-hidden />}
           {pet.sleeping ? "Acordar o Vicks" : "Colocar para dormir"}
         </button>
+        <p className={cn("mt-2 text-center text-xs", pet.sleeping ? "text-white/80" : "text-navy-900/70")}>
+          {pet.sleeping
+            ? `😴 Dormindo: +${SLEEP_PER_HOUR} de energia por hora · cheio em ~${fmtWait(minutesToFull(pet.energia))}`
+            : `O sono recupera ${SLEEP_PER_HOUR} de energia por hora: a barra vazia enche em 2h30.`}
+        </p>
+        <Link
+          href="/loja"
+          className={cn(
+            "mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold shadow",
+            pet.sleeping ? "bg-white/15 text-white" : "bg-white text-navy-800",
+          )}
+        >
+          <ShoppingBag className="size-5" aria-hidden /> Loja do Vicks: roupas, cabelos e cenários
+        </Link>
         {msg && (
           <p role="status" className={cn("mt-2 rounded-lg px-3 py-2 text-center text-sm font-semibold", msg.ok ? "bg-white/85 text-navy-800" : "bg-[#b42318]/85 text-white")}>
             {msg.message}
@@ -84,12 +148,13 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
       </section>
 
       {/* Abas */}
-      <div className="grid grid-cols-3 gap-2" role="tablist">
+      <div className="grid grid-cols-4 gap-1.5" role="tablist">
         {(
           [
             ["mercado", "🛒 Mercado"],
             ["farmacia", "💊 Farmácia"],
-            ["brincar", "⚽ Brincar"],
+            ["brincar", "⚽ Chute"],
+            ["frutas", "🍓 Frutas"],
           ] as [Tab, string][]
         ).map(([id, label]) => (
           <button
@@ -98,21 +163,28 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
             aria-selected={tab === id}
             type="button"
             onClick={() => setTab(id)}
-            className={cn("min-h-12 rounded-xl text-sm font-bold", tab === id ? "bg-navy-800 text-white" : "border border-line bg-surface text-navy-800")}
+            className={cn("min-h-12 rounded-xl px-1 text-xs font-bold sm:text-sm", tab === id ? "bg-navy-800 text-white" : "border border-line bg-surface text-navy-800")}
           >
             {label}
           </button>
         ))}
       </div>
 
-      {tab !== "brincar" ? (
+      {tab === "frutas" ? (
+        <CatchGame
+          look={look}
+          disabled={!!playBlock}
+          reason={playBlock}
+          onFinish={(score) => run(() => finishCatch(score), 0, () => score >= 5 && react({ expr: "feliz" }))}
+        />
+      ) : tab !== "brincar" ? (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {CONSUMABLES.filter((c) => c.tipo === tab).map((c) => (
             <button
               key={c.slug}
               type="button"
-              disabled={pending || pet.sleeping || coins < c.preco}
-              onClick={() => run(() => giveItem(c.slug), c.preco)}
+              disabled={pending || pet.sleeping || coins < c.preco || (c.cura === "machucado" && !pet.hurt) || (c.cura === "doente" && !pet.sick)}
+              onClick={() => run(() => giveItem(c.slug), c.preco, () => react(c.tipo === "mercado" ? { expr: "comendo", treat: c.emoji } : { expr: "remedio" }))}
               className="flex flex-col items-center rounded-2xl border border-line bg-surface p-3 text-center shadow-sm transition-transform hover:-translate-y-0.5 disabled:opacity-50"
             >
               <span className="text-4xl" aria-hidden>
@@ -120,9 +192,13 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
               </span>
               <span className="mt-1 text-sm font-bold text-navy-800">{c.nome}</span>
               <span className="text-[11px] text-ink-soft">
-                {Object.entries(c.efeito)
-                  .map(([k, v]) => `${BAR_INFO[k as keyof Bars].emoji}+${v}`)
-                  .join(" ")}
+                {c.cura
+                  ? (c.cura === "machucado" ? pet.hurt : pet.sick)
+                    ? `Cura: ${c.cura} ✅`
+                    : `Só quando estiver ${c.cura}`
+                  : Object.entries(c.efeito)
+                      .map(([k, v]) => `${BAR_INFO[k as keyof Bars].emoji}+${v}`)
+                      .join(" ")}
               </span>
               <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#eaf3fd] px-2.5 py-0.5 text-sm font-bold text-[#1f5a9e]">
                 {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <VicoinIcon className="size-4" />} {c.preco}
@@ -132,9 +208,9 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
         </div>
       ) : (
         <PenaltyGame
-          disabled={pet.sleeping || pet.energia < PLAY_ENERGY}
-          reason={pet.sleeping ? "O Vicks está dormindo." : pet.energia < PLAY_ENERGY ? "Sem energia para jogar: deixe o Vicks dormir um pouco." : null}
-          onFinish={(goals) => run(() => finishMatch(goals))}
+          disabled={!!playBlock}
+          reason={playBlock}
+          onFinish={(goals) => run(() => finishMatch(goals), 0, () => goals >= 2 && react({ expr: "feliz" }))}
         />
       )}
     </div>

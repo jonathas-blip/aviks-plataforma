@@ -10,29 +10,53 @@ import { ACHIEVEMENTS, MONTH_GIFT_CHECKINS, weeklyBonusFor } from "@/lib/gamific
 import { GREEN_COINS } from "@/lib/gamificacao/treinos";
 import { READING_COINS } from "@/lib/gamificacao/leitura";
 import { cn } from "@/lib/cn";
+import type { Expression } from "@/lib/gamificacao/pet";
 
 const ORDER: Tier[] = ["azul", "bronze", "prata", "ouro"];
 const NAME: Record<Tier, string> = { azul: "Azul", bronze: "Bronze", prata: "Prata", ouro: "Ouro" };
 
 /** Faixa do topo: Vicks animado, saldo em Vicoins e a estrela do dia (toque para ver como funciona). */
-export function TopHero({ look, balance, tier, done }: { look: AvatarLook; balance: number; tier: Tier | null; done: number }) {
+export function TopHero({
+  look,
+  balance,
+  tier,
+  done,
+  expression,
+  moodEmoji,
+}: {
+  look: AvatarLook;
+  balance: number;
+  tier: Tier | null;
+  done: number;
+  expression: Expression;
+  moodEmoji: string;
+}) {
   const [open, setOpen] = useState(false);
   const next = ORDER.find((t) => STARS[t].sections > done);
   const levels = ACHIEVEMENTS.filter((a) => a.metric === "level");
 
   return (
     <>
-      <section className="grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-3xl border border-line bg-gradient-to-r from-[#eef4fb] via-surface to-[#fff8e6] px-3 py-2 shadow-sm">
-        {/* Vicks de corpo inteiro (sem zoom), para aparecerem os pezinhos */}
-        <Link href="/vicks" aria-label="Cuidar do Vicks" className="block h-[5.5rem] w-[4.5rem] shrink-0">
-          <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated className="size-full" title="Vicks" />
-        </Link>
+      <section className="relative grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-3xl border border-line bg-gradient-to-r from-[#eef4fb] via-surface to-[#fff8e6] px-3 py-2 shadow-sm">
+        {/* A faixa inteira leva para Cuidar do Vicks; saldo e estrela ficam por cima com as próprias ações. */}
+        <Link href="/vicks" aria-label="Cuidar do Vicks" className="absolute inset-0 rounded-3xl" />
+        <p className="pointer-events-none relative col-span-3 -mb-1 flex items-center justify-between font-display text-sm font-bold text-navy-800">
+          <span>🐾 Cuide do seu Vicks</span>
+          <span className="text-[11px] font-semibold text-[#1f5a9e]">toque para cuidar ›</span>
+        </p>
+        {/* Vicks de corpo inteiro (sem zoom), com o humor do bichinho virtual */}
+        <div className="pointer-events-none relative h-[5.5rem] w-[4.5rem] shrink-0">
+          <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated expression={expression} className="size-full" title="Vicks" />
+          <span className="absolute -right-1 bottom-0 flex size-6 items-center justify-center rounded-full bg-white text-sm shadow ring-1 ring-line" aria-hidden>
+            {moodEmoji}
+          </span>
+        </div>
 
         {/* Saldo */}
         <Link
           href="/loja"
           aria-label={`${balance} Vicoins, abrir a loja`}
-          className="flex flex-col items-center justify-center gap-0.5 justify-self-center rounded-2xl px-3 py-1.5 hover:bg-white/70"
+          className="relative flex flex-col items-center justify-center gap-0.5 justify-self-center rounded-2xl px-3 py-1.5 hover:bg-white/70"
         >
           <span className="flex items-center gap-1.5">
             <VicoinIcon className="size-9" />
@@ -46,7 +70,7 @@ export function TopHero({ look, balance, tier, done }: { look: AvatarLook; balan
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Estrela de hoje: ver como funcionam as estrelas"
-          className="flex w-24 flex-col items-center gap-0.5 rounded-2xl px-1 py-1.5 text-center hover:bg-white/70"
+          className="relative flex w-24 flex-col items-center gap-0.5 rounded-2xl px-1 py-1.5 text-center hover:bg-white/70"
         >
           <StarIcon tier={tier} className={cn("size-12 drop-shadow", !tier && "opacity-40 grayscale")} />
           <span className="text-[11px] leading-tight font-bold text-navy-800">{tier ? `Estrela ${NAME[tier]}` : "Estrela de hoje"}</span>
