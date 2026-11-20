@@ -38,7 +38,7 @@ são produzidos pelo mesmo sistema das aulas de inglês: skill `aula-ingles` + r
 parada automática em 50% e ponto de parada registrado aqui. Fila: inglês (níveis em andamento) → Curso de Formação de CFO → Provérbios → curso de
 vendas para estética → vídeos de impulso → novos cursos iniciais.
 
-- ⬜ **Curso de Formação de CFO (continuação)**: subtarefa exclusiva de produção, até 50% da janela. Curso longo, com profundidade de pós-graduação (14 módulos da matriz em docs/especificacoes/ e registro em docs/producao-conteudo.md; hoje 32 aulas publicadas; ponto de parada em 20/11/2026: Módulo 04 completo, com avaliação; próxima 05.1, primeira aula do Módulo 05). Mesmo formato de content/formacao/MM-AA.md (teoria, vídeo de apoio verificado, aplicação, caso, síntese, referências).
+- ⬜ **Curso de Formação de CFO (continuação)**: subtarefa exclusiva de produção, até 50% da janela. Curso longo, com profundidade de pós-graduação (14 módulos da matriz em docs/especificacoes/ e registro em docs/producao-conteudo.md; hoje 36 aulas publicadas; ponto de parada em 20/11/2026: 05.4 publicada; próxima 05.5 Modelagem de fluxo de caixa). Mesmo formato de content/formacao/MM-AA.md (teoria, vídeo de apoio verificado, aplicação, caso, síntese, referências).
 
 ## Espiritualidade
 - ⬜ Curso de Provérbios desde o capítulo 1: produzir os capítulos que faltam antes do ponto atual, para quem começa

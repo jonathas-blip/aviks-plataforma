@@ -53,13 +53,19 @@ Ferramentas de curadoria: `scripts/videos.mjs` (YouTube: título, canal, duraç�
 | 04.5 | Forecast e revisões de projeção | Publicada | Accenture Academy, Budgeting vs Forecasting (5:02) |
 | 04.6 | Rolling Forecast | Publicada | Clara CFO Group, Rolling Forecast vs. Budget (11:51) |
 | 04.7 | Orçamento base zero e modelos alternativos | Publicada | McKinsey, What is ZBB (2:20) + Tony Bell, MA43 Flexible Budgeting (7:06) |
-| 05.1 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
+| 05.1 | Fundamentos de modelagem financeira | Publicada | CFI, Financial Modeling Best Practices (6:07) |
+| 05.2 | Modelagem de receitas | Publicada | Josh Aharonoff, Ultimate SaaS Forecast, 2:30–11:23 (capítulos) |
+| 05.3 | Modelagem de custos e despesas | Publicada | Josh Aharonoff, Headcount Planning, 0:28–7:09 (capítulos) |
+| 05.4 | Modelagem integrada das demonstrações | Publicada | Josh Aharonoff, How the 3 Financial Statements Connect, 2:22–8:52 (capítulos) |
+| 05.5 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
 
 Avaliações finais (item 24 do Projeto Pedagógico): `content/avaliacoes/MM.md`, uma por módulo, com revisão, questões de aplicação e gabarito comentado. Prontas: Módulo 01 (14 questões), Módulo 02 (16 questões, caso-base Distribuidora Vale Verde) Módulo 03 (17 questões, caso-base Boa Mesa Alimentos) e Módulo 04 (18 questões, caso-base Construtiva Distribuidora). Próxima: Módulo 05, ao fim das aulas 05.x. Alternativas sem negrito ou itálico (o sync recusa).
 
 Caso-base fictício usado de 02.7 a 02.10: Metalúrgica Horizonte (balanço e DRE na aula 02.7).
 
 Caso-base do Módulo 04: Construtiva Distribuidora (materiais de construção; receita bruta 200 em 2026; orçamento 2027 com EBITDA 15,0 na 04.2; caixa do 3º tri com captação de 6,3 na 04.3; achados de governança na 04.4; forecast 4+8 de 184,6 na 04.5; rolling forecast de 179,3 na 04.6; OBZ de 2,33 na 04.7).
+
+Caso-base do Módulo 05: Rede Movimento Academias (20 unidades, 30 mil alunos, mensalidade R$ 150, churn 4%, capacidade 1.800 alunos por unidade; erro de reajuste na 05.1; equilíbrio da base 32.500 na 05.2; unidade com EBITDA 64,65 mil/mês e equilíbrio de 1.043 alunos na 05.3; modelo integrado 2027 com lucro 4,29 e caixa 5,92 na 05.4).
 
 Caso-base do Módulo 03: Boa Mesa Alimentos (receita 240; linhas Tradicional e Premium; projeção de 266,6 na aula 03.3; DRE projetada com GAO ≈ 2,8 na aula 03.4; DRE gerencial de outubro na 03.5; preço/volume/mix de novembro na 03.6; painel na 03.7; desconto Premium na 03.8).
 
