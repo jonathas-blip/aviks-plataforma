@@ -21,13 +21,12 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
 - ⬜ News e Bíblia: botão de compartilhar o estudo em PDF (WhatsApp).
 
 ## Cursos, trilha e avaliações
-- ⬜ Renomear o curso para "Curso de Formação de CFO".
-- ⬜ Meus cursos: primeiro a caixa do curso; o clique abre os detalhes.
+- ✅ Meus cursos: primeiro a caixa do curso; o clique abre os detalhes (/cursos/formacao-cfo).
 - ✅ Meus cursos: contador não avançava (a aula só contava ao terminar a última etapa). Agora a barra avança por etapas
-  dos dias concluídos (`getFinanceBlockProgress` em plano.ts). Falta usar o mesmo cálculo na Minha trilha.
-- 🔨 Renomear: título em Meus cursos já é "Curso de Formação de CFO"; faltam os demais textos (grep "Formação de CFO" em src).
-- ⬜ Minha trilha: blocos com as seções escolhidas e o progresso pessoal de cada uma; o clique abre os detalhes.
-- ⬜ Avaliações sem aba própria: aparecem só quando a pessoa chega nelas no curso.
+  dos dias concluídos (`getFinanceBlockProgress` em plano.ts).
+- ✅ Renomear para "Curso de Formação de CFO" em todos os textos.
+- ✅ Minha trilha: blocos com as seções escolhidas e o progresso pessoal de cada uma; o clique abre os detalhes.
+- ✅ Avaliações sem aba própria: aparecem no módulo só depois de concluir as aulas dele.
 - ⬜ Mais cursos na lista de cursos iniciais.
 - ⬜ Curso de vendas para estética (esposa): em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
   (só autoridades e escolas renomadas) e um módulo de como usar o Claude para vender mais.

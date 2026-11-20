@@ -26,7 +26,7 @@ export default async function CertificadosPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Formação de CFO"
+        eyebrow="Curso de Formação de CFO"
         title="Certificados"
         description="Certificados internos de curso livre, emitidos pela Aviks ao concluir módulos e o curso completo. Não equivalem a graduação ou pós-graduação."
       />

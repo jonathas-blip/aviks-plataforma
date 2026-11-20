@@ -10,7 +10,7 @@ export type Metric =
   | "sections" // seções de estudo concluídas
   | "fullDays" // dias com todas as seções
   | "studyStreak" // maior sequência de dias estudando
-  | "lessons" // aulas da Formação de CFO
+  | "lessons" // aulas do Curso de Formação de CFO
   | "assessments" // avaliações de módulo aprovadas
   | "news" // edições do Aviks News lidas
   | "bible" // capítulos do Caderno Bíblico
@@ -26,7 +26,7 @@ export type Family = { id: string; nome: string; icone: string; cor: string };
 
 export const FAMILIES: Family[] = [
   { id: "estudo", nome: "Constância nos estudos", icone: "📚", cor: "#1d3f63" },
-  { id: "formacao", nome: "Formação de CFO", icone: "🎓", cor: "#183653" },
+  { id: "formacao", nome: "Curso de Formação de CFO", icone: "🎓", cor: "#183653" },
   { id: "news", nome: "Aviks News", icone: "📰", cor: "#8a6a2f" },
   { id: "fe", nome: "Espiritualidade", icone: "📖", cor: "#7a2232" },
   { id: "ingles", nome: "Inglês", icone: "🗣️", cor: "#2f6b4f" },
@@ -47,7 +47,7 @@ function hintFor(metric: Metric, goal: number) {
     case "sections": return `Concluir ${n("seção de estudo", "seções de estudo")}`;
     case "fullDays": return `Completar todas as seções em ${n("dia", "dias")}`;
     case "studyStreak": return `Estudar ${goal} dias seguidos`;
-    case "lessons": return `Concluir ${n("aula", "aulas")} da Formação de CFO`;
+    case "lessons": return `Concluir ${n("aula", "aulas")} do Curso de Formação de CFO`;
     case "assessments": return `Ser aprovado em ${n("avaliação de módulo", "avaliações de módulo")}`;
     case "news": return `Ler ${n("edição", "edições")} do Aviks News`;
     case "bible": return `Estudar ${n("capítulo", "capítulos")} da Bíblia`;

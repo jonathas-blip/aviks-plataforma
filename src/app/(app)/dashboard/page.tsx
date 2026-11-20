@@ -54,7 +54,7 @@ const THEME: Record<CardArea, { icon: LucideIcon; gradient: string; badge: strin
 
 const EMPTY: Record<CardArea, string> = {
   leitura: "Cadastre o livro que você está lendo e defina sua meta de páginas por dia.",
-  financeiro: "As próximas aulas da Formação de CFO aparecem aqui assim que forem publicadas.",
+  financeiro: "As próximas aulas do Curso de Formação de CFO aparecem aqui assim que forem publicadas.",
   news: "Não há edição nova disponível hoje. A próxima aparece aqui automaticamente.",
   espiritualidade: "O próximo capítulo do Caderno de Formação Bíblica aparece aqui automaticamente.",
   idiomas: "A próxima aula de inglês aparece aqui automaticamente.",

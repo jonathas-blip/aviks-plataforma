@@ -1,121 +1,157 @@
 import type { Metadata } from "next";
-import { BookOpen, Clock, Layers, Route } from "lucide-react";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { ArrowRight, Plus, Settings2 } from "lucide-react";
 import { getSessionContext } from "@/lib/auth";
-import { courseLessons, courseProgress, getMyLessonProgress, getTrack } from "@/lib/data/formacao";
-import { Card, EmptyState, PageHeader, ProgressBar, StatusBadge } from "@/components/ui";
+import { withUser } from "@/lib/db";
+import { courseLessons, getMyLessonProgress, getTrack } from "@/lib/data/formacao";
+import { getFinanceBlockProgress, getStudyPlan, getStudyStats, todaySP } from "@/lib/data/plano";
+import { getReading } from "@/lib/data/leitura";
+import { getWorkouts } from "@/lib/data/treinos";
+import { LEVELS } from "@/lib/ingles/niveis";
+import { ROUTINE, ROUTINE_KEYS, type RoutineKey } from "@/lib/rotina";
+import { PageHeader } from "@/components/ui";
+import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = { title: "Minha Trilha" };
 
+const GRADIENT: Record<RoutineKey, string> = {
+  financeiro: "from-[#10243a] via-[#183653] to-[#2b5a85]",
+  idiomas: "from-[#1d4632] via-[#2f6b4f] to-[#5f9e7e]",
+  news: "from-[#8a6a2f] via-[#c5a15b] to-[#e5d8c1]",
+  espiritualidade: "from-[#4a1420] via-[#7a2232] to-[#b0565f]",
+  leitura: "from-[#7c2d12] via-[#c2410c] to-[#fb923c]",
+  esporte: "from-[#0f5132] via-[#1f8a4c] to-[#3fb37a]",
+};
+
+const HREF: Record<RoutineKey, string> = {
+  financeiro: "/cursos/formacao-cfo",
+  idiomas: "/idiomas",
+  news: "/news",
+  espiritualidade: "/espiritualidade",
+  leitura: "/leitura",
+  esporte: "/treinos",
+};
+
+type BlockInfo = { main: string; detail: string; percent: number | null };
+
+/** Um bloco por seção escolhida na rotina, com o avanço pessoal. O clique abre a seção. */
 export default async function TrilhaPage() {
   const ctx = await getSessionContext();
-  // A equipe vê a matriz completa com o status editorial; o aluno vê apenas o que está publicado.
-  const [track, progress] = await Promise.all([getTrack(ctx.userId, { onlyPublished: !ctx.isStaff }), getMyLessonProgress(ctx.userId)]);
-  const completed = new Set(progress.filter((p) => p.status === "concluida").map((p) => p.lesson_id));
+  const plan = await getStudyPlan(ctx.userId);
+  if (!plan) redirect("/plano");
+  const today = todaySP();
+  const [stats, blocks, track, progress, reading, workouts, english] = await Promise.all([
+    getStudyStats(ctx.userId),
+    getFinanceBlockProgress(ctx.userId),
+    getTrack(ctx.userId, { onlyPublished: true }),
+    getMyLessonProgress(ctx.userId),
+    getReading(ctx.userId),
+    getWorkouts(ctx.userId, today.slice(0, 7)),
+    withUser(ctx.userId, (tx) => tx<{ level: number }[]>`select level from public.english_enrollment where user_id = ${ctx.userId}`),
+  ]);
 
-  if (!track) {
-    return (
-      <>
-        <PageHeader eyebrow="Formação de CFO" title="Minha Trilha" />
-        {ctx.isStaff ? (
-          <EmptyState icon={Route} title="Trilha não encontrada">
-            A trilha de Formação Executiva não está cadastrada no banco de dados. Verifique se todas as migrations foram aplicadas.
-          </EmptyState>
-        ) : (
-          <EmptyState icon={Route} title="Trilha em produção editorial">
-            A Formação de CFO é um curso com 14 módulos. Eles aparecerão aqui assim que forem produzidos, revisados e publicados.
-          </EmptyState>
-        )}
-      </>
-    );
-  }
+  const lessons = (track?.courses ?? []).filter((c) => c.status === "publicado").flatMap(courseLessons);
+  const doneLessons = new Set(progress.filter((p) => p.status === "concluida").map((p) => p.lesson_id));
+  const lessonsDone = lessons.filter((l) => doneLessons.has(l.id)).length;
+  const level = english[0] ? LEVELS.find((l) => l.n === english[0].level) : null;
+  const book = reading.current;
 
-  const published = track.courses.filter((c) => c.status === "publicado");
-  const allPublishedLessons = published.flatMap(courseLessons);
-  const trackDone = allPublishedLessons.filter((l) => completed.has(l.id)).length;
+  const info: Record<RoutineKey, BlockInfo> = {
+    financeiro: {
+      main: `${blocks.total ? Math.round((blocks.done / blocks.total) * 100) : 0}% do curso`,
+      detail: `${lessonsDone} de ${lessons.length} aulas concluídas · ${blocks.done} etapas estudadas`,
+      percent: blocks.total ? (blocks.done / blocks.total) * 100 : 0,
+    },
+    idiomas: {
+      main: level ? `Nível ${level.n} · ${level.cefr}` : "Teste de nível pendente",
+      detail: `${stats.counts.english} ${stats.counts.english === 1 ? "aula concluída" : "aulas concluídas"}`,
+      percent: null,
+    },
+    news: {
+      main: `${stats.counts.news} ${stats.counts.news === 1 ? "edição lida" : "edições lidas"}`,
+      detail: "Uma edição nova por dia, liberada ao concluir a anterior",
+      percent: null,
+    },
+    espiritualidade: {
+      main: `${stats.counts.bible} ${stats.counts.bible === 1 ? "capítulo estudado" : "capítulos estudados"}`,
+      detail: "Caderno de Formação Bíblica, um capítulo por dia",
+      percent: null,
+    },
+    leitura: {
+      main: book ? book.title : "Nenhum livro em leitura",
+      detail: book
+        ? `${book.pages_read}${book.total_pages ? ` de ${book.total_pages}` : ""} páginas · ${reading.finishedTotal} ${reading.finishedTotal === 1 ? "livro concluído" : "livros concluídos"}`
+        : "Cadastre o livro que está lendo",
+      percent: book?.total_pages ? Math.min(100, (book.pages_read / book.total_pages) * 100) : null,
+    },
+    esporte: {
+      main: `${workouts.monthCount} ${workouts.monthCount === 1 ? "treino" : "treinos"} no mês`,
+      detail: `${workouts.streak} ${workouts.streak === 1 ? "dia seguido" : "dias seguidos"} · ${workouts.total} no total`,
+      percent: null,
+    },
+  };
+
+  const chosen = ROUTINE_KEYS.filter((k) => plan[k] > 0 || (k === "leitura" && book));
+  const others = ROUTINE_KEYS.filter((k) => !chosen.includes(k));
 
   return (
-    <>
-      <PageHeader eyebrow="Formação de CFO" title={track.title} description={track.description} />
+    <div className="space-y-6">
+      <PageHeader eyebrow="Minha Trilha" title="Sua evolução em cada seção" description="Toque em uma seção para ver os detalhes." />
 
-      <Card className="mb-6">
-        <div className="grid gap-5 sm:grid-cols-3">
-          <div>
-            <p className="text-xs uppercase tracking-wide text-ink-soft">Módulos no curso</p>
-            <p className="mt-1 font-display text-2xl font-bold text-navy-800">{ctx.isStaff ? track.courses.length : published.length}</p>
-          </div>
-          <div>
-            <p className="text-xs uppercase tracking-wide text-ink-soft">Módulos publicados</p>
-            <p className="mt-1 font-display text-2xl font-bold text-navy-800">{published.length}</p>
-          </div>
-          <div className="sm:self-end">
-            <ProgressBar value={allPublishedLessons.length ? (trackDone / allPublishedLessons.length) * 100 : 0} label="Progresso no curso" tone="gold" />
-          </div>
-        </div>
-        {ctx.isStaff && (
-          <p className="mt-5 rounded-lg bg-mist px-3 py-2 text-sm text-ink-soft">
-            Visão da equipe: módulos em rascunho aparecem aqui com o status editorial, mas permanecem invisíveis para alunos até a publicação.
-          </p>
-        )}
-      </Card>
-
-      {track.courses.length === 0 ? (
-        <EmptyState icon={BookOpen} title="Módulos em produção editorial">
-          Os 14 módulos da Formação de CFO aparecerão aqui à medida que forem produzidos, revisados e publicados.
-        </EmptyState>
-      ) : (
-        <ol className="space-y-4">
-          {track.courses.map((course) => {
-            const lessons = courseLessons(course);
-            const prog = courseProgress(course, completed);
-            const minutes = lessons.reduce((s, l) => s + l.minutes, 0);
-            return (
-              <li key={course.id} id={`curso-${course.slug}`} className="scroll-mt-24">
-                <Card>
-                  <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-navy-800 font-display text-lg font-bold text-gold-500">
-                      {course.position}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="font-display text-lg font-bold text-navy-800 sm:text-xl">{course.title}</h2>
-                        {ctx.isStaff && <StatusBadge status={course.status} />}
-                      </div>
-                      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
-                        <span className="flex items-center gap-1">
-                          <Layers className="size-4" aria-hidden /> Módulo {String(course.position).padStart(2, "0")}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <BookOpen className="size-4" aria-hidden /> {lessons.length} aula(s)
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="size-4" aria-hidden /> {minutes} min
-                        </span>
-                      </p>
-                      {course.curriculumTopics.length > 0 && (
-                        <details className="group mt-3">
-                          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-navy-800">
-                            Temas da matriz curricular ({course.curriculumTopics.length})
-                          </summary>
-                          <ul className="mt-2 flex flex-wrap gap-2">
-                            {course.curriculumTopics.map((t) => (
-                              <li key={t} className="rounded-full border border-line bg-mist px-3 py-1 text-xs text-ink">
-                                {t}
-                              </li>
-                            ))}
-                          </ul>
-                        </details>
-                      )}
-                    </div>
-                    <div className="w-full lg:w-56">
-                      <ProgressBar value={prog.percent} label={`${prog.done}/${prog.total} aulas`} />
-                    </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {chosen.map((k) => {
+          const r = ROUTINE[k];
+          const b = info[k];
+          return (
+            <Link
+              key={k}
+              href={HREF[k]}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+            >
+              <div className={cn("relative flex items-center gap-3 bg-gradient-to-br p-4 text-white", GRADIENT[k])}>
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-2xl" aria-hidden>
+                  {r.emoji}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-semibold tracking-[0.14em] text-white/80 uppercase">{r.label}</span>
+                  <span className="block font-display text-lg leading-tight font-bold">{r.short}</span>
+                </span>
+                <span className="shrink-0 rounded-full bg-black/25 px-2.5 py-1 text-xs font-semibold">{plan[k] || r.min} min/dia</span>
+              </div>
+              <div className="flex flex-1 flex-col p-4">
+                <p className="font-display text-lg leading-snug font-bold text-navy-800">{b.main}</p>
+                <p className="mt-1 text-sm text-ink-soft">{b.detail}</p>
+                {b.percent !== null && (
+                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-mist">
+                    <div className="h-full rounded-full bg-gradient-to-r from-gold-600 to-gold-500" style={{ width: `${Math.round(b.percent)}%` }} />
                   </div>
-                </Card>
-              </li>
-            );
-          })}
-        </ol>
+                )}
+                <span className="mt-auto flex items-center gap-1 pt-3 text-sm font-semibold text-gold-600 group-hover:underline">
+                  Ver detalhes <ArrowRight className="size-4" aria-hidden />
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+
+      {others.length > 0 && (
+        <section className="rounded-2xl border border-dashed border-line p-4">
+          <p className="text-sm font-semibold text-navy-800">Fora da sua rotina</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {others.map((k) => (
+              <Link key={k} href="/plano" className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm text-ink-soft hover:border-navy-700">
+                <Plus className="size-4" aria-hidden /> {ROUTINE[k].emoji} {ROUTINE[k].short}
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
-    </>
+
+      <Link href="/plano" className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-navy-800">
+        <Settings2 className="size-4" aria-hidden /> Ajustar minha rotina
+      </Link>
+    </div>
   );
 }

@@ -11,7 +11,7 @@ export const AREA_INFO: Record<Area, { label: string; short: string; description
   financeiro: {
     label: "Conhecimento específico",
     short: "Financeiro",
-    description: "Formação de CFO: um curso com 14 módulos, distribuído pelo seu tempo diário.",
+    description: "Curso de Formação de CFO: 14 módulos, distribuídos pelo seu tempo diário.",
     defaultMinutes: 30,
   },
   news: {

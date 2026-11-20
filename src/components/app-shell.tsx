@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   Award,
   BookOpen,
-  ClipboardCheck,
   BookMarked,
   Dumbbell,
   GraduationCap,
@@ -47,7 +46,6 @@ const NAV: NavItem[] = [
   { href: "/estrelas", label: "Estrelas e Loja", icon: Star },
   { href: "/armario", label: "Armário do Vicks", icon: Shirt },
   { href: "/conquistas", label: "Conquistas", icon: Trophy },
-  { href: "/avaliacoes", label: "Avaliações", icon: ClipboardCheck },
   { href: "/certificados", label: "Certificados", icon: Award },
   { href: "/configuracoes", label: "Configurações", icon: Settings },
 ];

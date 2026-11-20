@@ -28,7 +28,7 @@ export default async function AvaliacaoPage({ params }: PageProps<"/avaliacoes/[
           <ClipboardCheck className="size-4" aria-hidden /> Avaliação final
         </p>
         <p className="relative mt-4 text-xs font-semibold tracking-[0.16em] text-gold-500 uppercase sm:text-sm">
-          Formação de CFO
+          Curso de Formação de CFO
         </p>
         <h1 className="relative mt-2 font-display text-[1.5rem] leading-tight font-bold sm:text-3xl">{exam.title.replace(/^Avaliação final — /, "")}</h1>
         <div className="relative mt-4 flex flex-wrap gap-2 text-sm">
