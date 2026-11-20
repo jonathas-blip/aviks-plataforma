@@ -39,6 +39,7 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
 - ⬜ Chapéus e bonés na loja.
 
 ## Já entregue
+- ✅ Livro cadastrado aparece na rotina do painel, com botão "Leitura realizada" que gera os Vicoins do dia.
 - ✅ Caminhada nos exercícios físicos.
 - ✅ Leitura Diária (livro, capa, meta de páginas, sequência, bônus, lista de lidos).
 - ✅ Duolingo abre o aplicativo no celular e o site no computador.

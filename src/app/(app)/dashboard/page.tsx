@@ -37,6 +37,7 @@ import { CheckInButton } from "../treinos/workout-controls";
 import { STARS, tierFor } from "@/lib/gamificacao/catalogo";
 import { Avatar, StarIcon } from "@/components/avatar";
 import { VicksBubble } from "@/components/vicks-bubble";
+import { ReadingDoneButton } from "./reading-done-button";
 
 export const metadata: Metadata = { title: "Rotina de hoje" };
 
@@ -76,14 +77,16 @@ export default async function DashboardPage() {
   const claimable = achievements.filter((a) => a.claimable);
   const nextGoals = achievements.filter((a) => !a.unlocked).sort((a, b) => b.progress - a.progress).slice(0, 3);
   const sport = sportBySlug(workout.sport);
-  const reading = plan.leitura > 0 ? await getReading(ctx.userId) : null;
+  // A leitura entra na rotina quando está no plano ou quando já há um livro em andamento.
+  const readingAll = await getReading(ctx.userId);
+  const reading = plan.leitura > 0 || readingAll.current ? readingAll : null;
 
   // Leitura e esporte contam como seções do dia, ao lado das 4 de estudo.
   const book = reading?.current ?? null;
   const readingItem: CardItem | null = reading
     ? {
         area: "leitura",
-        minutes: plan.leitura,
+        minutes: plan.leitura || 15,
         contentId: null,
         completed: !!book && reading.todayPages >= book.daily_goal,
         kicker: book ? (book.author ?? "Leitura diária") : null,
@@ -215,7 +218,12 @@ export default async function DashboardPage() {
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
           {active.map((item) => (
-            <SectionCard key={item.area} item={item} progress={progressText[item.area]} />
+            <SectionCard
+              key={item.area}
+              item={item}
+              progress={progressText[item.area]}
+              action={item.area === "leitura" && book ? <ReadingDoneButton goal={book.daily_goal} done={item.completed} /> : undefined}
+            />
           ))}
           {sportOn && (
       <section className="flex flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-[#0f5132] via-[#1f8a4c] to-[#3fb37a] p-4 text-white shadow-md sm:p-5">
@@ -340,7 +348,7 @@ function StatPill({ icon: Icon, tone, value, label }: { icon: LucideIcon; tone: 
   );
 }
 
-function SectionCard({ item, progress }: { item: CardItem; progress: string }) {
+function SectionCard({ item, progress, action }: { item: CardItem; progress: string; action?: React.ReactNode }) {
   const t = THEME[item.area];
   const Icon = t.icon;
   const info = ROUTINE[item.area];
@@ -378,13 +386,21 @@ function SectionCard({ item, progress }: { item: CardItem; progress: string }) {
         {item.title ? (
           <>
             {item.kicker && <p className="text-xs font-semibold text-ink-soft">{item.kicker}</p>}
-            <h3 className="mt-1 font-display text-lg leading-snug font-bold text-navy-800 sm:text-xl">{item.title}</h3>
+            <h3 className="mt-1 font-display text-lg leading-snug font-bold text-navy-800 sm:text-xl">
+              {action && item.href ? (
+                <Link href={item.href} className="hover:underline">
+                  {item.title}
+                </Link>
+              ) : (
+                item.title
+              )}
+            </h3>
             {item.subtitle && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-soft">{item.subtitle}</p>}
             <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-soft">
               <Trophy className="size-3.5 text-gold-600" aria-hidden /> {progress}
             </p>
             <div className="mt-auto pt-4">
-              {item.completed ? (
+              {action ?? (item.completed ? (
                 <span className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-success/30 bg-success/5 text-sm font-semibold text-success">
                   <CheckCircle2 className="size-4" aria-hidden /> Feito hoje · rever conteúdo
                 </span>
@@ -400,7 +416,7 @@ function SectionCard({ item, progress }: { item: CardItem; progress: string }) {
                     </>
                   )}
                 </span>
-              )}
+              ))}
             </div>
           </>
         ) : (
@@ -411,7 +427,8 @@ function SectionCard({ item, progress }: { item: CardItem; progress: string }) {
   );
 
   const className = cn("group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm ring-1", t.ring);
-  return item.href ? (
+  // Com ação própria (ex.: botão da leitura), o card não pode ser um link inteiro: só o título leva à seção.
+  return item.href && !action ? (
     <Link href={item.href} className={cn(className, "transition-all hover:-translate-y-0.5 hover:shadow-lg")}>
       {content}
     </Link>

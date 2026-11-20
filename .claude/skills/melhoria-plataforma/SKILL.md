@@ -69,7 +69,8 @@ re-leitura ou espera é um token a menos para entregar. Siga o roteiro abaixo; e
 ## 7. Publicar (um comando)
 1. Atualize o status no `docs/backlog-melhorias.md` (✅) no mesmo commit.
 2. `git add` só dos arquivos do item; commit em português, assunto curto + 2–4 linhas do que muda para o usuário,
-   terminando com a linha `Co-Authored-By` indicada pelo sistema.
+   terminando com a linha `Co-Authored-By` indicada pelo sistema. **Escreva a mensagem num arquivo do scratchpad e use
+   `git commit -F arquivo`**: no PowerShell 5.1, aspas duplas dentro de `-m` quebram o commit sem aviso claro.
 3. `powershell -File scripts/publicar.ps1` → faz rebase no `servidor/main` (outras sessões publicam aulas lá), push,
    rebuild, e mostra migrations aplicadas, linha do sincronizador e `saude: 200`.
 4. Conferência em produção, quando o item mexe em dados: `powershell -File scripts/sql-prod.ps1 "select …;"`.

@@ -1,7 +1,8 @@
 # Publica o main na VPS: rebase no servidor/main, push, rebuild do app e checagem.
 # Uso: powershell -File scripts/publicar.ps1
 # Mostra só o essencial: commit no ar, migrations aplicadas, linha do sincronizador e o /saude.
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
+if (git status --porcelain --untracked-files=no) { Write-Output "Há mudanças não commitadas: faça o commit antes de publicar."; exit 1 }
 $key = "C:/Users/doda_/.ssh/aviks_ed25519"
 $env:GIT_SSH_COMMAND = "ssh -i $key"
 
