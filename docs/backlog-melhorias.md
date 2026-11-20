@@ -9,7 +9,7 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
   cabem nesse tempo (sem baixar o mínimo de cada uma), a rotina ideal para o conteúdo completo, e explica que ela pode
   fazer cada etapa em um momento diferente do dia.
 - ✅ **Inglês na trilha inicial**: quem escolhe inglês faz o exame de proficiência logo depois de montar a rotina.
-- ⬜ Conhecimento específico: ao escolher, a pessoa escolhe o curso na lista de cursos específicos.
+- ✅ Seção "Cursos" (antes Financeiro): a pessoa escolhe um curso por vez na lista (COURSES em src/lib/rotina.ts; vendas para estética aparece como em breve). Idiomas segue a mesma lógica, um idioma por vez (espanhol e francês em breve). Falta: o painel e a trilha usarem o curso escolhido quando houver mais de um curso ativo.
 - ⬜ Curso livre amarra a rotina ao curso. Trocar de curso salva o progresso, retoma o outro de onde parou e custa Vicoins.
 - ✅ Lição não feita repete no dia seguinte com frase de incentivo do Vicks ("Poxa, vi que você não treinou ontem…").
 - ✅ Lembrete do Vicks na página inicial: concluir as tarefas do dia libera as próximas edições.
@@ -43,7 +43,7 @@ vendas para estética → vídeos de impulso → novos cursos iniciais.
   não entrar pela metade. Os novos vêm primeiro na sequência; quem já estuda segue de onde está.
 
 ## Gamificação e Vicks
-- 🔨 Atalhos no bloco azul do topo do painel: coletar recompensas de conquistas e fazer o check-in de presença (mini quadrados, sutis).
+- ✅ Atalhos no bloco azul do topo do painel: coletar recompensas de conquistas e fazer o check-in de presença (mini quadrados, sutis).
 - ✅ Leitura (meta do dia) e esporte (check-in) também geram a estrela azul de participação do dia, com os Vicoins dela.
 - ⬜ Presença: média mínima de acessos no mês, prêmios crescentes; 23 check-ins no mês = roupinha ou fundo da loja.
 - ⬜ Vicks como bichinho virtual: barras de energia, alegria, saúde e fome; loja com mercado (comida), farmácia

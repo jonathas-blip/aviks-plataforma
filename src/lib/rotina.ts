@@ -9,15 +9,15 @@ export const ROUTINE_KEYS: RoutineKey[] = ["financeiro", "idiomas", "news", "esp
 export const ROUTINE: Record<RoutineKey, { label: string; short: string; description: string; min: number; emoji: string }> = {
   financeiro: {
     label: "Conhecimento específico",
-    short: "Financeiro",
-    description: "Curso de Formação de CFO, distribuído pelo seu tempo diário.",
+    short: "Cursos",
+    description: "Um curso por vez, escolhido na lista de cursos disponíveis.",
     min: 30,
     emoji: "🎓",
   },
   idiomas: {
     label: "Aviks Idiomas",
-    short: "Inglês",
-    description: "Inglês do básico ao avançado. Começa com um teste rápido de nível.",
+    short: "Idiomas",
+    description: "Um idioma por vez, do básico ao avançado. Começa com um teste rápido de nível.",
     min: 30,
     emoji: "🇺🇸",
   },
@@ -50,6 +50,22 @@ export const ROUTINE: Record<RoutineKey, { label: string; short: string; descrip
     emoji: "🏃",
   },
 };
+
+/** Cursos da seção Cursos (a pessoa faz um por vez). Novos cursos entram aqui; `ativo: false` aparece como "em breve". */
+export const COURSES = [
+  { slug: "formacao-cfo", nome: "Curso de Formação de CFO", emoji: "🎓", ativo: true },
+  { slug: "vendas-estetica", nome: "Vendas para Estética", emoji: "💆", ativo: false },
+] as const;
+
+/** Idiomas da seção Aviks Idiomas (um por vez). */
+export const LANGUAGES = [
+  { slug: "ingles", nome: "Inglês", emoji: "🇺🇸", ativo: true },
+  { slug: "espanhol", nome: "Espanhol", emoji: "🇪🇸", ativo: false },
+  { slug: "frances", nome: "Francês", emoji: "🇫🇷", ativo: false },
+] as const;
+
+export type CourseSlug = (typeof COURSES)[number]["slug"];
+export type LanguageSlug = (typeof LANGUAGES)[number]["slug"];
 
 /** Tempo da rotina completa: todas as seções no mínimo. */
 export const IDEAL_MINUTES = ROUTINE_KEYS.reduce((s, k) => s + ROUTINE[k].min, 0);

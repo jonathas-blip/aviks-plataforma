@@ -3,13 +3,27 @@
 import { useActionState, useState } from "react";
 import { Check, Clock, Lightbulb, Loader2, Lock, Minus, Plus, Sparkles } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { IDEAL_MINUTES, ROUTINE, ROUTINE_KEYS, fmtMinutes, suggestRoutine, type RoutineKey } from "@/lib/rotina";
+import { COURSES, IDEAL_MINUTES, LANGUAGES, ROUTINE, ROUTINE_KEYS, fmtMinutes, suggestRoutine, type RoutineKey } from "@/lib/rotina";
 import { savePlan, type PlanState } from "./actions";
 
 const PRESETS = [30, 45, 60, 90, 120, 150, 180];
 
-export function PlanForm({ initial, initialAvailable, firstTime }: { initial: Record<RoutineKey, number>; initialAvailable: number; firstTime: boolean }) {
+export function PlanForm({
+  initial,
+  initialAvailable,
+  initialCourse,
+  initialLanguage,
+  firstTime,
+}: {
+  initial: Record<RoutineKey, number>;
+  initialAvailable: number;
+  initialCourse: string;
+  initialLanguage: string;
+  firstTime: boolean;
+}) {
   const [state, action, pending] = useActionState<PlanState, FormData>(savePlan, {});
+  const [course, setCourse] = useState(initialCourse);
+  const [language, setLanguage] = useState(initialLanguage);
   const [available, setAvailable] = useState(initialAvailable);
   const [values, setValues] = useState(initial);
   const [touched, setTouched] = useState(!firstTime);
@@ -44,6 +58,8 @@ export function PlanForm({ initial, initialAvailable, firstTime }: { initial: Re
 
   return (
     <form action={action} className="space-y-6">
+      <input type="hidden" name="course" value={course} />
+      <input type="hidden" name="language" value={language} />
       {/* 1. Tempo disponível */}
       <section className="rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5">
         <h2 className="flex items-center gap-2 font-display text-lg font-bold text-navy-800">
@@ -151,6 +167,38 @@ export function PlanForm({ initial, initialAvailable, firstTime }: { initial: Re
                   </div>
                 ) : (
                   !fits && <p className="mt-2 text-xs font-semibold text-ink-soft">Precisa de mais {info.min - Math.max(left, 0)} min livres no seu dia.</p>
+                )}
+                {on && (k === "financeiro" || k === "idiomas") && (
+                  <fieldset className="mt-3 border-t border-[#1f8a4c]/20 pt-3">
+                    <legend className="text-xs font-semibold text-navy-800">{k === "financeiro" ? "Escolha o seu curso (um por vez)" : "Escolha o idioma (um por vez)"}</legend>
+                    <div className="mt-2 space-y-1.5">
+                      {(k === "financeiro" ? COURSES : LANGUAGES).map((o) => {
+                        const selected = (k === "financeiro" ? course : language) === o.slug;
+                        return (
+                          <button
+                            key={o.slug}
+                            type="button"
+                            disabled={!o.ativo}
+                            aria-pressed={selected}
+                            onClick={() => (k === "financeiro" ? setCourse(o.slug) : setLanguage(o.slug))}
+                            className={cn(
+                              "flex min-h-11 w-full items-center gap-2 rounded-xl border px-3 text-left text-sm",
+                              selected ? "border-[#1f8a4c] bg-white font-semibold text-navy-800" : "border-line bg-white/60 text-ink",
+                              !o.ativo && "cursor-not-allowed opacity-60",
+                            )}
+                          >
+                            <span aria-hidden>{o.emoji}</span>
+                            <span className="flex-1">{o.nome}</span>
+                            {o.ativo ? (
+                              selected && <Check className="size-4 text-[#1f8a4c]" aria-hidden />
+                            ) : (
+                              <span className="rounded-full bg-mist px-2 py-0.5 text-[11px] font-semibold text-ink-soft">em breve</span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
                 )}
               </div>
             );

@@ -6,24 +6,26 @@ import { z } from "zod";
 import { getSessionContext } from "@/lib/auth";
 import { withUser } from "@/lib/db";
 import { finishedLessonsOfToday, todaySP, type Area } from "@/lib/data/plano";
-import { ROUTINE, ROUTINE_KEYS, fmtMinutes, type RoutineKey } from "@/lib/rotina";
+import { COURSES, LANGUAGES, ROUTINE, ROUTINE_KEYS, fmtMinutes, type RoutineKey } from "@/lib/rotina";
 
 export type PlanState = { error?: string };
 
 const minutes = z.coerce.number().int().min(0, "Use 0 ou mais minutos.").max(240, "Máximo de 240 minutos por seção.");
 const schema = z.object({
   available: z.coerce.number().int().min(10, "Informe pelo menos 10 minutos por dia.").max(720, "Máximo de 12 horas por dia."),
+  course: z.enum(COURSES.filter((c) => c.ativo).map((c) => c.slug) as [string, ...string[]], { message: "Escolha um curso disponível." }),
+  language: z.enum(LANGUAGES.filter((l) => l.ativo).map((l) => l.slug) as [string, ...string[]], { message: "Escolha um idioma disponível." }),
   financeiro: minutes,
   idiomas: minutes,
   news: minutes,
   espiritualidade: minutes,
   leitura: minutes,
   esporte: minutes,
-}) satisfies z.ZodType<{ available: number } & Record<RoutineKey, number>>;
+}) satisfies z.ZodType<{ available: number; course: string; language: string } & Record<RoutineKey, number>>;
 
 export async function savePlan(_: PlanState, formData: FormData): Promise<PlanState> {
   const ctx = await getSessionContext();
-  const parsed = schema.safeParse(Object.fromEntries(["available", ...ROUTINE_KEYS].map((k) => [k, formData.get(k) ?? 0])));
+  const parsed = schema.safeParse(Object.fromEntries(["available", "course", "language", ...ROUTINE_KEYS].map((k) => [k, formData.get(k) ?? 0])));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const p = parsed.data;
   const chosen = ROUTINE_KEYS.filter((k) => p[k] > 0);
@@ -38,13 +40,14 @@ export async function savePlan(_: PlanState, formData: FormData): Promise<PlanSt
     placement = await withUser(ctx.userId, async (tx) => {
       await tx`
         insert into public.study_plans (user_id, financeiro_minutes, news_minutes, espiritualidade_minutes, idiomas_minutes,
-                                        esporte_minutes, leitura_minutes, available_minutes)
-        values (${ctx.userId}, ${p.financeiro}, ${p.news}, ${p.espiritualidade}, ${p.idiomas}, ${p.esporte}, ${p.leitura}, ${p.available})
+                                        esporte_minutes, leitura_minutes, available_minutes, course_slug, language)
+        values (${ctx.userId}, ${p.financeiro}, ${p.news}, ${p.espiritualidade}, ${p.idiomas}, ${p.esporte}, ${p.leitura}, ${p.available},
+                ${p.course}, ${p.language})
         on conflict (user_id) do update set
           financeiro_minutes = excluded.financeiro_minutes, news_minutes = excluded.news_minutes,
           espiritualidade_minutes = excluded.espiritualidade_minutes, idiomas_minutes = excluded.idiomas_minutes,
           esporte_minutes = excluded.esporte_minutes, leitura_minutes = excluded.leitura_minutes,
-          available_minutes = excluded.available_minutes`;
+          available_minutes = excluded.available_minutes, course_slug = excluded.course_slug, language = excluded.language`;
       if (p.idiomas === 0) return false;
       // Escolheu inglês e ainda não tem nível definido nem aulas feitas: segue direto para o teste de nível.
       const [st] = await tx<{ pending: boolean }[]>`

@@ -40,6 +40,7 @@ import { STARS, tierFor } from "@/lib/gamificacao/catalogo";
 import { Avatar, StarIcon } from "@/components/avatar";
 import { VicksBubble } from "@/components/vicks-bubble";
 import { ReadingDoneButton } from "./reading-done-button";
+import { QuickRewards } from "./quick-rewards";
 
 export const metadata: Metadata = { title: "Rotina de hoje" };
 
@@ -195,6 +196,13 @@ export default async function DashboardPage() {
             );
           })}
         </div>
+
+        <QuickRewards
+          checkIn={!presence.todayChecked}
+          weeklyCoins={presence.pending.reduce((s, w) => s + w.coins, 0)}
+          claimCount={claimable.length}
+          claimCoins={claimable.reduce((t, a) => t + a.coins, 0)}
+        />
 
         <Link href="/plano" className="relative mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm text-white/70 hover:bg-white/10 hover:text-white">
           <Settings2 className="size-4" aria-hidden /> Ajustar minha rotina

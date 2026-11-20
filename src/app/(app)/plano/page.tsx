@@ -36,7 +36,13 @@ export default async function PlanoPage() {
             : "Diga quanto tempo você tem por dia e escolha as seções que cabem nele. Todo dia o painel mostra o que fazer em cada uma: concluiu, avança; não deu, o conteúdo se repete no dia seguinte."
         }
       />
-      <PlanForm initial={initial} initialAvailable={available} firstTime={!plan} />
+      <PlanForm
+        initial={initial}
+        initialAvailable={available}
+        initialCourse={plan?.course ?? "formacao-cfo"}
+        initialLanguage={plan?.language ?? "ingles"}
+        firstTime={!plan}
+      />
     </div>
   );
 }
