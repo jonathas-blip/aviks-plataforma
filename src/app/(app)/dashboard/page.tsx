@@ -32,10 +32,10 @@ import { getWorkoutSummary } from "@/lib/data/treinos";
 import { getAchievements, getPresence } from "@/lib/data/conquistas";
 import { GREEN_COINS, sportBySlug } from "@/lib/gamificacao/treinos";
 import { CheckInButton } from "../treinos/workout-controls";
-import { STARS, tierFor } from "@/lib/gamificacao/catalogo";
-import { Avatar, StarIcon } from "@/components/avatar";
+import { StarIcon } from "@/components/avatar";
 import { VicksBubble } from "@/components/vicks-bubble";
 import { ReadingDoneButton } from "./reading-done-button";
+import { TopHero } from "./top-hero";
 import { QuickRewards } from "./quick-rewards";
 
 export const metadata: Metadata = { title: "Rotina de hoje" };
@@ -118,14 +118,6 @@ export default async function DashboardPage() {
     select exists (select 1 from public.workout_checkins where user_id = ${ctx.userId} and checkin_date = ${yesterday}) as trained,
            exists (select 1 from public.reading_logs where user_id = ${ctx.userId} and log_date = ${yesterday}
                    group by log_date having sum(pages) >= max(goal)) as read`);
-  // Estrela de cada dia da semana (estudo; treino ou leitura garantem a azul).
-  const weekStars = new Map(
-    (
-      await withUser(ctx.userId, (tx) => tx<{ date: string; done: number }[]>`
-        select to_char(day, 'YYYY-MM-DD') as date, done from public.day_stars()
-        where day between ${stats.week[0].date} and ${stats.week[6].date}`)
-    ).map((r) => [r.date, r.done]),
-  );
   const missed: Missed[] = [
     ...items.filter((i) => i.minutes > 0 && i.repeated && !i.completed && i.title).map((i) => ({ area: i.area as MissedArea, title: i.title! })),
     ...(sportOn && sport && !prev.trained && !sportDone ? [{ area: "esporte" as const, title: `${sport.emoji} ${sport.nome}` }] : []),
@@ -143,29 +135,30 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6">
       <VicksBubble look={stars.look} name={firstName(ctx)} done={stars.done} today={date} missed={missed} remaining={total - done} newsOn={plan.news > 0} />
+      <TopHero look={stars.look} balance={stars.balance.balance} tier={stars.today} done={stars.done} />
       {/* Painel do dia */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b1a2b] via-[#10243a] to-[#1d3f63] p-5 text-white shadow-xl sm:p-7">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b1a2b] via-[#10243a] to-[#1d3f63] p-4 text-white shadow-xl sm:p-6">
         <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-gold-500/10 blur-2xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-10 size-64 rounded-full bg-[#2b5a85]/40 blur-3xl" />
 
         <div className="relative flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.18em] text-gold-500 uppercase sm:text-sm">{formatLongDate(date)}</p>
-            <h1 className="mt-2 font-display text-[1.75rem] leading-tight font-bold sm:text-4xl">Olá, {firstName(ctx)}.</h1>
-            <p className="mt-1.5 max-w-md text-sm text-white/75 sm:text-base">
+            <h1 className="mt-1 font-display text-2xl leading-tight font-bold sm:text-4xl">Olá, {firstName(ctx)}.</h1>
+            <p className="mt-1 max-w-md text-sm text-white/75 sm:text-base">
               {allDone ? "Dia completo. Você fez a sua parte hoje." : `Sua rotina de hoje: ${total} ${total === 1 ? "seção" : "seções"}, ${fmtMinutes(remaining)} restantes.`}
             </p>
           </div>
           <ProgressRing done={done} total={total} />
         </div>
 
-        <div className="relative mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="relative mt-3 grid grid-cols-3 gap-2 sm:gap-3">
           <StatPill icon={Flame} tone="text-orange-400" value={`${stats.streak}`} label={stats.streak === 1 ? "dia seguido" : "dias seguidos"} />
           <StatPill icon={Star} tone="text-gold-500" value={`Nível ${stats.level}`} label={`${stats.points} pontos`} />
           <StatPill icon={Trophy} tone="text-gold-500" value={`${achievements.filter((a) => a.unlocked).length}/${achievements.length}`} label="conquistas" />
         </div>
 
-        <div className="relative mt-4">
+        <div className="relative mt-3">
           <div className="flex items-center justify-between text-xs text-white/70">
             <span>Nível {stats.level}</span>
             <span>faltam {stats.pointsToNext} pontos para o nível {stats.level + 1}</span>
@@ -173,31 +166,6 @@ export default async function DashboardPage() {
           <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/10">
             <div className="h-full rounded-full bg-gradient-to-r from-gold-600 to-gold-500" style={{ width: `${Math.round(stats.levelProgress * 100)}%` }} />
           </div>
-        </div>
-
-        {/* Semana */}
-        <div className="relative mt-5 flex items-center justify-between gap-1 rounded-2xl bg-white/5 px-2 py-3 sm:px-4">
-          {stats.week.map((d, i) => {
-            const full = d.planned > 0 && d.done >= d.planned;
-            const partial = d.done > 0 && !full;
-            return (
-              <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
-                <span className={cn("text-[11px] font-semibold", d.isToday ? "text-gold-500" : "text-white/60")}>{WEEKDAYS[i]}</span>
-                <span
-                  className={cn(
-                    "flex size-8 items-center justify-center rounded-full text-xs font-bold sm:size-9",
-                    full && "bg-gold-500/25 ring-1 ring-gold-500",
-                    partial && "bg-white/10",
-                    !full && !partial && (d.future ? "bg-white/5 text-white/30" : "bg-white/10 text-white/50"),
-                    d.isToday && !full && "ring-2 ring-gold-500",
-                  )}
-                  title={d.planned ? `${d.done} de ${d.planned} seções` : undefined}
-                >
-                  {(weekStars.get(d.date) ?? d.done) > 0 ? <StarIcon tier={tierFor(weekStars.get(d.date) ?? d.done)} className="size-6" /> : Number(d.date.slice(8))}
-                </span>
-              </div>
-            );
-          })}
         </div>
 
         <QuickRewards
@@ -213,30 +181,10 @@ export default async function DashboardPage() {
           total={achievements.length}
         />
 
-        <Link href="/plano" className="relative mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm text-white/70 hover:bg-white/10 hover:text-white">
+        <Link href="/plano" className="relative mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm text-white/70 hover:bg-white/10 hover:text-white">
           <Settings2 className="size-4" aria-hidden /> Ajustar minha rotina
         </Link>
       </section>
-
-      {/* Estrelas, Vicoins e avatar */}
-      <Link
-        href="/estrelas"
-        className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-shadow hover:shadow-lg sm:p-5"
-      >
-        <Avatar look={stars.look} className="size-20 shrink-0 rounded-2xl sm:size-24" />
-        <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold tracking-[0.16em] text-gold-600 uppercase">Estrela de hoje</p>
-          <p className="mt-1 flex items-center gap-2 font-display text-lg leading-tight font-bold text-navy-800">
-            <StarIcon tier={stars.today} className="size-7 shrink-0" />
-            {stars.today ? STARS[stars.today].label : "Conclua uma seção para ganhar"}
-          </p>
-          <p className="mt-1 text-sm text-ink-soft">
-            {stars.done < 4 ? `Mais ${4 - stars.done} ${4 - stars.done === 1 ? "seção" : "seções"} para a estrela de ouro · ` : "Ouro garantido! · "}
-            <span className="font-semibold text-gold-600">{stars.balance.balance} Vicoins</span>
-          </p>
-        </div>
-        <span className="hidden shrink-0 rounded-lg bg-[#b42318] px-3 py-2 text-xs font-bold text-white sm:inline">Loja de Natal</span>
-      </Link>
 
       {allDone && (
         <section className="flex items-center gap-4 rounded-2xl border-2 border-gold-500 bg-gold-100 p-4 sm:p-5">
@@ -322,7 +270,7 @@ function ProgressRing({ done, total }: { done: number; total: number }) {
   const c = 2 * Math.PI * r;
   const pct = total ? done / total : 0;
   return (
-    <div className="relative size-24 shrink-0 sm:size-28" role="img" aria-label={`${done} de ${total} seções concluídas hoje`}>
+    <div className="relative size-20 shrink-0 sm:size-28" role="img" aria-label={`${done} de ${total} seções concluídas hoje`}>
       <svg viewBox="0 0 80 80" className="size-full -rotate-90">
         <circle cx="40" cy="40" r={r} fill="none" stroke="rgba(255,255,255,.12)" strokeWidth="8" />
         <circle cx="40" cy="40" r={r} fill="none" stroke="#c5a15b" strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct)} />
@@ -339,9 +287,9 @@ function ProgressRing({ done, total }: { done: number; total: number }) {
 
 function StatPill({ icon: Icon, tone, value, label }: { icon: LucideIcon; tone: string; value: string; label: string }) {
   return (
-    <div className="rounded-2xl bg-white/[0.07] px-3 py-3 ring-1 ring-white/10">
-      <Icon className={cn("size-5", tone)} aria-hidden />
-      <p className="mt-1.5 font-display text-lg leading-tight font-bold tabular-nums sm:text-xl">{value}</p>
+    <div className="rounded-2xl bg-white/[0.07] px-3 py-2 ring-1 ring-white/10">
+      <Icon className={cn("size-4", tone)} aria-hidden />
+      <p className="mt-1 font-display text-lg leading-tight font-bold tabular-nums sm:text-xl">{value}</p>
       <p className="text-[11px] leading-tight text-white/65 sm:text-xs">{label}</p>
     </div>
   );

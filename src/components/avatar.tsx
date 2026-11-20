@@ -1478,6 +1478,10 @@ export function Avatar({
           {/* perninhas e pezinhos */}
           {FEET.map((cx) => (
             <g key={cx}>
+              {animated && (
+                // Pezinhos marchando: um sobe enquanto o outro desce.
+                <animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="0.9s" begin={cx < 0 ? "0s" : "0.45s"} repeatCount="indefinite" />
+              )}
               <rect
                 x={cx - 7}
                 y="72"
@@ -1502,6 +1506,10 @@ export function Avatar({
           {/* bracinhos */}
           {(animated ? [-1] : [-1, 1]).map((s) => (
             <g key={s}>
+              {animated && (
+                // Bracinho esquerdo balançando junto com o aceno.
+                <animateTransform attributeName="transform" type="rotate" values="0 -46 40; 14 -46 40; 0 -46 40" dur="1.1s" repeatCount="indefinite" />
+              )}
               <ellipse
                 cx={s * 54}
                 cy="52"

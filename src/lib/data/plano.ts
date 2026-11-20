@@ -2,7 +2,7 @@ import "server-only";
 import { LESSONS_PER_LEVEL } from "@/lib/ingles/niveis";
 import { withUser, type Tx } from "@/lib/db";
 import { getTrack, courseLessons } from "@/lib/data/formacao";
-import { loadPublishedTrack, packDay, positionOf, type Span } from "@/lib/data/formacao-dia";
+import { loadPublishedTrack, mixesLessons, packDay, positionOf, type Span } from "@/lib/data/formacao-dia";
 import { trackOf } from "@/lib/rotina";
 
 export type Area = "financeiro" | "news" | "espiritualidade" | "idiomas";
@@ -100,7 +100,16 @@ async function resolveFinance(tx: Tx, userId: string, today: string, minutes: nu
 
   const { flat } = await loadPublishedTrack(tx, await userTrack(tx, userId));
   // Trecho de hoje já montado no curso atual: mantém. Se a pessoa trocou de curso hoje, remonta.
-  if (current?.span && positionOf(flat, current.span.from) >= 0) return current;
+  // Trecho antigo que emendava aulas pela metade é remontado pela regra nova (uma aula por vez).
+  if (current?.span && positionOf(flat, current.span.from) >= 0 && !mixesLessons(flat, current.span)) return current;
+  if (current?.span && positionOf(flat, current.span.from) >= 0) {
+    const span = packDay(flat, positionOf(flat, current.span.from), minutes);
+    const [row] = await tx<AssignmentRow[]>`
+      update public.study_assignments set content_id = ${span?.from.lesson ?? null}, span = ${span ? tx.json(span) : null}
+      where user_id = ${userId} and area = 'financeiro' and study_date = ${today} and completed_at is null
+      returning content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date, span`;
+    return row ?? current;
+  }
 
   // Último dia deste curso (cada curso guarda o seu ponto; trocar e voltar retoma de onde parou).
   const recent = await tx<AssignmentRow[]>`

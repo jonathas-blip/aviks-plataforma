@@ -130,19 +130,43 @@ export async function loadPublishedTrack(tx: Tx, track = "formacao-executiva") {
 
 export type Span = { from: { lesson: string; block: number }; to: { lesson: string; block: number }; minutes: number };
 
-/** Monta o trecho do dia a partir da posição `start` da sequência achatada. */
+/**
+ * Monta o trecho do dia a partir da posição `start` da sequência achatada.
+ * Regra: o dia nunca mistura aulas pela metade. Começa na aula de `start` e vai até o fim dela (se a aula for
+ * maior que o tempo do dia, continua amanhã na MESMA aula). Sobrando tempo, entra a próxima aula inteira.
+ */
 export function packDay(flat: Block[], start: number, minutes: number): Span | null {
   if (start >= flat.length) return null;
+  const lesson = flat[start].lessonId;
   let end = start;
   let total = flat[start].minutes;
-  // Cabe com folga de 3 min; se o dia ainda estiver abaixo de 70% do tempo, aceita passar até 25%
+  // Dentro da aula: cabe com folga de 3 min; abaixo de 70% do tempo aceita passar até 25%
   // (um vídeo ou parte de teoria não pode ser cortado ao meio).
   const fits = (next: number) => total + next <= minutes + 3 || (total < minutes * 0.7 && total + next <= minutes * 1.25);
-  while (end + 1 < flat.length && fits(flat[end + 1].minutes)) {
+  while (end + 1 < flat.length && flat[end + 1].lessonId === lesson && fits(flat[end + 1].minutes)) {
     end++;
     total += flat[end].minutes;
   }
+  // Terminou a aula e ainda há tempo: acrescenta aulas seguintes só se couberem inteiras.
+  while (end + 1 < flat.length && flat[end].lessonId !== flat[end + 1].lessonId) {
+    const next = flat[end + 1].lessonId;
+    let last = end + 1;
+    let size = 0;
+    while (last < flat.length && flat[last].lessonId === next) size += flat[last++].minutes;
+    if (total + size > minutes + 3) break;
+    end = last - 1;
+    total += size;
+  }
   return { from: { lesson: flat[start].lessonId, block: flat[start].index }, to: { lesson: flat[end].lessonId, block: flat[end].index }, minutes: total };
+}
+
+/** O trecho começa no meio de uma aula e termina no meio de outra (regra antiga): precisa ser remontado. */
+export function mixesLessons(flat: Block[], span: Span) {
+  const from = positionOf(flat, span.from);
+  const to = positionOf(flat, span.to);
+  if (from < 0 || to < 0 || span.from.lesson === span.to.lesson) return false;
+  const endsMidLesson = to + 1 < flat.length && flat[to + 1].lessonId === span.to.lesson;
+  return endsMidLesson;
 }
 
 export const positionOf = (flat: Block[], p: { lesson: string; block: number }) => flat.findIndex((b) => b.lessonId === p.lesson && b.index === p.block);
