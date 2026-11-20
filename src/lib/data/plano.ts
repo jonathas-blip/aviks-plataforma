@@ -34,7 +34,8 @@ export const AREA_INFO: Record<Area, { label: string; short: string; description
   },
 };
 
-export type StudyPlan = Record<Area, number>;
+/** Minutos por seção (as 4 de estudo + esporte e leitura) e o tempo disponível informado no cadastro. */
+export type StudyPlan = Record<Area, number> & { esporte: number; leitura: number; available: number | null };
 
 /** Data de hoje no fuso de São Paulo (YYYY-MM-DD). */
 export function todaySP(now = new Date()) {
@@ -50,9 +51,10 @@ export function formatLongDate(isoDate: string) {
 
 export async function getStudyPlan(userId: string): Promise<StudyPlan | null> {
   return withUser(userId, async (tx) => {
-    const [row] = await tx<{ financeiro: number; news: number; espiritualidade: number; idiomas: number }[]>`
+    const [row] = await tx<StudyPlan[]>`
       select financeiro_minutes as financeiro, news_minutes as news,
-             espiritualidade_minutes as espiritualidade, idiomas_minutes as idiomas
+             espiritualidade_minutes as espiritualidade, idiomas_minutes as idiomas,
+             esporte_minutes as esporte, leitura_minutes as leitura, available_minutes as available
       from public.study_plans where user_id = ${userId}`;
     return row ?? null;
   });

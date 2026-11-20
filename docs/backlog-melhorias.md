@@ -1,0 +1,46 @@
+# Backlog de melhorias (pedidos do Jonathas, 17 a 20/11/2026)
+
+Fonte única da lista. Toda sessão nova começa por aqui e atualiza o status ao terminar um item.
+Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 conferir se já está pronto
+
+## Rotina e painel
+- 🔨 **Painel superior com 6 seções**: esporte e leitura contam como seção, além de Financeiro, News, Bíblia e Inglês.
+- 🔨 **Rotina personalizada no cadastro**: a pessoa informa o tempo disponível. O app mostra as seções do catálogo que
+  cabem nesse tempo (sem baixar o mínimo de cada uma), a rotina ideal para o conteúdo completo, e explica que ela pode
+  fazer cada etapa em um momento diferente do dia.
+- 🔨 **Inglês na trilha inicial**: quem escolhe inglês faz o exame de proficiência logo depois de montar a rotina.
+- ⬜ Conhecimento específico: ao escolher, a pessoa escolhe o curso na lista de cursos específicos.
+- ⬜ Curso livre amarra a rotina ao curso. Trocar de curso salva o progresso, retoma o outro de onde parou e custa Vicoins.
+- ⬜ Lição não feita repete no dia seguinte com frase de incentivo do Vicks ("Poxa, vi que você não treinou ontem…").
+- ⬜ Lembrete do Vicks na página inicial: concluir as tarefas do dia libera as próximas edições.
+
+## Aviks News
+- ⬜ Renumerar as edições: a primeira feita aqui vira a nº 1, e todo usuário novo começa por ela.
+- ⬜ Não mostrar edições futuras: só as já lidas (consulta) e a do dia. Sem concluir, a próxima não libera.
+- ⬜ News e Bíblia: card com frase curta impactante + logo Aviks + botão de compartilhar no Instagram.
+- ⬜ News e Bíblia: botão de compartilhar o estudo em PDF (WhatsApp).
+
+## Cursos, trilha e avaliações
+- ⬜ Renomear o curso para "Curso de Formação de CFO".
+- ⬜ Meus cursos: primeiro a caixa do curso; o clique abre os detalhes.
+- ⬜ Meus cursos: contador de aulas e módulos não avança ao concluir a aula (bug).
+- ⬜ Minha trilha: blocos com as seções escolhidas e o progresso pessoal de cada uma; o clique abre os detalhes.
+- ⬜ Avaliações sem aba própria: aparecem só quando a pessoa chega nelas no curso.
+- ⬜ Mais cursos na lista de cursos iniciais.
+- ⬜ Curso de vendas para estufa (esposa): em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
+  (só autoridades e escolas renomadas) e um módulo de como usar o Claude para vender mais.
+- ⬜ Vídeos de impulso: seção de vídeos que abrem a mente, cada vídeo com uma aula elaborada.
+
+## Gamificação e Vicks
+- ⬜ Presença: média mínima de acessos no mês, prêmios crescentes; 23 check-ins no mês = roupinha ou fundo da loja.
+- ⬜ Vicks como bichinho virtual: barras de energia, alegria, saúde e fome; loja com mercado (comida), farmácia
+  (remédios) e brincar (joguinho simples, ex.: chute a gol).
+- ⬜ Cabelos novos do Vicks: topete e careca.
+- ⬜ Chapéus e bonés na loja.
+
+## Já entregue
+- ✅ Caminhada nos exercícios físicos.
+- ✅ Leitura Diária (livro, capa, meta de páginas, sequência, bônus, lista de lidos).
+- ✅ Duolingo abre o aplicativo no celular e o site no computador.
+- ✅ Reconhecimento de voz em inglês mais tolerante.
+- 🔎 Gravador de voz em inglês: confirmar com o usuário se melhorou no celular.

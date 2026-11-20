@@ -4,9 +4,11 @@ import { redirect } from "next/navigation";
 import {
   ArrowRight,
   Award,
+  BookMarked,
   BookOpen,
   CheckCircle2,
   Clock,
+  Dumbbell,
   Flame,
   GraduationCap,
   Languages,
@@ -21,7 +23,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { firstName, getSessionContext } from "@/lib/auth";
-import { AREA_INFO, BONUS_FULL_DAY, POINTS_PER_SECTION, formatLongDate, getStudyPlan, getStudyStats, getToday, type Area, type TodayItem } from "@/lib/data/plano";
+import { BONUS_FULL_DAY, POINTS_PER_SECTION, formatLongDate, getStudyPlan, getStudyStats, getToday, type Area, type TodayItem } from "@/lib/data/plano";
+import { getReading } from "@/lib/data/leitura";
+import { ROUTINE } from "@/lib/rotina";
 import { cn } from "@/lib/cn";
 import { getStarSummary } from "@/lib/data/estrelas";
 import { getWorkoutSummary } from "@/lib/data/treinos";
@@ -36,14 +40,19 @@ import { VicksBubble } from "@/components/vicks-bubble";
 
 export const metadata: Metadata = { title: "Rotina de hoje" };
 
-const THEME: Record<Area, { icon: LucideIcon; gradient: string; badge: string; ring: string }> = {
+type CardArea = Area | "leitura";
+type CardItem = Omit<TodayItem, "area"> & { area: CardArea };
+
+const THEME: Record<CardArea, { icon: LucideIcon; gradient: string; badge: string; ring: string }> = {
+  leitura: { icon: BookMarked, gradient: "from-[#7c2d12] via-[#c2410c] to-[#fb923c]", badge: "bg-[#c2410c] text-white", ring: "ring-[#c2410c]/20" },
   financeiro: { icon: GraduationCap, gradient: "from-[#10243a] via-[#183653] to-[#2b5a85]", badge: "bg-navy-800 text-gold-500", ring: "ring-navy-800/15" },
   news: { icon: Newspaper, gradient: "from-[#8a6a2f] via-[#c5a15b] to-[#e5d8c1]", badge: "bg-gold-500 text-navy-950", ring: "ring-gold-500/25" },
   espiritualidade: { icon: BookOpen, gradient: "from-[#4a1420] via-[#7a2232] to-[#b0565f]", badge: "bg-wine text-white", ring: "ring-wine/20" },
   idiomas: { icon: Languages, gradient: "from-[#1d4632] via-[#2f6b4f] to-[#5f9e7e]", badge: "bg-[#2f6b4f] text-white", ring: "ring-[#2f6b4f]/20" },
 };
 
-const EMPTY: Record<Area, string> = {
+const EMPTY: Record<CardArea, string> = {
+  leitura: "Cadastre o livro que você está lendo e defina sua meta de páginas por dia.",
   financeiro: "As próximas aulas da Formação de CFO aparecem aqui assim que forem publicadas.",
   news: "Não há edição nova disponível hoje. A próxima aparece aqui automaticamente.",
   espiritualidade: "O próximo capítulo do Caderno de Formação Bíblica aparece aqui automaticamente.",
@@ -67,12 +76,35 @@ export default async function DashboardPage() {
   const claimable = achievements.filter((a) => a.claimable);
   const nextGoals = achievements.filter((a) => !a.unlocked).sort((a, b) => b.progress - a.progress).slice(0, 3);
   const sport = sportBySlug(workout.sport);
-  const active = items.filter((i) => i.minutes > 0);
-  const done = active.filter((i) => i.completed).length;
-  const remaining = active.filter((i) => !i.completed).reduce((s, i) => s + i.minutes, 0);
-  const allDone = active.length > 0 && done === active.length;
+  const reading = plan.leitura > 0 ? await getReading(ctx.userId) : null;
 
-  const progressText: Record<Area, string> = {
+  // Leitura e esporte contam como seções do dia, ao lado das 4 de estudo.
+  const book = reading?.current ?? null;
+  const readingItem: CardItem | null = reading
+    ? {
+        area: "leitura",
+        minutes: plan.leitura,
+        contentId: null,
+        completed: !!book && reading.todayPages >= book.daily_goal,
+        kicker: book ? (book.author ?? "Leitura diária") : null,
+        title: book?.title ?? null,
+        subtitle: book ? `${reading.todayPages} de ${book.daily_goal} páginas hoje` : null,
+        href: "/leitura",
+        readingMinutes: null,
+        repeated: false,
+        image: book?.cover_url ?? null,
+      }
+    : null;
+  const active: CardItem[] = [...items.filter((i) => i.minutes > 0), ...(readingItem ? [readingItem] : [])];
+  const sportOn = plan.esporte > 0;
+  const sportDone = sportOn && !!workout.todaySport;
+  const total = active.length + (sportOn ? 1 : 0);
+  const done = active.filter((i) => i.completed).length + (sportDone ? 1 : 0);
+  const remaining = active.filter((i) => !i.completed).reduce((s, i) => s + i.minutes, 0) + (sportOn && !sportDone ? plan.esporte : 0);
+  const allDone = total > 0 && done === total;
+
+  const progressText: Record<CardArea, string> = {
+    leitura: reading ? `${reading.streak} ${reading.streak === 1 ? "dia seguido" : "dias seguidos"} · ${reading.finishedTotal} ${reading.finishedTotal === 1 ? "livro concluído" : "livros concluídos"}` : "",
     financeiro: `${stats.counts.lessons} de ${stats.counts.lessons_total} aulas publicadas concluídas`,
     news: `${stats.counts.news} ${stats.counts.news === 1 ? "edição lida" : "edições lidas"}`,
     espiritualidade: `${stats.counts.bible} ${stats.counts.bible === 1 ? "capítulo estudado" : "capítulos estudados"}`,
@@ -92,10 +124,10 @@ export default async function DashboardPage() {
             <p className="text-xs font-semibold tracking-[0.18em] text-gold-500 uppercase sm:text-sm">{formatLongDate(date)}</p>
             <h1 className="mt-2 font-display text-[1.75rem] leading-tight font-bold sm:text-4xl">Olá, {firstName(ctx)}.</h1>
             <p className="mt-1.5 max-w-md text-sm text-white/75 sm:text-base">
-              {allDone ? "Dia completo. Você fez a sua parte hoje." : `Seu estudo de hoje: ${active.length} seções, ${fmtMinutes(remaining)} restantes.`}
+              {allDone ? "Dia completo. Você fez a sua parte hoje." : `Sua rotina de hoje: ${total} ${total === 1 ? "seção" : "seções"}, ${fmtMinutes(remaining)} restantes.`}
             </p>
           </div>
-          <ProgressRing done={done} total={active.length} />
+          <ProgressRing done={done} total={total} />
         </div>
 
         <div className="relative mt-6 grid grid-cols-3 gap-2 sm:gap-3">
@@ -140,7 +172,7 @@ export default async function DashboardPage() {
         </div>
 
         <Link href="/plano" className="relative mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm text-white/70 hover:bg-white/10 hover:text-white">
-          <Settings2 className="size-4" aria-hidden /> Ajustar tempo das seções
+          <Settings2 className="size-4" aria-hidden /> Ajustar minha rotina
         </Link>
       </section>
 
@@ -164,11 +196,34 @@ export default async function DashboardPage() {
         <span className="hidden shrink-0 rounded-lg bg-[#b42318] px-3 py-2 text-xs font-bold text-white sm:inline">Loja de Natal</span>
       </Link>
 
-      {/* Treino do dia */}
-      <section className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#0f5132] via-[#1f8a4c] to-[#3fb37a] p-4 text-white shadow-md sm:p-5">
+      {allDone && (
+        <section className="flex items-center gap-4 rounded-2xl border-2 border-gold-500 bg-gold-100 p-4 sm:p-5">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-gold-500 text-navy-950">
+            <PartyPopper className="size-6" aria-hidden />
+          </span>
+          <div>
+            <p className="font-display text-lg font-bold text-navy-800">Dia completo! +{BONUS_FULL_DAY} pontos de bônus</p>
+            <p className="text-sm text-ink-soft">Amanhã cada seção traz o próximo conteúdo. Volte para manter a sequência.</p>
+          </div>
+        </section>
+      )}
+
+      {/* Seções do dia */}
+      <div>
+        <h2 className="mb-3 flex items-center gap-2 font-display text-lg font-bold text-navy-800">
+          <Sparkles className="size-5 text-gold-600" aria-hidden /> Sua rotina de hoje
+        </h2>
+        <div className="grid gap-4 md:grid-cols-2">
+          {active.map((item) => (
+            <SectionCard key={item.area} item={item} progress={progressText[item.area]} />
+          ))}
+          {sportOn && (
+      <section className="flex flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-[#0f5132] via-[#1f8a4c] to-[#3fb37a] p-4 text-white shadow-md sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <Link href="/treinos" className="min-w-0 hover:underline">
-            <p className="text-xs font-semibold tracking-[0.16em] text-white/80 uppercase">Treino de hoje</p>
+            <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-white/80 uppercase">
+              <Dumbbell className="size-4" aria-hidden /> Esporte · {plan.esporte} min
+            </p>
             <p className="mt-0.5 flex items-center gap-2 font-display text-lg leading-tight font-bold">
               {sport ? (
                 <>
@@ -194,7 +249,7 @@ export default async function DashboardPage() {
             </div>
           ))}
         </div>
-        <div className="mt-3">
+        <div className="mt-auto pt-3">
           {sport ? (
             <CheckInButton done={!!workout.todaySport} sports={workout.sports} doneSport={workout.todaySport} />
           ) : (
@@ -204,28 +259,7 @@ export default async function DashboardPage() {
           )}
         </div>
       </section>
-
-      {allDone && (
-        <section className="flex items-center gap-4 rounded-2xl border-2 border-gold-500 bg-gold-100 p-4 sm:p-5">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-gold-500 text-navy-950">
-            <PartyPopper className="size-6" aria-hidden />
-          </span>
-          <div>
-            <p className="font-display text-lg font-bold text-navy-800">Dia completo! +{BONUS_FULL_DAY} pontos de bônus</p>
-            <p className="text-sm text-ink-soft">Amanhã cada seção traz o próximo conteúdo. Volte para manter a sequência.</p>
-          </div>
-        </section>
-      )}
-
-      {/* Seções do dia */}
-      <div>
-        <h2 className="mb-3 flex items-center gap-2 font-display text-lg font-bold text-navy-800">
-          <Sparkles className="size-5 text-gold-600" aria-hidden /> Seu estudo de hoje
-        </h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          {active.map((item) => (
-            <SectionCard key={item.area} item={item} progress={progressText[item.area]} />
-          ))}
+          )}
         </div>
         <p className="mt-3 text-center text-xs text-ink-soft">
           Cada seção concluída vale {POINTS_PER_SECTION} pontos. Concluir todas no mesmo dia vale +{BONUS_FULL_DAY}.
@@ -306,10 +340,10 @@ function StatPill({ icon: Icon, tone, value, label }: { icon: LucideIcon; tone: 
   );
 }
 
-function SectionCard({ item, progress }: { item: TodayItem; progress: string }) {
+function SectionCard({ item, progress }: { item: CardItem; progress: string }) {
   const t = THEME[item.area];
   const Icon = t.icon;
-  const info = AREA_INFO[item.area];
+  const info = ROUTINE[item.area];
 
   const content = (
     <>

@@ -6,31 +6,57 @@ import { z } from "zod";
 import { getSessionContext } from "@/lib/auth";
 import { withUser } from "@/lib/db";
 import { finishedLessonsOfToday, todaySP, type Area } from "@/lib/data/plano";
+import { ROUTINE, ROUTINE_KEYS, fmtMinutes, type RoutineKey } from "@/lib/rotina";
 
 export type PlanState = { error?: string };
 
 const minutes = z.coerce.number().int().min(0, "Use 0 ou mais minutos.").max(240, "Máximo de 240 minutos por seção.");
-const schema = z
-  .object({ financeiro: minutes, news: minutes, espiritualidade: minutes, idiomas: minutes })
-  .refine((p) => p.financeiro + p.news + p.espiritualidade + p.idiomas > 0, "Defina tempo para pelo menos uma seção.");
+const schema = z.object({
+  available: z.coerce.number().int().min(10, "Informe pelo menos 10 minutos por dia.").max(720, "Máximo de 12 horas por dia."),
+  financeiro: minutes,
+  idiomas: minutes,
+  news: minutes,
+  espiritualidade: minutes,
+  leitura: minutes,
+  esporte: minutes,
+}) satisfies z.ZodType<{ available: number } & Record<RoutineKey, number>>;
 
 export async function savePlan(_: PlanState, formData: FormData): Promise<PlanState> {
   const ctx = await getSessionContext();
-  const parsed = schema.safeParse(Object.fromEntries(["financeiro", "news", "espiritualidade", "idiomas"].map((k) => [k, formData.get(k)])));
+  const parsed = schema.safeParse(Object.fromEntries(["available", ...ROUTINE_KEYS].map((k) => [k, formData.get(k) ?? 0])));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const p = parsed.data;
+  const chosen = ROUTINE_KEYS.filter((k) => p[k] > 0);
+  if (!chosen.length) return { error: "Escolha pelo menos uma seção para a sua rotina." };
+  const short = chosen.find((k) => p[k] < ROUTINE[k].min);
+  if (short) return { error: `${ROUTINE[short].short} precisa de pelo menos ${ROUTINE[short].min} minutos por dia.` };
+  const total = chosen.reduce((s, k) => s + p[k], 0);
+  if (total > p.available) return { error: `A rotina soma ${fmtMinutes(total)}, mais que os ${fmtMinutes(p.available)} disponíveis. Tire uma seção ou aumente seu tempo.` };
+
+  let placement = false;
   try {
-    await withUser(ctx.userId, (tx) => tx`
-      insert into public.study_plans (user_id, financeiro_minutes, news_minutes, espiritualidade_minutes, idiomas_minutes)
-      values (${ctx.userId}, ${p.financeiro}, ${p.news}, ${p.espiritualidade}, ${p.idiomas})
-      on conflict (user_id) do update set
-        financeiro_minutes = excluded.financeiro_minutes, news_minutes = excluded.news_minutes,
-        espiritualidade_minutes = excluded.espiritualidade_minutes, idiomas_minutes = excluded.idiomas_minutes`);
+    placement = await withUser(ctx.userId, async (tx) => {
+      await tx`
+        insert into public.study_plans (user_id, financeiro_minutes, news_minutes, espiritualidade_minutes, idiomas_minutes,
+                                        esporte_minutes, leitura_minutes, available_minutes)
+        values (${ctx.userId}, ${p.financeiro}, ${p.news}, ${p.espiritualidade}, ${p.idiomas}, ${p.esporte}, ${p.leitura}, ${p.available})
+        on conflict (user_id) do update set
+          financeiro_minutes = excluded.financeiro_minutes, news_minutes = excluded.news_minutes,
+          espiritualidade_minutes = excluded.espiritualidade_minutes, idiomas_minutes = excluded.idiomas_minutes,
+          esporte_minutes = excluded.esporte_minutes, leitura_minutes = excluded.leitura_minutes,
+          available_minutes = excluded.available_minutes`;
+      if (p.idiomas === 0) return false;
+      // Escolheu inglês e ainda não tem nível definido nem aulas feitas: segue direto para o teste de nível.
+      const [st] = await tx<{ pending: boolean }[]>`
+        select not exists (select 1 from public.english_enrollment where user_id = ${ctx.userId})
+           and not exists (select 1 from public.study_assignments where user_id = ${ctx.userId} and area = 'idiomas' and completed_at is not null) as pending`;
+      return st.pending;
+    });
   } catch {
     return { error: "Não foi possível salvar. Tente novamente." };
   }
   revalidatePath("/dashboard");
-  redirect("/dashboard");
+  redirect(placement ? "/idiomas/nivelamento?inicio=1" : "/dashboard");
 }
 
 const AREA = z.enum(["financeiro", "news", "espiritualidade", "idiomas"]);
