@@ -156,7 +156,7 @@ export function Shop({ look, owned, balance, gift = false }: { look: AvatarLook;
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[18rem_1fr]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
       {/* Provador */}
       <aside className="lg:sticky lg:top-6 lg:self-start">
         <div className="rounded-3xl bg-gradient-to-br from-[#0b1a2b] via-[#10243a] to-[#1d3f63] p-5 text-white shadow-xl">
@@ -238,7 +238,8 @@ export function Shop({ look, owned, balance, gift = false }: { look: AvatarLook;
         </div>
       </aside>
 
-      <div>
+      {/* min-w-0: a fileira de categorias rola de lado sem esticar a página (no celular ela é mais larga que a tela). */}
+      <div className="min-w-0">
         {/* Categorias: toque para ver só os itens daquela categoria */}
         <nav aria-label="Categorias da loja" className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
           <ul className="flex gap-2 sm:flex-wrap">

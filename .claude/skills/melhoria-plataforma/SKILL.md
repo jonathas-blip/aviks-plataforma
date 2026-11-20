@@ -47,6 +47,9 @@ re-leitura ou espera é um token a menos para entregar. Siga o roteiro abaixo; e
 - No PowerShell, `<` e aspas dentro de SQL quebram o comando: passe SQL por pipe/arquivo
   (`powershell -File scripts/sql-prod.ps1 "select …;"`).
 - Filtre saídas longas: `| Select-Object -Last 5`, `Select-String`.
+- Se os comandos falharem com `EPERM ... uv_spawn` ou argumentos trocados ("git.exe is not a git command"), chame pelo
+  caminho completo: `& "C:\Program Files\Git\cmd\git.exe" …`, `node node_modules/typescript/bin/tsc`,
+  `node node_modules/next/dist/bin/next build`, `& "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -File …`.
 - Banco local: `DATABASE_URL` (com RLS, vê o que o aluno vê) e `MIGRATION_DATABASE_URL` (dono, vê tudo) em `.env.local`.
 
 ## 5. Convenções que evitam retrabalho
