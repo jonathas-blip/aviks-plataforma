@@ -168,6 +168,11 @@ async function resolveArea(tx: Tx, userId: string, area: Area, today: string): P
   return row ?? current ?? { content_id: contentId, completed_at: null, study_date: today };
 }
 
+/** Garante o conteúdo de hoje de uma seção (ex.: ao abrir o News antes do painel). Retorna o id ou null. */
+export async function ensureToday(userId: string, area: "news" | "espiritualidade" | "idiomas") {
+  return withUser(userId, async (tx) => (await resolveArea(tx, userId, area, todaySP())).content_id);
+}
+
 export type TodayItem = {
   area: Area;
   minutes: number;

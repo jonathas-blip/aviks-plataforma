@@ -1,5 +1,6 @@
 import "server-only";
-import { withUser } from "@/lib/db";
+import { withUser, type Tx } from "@/lib/db";
+import { ensureToday, getStudyPlan } from "@/lib/data/plano";
 
 export type EditionCard = {
   id: string;
@@ -36,10 +37,25 @@ export async function listEditions(userId: string, { query, topic, limit = 60 }:
     left join public.news_topics t on t.id = e.topic_id
     left join public.news_images img on img.edition_id = e.id and img.role = 'capa'
     where (e.editorial_status = 'publicado' or (e.editorial_status = 'agendado' and e.publish_at <= now()))
+      and ${released(tx, userId)}
       and (${pattern}::text is null or e.title ilike ${pattern})
       and (${topic ?? null}::text is null or t.slug = ${topic ?? null})
-    order by e.publish_at desc nulls last
+    order by e.edition_number desc
     limit ${limit}`);
+}
+
+/**
+ * Edições liberadas para a pessoa: só as que já entraram na rotina dela (as anteriores, para consulta, e a de hoje).
+ * As próximas aparecem uma por dia, depois que a edição do dia é concluída.
+ */
+const released = (tx: Tx, userId: string) => tx`exists (
+  select 1 from public.study_assignments a where a.user_id = ${userId} and a.area = 'news' and a.content_id = e.id)`;
+
+/** Edição do dia na rotina da pessoa (cria o registro de hoje, se o News estiver na rotina). */
+export async function getTodayEditionId(userId: string) {
+  const plan = await getStudyPlan(userId);
+  if (!plan?.news) return null;
+  return ensureToday(userId, "news");
 }
 
 export async function listTopics(userId: string) {
@@ -77,7 +93,8 @@ export async function getEdition(userId: string, number: number) {
       left join public.news_topics t on t.id = e.topic_id
       left join public.news_images img on img.edition_id = e.id and img.role = 'capa'
       where e.edition_number = ${number}
-        and (e.editorial_status = 'publicado' or (e.editorial_status = 'agendado' and e.publish_at <= now()))`;
+        and (e.editorial_status = 'publicado' or (e.editorial_status = 'agendado' and e.publish_at <= now()))
+        and ${released(tx, userId)}`;
     if (!e) return null;
     const sources = await tx<EditionFull["sources"]>`
       select source_title, organization_or_author, url, to_char(accessed_at, 'DD/MM/YYYY') as accessed_at

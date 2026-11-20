@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Clock } from "lucide-react";
 import { getSessionContext } from "@/lib/auth";
-import { formatDate, getEdition } from "@/lib/data/news";
+import { getEdition } from "@/lib/data/news";
 import { getTodayStatus } from "@/lib/data/plano";
 import { CompleteButton } from "@/components/complete-button";
 import { EditorialBody, PaperPage } from "@/components/editorial";
@@ -47,7 +47,6 @@ export default async function EdicaoPage({ params }: PageProps<"/news/[numero]">
         <h1 className="mt-3 font-serif text-[1.9rem] leading-tight font-black text-navy-800 sm:text-[2.7rem]">{e.title}</h1>
         {e.subtitle && <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-sepia">{e.subtitle}</p>}
         <p className="mt-4 flex items-center justify-center gap-3 text-sm text-sepia">
-          <span>{formatDate(e.publication_date)}</span>·
           <span className="inline-flex items-center gap-1">
             <Clock className="size-4" aria-hidden /> {e.reading_time_minutes} min de leitura
           </span>

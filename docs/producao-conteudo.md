@@ -59,59 +59,60 @@ inteiro ≤ 30 min) não é publicado; aula ≤ 45 min (o carregador recusa acim
 
 ## Aviks News
 
-- Numeração continua a partir do histórico informado: última edição anterior **nº 71** (Machado de Assis).
+- Numeração própria desde 20/11/2026: a primeira edição feita aqui (A Rota da Seda) é a **nº 1** (antes 72; as 71 antigas não
+  estão na plataforma). Todo usuário começa pela nº 1 e recebe uma edição por dia, só depois de concluir a anterior.
 - Sequência das 7 áreas: História → Ciência → Negócios → Psicologia → Geografia → Tecnologia → Personalidades → (volta).
 - Pool complementar "Por Dentro das Estruturas": inserções ocasionais (tipo `estruturas`), sem mudar a posição da sequência.
 
 | Nº | Data | Área | Tema | Personalidade |
 |---|---|---|---|---|
-| 72 | 15/11/2026 | História e Civilizações | A Rota da Seda | Zhang Qian |
-| 73 | 16/11/2026 | Ciência e Descobertas | Os relógios biológicos | Ronald Konopka |
-| 74 | 17/11/2026 | Negócios, Economia e Dinheiro | Inflação | Milton Friedman |
-| 75 | 18/11/2026 | Psicologia e Comportamento Humano | A aversão à perda | Daniel Kahneman |
-| 76 | 19/11/2026 | Geografia, Natureza e Mundo | O Aquífero Guarani | Aziz Ab'Sáber |
-| 77 | 20/11/2026 | Tecnologia e Futuro | Pix | Carlos Eduardo Brandt |
-| 78 | 21/11/2026 | Grandes Personalidades e Cultura | Visconde de Mauá | Visconde de Mauá |
-| 79 | 22/11/2026 | História e Civilizações | A Revolução Industrial | James Watt |
-| 80 | 23/11/2026 | Ciência e Descobertas | A penicilina e a era dos antibióticos | Alexander Fleming |
-| 81 | 24/11/2026 | Negócios, Economia e Dinheiro | A VOC e o nascimento da bolsa | Isaac Le Maire |
-| 82 | 25/11/2026 | Psicologia e Comportamento Humano | O efeito halo | Solomon Asch |
-| 83 | 26/11/2026 | Geografia, Natureza e Mundo | O Canal do Panamá | William C. Gorgas |
-| 84 | 27/11/2026 | Tecnologia e Futuro | O QR Code | Masahiro Hara |
-| 85 | 28/11/2026 | Grandes Personalidades e Cultura | Peter Drucker | Peter Drucker |
-| 86 | 29/11/2026 | História e Civilizações | A Quebra da Bolsa de 1929 | Irving Fisher |
-| 87 | 30/11/2026 | Ciência e Descobertas | A deriva dos continentes | Alfred Wegener |
-| 88 | 01/12/2026 | Negócios, Economia e Dinheiro | O mercado de limões | George Akerlof |
-| 89 | 02/12/2026 | Psicologia e Comportamento Humano | O viés de confirmação | Peter Wason |
-| 90 | 03/12/2026 | Geografia, Natureza e Mundo | O Cerrado | Alysson Paolinelli |
-| 91 | 04/12/2026 | Tecnologia e Futuro | O GPS | Bradford Parkinson |
-| 92 | 05/12/2026 | Grandes Personalidades e Cultura | Rui Barbosa (e o Encilhamento) | Rui Barbosa |
-| 93 | 06/12/2026 | História e Civilizações | A Conferência de Bretton Woods | John Maynard Keynes |
-| 94 | 07/12/2026 | Ciência e Descobertas | O efeito placebo | Henry K. Beecher |
-| 95 | 08/12/2026 | Negócios, Economia e Dinheiro | O dilema do prisioneiro | John Nash |
-| 96 | 09/12/2026 | Psicologia e Comportamento Humano | O estado de fluxo | Mihaly Csikszentmihalyi |
-| 97 | 10/12/2026 | Geografia, Natureza e Mundo | O Rio Nilo | John Hanning Speke |
-| 98 | 11/12/2026 | Tecnologia e Futuro | O transistor | John Bardeen |
-| 99 | 12/12/2026 | Grandes Personalidades e Cultura | Santos Dumont | Santos Dumont |
-| 100 | 13/12/2026 | História e Civilizações | Os Medici e o nascimento dos bancos modernos | Cosimo de' Medici |
-| 101 | 14/12/2026 | Ciência e Descobertas | Os buracos negros | Stephen Hawking |
-| 102 | 15/12/2026 | Negócios, Economia e Dinheiro | A Lei de Gresham | Thomas Gresham |
-| 103 | 16/12/2026 | Psicologia e Comportamento Humano | O teste do marshmallow | Walter Mischel |
-| 104 | 17/12/2026 | Geografia, Natureza e Mundo | A Antártida | Roald Amundsen |
-| 105 | 18/12/2026 | Tecnologia e Futuro | O código de barras | Norman Joseph Woodland |
-| 106 | 19/12/2026 | Grandes Personalidades e Cultura | Charles Dickens e Um Conto de Natal | Charles Dickens |
-| 107 | 20/12/2026 | História e Civilizações | Gutenberg e a prensa de tipos móveis | Johannes Gutenberg |
-| 108 | 21/12/2026 | Ciência e Descobertas | O solstício e as estações do ano | Eratóstenes |
-| 109 | 22/12/2026 | Negócios, Economia e Dinheiro | O princípio de Pareto | Vilfredo Pareto |
-| 110 | 23/12/2026 | Psicologia e Comportamento Humano | A ciência da gratidão | Robert A. Emmons |
-| 111 | 24/12/2026 | Geografia, Natureza e Mundo | O Mar Morto e os manuscritos | John C. Trever |
-| 112 | 25/12/2026 | Tecnologia e Futuro | As luzes de Natal | Edward H. Johnson |
-| 113 | 26/12/2026 | Grandes Personalidades e Cultura | Isaac Newton | Isaac Newton |
-| 114 | 27/12/2026 | História e Civilizações | O calendário gregoriano | Christopher Clavius |
-| 115 | 28/12/2026 | Ciência e Descobertas | Os relógios atômicos | Louis Essen |
-| 116 | 29/12/2026 | Negócios, Economia e Dinheiro | Os juros compostos | Jacob Bernoulli |
-| 117 | 30/12/2026 | Psicologia e Comportamento Humano | Hábitos e resoluções de Ano Novo | Wendy Wood |
-| 118 | 31/12/2026 | Geografia, Natureza e Mundo | Os fusos horários e a Linha Internacional de Data | Sandford Fleming |
+| 1 | 15/11/2026 | História e Civilizações | A Rota da Seda | Zhang Qian |
+| 2 | 16/11/2026 | Ciência e Descobertas | Os relógios biológicos | Ronald Konopka |
+| 3 | 17/11/2026 | Negócios, Economia e Dinheiro | Inflação | Milton Friedman |
+| 4 | 18/11/2026 | Psicologia e Comportamento Humano | A aversão à perda | Daniel Kahneman |
+| 5 | 19/11/2026 | Geografia, Natureza e Mundo | O Aquífero Guarani | Aziz Ab'Sáber |
+| 6 | 20/11/2026 | Tecnologia e Futuro | Pix | Carlos Eduardo Brandt |
+| 7 | 21/11/2026 | Grandes Personalidades e Cultura | Visconde de Mauá | Visconde de Mauá |
+| 8 | 22/11/2026 | História e Civilizações | A Revolução Industrial | James Watt |
+| 9 | 23/11/2026 | Ciência e Descobertas | A penicilina e a era dos antibióticos | Alexander Fleming |
+| 10 | 24/11/2026 | Negócios, Economia e Dinheiro | A VOC e o nascimento da bolsa | Isaac Le Maire |
+| 11 | 25/11/2026 | Psicologia e Comportamento Humano | O efeito halo | Solomon Asch |
+| 12 | 26/11/2026 | Geografia, Natureza e Mundo | O Canal do Panamá | William C. Gorgas |
+| 13 | 27/11/2026 | Tecnologia e Futuro | O QR Code | Masahiro Hara |
+| 14 | 28/11/2026 | Grandes Personalidades e Cultura | Peter Drucker | Peter Drucker |
+| 15 | 29/11/2026 | História e Civilizações | A Quebra da Bolsa de 1929 | Irving Fisher |
+| 16 | 30/11/2026 | Ciência e Descobertas | A deriva dos continentes | Alfred Wegener |
+| 17 | 01/12/2026 | Negócios, Economia e Dinheiro | O mercado de limões | George Akerlof |
+| 18 | 02/12/2026 | Psicologia e Comportamento Humano | O viés de confirmação | Peter Wason |
+| 19 | 03/12/2026 | Geografia, Natureza e Mundo | O Cerrado | Alysson Paolinelli |
+| 20 | 04/12/2026 | Tecnologia e Futuro | O GPS | Bradford Parkinson |
+| 21 | 05/12/2026 | Grandes Personalidades e Cultura | Rui Barbosa (e o Encilhamento) | Rui Barbosa |
+| 22 | 06/12/2026 | História e Civilizações | A Conferência de Bretton Woods | John Maynard Keynes |
+| 23 | 07/12/2026 | Ciência e Descobertas | O efeito placebo | Henry K. Beecher |
+| 24 | 08/12/2026 | Negócios, Economia e Dinheiro | O dilema do prisioneiro | John Nash |
+| 25 | 09/12/2026 | Psicologia e Comportamento Humano | O estado de fluxo | Mihaly Csikszentmihalyi |
+| 26 | 10/12/2026 | Geografia, Natureza e Mundo | O Rio Nilo | John Hanning Speke |
+| 27 | 11/12/2026 | Tecnologia e Futuro | O transistor | John Bardeen |
+| 28 | 12/12/2026 | Grandes Personalidades e Cultura | Santos Dumont | Santos Dumont |
+| 29 | 13/12/2026 | História e Civilizações | Os Medici e o nascimento dos bancos modernos | Cosimo de' Medici |
+| 30 | 14/12/2026 | Ciência e Descobertas | Os buracos negros | Stephen Hawking |
+| 31 | 15/12/2026 | Negócios, Economia e Dinheiro | A Lei de Gresham | Thomas Gresham |
+| 32 | 16/12/2026 | Psicologia e Comportamento Humano | O teste do marshmallow | Walter Mischel |
+| 33 | 17/12/2026 | Geografia, Natureza e Mundo | A Antártida | Roald Amundsen |
+| 34 | 18/12/2026 | Tecnologia e Futuro | O código de barras | Norman Joseph Woodland |
+| 35 | 19/12/2026 | Grandes Personalidades e Cultura | Charles Dickens e Um Conto de Natal | Charles Dickens |
+| 36 | 20/12/2026 | História e Civilizações | Gutenberg e a prensa de tipos móveis | Johannes Gutenberg |
+| 37 | 21/12/2026 | Ciência e Descobertas | O solstício e as estações do ano | Eratóstenes |
+| 38 | 22/12/2026 | Negócios, Economia e Dinheiro | O princípio de Pareto | Vilfredo Pareto |
+| 39 | 23/12/2026 | Psicologia e Comportamento Humano | A ciência da gratidão | Robert A. Emmons |
+| 40 | 24/12/2026 | Geografia, Natureza e Mundo | O Mar Morto e os manuscritos | John C. Trever |
+| 41 | 25/12/2026 | Tecnologia e Futuro | As luzes de Natal | Edward H. Johnson |
+| 42 | 26/12/2026 | Grandes Personalidades e Cultura | Isaac Newton | Isaac Newton |
+| 43 | 27/12/2026 | História e Civilizações | O calendário gregoriano | Christopher Clavius |
+| 44 | 28/12/2026 | Ciência e Descobertas | Os relógios atômicos | Louis Essen |
+| 45 | 29/12/2026 | Negócios, Economia e Dinheiro | Os juros compostos | Jacob Bernoulli |
+| 46 | 30/12/2026 | Psicologia e Comportamento Humano | Hábitos e resoluções de Ano Novo | Wendy Wood |
+| 47 | 31/12/2026 | Geografia, Natureza e Mundo | Os fusos horários e a Linha Internacional de Data | Sandford Fleming |
 | 119 | 01/01/2027 | Tecnologia e Futuro | (próximo lote) | — |
 
 Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/aviks-news.md`, seção 5, mais as linhas acima.

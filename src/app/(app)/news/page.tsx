@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpenText, Clock, Search, Sparkles } from "lucide-react";
 import { getSessionContext } from "@/lib/auth";
-import { formatDate, listEditions, listTopics, plainExcerpt } from "@/lib/data/news";
+import { getTodayEditionId, listEditions, listTopics, plainExcerpt } from "@/lib/data/news";
 
 export const metadata: Metadata = { title: "Aviks News" };
 
@@ -11,6 +11,7 @@ export default async function NewsPage({ searchParams }: PageProps<"/news">) {
   const q = typeof params.q === "string" ? params.q.trim().slice(0, 80) : "";
   const area = typeof params.area === "string" ? params.area : "";
   const ctx = await getSessionContext();
+  const todayId = await getTodayEditionId(ctx.userId);
   const [editions, topics] = await Promise.all([
     listEditions(ctx.userId, { query: q || undefined, topic: area || undefined }),
     listTopics(ctx.userId),
@@ -32,12 +33,20 @@ export default async function NewsPage({ searchParams }: PageProps<"/news">) {
         {editions.length === 0 ? (
           <div className="border-t border-paper-3 py-12 text-center">
             <h1 className="font-serif text-2xl font-bold text-navy-800">
-              {filtering ? "Nenhuma edição encontrada" : "Nenhuma edição publicada ainda"}
+              {filtering ? "Nenhuma edição encontrada" : "Nenhuma edição liberada ainda"}
             </h1>
             <p className="mx-auto mt-3 max-w-md leading-relaxed text-ink">
-              {filtering
-                ? "Tente outro termo ou outra área temática."
-                : "As edições aparecem aqui depois de passar pelo fluxo editorial: rascunho, revisão, aprovação e publicação."}
+              {filtering ? (
+                "Tente outro termo ou outra área temática."
+              ) : (
+                <>
+                  O Aviks News começa pela edição nº 1 e libera uma edição por dia. Inclua o News na{" "}
+                  <Link href="/plano" className="font-semibold underline underline-offset-2">
+                    sua rotina
+                  </Link>{" "}
+                  para receber a primeira.
+                </>
+              )}
             </p>
           </div>
         ) : (
@@ -53,11 +62,10 @@ export default async function NewsPage({ searchParams }: PageProps<"/news">) {
                 )}
                 <div className="p-5 sm:p-7">
                   <p className="inline-flex items-center gap-2 rounded-full bg-navy-800 px-3 py-1 text-xs font-bold tracking-[0.18em] text-gold-500 uppercase">
-                    <Sparkles className="size-3.5" aria-hidden /> Edição mais recente · nº {editions[0].edition_number}
+                    <Sparkles className="size-3.5" aria-hidden /> {editions[0].id === todayId ? "Edição de hoje" : "Última edição liberada"} · nº{" "}
+                    {editions[0].edition_number}
                   </p>
-                  <p className="mt-4 text-xs font-semibold tracking-wide text-wine uppercase">
-                    {formatDate(editions[0].publication_date)} · {editions[0].topic_name}
-                  </p>
+                  <p className="mt-4 text-xs font-semibold tracking-wide text-wine uppercase">{editions[0].topic_name}</p>
                   <h1 className="mt-2 font-serif text-[1.8rem] leading-tight font-black text-navy-800 sm:text-4xl">{editions[0].title}</h1>
                   {editions[0].subtitle && <p className="mt-2 text-lg leading-relaxed text-sepia">{editions[0].subtitle}</p>}
                   <p className="mt-4 leading-relaxed text-ink">{plainExcerpt(editions[0].introduction_md, 260)}</p>
@@ -68,9 +76,16 @@ export default async function NewsPage({ searchParams }: PageProps<"/news">) {
               </Link>
             )}
 
+            {!filtering && (
+              <p className="mt-4 rounded-xl border border-gold-500/40 bg-gold-100/60 px-4 py-3 text-sm leading-relaxed text-navy-800">
+                📬 Uma edição nova por dia: <strong>conclua a edição de hoje para liberar a próxima amanhã.</strong> Se não concluir, ela continua aqui
+                até você ler.
+              </p>
+            )}
+
             {(filtering ? editions : editions.slice(1)).length > 0 && (
               <>
-                {!filtering && <h2 className="mt-10 mb-3 font-display text-sm font-bold tracking-[0.22em] text-wine uppercase">Edições anteriores</h2>}
+                {!filtering && <h2 className="mt-10 mb-3 font-display text-sm font-bold tracking-[0.22em] text-wine uppercase">Edições que você já recebeu</h2>}
                 <ol className="space-y-3">
                   {(filtering ? editions : editions.slice(1)).map((e) => (
                     <li key={e.id}>
@@ -88,7 +103,7 @@ export default async function NewsPage({ searchParams }: PageProps<"/news">) {
                           </span>
                           <span className="mt-1 block font-serif text-lg leading-snug font-bold text-navy-800">{e.title}</span>
                           <span className="mt-1 flex items-center gap-1 text-sm text-sepia">
-                            <Clock className="size-3.5" aria-hidden /> {e.reading_time_minutes} min · {formatDate(e.publication_date)}
+                            <Clock className="size-3.5" aria-hidden /> {e.reading_time_minutes} min de leitura
                           </span>
                         </span>
                       </Link>
