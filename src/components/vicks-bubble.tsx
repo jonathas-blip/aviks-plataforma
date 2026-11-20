@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { cn } from "@/lib/cn";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { Avatar } from "@/components/avatar";
@@ -36,6 +37,28 @@ export function VicksBubble({
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
   const [recado, setRecado] = useState<string | null>(null);
+  // Canto de baixo da área VISÍVEL (visualViewport): com zoom ou barra do navegador mexendo, a bolinha continua
+  // no canto e do mesmo tamanho, em vez de "descer" junto com a página.
+  const [vv, setVv] = useState<{ x: number; y: number; scale: number } | null>(null);
+  useEffect(() => {
+    const v = window.visualViewport;
+    if (!v) return;
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setVv({ x: v.offsetLeft + v.width, y: v.offsetTop + v.height, scale: v.scale }));
+    };
+    update();
+    v.addEventListener("resize", update);
+    v.addEventListener("scroll", update);
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      v.removeEventListener("resize", update);
+      v.removeEventListener("scroll", update);
+      window.removeEventListener("scroll", update);
+    };
+  }, []);
 
   // De vez em quando o recado muda: o que ficou para trás, o lembrete das edições ou as estrelas.
   // O que ficou para trás ontem tem prioridade; sem isso, alterna o lembrete das edições e o recado das estrelas.
@@ -86,8 +109,18 @@ export function VicksBubble({
   // "prender" a bolinha fora do canto da tela. (Só chega aqui no navegador: `visible` liga depois de montar.)
   return createPortal(
     <div
-      className="fixed right-4 z-40 flex flex-col items-end gap-2 sm:right-6"
-      style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
+      className={cn("fixed z-40 flex flex-col items-end gap-2", !vv && "right-4 sm:right-6")}
+      style={
+        vv
+          ? {
+              // Preso ao canto inferior direito da área visível; escala inversa ao zoom mantém o tamanho.
+              left: 0,
+              top: 0,
+              transformOrigin: "100% 100%",
+              transform: `translate(calc(${vv.x}px - 100% - ${16 / vv.scale}px), calc(${vv.y}px - 100% - ${16 / vv.scale}px - env(safe-area-inset-bottom))) scale(${1 / vv.scale})`,
+            }
+          : { bottom: "calc(1rem + env(safe-area-inset-bottom))" }
+      }
     >
       {open && (
         <div className="vicks-pop relative max-w-[17rem] rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink shadow-xl" role="status">

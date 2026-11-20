@@ -25,6 +25,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // iPhone: sem o zoom automático ao tocar em campos de texto (no app da Tela de Início ele não volta sozinho
+  // e desloca o que é fixo, como a bolinha do Vicks). O zoom com dois dedos continua funcionando no iOS.
+  maximumScale: 1,
   themeColor: "#10243a",
 };
 
