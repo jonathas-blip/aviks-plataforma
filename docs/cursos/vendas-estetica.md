@@ -62,7 +62,7 @@ Objetivo: conduzir a avaliação com perguntas certas, apresentar o plano de tra
 |---|---|---|---|
 | 03-01 | Roteiro da consulta de avaliação | [Neil Rackham (autor de SPIN Selling) on combining sales and marketing](https://www.youtube.com/watch?v=qtZXf6yVpaw) (INSEAD, 15:55, EN) | 10:13–15:55 (capítulo "Diagnostic tools") |
 | 03-02 | Perguntas que revelam a necessidade real | [The Explainer: Don't Just Sell Stuff — Satisfy Needs](https://www.youtube.com/watch?v=hw8FfogTUhU) (Harvard Business Review, 1:59, EN) | 0:00–1:59 |
-| 03-03 | Apresentar o plano de tratamento e o investimento | a confirmar | — |
+| 03-03 | Apresentar o plano de tratamento e o investimento | [Vender não é sorte. É método!](https://www.youtube.com/watch?v=t5Iw19Qc06U) (Sebrae, 7:10) | 0:00–7:10 |
 | 03-04 | Persuasão ética: influência sem manipulação | [5 dicas de persuasão para vender](https://www.youtube.com/watch?v=qpyS6PcIPEE) (Sebrae PR, 8:11) | 0:25–8:11 (capítulos "O que é persuasão?" a "Conexão") |
 | 03-05 | Objeções: "está caro", "vou pensar", "tenho medo" | [Como quebrar as objeções do seu cliente — Juliana Carvalho](https://www.youtube.com/watch?v=bcQPio43bg0) (Sebrae Talks, 5:58) | 0:53–5:58 |
 
@@ -74,7 +74,7 @@ Objetivo: precificar com segurança, montar pacotes e planos de manutenção e f
 | 04-01 | Quanto custa a sua hora: precificar serviços | [Como definir preço de venda — passo a passo](https://www.youtube.com/watch?v=l4zraPJbcPw) (Sebrae PR, 11:34) | 0:45–10:39 |
 | 04-02 | Pacotes, protocolos e planos de manutenção | [Venda mais de uma vez para o mesmo cliente](https://www.youtube.com/watch?v=qNIXBtXEwiw) (Sebrae PR, 6:36) | 0:00–6:36 |
 | 04-03 | Descontos, promoções e condições de pagamento | [Como definir o preço do meu produto ou serviço? — Sebrae, Me Explica](https://www.youtube.com/watch?v=4McVGNGz5fs) (Sebrae SP, 3:39) | 0:00–3:39 |
-| 04-04 | Fechamento: pedir a decisão com naturalidade | a confirmar | — |
+| 04-04 | Fechamento: pedir a decisão com naturalidade | [How to Close a Deal, The Basics of Closing a Deal](https://www.youtube.com/watch?v=SJU7ZIaHuFU) (HubSpot Marketing, 4:51, EN) | 1:00–2:54 (capítulos "The Question Close" a "Summary Close"; evitar "Takeaway Close") |
 | 04-05 | Converter quem "só está olhando" | [Como vender para quem só olha? 6 dicas](https://www.youtube.com/watch?v=lZK0nDV-ayA) (Sebrae PR, 6:40) | 0:00–6:40 |
 
 ### Módulo 05 — Pós-venda, fidelização e indicação
@@ -134,11 +134,14 @@ Produzir por módulo; registrar aqui o ponto de parada.
 | 01-04 | pronta (vídeo confirmado) |
 | 01-05 | pronta (vídeo confirmado) |
 | 02-01 a 02-05 | prontas (vídeos confirmados); commitadas, aguardando publicação |
-| 03-01 a 07-07 | a escrever (vídeos de 03-03, 04-04, 05-05, 06-02, 06-04, 07-06, 07-07 a confirmar; trechos de 05-04 e 06-03 a escolher) |
+| 03-01 a 03-05 | prontas (vídeos confirmados); commitadas no branch, aguardando publicação |
+| 04-01 a 07-07 | a escrever (vídeos de 05-05, 06-02, 06-04, 07-06, 07-07 a confirmar; trechos de 05-04 e 06-03 a escolher) |
 
-**Ponto de parada (20/11/2026, 2ª sessão):** Módulos 01 e 02 completos (10 aulas). Próximo: aula 03-01. Módulo 02
-escrito com a janela de 22% → 31% (produções simultâneas). Publicação do Módulo 02 pendente: o push/deploy foi
-bloqueado nesta sessão, a sessão principal publica.
+**Ponto de parada (20/11/2026, 3ª sessão):** Módulos 01, 02 e 03 completos (15 aulas). Próximo: aula 04-01 (vídeo de
+04-04 já confirmado). Módulo 03 escrito com a janela de 19% → ~40% (5 produções juntas). Publicação do Módulo 03
+pendente: push bloqueado nesta sessão; commits no branch `claude/curso-vendas-estetica-b6ff88`.
+
+Histórico — 2ª sessão: Módulo 02 (publicado pela sessão principal).
 
 Histórico — 1ª sessão: Módulo 01 completo (5 aulas). Sessão usou ~6 pontos da janela
 de 5 h (18% → ~24%). Aulas ainda não sincronizadas: falta a sessão principal adaptar o sincronizador (`curso` texto,
