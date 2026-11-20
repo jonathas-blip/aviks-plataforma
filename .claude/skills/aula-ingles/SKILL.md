@@ -76,7 +76,7 @@ Inglês 100% correto e natural (americano, nota britânica quando útil); toda f
 ## Limite de uso: no máximo 50% de cada janela (regra do usuário)
 
 Vale para **toda produção de conteúdo**, não só inglês: continuação do Curso de Formação de CFO (subtarefa exclusiva,
-profundidade de pós-graduação), Provérbios desde o cap. 1, curso de vendas para estética (com vídeos de apoio curados), novos cursos iniciais e vídeos de impulso são submódulos desta mesma tarefa. Uma sessão de produção por vez; a fila e o ponto de parada de cada conteúdo ficam em `docs/backlog-melhorias.md` (seção Produção de conteúdo).
+profundidade de pós-graduação), Provérbios desde o cap. 1, curso de vendas para estética (com vídeos de apoio curados), novos cursos iniciais e vídeos de impulso são submódulos desta mesma tarefa. As produções rodam **juntas** (até 4 sessões: CFO, inglês, vendas para estética, Provérbios), dividindo a mesma cota; a fila e o ponto de parada de cada conteúdo ficam em `docs/backlog-melhorias.md` (seção Produção de conteúdo).
 **Economia de tokens é obrigatória em toda sessão de produção**: siga também as seções 3 e 4 da skill
 `.claude/skills/melhoria-plataforma/SKILL.md` (busca sempre com `path`, nunca na raiz; não reler; PowerShell; chamadas
 em paralelo) e publique com `powershell -File scripts/publicar.ps1`. Para conteúdos que não são inglês, use o mesmo
@@ -84,7 +84,10 @@ fluxo de lotes deste arquivo: formato enxuto, não ler peças inteiras como exem
 produzir por unidade/lote, publicar a cada lote e registrar o ponto de parada.
 O plano é **Pro**. A produção de aulas usa no máximo **50% da janela de 5 horas**; os outros 50% ficam para o resto do app.
 - **Antes de cada unidade**, consulte `mcp__ccd_session_mgmt__get_usage` (carregue com ToolSearch se preciso). Se o "5-hour limit" estiver em **50% ou mais** (ou o semanal em 85% ou mais), **pare**: publique o que estiver pronto, registre em `docs/ingles/nivel-N.md` onde parou e encerre o turno com uma linha dizendo "Pausado em 50% — retomar na próxima janela".
-- Rode **uma sessão de aulas por vez** (nunca várias em paralelo no plano Pro).
+- As produções rodam **simultâneas** (no máximo 4 sessões, uma por conteúdo) e dividem a cota: o teto de 50% é do
+  total da conta, então todas param juntas quando ele chega. Por isso cada sessão faz **lotes pequenos** (unidade de
+  inglês = 7 aulas; CFO/vendas/Provérbios = 2 aulas por lote) e consulta o uso antes de cada lote, para nenhuma ficar
+  com o lote pela metade quando a cota acabar.
 - Na próxima janela de uso (quando o usuário abrir uma nova conversa), retome do ponto registrado.
 
 ## Fluxo econômico (por sessão)

@@ -32,7 +32,7 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
   (só autoridades e escolas renomadas) e um módulo de como usar o Claude para vender mais.
 - ⬜ Vídeos de impulso: seção de vídeos que abrem a mente, cada vídeo com uma aula elaborada.
 
-## Produção de conteúdo (sessões de produção, uma por vez, até 50% da janela de 5h)
+## Produção de conteúdo (sessões simultâneas, até 4, com teto comum de 50% da janela de 5h)
 Os itens de conteúdo grande (curso de vendas para estética, mais cursos iniciais, vídeos de impulso e Provérbios)
 são produzidos pelo mesmo sistema das aulas de inglês: skill `aula-ingles` + regras de economia da `melhoria-plataforma`,
 parada automática em 50% e ponto de parada registrado aqui. Fila: inglês (níveis em andamento) → Curso de Formação de CFO → Provérbios → curso de
