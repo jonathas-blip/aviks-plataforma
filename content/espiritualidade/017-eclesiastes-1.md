@@ -1,5 +1,5 @@
 ---
-sequencia: 17
+sequencia: 117
 slug: eclesiastes-1
 rotulo: Eclesiastes 1
 capitulo: ECC 1

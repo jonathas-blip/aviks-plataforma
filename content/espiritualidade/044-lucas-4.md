@@ -1,5 +1,5 @@
 ---
-sequencia: 44
+sequencia: 144
 slug: lucas-4
 rotulo: Lucas 4
 capitulo: LUK 4

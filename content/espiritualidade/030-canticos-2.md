@@ -1,5 +1,5 @@
 ---
-sequencia: 30
+sequencia: 130
 slug: canticos-2
 rotulo: Cantares 2
 capitulo: SNG 2

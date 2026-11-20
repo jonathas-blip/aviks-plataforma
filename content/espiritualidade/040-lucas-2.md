@@ -1,5 +1,5 @@
 ---
-sequencia: 40
+sequencia: 140
 slug: lucas-2
 rotulo: Lucas 2 · Véspera de Natal
 capitulo: LUK 2

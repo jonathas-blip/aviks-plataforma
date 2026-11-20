@@ -1,5 +1,5 @@
 ---
-sequencia: 8
+sequencia: 108
 slug: proverbios-23
 rotulo: Provérbios 23
 capitulo: PRO 23

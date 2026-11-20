@@ -1,5 +1,5 @@
 ---
-sequencia: 25
+sequencia: 125
 slug: eclesiastes-9
 rotulo: Eclesiastes 9
 capitulo: ECC 9

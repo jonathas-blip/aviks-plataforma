@@ -1,5 +1,5 @@
 ---
-sequencia: 13
+sequencia: 113
 slug: proverbios-28
 rotulo: Provérbios 28
 capitulo: PRO 28

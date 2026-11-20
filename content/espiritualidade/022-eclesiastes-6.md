@@ -1,5 +1,5 @@
 ---
-sequencia: 22
+sequencia: 122
 slug: eclesiastes-6
 rotulo: Eclesiastes 6
 capitulo: ECC 6

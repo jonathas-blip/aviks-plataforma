@@ -1,5 +1,5 @@
 ---
-sequencia: 1
+sequencia: 101
 slug: proverbios-16
 rotulo: Provérbios 16
 capitulo: PRO 16

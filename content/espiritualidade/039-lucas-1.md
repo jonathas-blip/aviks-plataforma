@@ -1,5 +1,5 @@
 ---
-sequencia: 39
+sequencia: 139
 slug: lucas-1
 rotulo: Lucas 1 · Série de Natal
 capitulo: LUK 1

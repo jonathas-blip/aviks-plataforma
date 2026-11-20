@@ -1,5 +1,5 @@
 ---
-sequencia: 27
+sequencia: 127
 slug: eclesiastes-11
 rotulo: Eclesiastes 11
 capitulo: ECC 11

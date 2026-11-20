@@ -1,5 +1,5 @@
 ---
-sequencia: 20
+sequencia: 120
 slug: eclesiastes-4
 rotulo: Eclesiastes 4
 capitulo: ECC 4

@@ -1,5 +1,5 @@
 ---
-sequencia: 7
+sequencia: 107
 slug: proverbios-22
 rotulo: Provérbios 22
 capitulo: PRO 22

@@ -1,5 +1,5 @@
 ---
-sequencia: 26
+sequencia: 126
 slug: eclesiastes-10
 rotulo: Eclesiastes 10
 capitulo: ECC 10

@@ -1,5 +1,5 @@
 ---
-sequencia: 15
+sequencia: 115
 slug: proverbios-30
 rotulo: Provérbios 30
 capitulo: PRO 30

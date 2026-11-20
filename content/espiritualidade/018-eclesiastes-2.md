@@ -1,5 +1,5 @@
 ---
-sequencia: 18
+sequencia: 118
 slug: eclesiastes-2
 rotulo: Eclesiastes 2
 capitulo: ECC 2

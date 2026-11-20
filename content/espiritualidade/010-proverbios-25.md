@@ -1,5 +1,5 @@
 ---
-sequencia: 10
+sequencia: 110
 slug: proverbios-25
 rotulo: Provérbios 25
 capitulo: PRO 25

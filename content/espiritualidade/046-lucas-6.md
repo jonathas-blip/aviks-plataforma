@@ -1,5 +1,5 @@
 ---
-sequencia: 46
+sequencia: 146
 slug: lucas-6
 rotulo: Lucas 6
 capitulo: LUK 6

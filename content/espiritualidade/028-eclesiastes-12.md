@@ -1,5 +1,5 @@
 ---
-sequencia: 28
+sequencia: 128
 slug: eclesiastes-12
 rotulo: Eclesiastes 12
 capitulo: ECC 12

@@ -1,5 +1,5 @@
 ---
-sequencia: 9
+sequencia: 109
 slug: proverbios-24
 rotulo: Provérbios 24
 capitulo: PRO 24

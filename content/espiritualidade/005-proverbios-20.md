@@ -1,5 +1,5 @@
 ---
-sequencia: 5
+sequencia: 105
 slug: proverbios-20
 rotulo: Provérbios 20
 capitulo: PRO 20

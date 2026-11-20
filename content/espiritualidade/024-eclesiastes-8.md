@@ -1,5 +1,5 @@
 ---
-sequencia: 24
+sequencia: 124
 slug: eclesiastes-8
 rotulo: Eclesiastes 8
 capitulo: ECC 8

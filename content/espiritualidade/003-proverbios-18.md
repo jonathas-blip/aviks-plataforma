@@ -1,5 +1,5 @@
 ---
-sequencia: 3
+sequencia: 103
 slug: proverbios-18
 rotulo: Provérbios 18
 capitulo: PRO 18

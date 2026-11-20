@@ -1,5 +1,5 @@
 ---
-sequencia: 14
+sequencia: 114
 slug: proverbios-29
 rotulo: Provérbios 29
 capitulo: PRO 29

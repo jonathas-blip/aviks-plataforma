@@ -1,5 +1,5 @@
 ---
-sequencia: 21
+sequencia: 121
 slug: eclesiastes-5
 rotulo: Eclesiastes 5
 capitulo: ECC 5

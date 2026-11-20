@@ -1,5 +1,5 @@
 ---
-sequencia: 12
+sequencia: 112
 slug: proverbios-27
 rotulo: Provérbios 27
 capitulo: PRO 27

@@ -1,5 +1,5 @@
 ---
-sequencia: 11
+sequencia: 111
 slug: proverbios-26
 rotulo: Provérbios 26
 capitulo: PRO 26

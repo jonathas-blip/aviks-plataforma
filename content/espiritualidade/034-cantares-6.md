@@ -1,5 +1,5 @@
 ---
-sequencia: 34
+sequencia: 134
 slug: cantares-6
 rotulo: Cantares 6
 capitulo: SNG 6

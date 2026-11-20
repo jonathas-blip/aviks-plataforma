@@ -1,5 +1,5 @@
 ---
-sequencia: 35
+sequencia: 135
 slug: cantares-7
 rotulo: Cantares 7
 capitulo: SNG 7

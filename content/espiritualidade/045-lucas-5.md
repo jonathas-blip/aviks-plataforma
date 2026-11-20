@@ -1,5 +1,5 @@
 ---
-sequencia: 45
+sequencia: 145
 slug: lucas-5
 rotulo: Lucas 5
 capitulo: LUK 5

@@ -1,5 +1,5 @@
 ---
-sequencia: 19
+sequencia: 119
 slug: eclesiastes-3
 rotulo: Eclesiastes 3
 capitulo: ECC 3

@@ -1,5 +1,5 @@
 ---
-sequencia: 23
+sequencia: 123
 slug: eclesiastes-7
 rotulo: Eclesiastes 7
 capitulo: ECC 7

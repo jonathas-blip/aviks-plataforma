@@ -1,5 +1,5 @@
 ---
-sequencia: 16
+sequencia: 116
 slug: proverbios-31
 rotulo: Provérbios 31
 capitulo: PRO 31

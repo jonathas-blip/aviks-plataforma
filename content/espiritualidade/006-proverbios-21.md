@@ -1,5 +1,5 @@
 ---
-sequencia: 6
+sequencia: 106
 slug: proverbios-21
 rotulo: Provérbios 21
 capitulo: PRO 21

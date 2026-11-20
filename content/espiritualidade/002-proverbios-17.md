@@ -1,5 +1,5 @@
 ---
-sequencia: 2
+sequencia: 102
 slug: proverbios-17
 rotulo: Provérbios 17
 capitulo: PRO 17

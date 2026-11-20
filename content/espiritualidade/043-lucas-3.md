@@ -1,5 +1,5 @@
 ---
-sequencia: 43
+sequencia: 143
 slug: lucas-3
 rotulo: Lucas 3
 capitulo: LUK 3

@@ -1,5 +1,5 @@
 ---
-sequencia: 4
+sequencia: 104
 slug: proverbios-19
 rotulo: Provérbios 19
 capitulo: PRO 19
