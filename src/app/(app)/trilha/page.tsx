@@ -4,12 +4,12 @@ import { redirect } from "next/navigation";
 import { ArrowRight, Plus, Settings2 } from "lucide-react";
 import { getSessionContext } from "@/lib/auth";
 import { withUser } from "@/lib/db";
-import { courseLessons, getMyLessonProgress, getTrack } from "@/lib/data/formacao";
+import { getMyLessonProgress } from "@/lib/data/formacao";
 import { getFinanceBlockProgress, getStudyPlan, getStudyStats, todaySP } from "@/lib/data/plano";
 import { getReading } from "@/lib/data/leitura";
 import { getWorkouts } from "@/lib/data/treinos";
 import { LEVELS } from "@/lib/ingles/niveis";
-import { ROUTINE, ROUTINE_KEYS, type RoutineKey } from "@/lib/rotina";
+import { ROUTINE, ROUTINE_KEYS, courseName, trackOf, type RoutineKey } from "@/lib/rotina";
 import { PageHeader } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
@@ -41,26 +41,26 @@ export default async function TrilhaPage() {
   const plan = await getStudyPlan(ctx.userId);
   if (!plan) redirect("/plano");
   const today = todaySP();
-  const [stats, blocks, track, progress, reading, workouts, english] = await Promise.all([
+  // O bloco "Cursos" acompanha o curso escolhido na rotina (CFO ou Vendas para Estética).
+  const [stats, blocks, progress, reading, workouts, english] = await Promise.all([
     getStudyStats(ctx.userId),
-    getFinanceBlockProgress(ctx.userId),
-    getTrack(ctx.userId, { onlyPublished: true }),
+    getFinanceBlockProgress(ctx.userId, trackOf(plan.course)),
     getMyLessonProgress(ctx.userId),
     getReading(ctx.userId),
     getWorkouts(ctx.userId, today.slice(0, 7)),
     withUser(ctx.userId, (tx) => tx<{ level: number }[]>`select level from public.english_enrollment where user_id = ${ctx.userId}`),
   ]);
 
-  const lessons = (track?.courses ?? []).filter((c) => c.status === "publicado").flatMap(courseLessons);
+  const lessonIds = [...blocks.byLesson.keys()];
   const doneLessons = new Set(progress.filter((p) => p.status === "concluida").map((p) => p.lesson_id));
-  const lessonsDone = lessons.filter((l) => doneLessons.has(l.id)).length;
+  const lessonsDone = lessonIds.filter((id) => doneLessons.has(id)).length;
   const level = english[0] ? LEVELS.find((l) => l.n === english[0].level) : null;
   const book = reading.current;
 
   const info: Record<RoutineKey, BlockInfo> = {
     financeiro: {
-      main: `${blocks.total ? Math.round((blocks.done / blocks.total) * 100) : 0}% do curso`,
-      detail: `${lessonsDone} de ${lessons.length} aulas concluídas · ${blocks.done} etapas estudadas`,
+      main: `${blocks.total ? Math.round((blocks.done / blocks.total) * 100) : 0}% · ${courseName(plan.course)}`,
+      detail: `${lessonsDone} de ${lessonIds.length} aulas concluídas · ${blocks.done} etapas estudadas`,
       percent: blocks.total ? (blocks.done / blocks.total) * 100 : 0,
     },
     idiomas: {
@@ -106,7 +106,7 @@ export default async function TrilhaPage() {
           return (
             <Link
               key={k}
-              href={HREF[k]}
+              href={k === "financeiro" ? `/cursos/${plan.course ?? "formacao-cfo"}` : HREF[k]}
               className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
             >
               <div className={cn("relative flex items-center gap-3 bg-gradient-to-br p-4 text-white", GRADIENT[k])}>

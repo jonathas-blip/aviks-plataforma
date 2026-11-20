@@ -362,12 +362,13 @@ export async function getFinanceDay(userId: string, plan: StudyPlan) {
 }
 
 /**
- * Progresso por etapas na Formação: soma as etapas dos dias concluídos.
+ * Progresso por etapas num curso (trilha): soma as etapas dos dias concluídos.
  * Mostra o avanço mesmo quando a aula ainda não terminou (cada dia cobre só algumas etapas).
+ * Dias de outro curso não contam: as etapas deles não existem na sequência desta trilha.
  */
-export async function getFinanceBlockProgress(userId: string) {
+export async function getFinanceBlockProgress(userId: string, track = "formacao-executiva") {
   return withUser(userId, async (tx) => {
-    const { flat } = await loadPublishedTrack(tx);
+    const { flat } = await loadPublishedTrack(tx, track);
     const days = await tx<{ span: Span }[]>`
       select span from public.study_assignments
       where user_id = ${userId} and area = 'financeiro' and completed_at is not null and span is not null`;

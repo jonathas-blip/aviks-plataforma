@@ -27,8 +27,11 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
 - ✅ Renomear para "Curso de Formação de CFO" em todos os textos.
 - ✅ Minha trilha: blocos com as seções escolhidas e o progresso pessoal de cada uma; o clique abre os detalhes.
 - ✅ Avaliações sem aba própria: aparecem no módulo só depois de concluir as aulas dele.
+- ✅ Progresso do curso escolhido: Minha Trilha e Meus Cursos acompanham o curso da rotina (CFO ou Vendas), por etapas
+  (`getFinanceBlockProgress(userId, track)`); o bloco Cursos da trilha abre o curso escolhido.
+- ✅ Página de detalhes de Vendas para Estética (/cursos/vendas-estetica): 7 módulos, aulas, etapas e progresso, como a do CFO.
 - ⬜ Mais cursos na lista de cursos iniciais.
-- 🔨 Curso de vendas para estética (esposa): NO AR com o Módulo 01 (5 aulas); Módulo 02 (5 aulas) escrito e commitado no branch claude/curso-vendas-estetica-b6ff88, aguardando publicação; próxima aula 03-01 (ver docs/cursos/vendas-estetica.md). Produção segue aos poucos, até 50%. em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
+- 🔨 Curso de vendas para estética (esposa): NO AR com os Módulos 01 e 02 (10 aulas, publicado em 20/11/2026); próxima aula 03-01 (ver docs/cursos/vendas-estetica.md). Produção segue aos poucos, até 50%. em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
   (só autoridades e escolas renomadas) e um módulo de como usar o Claude para vender mais.
 - ✅ Vídeos de impulso (20/11/2026): seção **/impulso** no menu (ícone foguete), trilha `impulso` (migration
   20261120001200), conteúdo em `content/impulso/MM-AA.md` no formato das aulas de vendas, tela própria por aula

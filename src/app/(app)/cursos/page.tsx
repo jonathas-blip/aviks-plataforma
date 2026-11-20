@@ -3,9 +3,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, GraduationCap, Layers } from "lucide-react";
 import { getSessionContext } from "@/lib/auth";
 import { CFO_MODULES, courseLessons, getMyLessonProgress, getTrack } from "@/lib/data/formacao";
-import { getFinanceBlockProgress, getStudyPlan } from "@/lib/data/plano";
-import { loadPublishedTrack } from "@/lib/data/formacao-dia";
-import { withUser } from "@/lib/db";
+import { getFinanceBlockProgress } from "@/lib/data/plano";
 import { PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Meus Cursos" };
@@ -22,12 +20,11 @@ export default async function MeusCursosPage() {
   const done = new Set(progress.filter((p) => p.status === "concluida").map((p) => p.lesson_id));
   const lessonsDone = lessons.filter((l) => done.has(l.id)).length;
   const pct = blocks.total ? Math.round((blocks.done / blocks.total) * 100) : 0;
-  const [plan, vendas] = await Promise.all([
-    getStudyPlan(ctx.userId),
-    withUser(ctx.userId, (tx) => loadPublishedTrack(tx, "vendas-estetica")),
-  ]);
-  const vendasOn = plan?.course === "vendas-estetica" && plan.financeiro > 0;
-  const vendasLessons = vendas.lessons.length;
+  const vendas = await getFinanceBlockProgress(ctx.userId, "vendas-estetica");
+  const vendasIds = [...vendas.byLesson.keys()];
+  const vendasLessons = vendasIds.length;
+  const vendasDone = vendasIds.filter((id) => done.has(id)).length;
+  const vendasPct = vendas.total ? Math.round((vendas.done / vendas.total) * 100) : 0;
 
   return (
     <div className="space-y-6">
@@ -68,7 +65,7 @@ export default async function MeusCursosPage() {
         </Link>
 
         <Link
-          href={vendasOn ? "/formacao/hoje" : "/plano"}
+          href="/cursos/vendas-estetica"
           className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
         >
           <div className="relative h-36 overflow-hidden bg-gradient-to-br from-[#5b2245] via-[#9d3d6b] to-[#e8a0bf] p-4 text-white">
@@ -86,11 +83,18 @@ export default async function MeusCursosPage() {
                 <Layers className="size-3.5" aria-hidden /> 7 módulos
               </span>
               <span className="inline-flex items-center gap-1">
-                <BookOpen className="size-3.5" aria-hidden /> {vendasLessons} {vendasLessons === 1 ? "aula publicada" : "aulas publicadas"} · novas chegando
+                <BookOpen className="size-3.5" aria-hidden /> {vendasDone}/{vendasLessons} aulas concluídas
               </span>
             </p>
-            <span className="mt-auto flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#9d3d6b] text-sm font-semibold text-white group-hover:bg-[#7a2c55]">
-              {vendasOn ? "Ir para a aula de hoje" : "Escolher este curso na rotina"} <ArrowRight className="size-4" aria-hidden />
+            <div className="mt-3 flex items-center justify-between text-xs text-ink-soft">
+              <span>Seu progresso</span>
+              <span className="font-bold text-navy-800">{vendasPct}%</span>
+            </div>
+            <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-mist">
+              <div className="h-full rounded-full bg-gradient-to-r from-[#9d3d6b] to-[#e8a0bf]" style={{ width: `${vendasPct}%` }} />
+            </div>
+            <span className="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#9d3d6b] text-sm font-semibold text-white group-hover:bg-[#7a2c55]">
+              Ver o curso <ArrowRight className="size-4" aria-hidden />
             </span>
           </div>
         </Link>
