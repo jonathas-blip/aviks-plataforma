@@ -22,3 +22,5 @@ alternadas `Trabalho` / `Viagem`; `Revisão` nas revisões e desafios; `Prova` n
 - U11 4071–4077: negociação simples (abrir, pechinchar, concessões, aluguel, fechar e impasse).
 - U12 4078–4084: viagens a trabalho (itinerário, imigração, visita a filial, anfitrião em jantar, relatório da viagem).
 - U13 4085–4091: consolidação, revisão geral e Prova do Nível 4.
+
+**Ponto de parada (20/11/2026):** pausado em 60% da janela de uso depois da Unidade 2. Retomar pela **Unidade 3 (4015)**, no formato enxuto da skill (com `tipo` e `lembrete`).
