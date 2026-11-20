@@ -2,6 +2,8 @@
 sequencia: 2023
 slug: a2-ill-get-it
 rotulo: Nível 2 (A2) · Unidade 4 · Aula 23
+tipo: aula
+lembrete: *I'll get it! · I'll have the fish, please. · Do you want me to help you?*
 titulo: I'll Get It!
 subtitulo: Decisões na hora e ofertas de ajuda com I'll e Shall I...?
 capa: img:cardapio-antigo

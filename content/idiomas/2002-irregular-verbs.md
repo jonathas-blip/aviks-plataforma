@@ -2,6 +2,8 @@
 sequencia: 2002
 slug: a2-irregular-verbs
 rotulo: Nível 2 (A2) · Unidade 1 · Aula 2
+tipo: aula
+lembrete: *went · had · got · made · bought · took · slept* — *I got home at seven.*
 titulo: I Went, I Saw, I Bought
 subtitulo: Os 12 verbos irregulares mais usados no dia a dia, no passado simples
 capa: img:mercado-municipal-sp

@@ -2,6 +2,8 @@
 sequencia: 2010
 slug: a2-first-then-after-that
 rotulo: Nível 2 (A2) · Unidade 2 · Aula 10
+tipo: aula
+lembrete: *First... Then... After that... Finally... · Before leaving...*
 titulo: First, Then, After That
 subtitulo: Organizar uma história na ordem certa com first, then, after that, finally, before e after
 capa: img:onibus-turismo-londres

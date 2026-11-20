@@ -2,6 +2,8 @@
 sequencia: 2015
 slug: a2-im-going-to
 rotulo: Nível 2 (A2) · Unidade 3 · Aula 15
+tipo: aula
+lembrete: *I'm going to visit my parents this weekend. · It's going to rain.*
 titulo: I'm Going to Visit My Parents
 subtitulo: Falar de planos e intenções com be going to + verbo
 capa: img:viajante-friedrich

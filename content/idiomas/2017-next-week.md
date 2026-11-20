@@ -2,6 +2,8 @@
 sequencia: 2017
 slug: a2-next-week
 rotulo: Nível 2 (A2) · Unidade 3 · Aula 17
+tipo: aula
+lembrete: *next week · in two weeks · the day after tomorrow · tonight.*
 titulo: Tomorrow, Next Week, Soon
 subtitulo: As expressões de tempo do futuro: tonight, this weekend, next month, in two weeks e the day after tomorrow
 capa: img:relogio-praga

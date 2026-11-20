@@ -2,6 +2,7 @@
 sequencia: 2014
 slug: a2-fluency-challenge-unit-2
 rotulo: Nível 2 (A2) · Unidade 2 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — A Travel Review
 subtitulo: Ler uma avaliação de hotel, ouvir um relato de viagem e falar 1 minuto e meio sobre uma viagem com altos e baixos
 capa: img:hotel-recepcao

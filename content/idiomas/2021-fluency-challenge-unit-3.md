@@ -2,6 +2,7 @@
 sequencia: 2021
 slug: a2-fluency-challenge-unit-3
 rotulo: Nível 2 (A2) · Unidade 3 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — Big Plans
 subtitulo: Ler um e-mail com um roteiro de viagem, ouvir planos de uma família e falar 2 minutos sobre o seu futuro
 capa: img:janela-aviao

@@ -2,6 +2,7 @@
 sequencia: 2006
 slug: a2-review-unit-1
 rotulo: Nível 2 (A2) · Unidade 1 · Revisão da semana
+tipo: revisao
 titulo: Review — What Happened?
 subtitulo: Revisão das aulas 1 a 5 numa situação nova: o colega que voltou de uma viagem de negócios
 capa: img:aeroporto-checkin

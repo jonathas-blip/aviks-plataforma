@@ -2,6 +2,8 @@
 sequencia: 2019
 slug: a2-goals-for-this-year
 rotulo: Nível 2 (A2) · Unidade 3 · Aula 19
+tipo: aula
+lembrete: *I want to get in shape, so I'm going to run. · I hope to get a promotion.*
 titulo: My Goals for This Year
 subtitulo: Metas pessoais e profissionais com going to, want to, plan to, hope to e would like to
 capa: img:semeador-van-gogh

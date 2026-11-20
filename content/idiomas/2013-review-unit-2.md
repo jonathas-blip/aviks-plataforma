@@ -2,6 +2,7 @@
 sequencia: 2013
 slug: a2-review-unit-2
 rotulo: Nível 2 (A2) · Unidade 2 · Revisão da semana
+tipo: revisao
 titulo: Review — Stories From the Road
 subtitulo: Revisão das aulas 8 a 12 numa situação nova: o jantar com amigos em que todos contam as férias
 capa: img:jantar-mesa

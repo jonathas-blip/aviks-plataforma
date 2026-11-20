@@ -2,6 +2,8 @@
 sequencia: 2025
 slug: a2-will-or-going-to
 rotulo: Nível 2 (A2) · Unidade 4 · Aula 25
+tipo: aula
+lembrete: *I'll call you when I arrive. · What are you doing tonight?*
 titulo: Will or Going To?
 subtitulo: Escolher a forma certa de futuro: plano, decisão na hora, previsão com opinião ou com evidência
 capa: img:partida-xadrez

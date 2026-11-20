@@ -2,6 +2,7 @@
 sequencia: 2027
 slug: a2-review-unit-4
 rotulo: Nível 2 (A2) · Unidade 4 · Revisão da semana
+tipo: revisao
 titulo: Review — The Office Party
 subtitulo: Revisão das aulas 22 a 26 numa situação nova: organizando a festa de fim de ano da empresa
 capa: img:fezziwig

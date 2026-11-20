@@ -2,6 +2,7 @@
 sequencia: 2028
 slug: a2-fluency-challenge-unit-4
 rotulo: Nível 2 (A2) · Unidade 4 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — The World in 2040
 subtitulo: Ler previsões sobre o futuro, ouvir uma opinião e falar 2 minutos sobre como será a vida daqui a 15 anos
 capa: img:satelite-gps

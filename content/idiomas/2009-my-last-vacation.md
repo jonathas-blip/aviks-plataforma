@@ -2,6 +2,8 @@
 sequencia: 2009
 slug: a2-my-last-vacation
 rotulo: Nível 2 (A2) · Unidade 2 · Aula 9
+tipo: aula
+lembrete: *We flew to Salvador and stayed at a hotel near the beach.*
 titulo: My Last Vacation
 subtitulo: Contar uma viagem: flew, drove, stayed, visited, went sightseeing e as preposições certas
 capa: img:cataratas-iguacu

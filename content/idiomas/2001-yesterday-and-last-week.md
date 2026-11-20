@@ -2,6 +2,8 @@
 sequencia: 2001
 slug: a2-yesterday-and-last-week
 rotulo: Nível 2 (A2) · Unidade 1 · Aula 1
+tipo: aula
+lembrete: *I worked late yesterday. · We moved here two years ago.* (-ed curto: "uórkt")
 titulo: Yesterday and Last Week
 subtitulo: Voltar ao passado simples com verbos regulares e as expressões yesterday, last e ago
 capa: img:corrida-manha

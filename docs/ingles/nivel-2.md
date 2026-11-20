@@ -9,8 +9,8 @@ Aulas 2001 a 2091 em `content/idiomas/`. Plano geral em `docs/curso-ingles.md`. 
 | 2 | 2008–2014 | Fim de semana (How was your weekend?), últimas férias (flew, stayed at, by car), sequência (first, then, after that), adjetivos e bored × boring, imprevistos (lost × missed, couldn't) | Publicada |
 | 3 | 2015–2021 | going to (planos e sinais), perguntas e negativas, expressões de tempo do futuro (next week, in two weeks), presente contínuo para agenda, metas (want to, plan to, hope to, I'd like to) | Publicada |
 | 4 | 2022–2028 | will e won't para previsões e o tempo, decisões na hora e ofertas (I'll, Shall I), promessas e pedidos (by Friday, Could you), will × going to × presente contínuo, graus de certeza (definitely, probably, might) | Publicada |
-| 5 | 2029–2035 | Comparativos e superlativos | — |
-| 6 | 2036–2042 | Contáveis/incontáveis, some/any, much/many, a lot of | — |
+| 5 | 2029–2035 | Comparativos curtos (-er than) e longos (more, better, worse, much, a bit), superlativos (the best in, of), as... as, similar to, different from, preferências (I prefer A to B, I'd rather) | Publicada |
+| 6 | 2036–2042 | Contáveis e incontáveis e recipientes, some/any e there is/are, how much/how many e preços, a lot of, a few, a little, too much, enough, receitas no imperativo | Publicada |
 | 7 | 2043–2049 | Present perfect com ever/never (experiências) | — |
 | 8 | 2050–2056 | should, must, have to (conselhos e obrigações) | — |
 | 9 | 2057–2063 | Viagem: aeroporto, hotel, restaurante | — |

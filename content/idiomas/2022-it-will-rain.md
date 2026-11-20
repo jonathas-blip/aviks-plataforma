@@ -2,6 +2,8 @@
 sequencia: 2022
 slug: a2-it-will-rain
 rotulo: Nível 2 (A2) · Unidade 4 · Aula 22
+tipo: aula
+lembrete: *I don't think it will rain. · It'll be sunny all weekend.*
 titulo: I Think It Will Rain
 subtitulo: Fazer previsões com will e won't, falar do tempo e usar I think / I don't think
 capa: img:caillebotte-rua-chuva

@@ -2,6 +2,7 @@
 sequencia: 2020
 slug: a2-review-unit-3
 rotulo: Nível 2 (A2) · Unidade 3 · Revisão da semana
+tipo: revisao
 titulo: Review — Plans for the Holidays
 subtitulo: Revisão das aulas 15 a 19 numa situação nova: a família organizando as férias de fim de ano
 capa: img:luzes-natal

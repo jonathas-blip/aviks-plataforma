@@ -2,6 +2,8 @@
 sequencia: 2018
 slug: a2-im-meeting-a-client
 rotulo: Nível 2 (A2) · Unidade 3 · Aula 18
+tipo: aula
+lembrete: *I'm meeting a client on Friday. · That works for me.*
 titulo: I'm Meeting a Client on Friday
 subtitulo: O presente contínuo para compromissos marcados na agenda e a diferença para o going to
 capa: img:aperto-de-maos

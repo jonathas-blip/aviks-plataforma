@@ -2,6 +2,7 @@
 sequencia: 2007
 slug: a2-fluency-challenge-unit-1
 rotulo: Nível 2 (A2) · Unidade 1 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — A Day to Remember
 subtitulo: Ler uma história curta no passado, ouvir um relato mais longo e falar 1 minuto e meio sobre um dia marcante
 capa: img:renoir-almoco-barco

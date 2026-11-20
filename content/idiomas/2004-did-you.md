@@ -2,6 +2,8 @@
 sequencia: 2004
 slug: a2-did-you
 rotulo: Nível 2 (A2) · Unidade 1 · Aula 4
+tipo: aula
+lembrete: *Did you have a good weekend? — Yes, I did. · Where did you go?*
 titulo: Did You Have a Good Day?
 subtitulo: Perguntas no passado com did: sim ou não, e perguntas com what, where, when, who e how
 capa: img:cafe-viena

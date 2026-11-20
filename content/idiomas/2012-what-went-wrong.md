@@ -2,6 +2,8 @@
 sequencia: 2012
 slug: a2-what-went-wrong
 rotulo: Nível 2 (A2) · Unidade 2 · Aula 12
+tipo: aula
+lembrete: *We missed the flight. · Luckily, we were able to change the ticket.*
 titulo: What Went Wrong?
 subtitulo: Contar imprevistos de viagem: lost, missed, forgot, broke, got lost e couldn't
 capa: img:painel-voos

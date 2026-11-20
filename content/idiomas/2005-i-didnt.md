@@ -2,6 +2,8 @@
 sequencia: 2005
 slug: a2-i-didnt
 rotulo: Nível 2 (A2) · Unidade 1 · Aula 5
+tipo: aula
+lembrete: *I didn't have time. · It wasn't my fault. · Actually, I sent it on Tuesday.*
 titulo: I Didn't Go to the Meeting
 subtitulo: Negativas no passado com didn't, corrigir informações e dar desculpas educadas
 capa: img:videoconferencia

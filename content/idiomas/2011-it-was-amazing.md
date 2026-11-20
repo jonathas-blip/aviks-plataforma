@@ -2,6 +2,8 @@
 sequencia: 2011
 slug: a2-it-was-amazing
 rotulo: Nível 2 (A2) · Unidade 2 · Aula 11
+tipo: aula
+lembrete: *It was too crowded. · I was bored.* (não *boring*!)
 titulo: It Was Amazing!
 subtitulo: Adjetivos para dar vida às histórias, intensificadores e a diferença entre bored e boring
 capa: img:monet-impressao

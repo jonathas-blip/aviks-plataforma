@@ -2,6 +2,8 @@
 sequencia: 2003
 slug: a2-at-work-yesterday
 rotulo: Nível 2 (A2) · Unidade 1 · Aula 3
+tipo: aula
+lembrete: *She told me the news. · I sent you the report yesterday.*
 titulo: At Work Yesterday
 subtitulo: Mais irregulares para o trabalho: met, spoke, wrote, sent, told, said, thought, paid
 capa: img:sala-reuniao

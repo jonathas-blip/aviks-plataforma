@@ -2,6 +2,8 @@
 sequencia: 2026
 slug: a2-probably-maybe
 rotulo: Nível 2 (A2) · Unidade 4 · Aula 26
+tipo: aula
+lembrete: *I'll probably be late. · I might work from home. · I doubt it.*
 titulo: Probably, Maybe, Definitely
 subtitulo: Graus de certeza sobre o futuro: definitely, probably, maybe, might e I doubt it
 capa: img:tabuleiro-go

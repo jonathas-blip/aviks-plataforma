@@ -2,6 +2,8 @@
 sequencia: 2016
 slug: a2-are-you-going-to
 rotulo: Nível 2 (A2) · Unidade 3 · Aula 16
+tipo: aula
+lembrete: *Are you going to come? — No, I'm not. · I'm not sure yet.*
 titulo: Are You Going to Come?
 subtitulo: Perguntas e negativas com going to, respostas curtas e "ainda não sei"
 capa: img:ingles-cafe-conversa

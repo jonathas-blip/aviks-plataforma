@@ -2,6 +2,8 @@
 sequencia: 2008
 slug: a2-how-was-your-weekend
 rotulo: Nível 2 (A2) · Unidade 2 · Aula 8
+tipo: aula
+lembrete: *How was your weekend? — It was great, thanks! How about you?*
 titulo: How Was Your Weekend?
 subtitulo: A conversa de segunda-feira: responder, dar detalhes e devolver a pergunta
 capa: img:renoir-moulin-galette

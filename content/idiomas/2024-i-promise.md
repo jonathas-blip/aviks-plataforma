@@ -2,6 +2,8 @@
 sequencia: 2024
 slug: a2-i-promise
 rotulo: Nível 2 (A2) · Unidade 4 · Aula 24
+tipo: aula
+lembrete: *I'll send it by Friday. · It won't happen again. · You can count on me.*
 titulo: I Promise I Won't Forget
 subtitulo: Promessas, garantias e pedidos com will, won't e Will you...?
 capa: img:davi-jonatas
