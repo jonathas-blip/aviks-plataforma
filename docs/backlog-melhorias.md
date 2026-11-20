@@ -82,7 +82,7 @@ vendas para estética → (ao terminar vendas) curso Claude do básico ao avanç
 - ⬜ **Curso de Formação de CFO (continuação)**: subtarefa exclusiva de produção, até 50% da janela. Curso longo, com profundidade de pós-graduação (14 módulos da matriz em docs/especificacoes/ e registro em docs/producao-conteudo.md; hoje 44 aulas publicadas; ponto de parada em 20/11/2026: 06.5 publicada; próxima 06.6 Fluxo de caixa descontado, do Módulo 06 Finanças corporativas e valuation). Mesmo formato de content/formacao/MM-AA.md (teoria, vídeo de apoio verificado, aplicação, caso, síntese, referências).
 
 ## Espiritualidade
-- 🟡 Curso de Provérbios desde o capítulo 1 (estudos antigos foram para a sequência 101+, mesmos ids; Provérbios N = sequência N, arquivo content/espiritualidade/000-proverbios-NN.md; publicados: 1–6; próximo: 7): produzir os capítulos que faltam antes do ponto atual, para quem começa
+- 🟡 Curso de Provérbios desde o capítulo 1 (estudos antigos foram para a sequência 101+, mesmos ids; Provérbios N = sequência N, arquivo content/espiritualidade/000-proverbios-NN.md; publicados: 1–8; próximo: 9): produzir os capítulos que faltam antes do ponto atual, para quem começa
   não entrar pela metade. Os novos vêm primeiro na sequência; quem já estuda segue de onde está.
 
 ## Gamificação e Vicks
