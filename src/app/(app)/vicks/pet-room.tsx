@@ -69,12 +69,17 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
         )}
       >
         <div className="flex items-start justify-between gap-3">
-          <p className={cn("max-w-[15rem] rounded-2xl px-3 py-2 text-sm shadow", pet.sleeping ? "bg-white/15 text-white" : "bg-white text-navy-800")}>
-            <span className="mr-1 text-lg" aria-hidden>
-              {m.emoji}
-            </span>
-            {m.text}
-          </p>
+          {/* Dormindo, a cena já diz tudo: sem balão de texto. */}
+          {pet.sleeping ? (
+            <span />
+          ) : (
+            <p className="max-w-[15rem] rounded-2xl bg-white px-3 py-2 text-sm text-navy-800 shadow">
+              <span className="mr-1 text-lg" aria-hidden>
+                {m.emoji}
+              </span>
+              {m.text}
+            </p>
+          )}
           <Link href="/loja" className="flex items-center gap-1 rounded-full bg-white/90 py-1 pr-3 pl-1 font-display text-lg font-bold text-[#1f5a9e] shadow" aria-label={`${coins} Vicoins`}>
             <VicoinIcon className="size-7" /> {coins}
           </Link>
@@ -83,7 +88,7 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
           <>
             {/* Noite: a luz apaga, lua e estrelinhas piscando */}
             <div key={`off-${lightsKey}`} aria-hidden className="vicks-lights-off pointer-events-none absolute inset-0 bg-black" />
-            <span aria-hidden className="absolute top-36 left-5 text-4xl drop-shadow-[0_0_12px_rgba(255,240,180,.8)]">🌙</span>
+            <span aria-hidden className="absolute top-5 left-5 text-4xl drop-shadow-[0_0_12px_rgba(255,240,180,.8)]">🌙</span>
             {[
               [18, 30, 0],
               [70, 18, 0.6],
