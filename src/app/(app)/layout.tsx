@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { AppShell } from "@/components/app-shell";
+import { AutoUpdate } from "@/components/auto-update";
 import { SetupNotice } from "@/components/setup-notice";
 import { ShellSkeleton } from "@/components/shell-skeleton";
 import { getSessionContext } from "@/lib/auth";
@@ -28,6 +29,7 @@ async function AuthenticatedShell({ children }: { children: React.ReactNode }) {
   const mainRole = ctx.isAdmin ? "admin" : ctx.isStaff ? "editor" : "aluno";
   return (
     <AppShell userName={ctx.fullName ?? ctx.email} userEmail={ctx.email} roleLabel={ROLE_LABEL[mainRole]} isStaff={ctx.isStaff}>
+      <AutoUpdate />
       {children}
     </AppShell>
   );
