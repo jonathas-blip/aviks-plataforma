@@ -23,7 +23,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { firstName, getSessionContext } from "@/lib/auth";
-import { BONUS_FULL_DAY, POINTS_PER_SECTION, formatLongDate, getStudyPlan, getStudyStats, getToday, type Area, type TodayItem } from "@/lib/data/plano";
+import { BONUS_FULL_DAY, POINTS_PER_SECTION, addDays, formatLongDate, getStudyPlan, getStudyStats, getToday, type Area, type TodayItem } from "@/lib/data/plano";
+import { withUser } from "@/lib/db";
+import { missedPhrase, type Missed, type MissedArea } from "@/lib/vicks-recados";
 import { getReading } from "@/lib/data/leitura";
 import { ROUTINE } from "@/lib/rotina";
 import { cn } from "@/lib/cn";
@@ -106,6 +108,18 @@ export default async function DashboardPage() {
   const remaining = active.filter((i) => !i.completed).reduce((s, i) => s + i.minutes, 0) + (sportOn && !sportDone ? plan.esporte : 0);
   const allDone = total > 0 && done === total;
 
+  // O que ficou para trás ontem: conteúdo repetido hoje, treino sem check-in, meta de leitura não cumprida.
+  const yesterday = addDays(date, -1);
+  const [prev] = await withUser(ctx.userId, (tx) => tx<{ trained: boolean; read: boolean }[]>`
+    select exists (select 1 from public.workout_checkins where user_id = ${ctx.userId} and checkin_date = ${yesterday}) as trained,
+           exists (select 1 from public.reading_logs where user_id = ${ctx.userId} and log_date = ${yesterday}
+                   group by log_date having sum(pages) >= max(goal)) as read`);
+  const missed: Missed[] = [
+    ...items.filter((i) => i.minutes > 0 && i.repeated && !i.completed && i.title).map((i) => ({ area: i.area as MissedArea, title: i.title! })),
+    ...(sportOn && sport && !prev.trained && !sportDone ? [{ area: "esporte" as const, title: `${sport.emoji} ${sport.nome}` }] : []),
+    ...(book && book.started_at < date && !prev.read && !readingItem?.completed ? [{ area: "leitura" as const, title: book.title }] : []),
+  ];
+
   const progressText: Record<CardArea, string> = {
     leitura: reading ? `${reading.streak} ${reading.streak === 1 ? "dia seguido" : "dias seguidos"} · ${reading.finishedTotal} ${reading.finishedTotal === 1 ? "livro concluído" : "livros concluídos"}` : "",
     financeiro: `${stats.counts.lessons} de ${stats.counts.lessons_total} aulas publicadas concluídas`,
@@ -116,7 +130,16 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <VicksBubble look={stars.look} name={firstName(ctx)} done={stars.done} today={date} />
+      <VicksBubble look={stars.look} name={firstName(ctx)} done={stars.done} today={date} missed={missed} remaining={total - done} newsOn={plan.news > 0} />
+      {missed.length > 0 && !allDone && (
+        <section className="flex items-center gap-3 rounded-2xl border-2 border-gold-500/60 bg-gold-100 p-3 sm:p-4">
+          <Avatar look={{ ...stars.look, equipped: { ...stars.look.equipped, fundo: undefined } }} crop className="size-14 shrink-0 rounded-full bg-white ring-2 ring-gold-500" />
+          <p className="min-w-0 text-sm leading-snug text-navy-800">
+            <strong>{missedPhrase(missed[0])}</strong>
+            {missed.length > 1 && <span className="text-ink-soft"> Mais {missed.length - 1} {missed.length === 2 ? "seção ficou" : "seções ficaram"} para hoje também.</span>}
+          </p>
+        </section>
+      )}
       {/* Painel do dia */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b1a2b] via-[#10243a] to-[#1d3f63] p-5 text-white shadow-xl sm:p-7">
         <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-gold-500/10 blur-2xl" />

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { X } from "lucide-react";
 import { Avatar } from "@/components/avatar";
 import type { AvatarLook } from "@/lib/gamificacao/catalogo";
+import { RELEASE_REMINDER, missedPhrase, type Missed } from "@/lib/vicks-recados";
 
 const KEY = "aviks:vicks-fechado";
 
@@ -12,9 +13,29 @@ const KEY = "aviks:vicks-fechado";
  * Bolinha do Vicks no canto da tela inicial: acena e sorri, abre um balão com o recado do dia
  * e pode ser fechada no X (volta no dia seguinte).
  */
-export function VicksBubble({ look, name, done, today }: { look: AvatarLook; name: string; done: number; today: string }) {
+export function VicksBubble({
+  look,
+  name,
+  done,
+  today,
+  missed = [],
+  remaining = 0,
+  newsOn = false,
+}: {
+  look: AvatarLook;
+  name: string;
+  done: number;
+  today: string;
+  missed?: Missed[];
+  remaining?: number;
+  newsOn?: boolean;
+}) {
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
+  const [recado, setRecado] = useState<string | null>(null);
+
+  // De vez em quando o recado muda: o que ficou para trás, o lembrete das edições ou as estrelas.
+  const optionsKey = [...missed.map(missedPhrase), ...(remaining > 0 && newsOn ? [RELEASE_REMINDER] : [])].join("\n");
 
   useEffect(() => {
     let closed = false;
@@ -23,7 +44,11 @@ export function VicksBubble({ look, name, done, today }: { look: AvatarLook; nam
     } catch {}
     if (closed) return;
     // Aparece logo depois de montar; o balão abre sozinho por alguns segundos.
-    const appear = setTimeout(() => setVisible(true), 300);
+    const appear = setTimeout(() => {
+      const options = optionsKey ? optionsKey.split("\n") : [];
+      setRecado(options.length && Math.random() < 0.75 ? options[Math.floor(Math.random() * options.length)] : null);
+      setVisible(true);
+    }, 300);
     const show = setTimeout(() => setOpen(true), 1200);
     const hide = setTimeout(() => setOpen(false), 7500);
     return () => {
@@ -31,7 +56,7 @@ export function VicksBubble({ look, name, done, today }: { look: AvatarLook; nam
       clearTimeout(show);
       clearTimeout(hide);
     };
-  }, [today]);
+  }, [today, optionsKey]);
 
   if (!visible) return null;
 
@@ -44,16 +69,17 @@ export function VicksBubble({ look, name, done, today }: { look: AvatarLook; nam
 
   const falta = 4 - done;
   const message =
-    done >= 4
+    recado ??
+    (done >= 4
       ? "Estrela de ouro garantida hoje! Que tal gastar seus Vicoins na lojinha?"
       : done === 0
         ? "Bora começar? Cada seção concluída vira estrela e Vicoin."
-        : `Faltam ${falta} ${falta === 1 ? "seção" : "seções"} para a estrela de ouro. Você consegue!`;
+        : `Faltam ${falta} ${falta === 1 ? "seção" : "seções"} para a estrela de ouro. Você consegue!`);
 
   return (
     <div className="fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2 sm:right-6 sm:bottom-6">
       {open && (
-        <div className="vicks-pop relative max-w-[15rem] rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink shadow-xl" role="status">
+        <div className="vicks-pop relative max-w-[17rem] rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink shadow-xl" role="status">
           <p className="font-semibold text-navy-800">Oi, {name}!</p>
           <p className="mt-0.5 leading-snug text-ink-soft">{message}</p>
           <Link href={done >= 4 ? "/loja" : "/estrelas"} className="mt-2 inline-block text-xs font-semibold text-gold-600 hover:underline">

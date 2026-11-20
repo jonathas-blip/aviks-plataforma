@@ -11,8 +11,8 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
 - ✅ **Inglês na trilha inicial**: quem escolhe inglês faz o exame de proficiência logo depois de montar a rotina.
 - ⬜ Conhecimento específico: ao escolher, a pessoa escolhe o curso na lista de cursos específicos.
 - ⬜ Curso livre amarra a rotina ao curso. Trocar de curso salva o progresso, retoma o outro de onde parou e custa Vicoins.
-- ⬜ Lição não feita repete no dia seguinte com frase de incentivo do Vicks ("Poxa, vi que você não treinou ontem…").
-- ⬜ Lembrete do Vicks na página inicial: concluir as tarefas do dia libera as próximas edições.
+- ✅ Lição não feita repete no dia seguinte com frase de incentivo do Vicks ("Poxa, vi que você não treinou ontem…").
+- ✅ Lembrete do Vicks na página inicial: concluir as tarefas do dia libera as próximas edições.
 
 ## Aviks News
 - ✅ Renumerar as edições: a primeira feita aqui vira a nº 1, e todo usuário novo começa por ela.
@@ -31,6 +31,12 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
 - ⬜ Curso de vendas para estética (esposa): em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
   (só autoridades e escolas renomadas) e um módulo de como usar o Claude para vender mais.
 - ⬜ Vídeos de impulso: seção de vídeos que abrem a mente, cada vídeo com uma aula elaborada.
+
+## Produção de conteúdo (sessões de produção, uma por vez, até 50% da janela de 5h)
+Os itens de conteúdo grande (curso de vendas para estética, mais cursos iniciais, vídeos de impulso e Provérbios)
+são produzidos pelo mesmo sistema das aulas de inglês: skill `aula-ingles` + regras de economia da `melhoria-plataforma`,
+parada automática em 50% e ponto de parada registrado aqui. Fila: inglês (níveis em andamento) → Provérbios → curso de
+vendas para estética → vídeos de impulso → novos cursos iniciais.
 
 ## Espiritualidade
 - ⬜ Curso de Provérbios desde o capítulo 1: produzir os capítulos que faltam antes do ponto atual, para quem começa
