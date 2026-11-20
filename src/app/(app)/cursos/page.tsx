@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, GraduationCap, Layers } from "lucide-react";
 import { getSessionContext } from "@/lib/auth";
 import { CFO_MODULES, courseLessons, getMyLessonProgress, getTrack } from "@/lib/data/formacao";
-import { getFinanceBlockProgress } from "@/lib/data/plano";
+import { getFinanceBlockProgress, getStudyPlan } from "@/lib/data/plano";
+import { loadPublishedTrack } from "@/lib/data/formacao-dia";
+import { withUser } from "@/lib/db";
 import { PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Meus Cursos" };
@@ -20,11 +22,16 @@ export default async function MeusCursosPage() {
   const done = new Set(progress.filter((p) => p.status === "concluida").map((p) => p.lesson_id));
   const lessonsDone = lessons.filter((l) => done.has(l.id)).length;
   const pct = blocks.total ? Math.round((blocks.done / blocks.total) * 100) : 0;
-  const started = blocks.done > 0 || lessonsDone > 0;
+  const [plan, vendas] = await Promise.all([
+    getStudyPlan(ctx.userId),
+    withUser(ctx.userId, (tx) => loadPublishedTrack(tx, "vendas-estetica")),
+  ]);
+  const vendasOn = plan?.course === "vendas-estetica" && plan.financeiro > 0;
+  const vendasLessons = vendas.lessons.length;
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Meus Cursos" title={started ? "1 curso em andamento" : "Seus cursos"} description="Toque no curso para ver módulos, aulas e avaliações." />
+      <PageHeader eyebrow="Meus Cursos" title="Seus cursos" description="Toque no curso para ver módulos, aulas e avaliações." />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Link
@@ -56,6 +63,34 @@ export default async function MeusCursosPage() {
             </div>
             <span className="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-navy-800 text-sm font-semibold text-white group-hover:bg-navy-700">
               Ver o curso <ArrowRight className="size-4" aria-hidden />
+            </span>
+          </div>
+        </Link>
+
+        <Link
+          href={vendasOn ? "/formacao/hoje" : "/plano"}
+          className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+        >
+          <div className="relative h-36 overflow-hidden bg-gradient-to-br from-[#5b2245] via-[#9d3d6b] to-[#e8a0bf] p-4 text-white">
+            <span aria-hidden className="absolute -right-2 -bottom-6 text-[7rem] opacity-20">
+              💆
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#7a2c55]">
+              <GraduationCap className="size-4" aria-hidden /> Conhecimento específico
+            </span>
+            <p className="absolute right-4 bottom-3 left-4 font-display text-xl leading-tight font-bold">Vendas para Estética</p>
+          </div>
+          <div className="flex flex-1 flex-col p-4">
+            <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft">
+              <span className="inline-flex items-center gap-1">
+                <Layers className="size-3.5" aria-hidden /> 7 módulos
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <BookOpen className="size-3.5" aria-hidden /> {vendasLessons} {vendasLessons === 1 ? "aula publicada" : "aulas publicadas"} · novas chegando
+              </span>
+            </p>
+            <span className="mt-auto flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#9d3d6b] text-sm font-semibold text-white group-hover:bg-[#7a2c55]">
+              {vendasOn ? "Ir para a aula de hoje" : "Escolher este curso na rotina"} <ArrowRight className="size-4" aria-hidden />
             </span>
           </div>
         </Link>

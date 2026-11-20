@@ -22,8 +22,9 @@ import type { Block, BlockKind } from "@/lib/data/formacao-dia";
 import { CompleteButton } from "@/components/complete-button";
 import { EditorialBody } from "@/components/editorial";
 import { cn } from "@/lib/cn";
+import { courseName } from "@/lib/rotina";
 
-export const metadata: Metadata = { title: "Curso de Formação de CFO · Aula do dia" };
+export const metadata: Metadata = { title: "Aula do dia" };
 
 const KIND: Record<BlockKind, { label: string; icon: LucideIcon; color: string; soft: string }> = {
   teoria: { label: "Teoria Aviks", icon: BookOpenText, color: "bg-navy-800 text-white", soft: "bg-navy-100 text-navy-800" },
@@ -61,7 +62,7 @@ export default async function FormacaoHojePage() {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b1a2b] via-[#0b1a2b]/80 to-[#0b1a2b]/30" />
         <div className="relative p-5 pt-16 sm:p-8 sm:pt-28">
           <p className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-3 py-1 text-xs font-bold tracking-[0.14em] text-navy-950 uppercase">
-            <GraduationCap className="size-4" aria-hidden /> Curso de Formação de CFO
+            <GraduationCap className="size-4" aria-hidden /> {courseName(plan.course)}
           </p>
           <p className="mt-4 text-xs font-semibold tracking-[0.16em] text-gold-500 uppercase sm:text-sm">
             Módulo {String(first.course_position).padStart(2, "0")} · {first.course_title}

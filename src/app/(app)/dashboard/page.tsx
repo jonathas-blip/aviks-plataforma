@@ -3,7 +3,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
   ArrowRight,
-  Award,
   BookMarked,
   BookOpen,
   CheckCircle2,
@@ -12,7 +11,6 @@ import {
   Flame,
   GraduationCap,
   Languages,
-  Medal,
   Newspaper,
   PartyPopper,
   RotateCcw,
@@ -27,7 +25,7 @@ import { BONUS_FULL_DAY, POINTS_PER_SECTION, addDays, formatLongDate, getStudyPl
 import { withUser } from "@/lib/db";
 import { type Missed, type MissedArea } from "@/lib/vicks-recados";
 import { getReading } from "@/lib/data/leitura";
-import { ROUTINE } from "@/lib/rotina";
+import { ROUTINE, courseName } from "@/lib/rotina";
 import { cn } from "@/lib/cn";
 import { getStarSummary } from "@/lib/data/estrelas";
 import { getWorkoutSummary } from "@/lib/data/treinos";
@@ -136,7 +134,7 @@ export default async function DashboardPage() {
 
   const progressText: Record<CardArea, string> = {
     leitura: reading ? `${reading.streak} ${reading.streak === 1 ? "dia seguido" : "dias seguidos"} · ${reading.finishedTotal} ${reading.finishedTotal === 1 ? "livro concluído" : "livros concluídos"}` : "",
-    financeiro: `${stats.counts.lessons} de ${stats.counts.lessons_total} aulas publicadas concluídas`,
+    financeiro: `${courseName(plan.course)} · ${stats.counts.lessons} ${stats.counts.lessons === 1 ? "aula concluída" : "aulas concluídas"}`,
     news: `${stats.counts.news} ${stats.counts.news === 1 ? "edição lida" : "edições lidas"}`,
     espiritualidade: `${stats.counts.bible} ${stats.counts.bible === 1 ? "capítulo estudado" : "capítulos estudados"}`,
     idiomas: `${stats.counts.english} ${stats.counts.english === 1 ? "aula concluída" : "aulas concluídas"}`,
@@ -203,8 +201,9 @@ export default async function DashboardPage() {
         </div>
 
         <QuickRewards
+          days={presence.days}
+          nextGoal={nextGoals[0] ?? null}
           checkedIn={presence.todayChecked}
-          weekDays={presence.days.filter((d) => d.checked).length}
           weeklyCoins={presence.pending.reduce((s, w) => s + w.coins, 0)}
           claimCount={claimable.length}
           claimCoins={claimable.reduce((t, a) => t + a.coins, 0)}
@@ -312,38 +311,6 @@ export default async function DashboardPage() {
         </p>
       </div>
 
-      {/* Conquistas (check-in, bônus e resgate ficam nos atalhos do bloco azul do topo) */}
-      <section className="rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 font-display text-lg font-bold text-navy-800">
-            <Medal className="size-5 text-gold-600" aria-hidden /> Conquistas
-          </h2>
-          <Link href="/conquistas" className="flex min-h-10 items-center gap-1 text-sm font-semibold text-gold-600 hover:underline">
-            Ver todas <ArrowRight className="size-4" aria-hidden />
-          </Link>
-        </div>
-        <ul className="mt-3 space-y-2">
-          {nextGoals.map((a) => (
-            <li key={a.id} className="flex items-center gap-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-mist">
-                <Award className="size-5 text-ink-soft" aria-hidden />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="flex items-center justify-between gap-2 text-sm font-semibold text-navy-800">
-                  <span className="truncate">{a.label}</span>
-                  <span className="shrink-0 text-xs font-bold text-gold-600">+{a.coins}</span>
-                </p>
-                <p className="truncate text-xs text-ink-soft">
-                  {a.hint} · {Math.min(a.value, a.goal)}/{a.goal}
-                </p>
-                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-mist">
-                  <div className="h-full rounded-full bg-gold-500" style={{ width: `${Math.round(a.progress * 100)}%` }} />
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }

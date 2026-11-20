@@ -28,7 +28,7 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
 - ✅ Minha trilha: blocos com as seções escolhidas e o progresso pessoal de cada uma; o clique abre os detalhes.
 - ✅ Avaliações sem aba própria: aparecem no módulo só depois de concluir as aulas dele.
 - ⬜ Mais cursos na lista de cursos iniciais.
-- ⬜ Curso de vendas para estética (esposa): em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
+- 🔨 Curso de vendas para estética (esposa): NO AR com o Módulo 01 (5 aulas); próxima aula 02-01 (ver docs/cursos/vendas-estetica.md). Produção segue aos poucos, até 50%. em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
   (só autoridades e escolas renomadas) e um módulo de como usar o Claude para vender mais.
 - ⬜ Vídeos de impulso: seção de vídeos que abrem a mente, cada vídeo com uma aula elaborada.
 

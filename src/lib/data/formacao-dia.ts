@@ -100,13 +100,13 @@ export function lessonBlocks(lesson: LessonRow, segments: SegmentRow[]): Block[]
 }
 
 /** Aulas publicadas da trilha, na ordem (curso → módulo → aula), com suas etapas. */
-export async function loadPublishedTrack(tx: Tx) {
+export async function loadPublishedTrack(tx: Tx, track = "formacao-executiva") {
   const lessons = await tx<LessonRow[]>`
     select l.id, tc.position as course_position, c.title as course_title, m.title as module_title, l.position as lesson_position,
            l.title, l.objectives, l.theory_md, l.practice_md, l.case_study_md, l.executive_summary_md, l.references_md,
            l.practice_minutes, l.review_minutes, l.cover
     from public.track_courses tc
-    join public.tracks t on t.id = tc.track_id and t.slug = 'formacao-executiva'
+    join public.tracks t on t.id = tc.track_id and t.slug = ${track}
     join public.courses c on c.id = tc.course_id and c.status = 'publicado'
     join public.modules m on m.course_id = c.id and m.status = 'publicado'
     join public.lessons l on l.module_id = m.id and l.status = 'publicado'

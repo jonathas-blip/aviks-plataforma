@@ -239,14 +239,16 @@ async function promote(tx, table, id, current) {
   for (const status of flow[current] ?? []) await tx`update ${tx(table)} set status = ${status} where id = ${id}`;
 }
 
-async function syncFormacao(sql, root, images) {
-  const dir = join(root, "content", "formacao");
+// Mesmo formato vale para os outros cursos da seção Cursos: content/cursos/<slug>/MM-AA.md, trilha <slug>
+// (o nº do módulo vem do nome do arquivo; `curso:` no frontmatter é o slug).
+async function syncFormacao(sql, root, images, { folder = "formacao", track = "formacao-executiva" } = {}) {
+  const dir = join(root, "content", ...folder.split("/"));
   if (!existsSync(dir)) return 0;
   let n = 0;
   for (const f of readdirSync(dir).filter((x) => x.endsWith(".md")).sort()) {
-    const where = `formacao/${f}`;
+    const where = `${folder}/${f}`;
     const { meta, body, blocks } = parseFile(join(dir, f));
-    const coursePos = Number(meta.curso);
+    const coursePos = Number(meta.curso) || Number(f.slice(0, 2));
     const lessonPos = Number(meta.aula);
     if (!coursePos || !lessonPos || !meta.titulo || !meta.modulo) throw new Error(`${where}: curso, modulo, aula e titulo são obrigatórios`);
 
@@ -272,7 +274,7 @@ async function syncFormacao(sql, root, images) {
       const [course] = await tx`
         select c.id, c.status from public.courses c
         join public.track_courses tc on tc.course_id = c.id
-        join public.tracks t on t.id = tc.track_id and t.slug = 'formacao-executiva'
+        join public.tracks t on t.id = tc.track_id and t.slug = ${track}
         where tc.position = ${coursePos}`;
       if (!course) throw new Error(`${where}: curso ${coursePos} não existe`);
 
@@ -408,8 +410,9 @@ export async function syncContent(sql, root) {
   const lang = await syncStudy(sql, root, "idiomas", images);
   const news = await syncNews(sql, root, images);
   const lessons = await syncFormacao(sql, root, images);
+  const vendas = await syncFormacao(sql, root, images, { folder: "cursos/vendas-estetica", track: "vendas-estetica" });
   const exams = await syncAvaliacoes(sql, root, images);
   console.log(
-    `Conteúdo sincronizado: ${lessons} aula(s) da Formação Executiva, ${exams} avaliação(ões), ${bible} estudo(s) bíblico(s), ${lang} aula(s) de inglês, ${news} edição(ões) do News.`,
+    `Conteúdo sincronizado: ${lessons} aula(s) da Formação Executiva, ${vendas} aula(s) de Vendas para Estética, ${exams} avaliação(ões), ${bible} estudo(s) bíblico(s), ${lang} aula(s) de inglês, ${news} edição(ões) do News.`,
   );
 }

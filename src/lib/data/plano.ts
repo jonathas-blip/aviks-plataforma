@@ -3,6 +3,7 @@ import { LESSONS_PER_LEVEL } from "@/lib/ingles/niveis";
 import { withUser, type Tx } from "@/lib/db";
 import { getTrack, courseLessons } from "@/lib/data/formacao";
 import { loadPublishedTrack, packDay, positionOf, type Span } from "@/lib/data/formacao-dia";
+import { trackOf } from "@/lib/rotina";
 
 export type Area = "financeiro" | "news" | "espiritualidade" | "idiomas";
 export const AREAS: Area[] = ["financeiro", "news", "espiritualidade", "idiomas"];
@@ -85,18 +86,29 @@ async function sequenceOf(tx: Tx, userId: string, area: Area): Promise<SeqItem[]
 type AssignmentRow = { content_id: string | null; completed_at: Date | null; study_date: string; span?: Span | null };
 
 /** Financeiro: o trecho do dia é montado com as etapas que cabem no tempo da pessoa. */
+/** Trilha do curso escolhido na rotina (seção Cursos). */
+export async function userTrack(tx: Tx, userId: string) {
+  const [p] = await tx<{ course: string }[]>`select course_slug as course from public.study_plans where user_id = ${userId}`;
+  return trackOf(p?.course);
+}
+
 async function resolveFinance(tx: Tx, userId: string, today: string, minutes: number): Promise<AssignmentRow> {
   const [current] = await tx<AssignmentRow[]>`
     select content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date, span
     from public.study_assignments where user_id = ${userId} and area = 'financeiro' and study_date = ${today}`;
-  if (current?.span) return current;
+  if (current?.completed_at) return current;
 
-  const { flat } = await loadPublishedTrack(tx);
-  const [last] = await tx<AssignmentRow[]>`
+  const { flat } = await loadPublishedTrack(tx, await userTrack(tx, userId));
+  // Trecho de hoje já montado no curso atual: mantém. Se a pessoa trocou de curso hoje, remonta.
+  if (current?.span && positionOf(flat, current.span.from) >= 0) return current;
+
+  // Último dia deste curso (cada curso guarda o seu ponto; trocar e voltar retoma de onde parou).
+  const recent = await tx<AssignmentRow[]>`
     select content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date, span
     from public.study_assignments
     where user_id = ${userId} and area = 'financeiro' and study_date < ${today} and span is not null
-    order by study_date desc limit 1`;
+    order by study_date desc limit 120`;
+  const last = recent.find((r) => r.span && positionOf(flat, r.span.from) >= 0);
 
   let start = 0;
   if (last?.span) {
@@ -110,7 +122,7 @@ async function resolveFinance(tx: Tx, userId: string, today: string, minutes: nu
     insert into public.study_assignments (user_id, area, study_date, content_id, span)
     values (${userId}, 'financeiro', ${today}, ${contentId}, ${span ? tx.json(span) : null})
     on conflict (user_id, area, study_date) do update set content_id = excluded.content_id, span = excluded.span
-      where public.study_assignments.span is null
+      where public.study_assignments.completed_at is null
     returning content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date, span`;
   return row ?? current ?? { content_id: contentId, completed_at: null, study_date: today, span };
 }
@@ -317,7 +329,7 @@ export async function getFinanceDay(userId: string, plan: StudyPlan) {
   return withUser(userId, async (tx) => {
     const a = await resolveFinance(tx, userId, today, plan.financeiro || 30);
     if (!a.span) return null;
-    const { flat, lessons } = await loadPublishedTrack(tx);
+    const { flat, lessons } = await loadPublishedTrack(tx, await userTrack(tx, userId));
     const from = positionOf(flat, a.span.from);
     const to = positionOf(flat, a.span.to);
     if (from < 0 || to < 0) return null;
@@ -373,7 +385,7 @@ export async function finishedLessonsOfToday(tx: Tx, userId: string, today: stri
   const [a] = await tx<{ span: Span | null }[]>`
     select span from public.study_assignments where user_id = ${userId} and area = 'financeiro' and study_date = ${today}`;
   if (!a?.span) return [];
-  const { flat } = await loadPublishedTrack(tx);
+  const { flat } = await loadPublishedTrack(tx, await userTrack(tx, userId));
   const from = positionOf(flat, a.span.from);
   const to = positionOf(flat, a.span.to);
   if (from < 0 || to < 0) return [];

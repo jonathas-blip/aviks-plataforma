@@ -53,9 +53,13 @@ export const ROUTINE: Record<RoutineKey, { label: string; short: string; descrip
 
 /** Cursos da seção Cursos (a pessoa faz um por vez). Novos cursos entram aqui; `ativo: false` aparece como "em breve". */
 export const COURSES = [
-  { slug: "formacao-cfo", nome: "Curso de Formação de CFO", emoji: "🎓", ativo: true },
-  { slug: "vendas-estetica", nome: "Vendas para Estética", emoji: "💆", ativo: false },
+  { slug: "formacao-cfo", nome: "Curso de Formação de CFO", emoji: "🎓", ativo: true, track: "formacao-executiva" },
+  { slug: "vendas-estetica", nome: "Vendas para Estética", emoji: "💆", ativo: true, track: "vendas-estetica" },
 ] as const;
+
+/** Trilha (tracks.slug) do curso escolhido; padrão: Formação de CFO. */
+export const trackOf = (course: string | null | undefined) => COURSES.find((c) => c.slug === course)?.track ?? "formacao-executiva";
+export const courseName = (course: string | null | undefined) => COURSES.find((c) => c.slug === course)?.nome ?? COURSES[0].nome;
 
 /** Idiomas da seção Aviks Idiomas (um por vez). */
 export const LANGUAGES = [

@@ -2,95 +2,146 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { CalendarCheck, Check, Coins, Gift, Loader2, Trophy, type LucideIcon } from "lucide-react";
+import { ArrowRight, CalendarCheck, Check, Coins, Gift, Loader2, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { checkInToday, claimAchievements, collectWeeklyBonus, type RewardResult } from "../conquistas/actions";
 
-type Tile = { key: string; icon: LucideIcon; label: string; hint: string; run?: () => Promise<RewardResult>; href?: string; done?: boolean };
+const WEEKDAYS = ["S", "T", "Q", "Q", "S", "S", "D"];
+
+type Day = { date: string; checked: boolean; isToday: boolean; future: boolean; missed: boolean };
+type Goal = { label: string; hint: string; value: number; goal: number; progress: number; coins: number };
 
 /**
- * Atalhos sutis no bloco azul do topo: check-in de presença, bônus semanal e conquistas.
- * Ficam sempre visíveis; o pontinho dourado marca o que está pendente.
+ * Dois painéis no bloco azul do topo, para ninguém esquecer:
+ * presença da semana (dias + check-in + bônus) e conquistas (progresso + coleta).
  */
 export function QuickRewards({
+  days,
   checkedIn,
-  weekDays,
   weeklyCoins,
   claimCount,
   claimCoins,
   unlocked,
   total,
+  nextGoal,
 }: {
+  days: Day[];
   checkedIn: boolean;
-  weekDays: number;
   weeklyCoins: number;
   claimCount: number;
   claimCoins: number;
   unlocked: number;
   total: number;
+  nextGoal: Goal | null;
 }) {
   const [pending, start] = useTransition();
   const [busy, setBusy] = useState<string | null>(null);
-  const [msg, setMsg] = useState<RewardResult | null>(null);
+  const [msg, setMsg] = useState<{ panel: string; r: RewardResult } | null>(null);
+  const run = (key: string, panel: string, fn: () => Promise<RewardResult>) => {
+    setBusy(key);
+    start(async () => {
+      setMsg({ panel, r: await fn() });
+      setBusy(null);
+    });
+  };
+  const doneDays = days.filter((d) => d.checked).length;
 
-  const tiles: Tile[] = [
-    checkedIn
-      ? { key: "checkin", icon: Check, label: `${weekDays}/7`, hint: "Presença de hoje feita", href: "/conquistas", done: true }
-      : { key: "checkin", icon: CalendarCheck, label: "Check-in", hint: "Fazer o check-in de presença de hoje", run: checkInToday },
-    ...(weeklyCoins > 0 ? [{ key: "bonus", icon: Coins, label: `+${weeklyCoins}`, hint: "Coletar o bônus da semana", run: collectWeeklyBonus }] : []),
-    claimCount > 0
-      ? { key: "conquistas", icon: Gift, label: `+${claimCoins}`, hint: `Resgatar ${claimCount === 1 ? "1 conquista" : `${claimCount} conquistas`}`, run: claimAchievements }
-      : { key: "conquistas", icon: Trophy, label: `${unlocked}/${total}`, hint: "Ver conquistas", href: "/conquistas", done: true },
-  ];
-
-  const tileClass = (done?: boolean) =>
-    cn(
-      "relative flex size-[4.25rem] flex-col items-center justify-center gap-0.5 rounded-xl text-white ring-1 transition-colors disabled:opacity-70",
-      done ? "bg-white/5 ring-white/10 hover:bg-white/10" : "bg-white/15 ring-gold-500/50 hover:bg-white/25",
-    );
+  const btn = "flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold shadow transition-transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-70";
+  const msgFor = (panel: string) =>
+    msg?.panel === panel ? (
+      <p role="status" className={cn("mt-2 text-xs", msg.r.ok ? "text-white/85" : "text-orange-300")}>
+        {msg.r.message}
+      </p>
+    ) : null;
 
   return (
-    <div className="relative mt-4">
-      <div className="flex flex-wrap gap-2">
-        {tiles.map((t) => {
-          const Icon = t.icon;
-          const inner = (
-            <>
-              {!t.done && <span aria-hidden className="absolute top-1.5 right-1.5 size-2 animate-pulse rounded-full bg-gold-500" />}
-              {busy === t.key ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Icon className={cn("size-5", t.done ? "text-white/70" : "text-gold-500")} aria-hidden />}
-              <span className="text-[11px] leading-tight font-bold">{t.label}</span>
-              <span className="sr-only">{t.hint}</span>
-            </>
-          );
-          return t.href ? (
-            <Link key={t.key} href={t.href} title={t.hint} className={tileClass(t.done)}>
-              {inner}
-            </Link>
+    <div className="relative mt-5 grid gap-3 sm:grid-cols-2">
+      {/* Presença da semana */}
+      <section className="rounded-2xl bg-white/[0.08] p-4 ring-1 ring-white/15">
+        <div className="flex items-center justify-between gap-2">
+          <p className="flex items-center gap-2 text-sm font-bold">
+            <CalendarCheck className="size-4 text-gold-500" aria-hidden /> Presença da semana
+          </p>
+          <span className="text-xs text-white/70">{doneDays}/7 dias</span>
+        </div>
+        <div className="mt-3 flex justify-between gap-1">
+          {days.map((d, i) => (
+            <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
+              <span className={cn("text-[10px] font-semibold", d.isToday ? "text-gold-500" : "text-white/60")}>{WEEKDAYS[i]}</span>
+              <span
+                className={cn(
+                  "flex size-8 items-center justify-center rounded-full text-[11px] font-bold",
+                  d.checked ? "bg-gold-500 text-navy-950" : d.missed ? "bg-white/10 text-white/40" : "bg-white/10 text-white/70",
+                  d.isToday && !d.checked && "ring-2 ring-gold-500",
+                )}
+              >
+                {d.checked ? <Check className="size-4" aria-hidden /> : d.missed ? <X className="size-3.5" aria-hidden /> : Number(d.date.slice(8))}
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 space-y-2">
+          {checkedIn ? (
+            <p className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white/10 text-sm font-semibold text-white">
+              <Check className="size-4 text-gold-500" aria-hidden /> Presença de hoje registrada
+            </p>
           ) : (
-            <button
-              key={t.key}
-              type="button"
-              title={t.hint}
-              disabled={pending}
-              onClick={() => {
-                setBusy(t.key);
-                start(async () => {
-                  setMsg(await t.run!());
-                  setBusy(null);
-                });
-              }}
-              className={tileClass(false)}
-            >
-              {inner}
+            <button type="button" disabled={pending} onClick={() => run("checkin", "presenca", checkInToday)} className={cn(btn, "bg-gold-500 text-navy-950")}>
+              {busy === "checkin" ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <CalendarCheck className="size-5" aria-hidden />}
+              Fazer check-in de hoje
             </button>
-          );
-        })}
-      </div>
-      {msg && (
-        <p role="status" className={msg.ok ? "mt-2 text-xs text-white/80" : "mt-2 text-xs text-orange-300"}>
-          {msg.message}
-        </p>
-      )}
+          )}
+          {weeklyCoins > 0 && (
+            <button type="button" disabled={pending} onClick={() => run("bonus", "presenca", collectWeeklyBonus)} className={cn(btn, "bg-white text-navy-900")}>
+              {busy === "bonus" ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Coins className="size-5 text-gold-600" aria-hidden />}
+              Coletar bônus da semana · +{weeklyCoins}
+            </button>
+          )}
+        </div>
+        {msgFor("presenca")}
+      </section>
+
+      {/* Conquistas */}
+      <section className="flex flex-col rounded-2xl bg-white/[0.08] p-4 ring-1 ring-white/15">
+        <div className="flex items-center justify-between gap-2">
+          <p className="flex items-center gap-2 text-sm font-bold">
+            <Trophy className="size-4 text-gold-500" aria-hidden /> Conquistas
+          </p>
+          <span className="text-xs text-white/70">
+            {unlocked}/{total}
+          </span>
+        </div>
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+          <div className="h-full rounded-full bg-gradient-to-r from-gold-600 to-gold-500" style={{ width: `${total ? Math.round((unlocked / total) * 100) : 0}%` }} />
+        </div>
+        {nextGoal && (
+          <div className="mt-3 rounded-xl bg-white/[0.06] p-3">
+            <p className="flex items-center justify-between gap-2 text-sm font-semibold">
+              <span className="truncate">Próxima: {nextGoal.label}</span>
+              <span className="shrink-0 text-xs font-bold text-gold-500">+{nextGoal.coins}</span>
+            </p>
+            <p className="mt-0.5 truncate text-xs text-white/65">
+              {nextGoal.hint} · {Math.min(nextGoal.value, nextGoal.goal)}/{nextGoal.goal}
+            </p>
+            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
+              <div className="h-full rounded-full bg-gold-500" style={{ width: `${Math.round(nextGoal.progress * 100)}%` }} />
+            </div>
+          </div>
+        )}
+        <div className="mt-auto pt-3">
+          {claimCount > 0 ? (
+            <button type="button" disabled={pending} onClick={() => run("claim", "conquistas", claimAchievements)} className={cn(btn, "bg-gold-500 text-navy-950")}>
+              {busy === "claim" ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Gift className="size-5" aria-hidden />}
+              Coletar {claimCount === 1 ? "1 conquista" : `${claimCount} conquistas`} · +{claimCoins} Vicoins
+            </button>
+          ) : (
+            <Link href="/conquistas" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white/10 text-sm font-semibold text-white hover:bg-white/15">
+              Ver todas as conquistas <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          )}
+        </div>
+        {msgFor("conquistas")}
+      </section>
     </div>
   );
 }
