@@ -32,8 +32,6 @@ import { cn } from "@/lib/cn";
 import { getStarSummary } from "@/lib/data/estrelas";
 import { getWorkoutSummary } from "@/lib/data/treinos";
 import { getAchievements, getPresence } from "@/lib/data/conquistas";
-import { PresenceCard } from "../conquistas/presence-card";
-import { ClaimButton } from "../conquistas/reward-controls";
 import { GREEN_COINS, sportBySlug } from "@/lib/gamificacao/treinos";
 import { CheckInButton } from "../treinos/workout-controls";
 import { STARS, tierFor } from "@/lib/gamificacao/catalogo";
@@ -45,7 +43,13 @@ import { QuickRewards } from "./quick-rewards";
 export const metadata: Metadata = { title: "Rotina de hoje" };
 
 type CardArea = Area | "leitura";
-type CardItem = Omit<TodayItem, "area"> & { area: CardArea };
+type CardItem = Omit<TodayItem, "area"> & { area: CardArea; credit?: string };
+
+/** Banner da Leitura Diária: Long Room, Trinity College Dublin (Wikimedia Commons). */
+const LIBRARY_IMAGE = {
+  url: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Long_Room_Interior%2C_Trinity_College_Dublin%2C_Ireland_-_Diliff.jpg/1280px-Long_Room_Interior%2C_Trinity_College_Dublin%2C_Ireland_-_Diliff.jpg",
+  credit: "Foto: Diliff · CC BY-SA 4.0 · Wikimedia Commons",
+};
 
 const THEME: Record<CardArea, { icon: LucideIcon; gradient: string; badge: string; ring: string }> = {
   leitura: { icon: BookMarked, gradient: "from-[#7c2d12] via-[#c2410c] to-[#fb923c]", badge: "bg-[#c2410c] text-white", ring: "ring-[#c2410c]/20" },
@@ -98,7 +102,8 @@ export default async function DashboardPage() {
         href: "/leitura",
         readingMinutes: null,
         repeated: false,
-        image: book?.cover_url ?? null,
+        image: LIBRARY_IMAGE.url,
+        credit: LIBRARY_IMAGE.credit,
       }
     : null;
   const active: CardItem[] = [...items.filter((i) => i.minutes > 0), ...(readingItem ? [readingItem] : [])];
@@ -198,10 +203,13 @@ export default async function DashboardPage() {
         </div>
 
         <QuickRewards
-          checkIn={!presence.todayChecked}
+          checkedIn={presence.todayChecked}
+          weekDays={presence.days.filter((d) => d.checked).length}
           weeklyCoins={presence.pending.reduce((s, w) => s + w.coins, 0)}
           claimCount={claimable.length}
           claimCoins={claimable.reduce((t, a) => t + a.coins, 0)}
+          unlocked={achievements.filter((a) => a.unlocked).length}
+          total={achievements.length}
         />
 
         <Link href="/plano" className="relative mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm text-white/70 hover:bg-white/10 hover:text-white">
@@ -304,10 +312,7 @@ export default async function DashboardPage() {
         </p>
       </div>
 
-      {/* Presença diária e bônus semanal */}
-      <PresenceCard p={presence} />
-
-      {/* Conquistas */}
+      {/* Conquistas (check-in, bônus e resgate ficam nos atalhos do bloco azul do topo) */}
       <section className="rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 font-display text-lg font-bold text-navy-800">
@@ -317,11 +322,6 @@ export default async function DashboardPage() {
             Ver todas <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
-        {claimable.length > 0 && (
-          <div className="mt-3">
-            <ClaimButton count={claimable.length} coins={claimable.reduce((t, a) => t + a.coins, 0)} />
-          </div>
-        )}
         <ul className="mt-3 space-y-2">
           {nextGoals.map((a) => (
             <li key={a.id} className="flex items-center gap-3">
@@ -429,6 +429,7 @@ function SectionCard({ item, progress, action }: { item: CardItem; progress: str
             <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-soft">
               <Trophy className="size-3.5 text-gold-600" aria-hidden /> {progress}
             </p>
+            {item.credit && <p className="mt-1 text-[10px] text-ink-soft/80">{item.credit}</p>}
             <div className="mt-auto pt-4">
               {action ?? (item.completed ? (
                 <span className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-success/30 bg-success/5 text-sm font-semibold text-success">

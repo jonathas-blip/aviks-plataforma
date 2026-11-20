@@ -43,14 +43,14 @@ export function VicksBubble({
     try {
       closed = localStorage.getItem(KEY) === today;
     } catch {}
-    if (closed) return;
-    // Aparece logo depois de montar; o balão abre sozinho por alguns segundos.
+    // A bolinha aparece sempre. O balão abre sozinho por alguns segundos, a não ser que o recado já tenha sido
+    // fechado hoje (aí só abre ao tocar na bolinha).
     const appear = setTimeout(() => {
       const options = optionsKey ? optionsKey.split("\n") : [];
       setRecado(options.length ? options[Math.floor(Math.random() * options.length)] || null : null);
       setVisible(true);
     }, 300);
-    const show = setTimeout(() => setOpen(true), 1200);
+    const show = setTimeout(() => !closed && setOpen(true), 1200);
     const hide = setTimeout(() => setOpen(false), optionsKey ? 12000 : 7500);
     return () => {
       clearTimeout(appear);
@@ -65,6 +65,8 @@ export function VicksBubble({
     try {
       localStorage.setItem(KEY, today);
     } catch {}
+    // Some só nesta visita; na próxima abertura da tela a bolinha volta (sem abrir o balão sozinha hoje).
+    setOpen(false);
     setVisible(false);
   };
 
@@ -101,7 +103,7 @@ export function VicksBubble({
         <button
           type="button"
           onClick={close}
-          aria-label="Esconder o Vicks até amanhã"
+          aria-label="Esconder o Vicks"
           className="absolute -top-2 -left-2 flex size-7 items-center justify-center rounded-full border border-line bg-surface text-ink-soft shadow hover:text-navy-800"
         >
           <X className="size-3.5" aria-hidden />
