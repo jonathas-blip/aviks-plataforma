@@ -22,6 +22,7 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
   const [msg, setMsg] = useState<PetResult | null>(null);
   const [pending, start] = useTransition();
   const [lightsKey, setLightsKey] = useState(0);
+  const [tip, setTip] = useState(false);
   const [reaction, setReaction] = useState<{ expr: Expression; treat?: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const m = mood(pet);
@@ -69,16 +70,29 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
         )}
       >
         <div className="flex items-start justify-between gap-3">
-          {/* Dormindo, a cena já diz tudo: sem balão de texto. */}
-          {pet.sleeping ? (
-            <span />
+          {/* Sem balões: a cena mostra o humor. Só quando ele precisa de algo aparece o "+" com a dica do que fazer. */}
+          {m.alert && !pet.sleeping ? (
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setTip((t) => !t)}
+                aria-expanded={tip}
+                aria-label="O Vicks precisa de ajuda: ver o que fazer"
+                className="flex size-11 items-center justify-center rounded-full bg-[#ef4444] font-display text-2xl leading-none font-black text-white shadow-lg ring-4 ring-white/60 motion-safe:animate-pulse"
+              >
+                +
+              </button>
+              {tip && (
+                <p role="status" className="vicks-pop absolute top-12 left-0 z-20 w-56 rounded-2xl bg-white px-3 py-2 text-sm text-navy-800 shadow-xl">
+                  <span className="mr-1 text-lg" aria-hidden>
+                    {m.emoji}
+                  </span>
+                  {m.text}
+                </p>
+              )}
+            </div>
           ) : (
-            <p className="max-w-[15rem] rounded-2xl bg-white px-3 py-2 text-sm text-navy-800 shadow">
-              <span className="mr-1 text-lg" aria-hidden>
-                {m.emoji}
-              </span>
-              {m.text}
-            </p>
+            <span />
           )}
           <Link href="/loja" className="flex items-center gap-1 rounded-full bg-white/90 py-1 pr-3 pl-1 font-display text-lg font-bold text-[#1f5a9e] shadow" aria-label={`${coins} Vicoins`}>
             <VicoinIcon className="size-7" /> {coins}
@@ -143,8 +157,8 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
             ? `😴 Dormindo: +${SLEEP_PER_HOUR} de energia por hora · cheio em ~${fmtWait(minutesToFull(pet.energia))}`
             : `O sono recupera ${SLEEP_PER_HOUR} de energia por hora: a barra vazia enche em 2h30.`}
         </p>
-        {msg && (
-          <p role="status" className={cn("mt-2 rounded-lg px-3 py-2 text-center text-sm font-semibold", msg.ok ? "bg-white/85 text-navy-800" : "bg-[#b42318]/85 text-white")}>
+        {msg && !msg.ok && (
+          <p role="alert" className="mt-2 rounded-lg bg-[#b42318]/85 px-3 py-2 text-center text-sm font-semibold text-white">
             {msg.message}
           </p>
         )}
