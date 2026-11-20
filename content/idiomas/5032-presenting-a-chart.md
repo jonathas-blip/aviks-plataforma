@@ -2,6 +2,8 @@
 sequencia: 5032
 slug: b2-presenting-a-chart
 rotulo: Nível 5 (B2) · Unidade 5 · Aula 32
+tipo: aula
+lembrete: *This chart shows ... · I'd like to **draw your attention to** ... · The key takeaway is ...*
 titulo: As You Can See on This Slide... — Presenting Data
 subtitulo: Sinalização (signposting) para guiar a plateia por um gráfico: apresentar, destacar, interpretar e fazer a transição
 capa: img:videoconferencia

@@ -2,6 +2,7 @@
 sequencia: 5013
 slug: b2-review-unit-2
 rotulo: Nível 5 (B2) · Unidade 2 · Revisão da semana
+tipo: revisao
 titulo: Review — The Language of Reports
 subtitulo: As aulas 5008 a 5012 numa situação nova: um incidente de fraude explicado ao comitê de auditoria
 capa: img:coletores-impostos

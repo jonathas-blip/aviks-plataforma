@@ -2,6 +2,8 @@
 sequencia: 5008
 slug: b2-passive-in-reports
 rotulo: Nível 5 (B2) · Unidade 2 · Aula 8
+tipo: aula
+lembrete: *The report **has been approved**. · The system **is being updated**.*
 titulo: Mistakes Were Made — The Passive in Business Reports
 subtitulo: Quando e por que usar a voz passiva em todos os tempos verbais — o estilo dos relatórios, auditorias e comunicados
 capa: img:livro-razao

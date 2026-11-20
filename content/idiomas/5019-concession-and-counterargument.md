@@ -2,6 +2,8 @@
 sequencia: 5019
 slug: b2-concession-and-counterargument
 rotulo: Nível 5 (B2) · Unidade 3 · Aula 19
+tipo: aula
+lembrete: *Admittedly, ... · Granted, ... but that doesn't mean ... · The real question is ...*
 titulo: Granted, But... — Concession and Counterargument
 subtitulo: Reconhecer o argumento do outro, refutá-lo com classe e mudar o rumo da discussão
 capa: img:partida-xadrez

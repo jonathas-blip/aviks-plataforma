@@ -2,6 +2,8 @@
 sequencia: 5016
 slug: b2-cause-and-effect
 rotulo: Nível 5 (B2) · Unidade 3 · Aula 16
+tipo: aula
+lembrete: *... **due to** the increase in costs · **As a result**, ... · It **led to** ...*
 titulo: Due to, Owing to, As a Result — Cause and Effect
 subtitulo: Explicar por que os números mudaram: conectores de causa e consequência com a gramática certa
 capa: img:dique-rompido-asselijn

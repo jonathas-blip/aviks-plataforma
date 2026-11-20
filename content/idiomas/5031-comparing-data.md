@@ -2,6 +2,8 @@
 sequencia: 5031
 slug: b2-comparing-data
 rotulo: Nível 5 (B2) · Unidade 5 · Aula 31
+tipo: aula
+lembrete: *far higher · **twice as** big **as** · **accounts for** · by far the most*
 titulo: Twice as High, Far Lower — Comparing Data
 subtitulo: Comparações precisas e modificadas, multiplicadores e proporções para analisar números entre períodos, regiões e concorrentes
 capa: img:balanca-antiga

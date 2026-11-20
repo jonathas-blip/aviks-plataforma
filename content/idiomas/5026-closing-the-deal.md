@@ -2,6 +2,8 @@
 sequencia: 5026
 slug: b2-closing-the-deal
 rotulo: Nível 5 (B2) · Unidade 4 · Aula 26
+tipo: aula
+lembrete: *To sum up what we've agreed ... · Have I missed anything? · **As agreed**, ...*
 titulo: So, To Sum Up... — Closing and Confirming the Deal
 subtitulo: Resumir o que foi acordado, checar entendimento, definir próximos passos e confirmar por e-mail
 capa: img:royal-exchange

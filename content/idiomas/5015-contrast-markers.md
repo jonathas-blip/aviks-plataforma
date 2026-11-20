@@ -2,6 +2,8 @@
 sequencia: 5015
 slug: b2-contrast-markers
 rotulo: Nível 5 (B2) · Unidade 3 · Aula 15
+tipo: aula
+lembrete: *Although ... · **Despite** the crisis, ... · **However**, ...*
 titulo: However, Whereas, Despite — Expressing Contrast
 subtitulo: Conectores de contraste e a gramática que vem depois de cada um: o que separa o B1 do B2 na escrita e na fala
 capa: img:cartas-wason

@@ -2,6 +2,8 @@
 sequencia: 5025
 slug: b2-handling-deadlock
 rotulo: Nível 5 (B2) · Unidade 4 · Aula 25
+tipo: aula
+lembrete: *I'm afraid that's not something we can agree to. · Let's **park that** for now.*
 titulo: Let's Park That for Now — Deadlock and Pressure
 subtitulo: Dizer não com firmeza, resistir a táticas de pressão e destravar uma negociação parada
 capa: img:tabuleiro-go

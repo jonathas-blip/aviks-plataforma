@@ -2,6 +2,7 @@
 sequencia: 5028
 slug: b2-fluency-challenge-unit-4
 rotulo: Nível 5 (B2) · Unidade 4 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — Negotiating Your Own Salary
 subtitulo: Um artigo sobre negociação salarial, uma escuta longa com uma recrutadora e 4 minutos defendendo o seu valor
 capa: img:saco-moedas-dou

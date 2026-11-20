@@ -2,6 +2,7 @@
 sequencia: 5021
 slug: b2-fluency-challenge-unit-3
 rotulo: Nível 5 (B2) · Unidade 3 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — The Four-Day Week Debate
 subtitulo: Um artigo com dois lados, um debate em áudio e 4 minutos de argumentação estruturada
 capa: img:relogio-praga

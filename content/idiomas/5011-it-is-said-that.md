@@ -2,6 +2,8 @@
 sequencia: 5011
 slug: b2-it-is-said-that
 rotulo: Nível 5 (B2) · Unidade 2 · Aula 11
+tipo: aula
+lembrete: *The bank **is expected to** cut rates. · **It is believed that** ...*
 titulo: The Company Is Said to Be... — Reporting Passive
 subtitulo: It is believed that, is expected to, is thought to have: a linguagem do jornalismo econômico e dos rumores de mercado
 capa: img:bolsa-amsterda

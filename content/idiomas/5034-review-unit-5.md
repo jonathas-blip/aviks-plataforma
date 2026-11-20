@@ -2,6 +2,7 @@
 sequencia: 5034
 slug: b2-review-unit-5
 rotulo: Nível 5 (B2) · Unidade 5 · Revisão da semana
+tipo: revisao
 titulo: Review — Telling the Story Behind the Numbers
 subtitulo: As aulas 5029 a 5033 numa situação nova: o relatório de mercado de um fundo de investimentos
 capa: img:bolsa-amsterda

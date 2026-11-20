@@ -2,6 +2,7 @@
 sequencia: 5020
 slug: b2-review-unit-3
 rotulo: Nível 5 (B2) · Unidade 3 · Revisão da semana
+tipo: revisao
 titulo: Review — Making Your Case
 subtitulo: As aulas 5015 a 5019 numa situação nova: um ensaio de opinião e um comitê de investimentos
 capa: img:sala-reuniao

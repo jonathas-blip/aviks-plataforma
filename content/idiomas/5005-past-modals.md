@@ -2,6 +2,8 @@
 sequencia: 5005
 slug: b2-past-modals
 rotulo: Nível 5 (B2) · Unidade 1 · Aula 5
+tipo: aula
+lembrete: *It **must have** been ... · It **can't have** been ... · We **should have** checked ...*
 titulo: It Must Have Been a Mistake — Past Modals
 subtitulo: Should have, must have, can't have, might have: criticar, deduzir e especular sobre o passado
 capa: img:astronomo-vermeer

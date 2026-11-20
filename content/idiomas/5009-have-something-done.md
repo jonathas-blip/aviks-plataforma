@@ -2,6 +2,8 @@
 sequencia: 5009
 slug: b2-have-something-done
 rotulo: Nível 5 (B2) · Unidade 2 · Aula 9
+tipo: aula
+lembrete: *We **have** our accounts **audited**. · I'll **have** someone **look** into it.*
 titulo: We're Having It Audited — Have / Get Something Done
 subtitulo: Falar de serviços que você manda fazer (no trabalho e na vida), terceirização e coisas que "aconteceram com você"
 capa: img:ferreiro-wright

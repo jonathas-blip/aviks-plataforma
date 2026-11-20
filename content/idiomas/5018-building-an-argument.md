@@ -2,6 +2,8 @@
 sequencia: 5018
 slug: b2-building-an-argument
 rotulo: Nível 5 (B2) · Unidade 3 · Aula 18
+tipo: aula
+lembrete: *I'd argue that ... · The data **suggests** ... · It **could be argued** that ...*
 titulo: It Could Be Argued That... — Building and Hedging an Argument
 subtitulo: Afirmação, evidência e implicação; e a arte de suavizar (hedging) para soar confiante sem ser arrogante
 capa: img:daniel-kahneman

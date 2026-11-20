@@ -2,6 +2,7 @@
 sequencia: 5007
 slug: b2-fluency-challenge-unit-1
 rotulo: Nível 5 (B2) · Unidade 1 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — The Deal That Went Wrong
 subtitulo: Um estudo de caso de aquisição, uma escuta longa e 3 minutos de análise falada, sem roteiro
 capa: img:multidao-nyse-1929

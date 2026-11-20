@@ -2,6 +2,8 @@
 sequencia: 5033
 slug: b2-variance-and-forecasts
 rotulo: Nível 5 (B2) · Unidade 5 · Aula 33
+tipo: aula
+lembrete: *Higher volumes were **partly offset by** lower prices. · **By** December, we**'ll have paid** ...*
 titulo: Offset By, Projected To — Variances and Forecasts
 subtitulo: Explicar o orçado × realizado, efeitos que se compensam e projeções com graus de certeza e futuros avançados
 capa: img:astronomo-vermeer

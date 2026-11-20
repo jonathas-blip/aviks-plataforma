@@ -2,6 +2,8 @@
 sequencia: 5022
 slug: b2-preparing-to-negotiate
 rotulo: Nível 5 (B2) · Unidade 4 · Aula 22
+tipo: aula
+lembrete: *BATNA · walk-away point · **We could live with** ... · That's our red line.*
 titulo: Before You Sit Down — Preparing to Negotiate
 subtitulo: Interesses × posições, BATNA, ponto de saída e o vocabulário essencial de qualquer negociação em inglês
 capa: img:aperto-de-maos

@@ -2,6 +2,7 @@
 sequencia: 5014
 slug: b2-fluency-challenge-unit-2
 rotulo: Nível 5 (B2) · Unidade 2 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — Reading the Financial News
 subtitulo: Uma notícia completa sobre juros e câmbio, uma escuta de rádio e 3 minutos resumindo e comentando em inglês
 capa: img:sede-bcb

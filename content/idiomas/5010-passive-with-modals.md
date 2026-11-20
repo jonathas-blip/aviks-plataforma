@@ -2,6 +2,8 @@
 sequencia: 5010
 slug: b2-passive-with-modals
 rotulo: Nível 5 (B2) · Unidade 2 · Aula 10
+tipo: aula
+lembrete: *All expenses **must be approved**. · It **should have been reported** immediately.*
 titulo: It Should Have Been Approved — Passive with Modals
 subtitulo: Regras, políticas e responsabilidades: must be signed, can't be changed, should have been reported
 capa: img:balanca-antiga

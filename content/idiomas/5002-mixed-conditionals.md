@@ -2,6 +2,8 @@
 sequencia: 5002
 slug: b2-mixed-conditionals
 rotulo: Nível 5 (B2) · Unidade 1 · Aula 2
+tipo: aula
+lembrete: *If I **had accepted**, I**'d be** living abroad **now**. · If I **were** more patient, I **wouldn't have** ...*
 titulo: If I Had Taken That Job... — Mixed Conditionals
 subtitulo: Ligar uma decisão do passado a uma consequência no presente (e vice-versa), como os nativos fazem
 capa: img:viajante-friedrich

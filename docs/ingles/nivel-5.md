@@ -15,7 +15,7 @@ vocabulário de negócios, finanças, tecnologia e atualidades. Unidade = 5 aula
 | 3 | 5015–5021 | Discourse markers e argumentação: contraste, causa e efeito, adição, construir argumento, concessão | Publicada |
 | 4 | 5022–5028 | Negociação: preparação, ofertas, barganha com condicionais, impasse, fechamento | Publicada |
 | 5 | 5029–5035 | Números, gráficos e tendências: verbos de tendência, preposições, comparações, apresentar gráfico, variações e projeções | Publicada |
-| 6 | 5036–5042 | Reuniões difíceis e feedback: conduzir, interromper, dar e receber feedback, más notícias | — |
+| 6 | 5036–5042 | Reuniões difíceis e feedback: conduzir, interromper, dar e receber feedback, más notícias | Publicada |
 | 7 | 5043–5049 | Phrasal verbs e expressões idiomáticas de negócios | — |
 | 8 | 5050–5056 | Entender nativos: contrações, connected speech, sotaques, linguagem vaga, pedir esclarecimento | — |
 | 9 | 5057–5063 | E-mails e relatórios: registro, follow-ups, reclamações, estrutura de relatório, escrita concisa | — |
@@ -45,3 +45,10 @@ vocabulário de negócios, finanças, tecnologia e atualidades. Unidade = 5 aula
   % × pontos percentuais/pontos-base, comparações modificadas e multiplicadores, apresentar gráfico em 5 etapas,
   orçado × realizado (offset by, excluding one-offs) e previsões com futuro perfeito; revisão = comentário mensal de
   fundo de investimentos; desafio = apresentação de resultados de 5 minutos + teleconferência com analistas.
+- **20/11/2026 — Unidade 6 (5036–5042) publicada.** Conduzir reunião, interromper e segurar a palavra, dar feedback
+  (SBI), receber crítica, comunicar más notícias; revisão = reunião de reestruturação; desafio = culturas de
+  feedback (radical candour). A partir daqui, formato enxuto da skill `aula-ingles` (5041–5042 já nele); 5001–5040
+  ganharam `tipo` e `lembrete` para a revisão espaçada automática.
+
+**Pausado em 60% da janela (20/11/2026). Retomar na Unidade 7 (5043–5049, phrasal verbs e idiomas de negócios),
+no formato enxuto da skill.**

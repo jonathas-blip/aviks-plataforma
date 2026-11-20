@@ -2,6 +2,8 @@
 sequencia: 5030
 slug: b2-numbers-and-prepositions
 rotulo: Nível 5 (B2) · Unidade 5 · Aula 30
+tipo: aula
+lembrete: *rose **by** 2 million · **to** 10 million · 150 **basis points***
 titulo: By, To, From, At — Numbers Done Right
 subtitulo: Preposições com números, percentual × ponto percentual, decimais, frações e números grandes sem erro
 capa: img:summa-pacioli

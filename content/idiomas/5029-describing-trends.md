@@ -2,6 +2,8 @@
 sequencia: 5029
 slug: b2-describing-trends
 rotulo: Nível 5 (B2) · Unidade 5 · Aula 29
+tipo: aula
+lembrete: *Sales **rose sharply** before **levelling off**. · It **peaked at** ...*
 titulo: Soared, Plummeted, Levelled Off — Describing Trends
 subtitulo: Verbos e substantivos de tendência, com advérbios e adjetivos de intensidade: a linguagem dos gráficos
 capa: img:bolsa-sp

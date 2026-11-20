@@ -2,6 +2,8 @@
 sequencia: 5024
 slug: b2-bargaining-with-conditions
 rotulo: Nível 5 (B2) · Unidade 4 · Aula 24
+tipo: aula
+lembrete: ***Provided that** ... · **As long as** ... · **Unless** ... · What if we split the difference?*
 titulo: Provided That, As Long As, Unless — Bargaining
 subtitulo: Nunca ceda de graça: trocas condicionadas com if, provided that, as long as, on condition that e unless
 capa: img:cambista-matsys

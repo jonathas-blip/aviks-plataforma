@@ -2,6 +2,8 @@
 sequencia: 5004
 slug: b2-id-rather-its-time
 rotulo: Nível 5 (B2) · Unidade 1 · Aula 4
+tipo: aula
+lembrete: *I'd rather we **waited**. · It's high time we **updated** ... · We'd better ...*
 titulo: I'd Rather You Didn't... — Preferences and Urgency
 subtitulo: I'd rather, would prefer, it's (high) time e had better: preferir, pedir com diplomacia e cobrar ação
 capa: img:partida-xadrez

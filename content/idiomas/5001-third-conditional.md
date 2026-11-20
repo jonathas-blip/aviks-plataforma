@@ -2,6 +2,8 @@
 sequencia: 5001
 slug: b2-third-conditional
 rotulo: Nível 5 (B2) · Unidade 1 · Aula 1
+tipo: aula
+lembrete: *If we **had hedged**, we **wouldn't have lost** R$ 3 million. · In hindsight, ...*
 titulo: If We Had Hedged... — The Third Conditional
 subtitulo: Falar de passado hipotético, analisar decisões e fazer um post-mortem de projeto sem culpar ninguém
 capa: img:dique-rompido-asselijn

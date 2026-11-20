@@ -2,6 +2,7 @@
 sequencia: 5035
 slug: b2-fluency-challenge-unit-5
 rotulo: Nível 5 (B2) · Unidade 5 · Desafio de fluência
+tipo: desafio
 titulo: Fluency Challenge — Your Quarterly Results Presentation
 subtitulo: Um release de resultados, a gravação de uma teleconferência e 5 minutos apresentando números como um CFO
 capa: img:torre-corporativa-rio

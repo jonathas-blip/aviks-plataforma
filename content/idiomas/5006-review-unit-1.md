@@ -2,6 +2,7 @@
 sequencia: 5006
 slug: b2-review-unit-1
 rotulo: Nível 5 (B2) · Unidade 1 · Revisão da semana
+tipo: revisao
 titulo: Review — Decisions, Regrets and What-Ifs
 subtitulo: As aulas 5001 a 5005 numa situação nova: a reunião anual de avaliação com o seu diretor
 capa: img:staalmeesters

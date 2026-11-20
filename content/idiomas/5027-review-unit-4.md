@@ -2,6 +2,7 @@
 sequencia: 5027
 slug: b2-review-unit-4
 rotulo: Nível 5 (B2) · Unidade 4 · Revisão da semana
+tipo: revisao
 titulo: Review — A Negotiation from Start to Finish
 subtitulo: As aulas 5022 a 5026 numa situação nova: renegociar o aluguel do escritório com o proprietário
 capa: img:torre-corporativa-rio

@@ -2,6 +2,8 @@
 sequencia: 5017
 slug: b2-adding-and-sequencing
 rotulo: Nível 5 (B2) · Unidade 3 · Aula 17
+tipo: aula
+lembrete: *Furthermore, ... · **Not only does** it cut costs, **but** it **also** ...*
 titulo: Furthermore, Moreover, Not Only... — Adding Ideas
 subtitulo: Somar argumentos com elegância, organizar a fala e usar a inversão com not only / not until
 capa: img:pacioli

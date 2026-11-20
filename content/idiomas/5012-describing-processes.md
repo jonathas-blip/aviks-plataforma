@@ -2,6 +2,8 @@
 sequencia: 5012
 slug: b2-describing-processes
 rotulo: Nível 5 (B2) · Unidade 2 · Aula 12
+tipo: aula
+lembrete: *Let me **walk you through** the process. · **Once** the CFO **approves**, ...*
 titulo: How the Close Is Done — Describing Processes
 subtitulo: Explicar um processo passo a passo com passiva e conectores de sequência: o fechamento mensal, o ciclo de compras, o orçamento
 capa: img:escritorio-algodao-degas

@@ -2,6 +2,8 @@
 sequencia: 5023
 slug: b2-making-offers
 rotulo: Nível 5 (B2) · Unidade 4 · Aula 23
+tipo: aula
+lembrete: *We'**d be prepared to** ... · **How would you feel about** ...?*
 titulo: We'd Be Prepared To... — Opening and Making Offers
 subtitulo: Abrir uma negociação, explorar interesses com perguntas e fazer propostas com linguagem diplomática
 capa: img:mercador-gisze

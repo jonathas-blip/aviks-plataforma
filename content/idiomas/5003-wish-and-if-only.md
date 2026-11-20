@@ -2,6 +2,8 @@
 sequencia: 5003
 slug: b2-wish-and-if-only
 rotulo: Nível 5 (B2) · Unidade 1 · Aula 3
+tipo: aula
+lembrete: *I **wish** I **had** more time. · I wish I **had studied** earlier. · I wish they **would** reply. · I **hope** ...*
 titulo: I Wish I Had... — Wish and If Only
 subtitulo: Expressar desejos, frustrações e arrependimentos sobre o presente, o passado e o comportamento dos outros
 capa: img:filosofo-meditacao
