@@ -57,9 +57,9 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
     <div className="space-y-5">
       <Link
         href="/loja"
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-line bg-gradient-to-r from-[#fff8e6] to-[#eef4fb] text-sm font-bold text-navy-800 shadow-sm hover:-translate-y-0.5"
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#e5383b] to-[#c81d25] text-sm font-bold text-white shadow-lg shadow-[#c81d25]/30 hover:-translate-y-0.5 hover:from-[#ef4444]"
       >
-        <ShoppingBag className="size-5 text-gold-600" aria-hidden /> Loja do Vicks: roupas, cabelos e cenários
+        <ShoppingBag className="size-5" aria-hidden /> Loja do Vicks: roupas, cabelos e cenários
       </Link>
 
       {/* Quarto do Vicks */}
