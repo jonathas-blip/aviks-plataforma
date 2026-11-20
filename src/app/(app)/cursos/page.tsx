@@ -4,6 +4,7 @@ import { ArrowRight, Award, BookOpen, CheckCircle2, ChevronRight, ClipboardCheck
 import { getSessionContext } from "@/lib/auth";
 import { CFO_MODULES, courseLessons, courseProgress, getMyLessonProgress, getTrack, type CourseSummary } from "@/lib/data/formacao";
 import { listAssessments } from "@/lib/data/avaliacoes";
+import { getFinanceBlockProgress } from "@/lib/data/plano";
 import { EmptyState, PageHeader } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
@@ -27,10 +28,11 @@ const STATE: Record<ModuleState, { label: string; className: string; icon: typeo
  */
 export default async function MeusCursosPage() {
   const ctx = await getSessionContext();
-  const [track, progress, assessments] = await Promise.all([
+  const [track, progress, assessments, blocks] = await Promise.all([
     getTrack(ctx.userId, { onlyPublished: true }),
     getMyLessonProgress(ctx.userId),
     listAssessments(ctx.userId),
+    getFinanceBlockProgress(ctx.userId),
   ]);
 
   if (!track) {
@@ -54,9 +56,15 @@ export default async function MeusCursosPage() {
     const c: CourseSummary = byPosition.get(position) ?? { id: `m${position}`, slug: `modulo-${position}`, title, status: "rascunho", position, curriculumTopics: [], modules: [] };
     const pub: CourseSummary = { ...c, modules: c.status === "publicado" ? c.modules : [] };
     const lessons = courseLessons(pub);
-    const prog = courseProgress(pub, completed);
+    const lessonsProg = courseProgress(pub, completed);
+    // Avanço por etapas: o dia concluído já move a barra, mesmo com a aula pela metade.
+    const steps = lessons.reduce((s, l) => {
+      const b = blocks.byLesson.get(l.id);
+      return { done: s.done + (completed.has(l.id) ? (b?.total ?? 0) : (b?.done ?? 0)), total: s.total + (b?.total ?? 0) };
+    }, { done: 0, total: 0 });
+    const prog = { ...lessonsProg, percent: steps.total ? (steps.done / steps.total) * 100 : lessonsProg.percent };
     const minutes = lessons.reduce((s, l) => s + l.minutes, 0);
-    const started = lessons.some((l) => touched.has(l.id));
+    const started = lessons.some((l) => touched.has(l.id) || (blocks.byLesson.get(l.id)?.done ?? 0) > 0);
     const state: ModuleState =
       lessons.length === 0 ? "breve" : prog.done === prog.total ? "concluido" : started ? "andamento" : "disponivel";
     return { course: c, lessons, prog, minutes, state, assessment: assessmentBy.get(c.position) };
@@ -64,7 +72,7 @@ export default async function MeusCursosPage() {
 
   const total = modules.reduce((s, m) => s + m.lessons.length, 0);
   const done = modules.reduce((s, m) => s + m.prog.done, 0);
-  const pct = total ? Math.round((done / total) * 100) : 0;
+  const pct = blocks.total ? Math.round((blocks.done / blocks.total) * 100) : total ? Math.round((done / total) * 100) : 0;
   const available = modules.filter((m) => m.state !== "breve").length;
   const finished = modules.filter((m) => m.state === "concluido").length;
   const current = modules.find((m) => m.state === "andamento") ?? modules.find((m) => m.state === "disponivel");
@@ -83,7 +91,7 @@ export default async function MeusCursosPage() {
           </span>
           <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.18em] text-gold-500 uppercase">Curso livre · {modules.length} módulos</p>
-            <h2 className="mt-1 font-display text-2xl leading-tight font-bold sm:text-3xl">Formação de CFO</h2>
+            <h2 className="mt-1 font-display text-2xl leading-tight font-bold sm:text-3xl">Curso de Formação de CFO</h2>
             <p className="mt-2 line-clamp-3 max-w-2xl text-sm text-white/75">{track.description}</p>
           </div>
         </div>
@@ -182,7 +190,11 @@ export default async function MeusCursosPage() {
                                 </span>{" "}
                                 · {l.title}
                               </span>
-                              <span className="shrink-0 text-xs text-ink-soft">{l.minutes} min</span>
+                              <span className="shrink-0 text-xs text-ink-soft">
+                                {!ok && (blocks.byLesson.get(l.id)?.done ?? 0) > 0
+                                  ? `${blocks.byLesson.get(l.id)!.done}/${blocks.byLesson.get(l.id)!.total} etapas`
+                                  : `${l.minutes} min`}
+                              </span>
                             </li>
                           );
                         })}

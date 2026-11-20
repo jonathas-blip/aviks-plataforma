@@ -23,13 +23,19 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
 ## Cursos, trilha e avaliações
 - ⬜ Renomear o curso para "Curso de Formação de CFO".
 - ⬜ Meus cursos: primeiro a caixa do curso; o clique abre os detalhes.
-- ⬜ Meus cursos: contador de aulas e módulos não avança ao concluir a aula (bug).
+- ✅ Meus cursos: contador não avançava (a aula só contava ao terminar a última etapa). Agora a barra avança por etapas
+  dos dias concluídos (`getFinanceBlockProgress` em plano.ts). Falta usar o mesmo cálculo na Minha trilha.
+- 🔨 Renomear: título em Meus cursos já é "Curso de Formação de CFO"; faltam os demais textos (grep "Formação de CFO" em src).
 - ⬜ Minha trilha: blocos com as seções escolhidas e o progresso pessoal de cada uma; o clique abre os detalhes.
 - ⬜ Avaliações sem aba própria: aparecem só quando a pessoa chega nelas no curso.
 - ⬜ Mais cursos na lista de cursos iniciais.
-- ⬜ Curso de vendas para estufa (esposa): em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
+- ⬜ Curso de vendas para estética (esposa): em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
   (só autoridades e escolas renomadas) e um módulo de como usar o Claude para vender mais.
 - ⬜ Vídeos de impulso: seção de vídeos que abrem a mente, cada vídeo com uma aula elaborada.
+
+## Espiritualidade
+- ⬜ Curso de Provérbios desde o capítulo 1: produzir os capítulos que faltam antes do ponto atual, para quem começa
+  não entrar pela metade. Os novos vêm primeiro na sequência; quem já estuda segue de onde está.
 
 ## Gamificação e Vicks
 - ⬜ Presença: média mínima de acessos no mês, prêmios crescentes; 23 check-ins no mês = roupinha ou fundo da loja.

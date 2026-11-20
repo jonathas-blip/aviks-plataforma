@@ -339,6 +339,34 @@ export async function getFinanceDay(userId: string, plan: StudyPlan) {
   });
 }
 
+/**
+ * Progresso por etapas na Formação: soma as etapas dos dias concluídos.
+ * Mostra o avanço mesmo quando a aula ainda não terminou (cada dia cobre só algumas etapas).
+ */
+export async function getFinanceBlockProgress(userId: string) {
+  return withUser(userId, async (tx) => {
+    const { flat } = await loadPublishedTrack(tx);
+    const days = await tx<{ span: Span }[]>`
+      select span from public.study_assignments
+      where user_id = ${userId} and area = 'financeiro' and completed_at is not null and span is not null`;
+    const studied = new Set<number>();
+    for (const { span } of days) {
+      const from = positionOf(flat, span.from);
+      const to = positionOf(flat, span.to);
+      if (from < 0 || to < 0) continue;
+      for (let i = from; i <= to; i++) studied.add(i);
+    }
+    const byLesson = new Map<string, { done: number; total: number }>();
+    flat.forEach((b, i) => {
+      const cur = byLesson.get(b.lessonId) ?? { done: 0, total: 0 };
+      cur.total++;
+      if (studied.has(i)) cur.done++;
+      byLesson.set(b.lessonId, cur);
+    });
+    return { byLesson, done: studied.size, total: flat.length };
+  });
+}
+
 /** Ao concluir o dia do financeiro: aulas cuja última etapa foi estudada ficam concluídas. */
 export async function finishedLessonsOfToday(tx: Tx, userId: string, today: string) {
   const [a] = await tx<{ span: Span | null }[]>`
