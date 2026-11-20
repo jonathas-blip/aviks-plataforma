@@ -133,9 +133,13 @@ Produzir por módulo; registrar aqui o ponto de parada.
 | 01-03 | pronta (vídeo confirmado) |
 | 01-04 | pronta (vídeo confirmado) |
 | 01-05 | pronta (vídeo confirmado) |
-| 02-01 a 02-05 | a escrever (vídeos confirmados) |
+| 02-01 a 02-05 | prontas (vídeos confirmados); commitadas, aguardando publicação |
 | 03-01 a 07-07 | a escrever (vídeos de 03-03, 04-04, 05-05, 06-02, 06-04, 07-06, 07-07 a confirmar; trechos de 05-04 e 06-03 a escolher) |
 
-**Ponto de parada (20/11/2026):** Módulo 01 completo (5 aulas). Próximo: aula 02-01. Sessão usou ~6 pontos da janela
+**Ponto de parada (20/11/2026, 2ª sessão):** Módulos 01 e 02 completos (10 aulas). Próximo: aula 03-01. Módulo 02
+escrito com a janela de 22% → 31% (produções simultâneas). Publicação do Módulo 02 pendente: o push/deploy foi
+bloqueado nesta sessão, a sessão principal publica.
+
+Histórico — 1ª sessão: Módulo 01 completo (5 aulas). Sessão usou ~6 pontos da janela
 de 5 h (18% → ~24%). Aulas ainda não sincronizadas: falta a sessão principal adaptar o sincronizador (`curso` texto,
 pasta `content/cursos/vendas-estetica/`) e cadastrar o curso no banco.
