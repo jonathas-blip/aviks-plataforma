@@ -15,17 +15,16 @@ semana: 30 s → 1 min → 1 min 30 → 2 min → … → 5 min no fim do nível
 | 7 | 1043–1049 | lugares da cidade, direções, transporte, táxi e imperativo, distância | Publicada |
 | 8 | 1050–1056 | roupas e cores, this/that/these/those, provador e tamanhos, preços altos, pagamento | Publicada |
 | 9 | 1057–1063 | presente contínuo: agora, -ing, fotos, simples × contínuo, ao telefone | Publicada |
-| 10 | 1064–1070 | tempo (clima), meses e estações, ordinais, datas, convites com datas | Planejada |
-| 11 | 1071–1077 | was/were, negativas e perguntas, yesterday/last/ago, onde nasceu, there was/were e viagens | Planejada |
+| 10 | 1064–1070 | tempo (clima), meses e estações, ordinais, datas, convites com datas | Publicada |
+| 11 | 1071–1077 | was/were, negativas e perguntas, yesterday/last/ago, onde nasceu, there was/were e viagens | Publicada |
 | 12 | 1078–1084 | passado regular (-ed), pronúncia do -ed, irregulares comuns, did/didn't, contar uma história | Planejada |
 | 13 | 1085–1091 | consolidação (to be, presente, perguntas, passado, kit de viagem), revisão geral, **Prova do Nível 1** | Planejada |
 
 ## Onde parou (20/11/2026)
 
-Pausado em 70% da janela de 5 horas (regra dos 60%). **Próximo passo: Unidade 10 (aulas 1064–1070)**, já no formato
-enxuto da skill `aula-ingles` (`tipo` + `lembrete`, sem "Como estudar" nem "Revisão espaçada"). As aulas 1015–1063
-já têm `tipo` e `lembrete`, então a revisão espaçada das próximas aulas é montada automaticamente.
-Ritmo das falas cronometradas a seguir: U10 3 min 30 s · U11 4 min · U12 4 min 30 s · U13 5 min.
+Unidades 10 e 11 publicadas no formato enxuto (`tipo` + `lembrete`). **Próximo passo: Unidade 12 (aulas 1078–1084)**
+— passado regular (-ed), pronúncia do -ed, irregulares comuns, did/didn't, contar uma história; fala de 4 min 30 s.
+Depois, Unidade 13 (1085–1091) com fala de 5 min e a Prova do Nível 1 (1091, `tipo: prova`, rubrica 0–100, aprovação 70).
 
 ## Imagens novas cadastradas para o Nível 1
 
