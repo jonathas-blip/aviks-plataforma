@@ -5,8 +5,9 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
 
 ## ▶ PLANO EM ANDAMENTO (20/11/2026, fim do dia) — fazer nesta ordem
 Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
-1. ⬜ **Bolinha do Vicks desconfigurada**: está "voando" fora do canto; voltar para o canto da tela e um pouco maior
-   (src/components/vicks-bubble.tsx).
+1. ✅ **Bolinha do Vicks desconfigurada**: agora desenhada direto no body (portal), presa ao canto com a área segura do
+   iPhone, um pouco maior; html/body/main com overflow-x: clip para a página não "afastar" no iPhone.
+   (Causa exata não confirmada na tela do usuário: conferir no celular.)
 2. ⬜ **Vicks novo: corpo um pouco maior e roupa em duas peças (blusa + calça)**. As roupas atuais viram blusas (só a
    parte de cima); calças/bermudas aparecem nas perninhas maiores; conjuntos completos seguem cobrindo tudo.
    Vicks novo começa **careca** e com blusa + calça básicas grátis.

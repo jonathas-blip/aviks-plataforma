@@ -79,6 +79,12 @@ body {
 .vicks-bob { animation: vicks-bob 2.4s ease-in-out infinite; }
 .vicks-blink { transform-box: fill-box; transform-origin: center; animation: vicks-blink 4s infinite; }
 .vicks-pop { animation: vicks-pop 0.35s ease-out both; }
+/* Nada escapa para os lados: no iPhone, conteúdo mais largo que a tela "afasta" a página e desloca o que é fixo. */
+html,
+body {
+  overflow-x: clip;
+}
+
 /* Humor do Vicks (bichinho virtual) */
 @keyframes vicks-jump {
   0%, 100% { transform: translateY(0) scaleY(1); }

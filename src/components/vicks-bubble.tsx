@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { Avatar } from "@/components/avatar";
@@ -81,8 +82,13 @@ export function VicksBubble({
         ? "Bora começar? Cada seção concluída vira estrela e Vicoin."
         : `Faltam ${falta} ${falta === 1 ? "seção" : "seções"} para a estrela de ouro. Você consegue!`);
 
-  return (
-    <div className="fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2 sm:right-6 sm:bottom-6">
+  // Desenhada direto no <body> (portal): nenhum bloco da página com transformação ou rolagem própria consegue
+  // "prender" a bolinha fora do canto da tela. (Só chega aqui no navegador: `visible` liga depois de montar.)
+  return createPortal(
+    <div
+      className="fixed right-4 z-40 flex flex-col items-end gap-2 sm:right-6"
+      style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
+    >
       {open && (
         <div className="vicks-pop relative max-w-[17rem] rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink shadow-xl" role="status">
           <p className="font-semibold text-navy-800">Oi, {name}!</p>
@@ -101,7 +107,7 @@ export function VicksBubble({
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? "Fechar recado do Vicks" : "Abrir recado do Vicks"}
-          className="block size-16 overflow-hidden rounded-full bg-gradient-to-b from-[#eef4fb] to-[#cfdcec] shadow-lg ring-2 ring-gold-500 transition-transform hover:scale-105 sm:size-[4.5rem]"
+          className="block size-[4.75rem] overflow-hidden rounded-full bg-gradient-to-b from-[#eef4fb] to-[#cfdcec] shadow-lg ring-[3px] ring-gold-500 transition-transform hover:scale-105 sm:size-20"
         >
           <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated crop className="size-full" title="Vicks acenando" />
         </button>
@@ -114,6 +120,7 @@ export function VicksBubble({
           <X className="size-3.5" aria-hidden />
         </button>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

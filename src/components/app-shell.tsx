@@ -237,7 +237,8 @@ export function AppShell({ children, userName, userEmail, roleLabel, isStaff }: 
         </div>
       )}
 
-      <main id="conteudo" className="min-w-0 flex-1">
+      {/* overflow-x-clip: nada escapa para os lados (no iPhone isso "afasta" a página e desloca o que é fixo). */}
+      <main id="conteudo" className="min-w-0 flex-1 overflow-x-clip">
         <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-10 lg:py-10">{children}</div>
       </main>
     </div>
