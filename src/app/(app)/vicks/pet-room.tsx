@@ -54,6 +54,13 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
 
   return (
     <div className="space-y-5">
+      <Link
+        href="/loja"
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-line bg-gradient-to-r from-[#fff8e6] to-[#eef4fb] text-sm font-bold text-navy-800 shadow-sm hover:-translate-y-0.5"
+      >
+        <ShoppingBag className="size-5 text-gold-600" aria-hidden /> Loja do Vicks: roupas, cabelos e cenários
+      </Link>
+
       {/* Quarto do Vicks */}
       <section
         className={cn(
@@ -76,7 +83,7 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
           <>
             {/* Noite: a luz apaga, lua e estrelinhas piscando */}
             <div key={`off-${lightsKey}`} aria-hidden className="vicks-lights-off pointer-events-none absolute inset-0 bg-black" />
-            <span aria-hidden className="absolute top-14 left-5 text-4xl drop-shadow-[0_0_12px_rgba(255,240,180,.8)]">🌙</span>
+            <span aria-hidden className="absolute top-36 left-5 text-4xl drop-shadow-[0_0_12px_rgba(255,240,180,.8)]">🌙</span>
             {[
               [18, 30, 0],
               [70, 18, 0.6],
@@ -131,15 +138,6 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
             ? `😴 Dormindo: +${SLEEP_PER_HOUR} de energia por hora · cheio em ~${fmtWait(minutesToFull(pet.energia))}`
             : `O sono recupera ${SLEEP_PER_HOUR} de energia por hora: a barra vazia enche em 2h30.`}
         </p>
-        <Link
-          href="/loja"
-          className={cn(
-            "mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold shadow",
-            pet.sleeping ? "bg-white/15 text-white" : "bg-white text-navy-800",
-          )}
-        >
-          <ShoppingBag className="size-5" aria-hidden /> Loja do Vicks: roupas, cabelos e cenários
-        </Link>
         {msg && (
           <p role="status" className={cn("mt-2 rounded-lg px-3 py-2 text-center text-sm font-semibold", msg.ok ? "bg-white/85 text-navy-800" : "bg-[#b42318]/85 text-white")}>
             {msg.message}
