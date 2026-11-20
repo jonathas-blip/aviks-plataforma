@@ -40,11 +40,11 @@ export function TopHero({
       <section className="relative grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-1 rounded-3xl border border-line bg-gradient-to-r from-[#eef4fb] via-surface to-[#fff8e6] px-3 pt-2.5 pb-2 shadow-sm">
         {/* A faixa inteira leva para Cuidar do Vicks; saldo e estrela ficam por cima com as próprias ações. */}
         <Link href="/vicks" aria-label="Cuidar do Vicks" className="absolute inset-0 rounded-3xl" />
-        <h2 className="pointer-events-none relative col-span-3 flex items-center justify-between gap-2 border-b border-line/70 pb-1.5 font-display text-base font-bold text-navy-800">
+        <h2 className="pointer-events-none relative col-span-3 flex items-center justify-center border-b border-line/70 pb-1.5 font-display text-base font-bold text-navy-800">
           <span className="flex items-center gap-1.5">
             <PawPrint className="size-5 text-gold-600" aria-hidden /> Cuide do seu Vicks
           </span>
-          <span className="text-xs font-semibold text-[#1f5a9e]">Abrir ›</span>
+          <span className="absolute right-0 text-xs font-semibold text-[#1f5a9e]">Abrir ›</span>
         </h2>
         {/* Vicks de corpo inteiro (sem zoom), com o humor do bichinho virtual */}
         <div className="pointer-events-none relative h-[5.5rem] w-[4.5rem] shrink-0">
