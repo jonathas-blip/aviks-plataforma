@@ -18,3 +18,5 @@ Aulas 2001 a 2091 em `content/idiomas/`. Plano geral em `docs/curso-ingles.md`. 
 | 11 | 2071–2077 | Saúde e farmácia, descrever pessoas | — |
 | 12 | 2078–2084 | Convites, planos e telefonemas | — |
 | 13 | 2085–2091 | Consolidação, revisão geral e Prova do Nível 2 | — |
+
+**Ponto de parada (20/11/2026):** publicadas 2001–2042 (Unidades 1–6). Retomar na **Unidade 7, aula 2043** (present perfect com ever/never), no formato enxuto da skill `aula-ingles` (campos `tipo` e `lembrete`).
