@@ -30,13 +30,17 @@ Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 confe
 - ⬜ Mais cursos na lista de cursos iniciais.
 - 🔨 Curso de vendas para estética (esposa): NO AR com o Módulo 01 (5 aulas); Módulo 02 (5 aulas) escrito e commitado no branch claude/curso-vendas-estetica-b6ff88, aguardando publicação; próxima aula 03-01 (ver docs/cursos/vendas-estetica.md). Produção segue aos poucos, até 50%. em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
   (só autoridades e escolas renomadas) e um módulo de como usar o Claude para vender mais.
-- ⬜ Vídeos de impulso: seção de vídeos que abrem a mente, cada vídeo com uma aula elaborada. **Entra na próxima janela
-  (pedido de 20/11/2026)** como 5ª sessão de produção: primeiro a seção no app (página própria, conteúdo em
-  `content/impulso/`, sincronizador e item no menu), depois as primeiras aulas, cada uma com vídeo verificado.
+- ✅ Vídeos de impulso (20/11/2026): seção **/impulso** no menu (ícone foguete), trilha `impulso` (migration
+  20261120001200), conteúdo em `content/impulso/MM-AA.md` no formato das aulas de vendas, tela própria por aula
+  (vídeo primeiro, depois teoria, prática, caso e síntese) com botão "Marcar impulso como concluído". Módulo 01 "Mente
+  que cresce" com 5 aulas, vídeos TED conferidos no YouTube (legenda pt-BR): 01 Carol Dweck (o poder do "ainda"),
+  02 Angela Duckworth (garra), 03 Simon Sinek (comece pelo porquê), 04 Simon Sinek (líderes e segurança),
+  05 Eduardo Briceño (zona de aprendizado). **Próxima: 01-06** (ideia: Josh Kaufman, "The first 20 hours", TEDxCSU,
+  id 5MgBikgcWnY, 19:27, já verificado) — preferir também vídeos em português.
 
 ## Produção de conteúdo (sessões simultâneas, até 5, com teto comum de 50% da janela de 5h)
 Próxima janela (renova 20/11 às 17h30): retomar juntas CFO (06.4), inglês Nível 1 (Unidade 13, 1085–1091), Provérbios
-(caps. 3–15), vendas para estética (03-01) e começar os vídeos de impulso.
+(caps. 3–15), vendas para estética (03-01) e vídeos de impulso (01-06).
 Os itens de conteúdo grande (curso de vendas para estética, mais cursos iniciais, vídeos de impulso e Provérbios)
 são produzidos pelo mesmo sistema das aulas de inglês: skill `aula-ingles` + regras de economia da `melhoria-plataforma`,
 parada automática em 50% e ponto de parada registrado aqui. Fila: inglês (níveis em andamento) → Curso de Formação de CFO → Provérbios → curso de

@@ -27,6 +27,7 @@ import {
   X,
   type LucideIcon,
   Star,
+  Rocket,
 } from "lucide-react";
 import { Wordmark } from "./brand";
 import { ServiceWorkerRegister } from "./service-worker";
@@ -40,6 +41,7 @@ const NAV: NavItem[] = [
   { href: "/leitura", label: "Leitura Diária", icon: BookMarked },
   { href: "/trilha", label: "Minha Trilha", icon: Route },
   { href: "/cursos", label: "Meus Cursos", icon: GraduationCap },
+  { href: "/impulso", label: "Vídeos de Impulso", icon: Rocket },
   { href: "/news", label: "Aviks News", icon: Newspaper },
   { href: "/espiritualidade", label: "Espiritualidade", icon: BookOpen },
   { href: "/idiomas", label: "Aviks Idiomas", icon: Languages },
