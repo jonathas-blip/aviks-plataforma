@@ -23,28 +23,32 @@ export function tierFor(done: number): Tier | null {
   return null;
 }
 
-export type Slot = "fundo" | "roupa" | "calca" | "cabeca" | "acessorio" | "sapatos" | "equipamento";
+export type Slot = "fundo" | "roupa" | "calca" | "cabeca" | "laco" | "acessorio" | "sapatos" | "equipamento";
 export const SLOTS: { id: Slot; label: string }[] = [
   { id: "cabeca", label: "Cabeça" },
   { id: "roupa", label: "Roupa" },
-  { id: "calca", label: "Calças e bermudas" },
+  { id: "calca", label: "Calças, bermudas e saias" },
+  { id: "laco", label: "Laços" },
   { id: "acessorio", label: "Acessórios" },
   { id: "sapatos", label: "Sapatos" },
   { id: "equipamento", label: "Equipamento" },
   { id: "fundo", label: "Cenário" },
 ];
 
-export type Item = { slug: string; lote: string; slot: Slot; nome: string; preco: number; descricao: string };
+/** `menina`: só aparece na loja quando o Vicks é menina. `cat`: aba da loja quando foge da regra do slot. */
+export type Item = { slug: string; lote: string; slot: Slot; nome: string; preco: number; descricao: string; menina?: boolean; cat?: ShopCategory };
 
 /** Roupas que vestem o Vicks inteiro (vão para "Conjuntos completos" na loja; as demais são camisetas e blusas). */
-export const FULL_OUTFITS = new Set(["traje-noel", "vestido-mamae-noel", "macacao-rena", "corpo-neve", "kimono", "maio-natacao", "top-yoga"]);
+export const FULL_OUTFITS = new Set(["traje-noel", "vestido-mamae-noel", "macacao-rena", "corpo-neve", "kimono", "maio-natacao", "top-yoga", "vestido-floral", "vestido-festa", "vestido-xadrez", "vestido-princesa"]);
 
 /** Categorias da loja (abas). */
-export type ShopCategory = "conjuntos" | "camisetas" | "calcas" | "chapeus" | "acessorios" | "sapatos" | "equipamentos" | "cenarios" | "visual";
-export const SHOP_CATEGORIES: { id: ShopCategory; label: string; emoji: string }[] = [
+export type ShopCategory = "conjuntos" | "camisetas" | "calcas" | "vestidos" | "lacos" | "chapeus" | "acessorios" | "sapatos" | "equipamentos" | "cenarios" | "visual";
+export const SHOP_CATEGORIES: { id: ShopCategory; label: string; emoji: string; menina?: boolean }[] = [
   { id: "conjuntos", label: "Conjuntos completos", emoji: "🧥" },
   { id: "camisetas", label: "Camisetas e blusas", emoji: "👕" },
   { id: "calcas", label: "Calças e bermudas", emoji: "👖" },
+  { id: "vestidos", label: "Vestidos e saias", emoji: "👗", menina: true },
+  { id: "lacos", label: "Laços", emoji: "🎀", menina: true },
   { id: "chapeus", label: "Bonés e chapéus", emoji: "🧢" },
   { id: "acessorios", label: "Acessórios", emoji: "🕶️" },
   { id: "sapatos", label: "Sapatos", emoji: "👟" },
@@ -54,8 +58,9 @@ export const SHOP_CATEGORIES: { id: ShopCategory; label: string; emoji: string }
 ];
 
 export function categoryOf(item: Item): ShopCategory {
+  if (item.cat) return item.cat;
   if (item.slot === "roupa") return FULL_OUTFITS.has(item.slug) ? "conjuntos" : "camisetas";
-  return ({ calca: "calcas", cabeca: "chapeus", acessorio: "acessorios", sapatos: "sapatos", equipamento: "equipamentos", fundo: "cenarios" } as const)[item.slot];
+  return ({ calca: "calcas", laco: "lacos", cabeca: "chapeus", acessorio: "acessorios", sapatos: "sapatos", equipamento: "equipamentos", fundo: "cenarios" } as const)[item.slot];
 }
 export type Lote = { slug: string; titulo: string; descricao: string; destaque: string };
 
@@ -63,6 +68,8 @@ export const LOTES: Lote[] = [
   { slug: "basico", titulo: "Guarda-roupa básico", descricao: "Peças do dia a dia, grátis para começar.", destaque: "#1d3f63" },
   { slug: "natal-2026", titulo: "Lote de Natal 2026", descricao: "Edição especial de fim de ano: troque suas estrelas por peças natalinas.", destaque: "#b42318" },
   { slug: "chapeus", titulo: "Chapéus e bonés", descricao: "Um toque de estilo para o Vicks, do boné ao panamá.", destaque: "#8a6a2f" },
+  { slug: "guarda-roupa", titulo: "Guarda-roupa", descricao: "Calças, bermudas e shorts para combinar com as blusas.", destaque: "#3b5f8f" },
+  { slug: "meninas", titulo: "Coleção das meninas", descricao: "Vestidos, saias e laços para a Vicks.", destaque: "#c2477e" },
   { slug: "futebol", titulo: "Paixão pelo futebol", descricao: "Camisas nas cores clássicas do futebol paulista para torcer com o Vicks.", destaque: "#17803d" },
   { slug: "esportes", titulo: "Lote Esportes", descricao: "Uniformes e equipamentos para o Vicks treinar com você. O kit da sua modalidade sai de graça.", destaque: "#1f8a4c" },
 ];
@@ -150,6 +157,41 @@ export const ITEMS: Item[] = [
   { slug: "camisa-alvinegra", lote: "futebol", slot: "roupa", nome: "Camisa alvinegra", preco: 14, descricao: "Branca, com gola e detalhes pretos." },
   { slug: "camisa-listrada-pb", lote: "futebol", slot: "roupa", nome: "Camisa listrada preta e branca", preco: 14, descricao: "Listras verticais em preto e branco." },
   { slug: "calcao-pb", lote: "futebol", slot: "calca", nome: "Calção de jogador", preco: 8, descricao: "Preto, com cós e faixas laterais brancas." },
+  // Bonés nas cores dos times (só cores, sem escudo)
+  { slug: "bone-tricolor", lote: "futebol", slot: "cabeca", nome: "Boné tricolor", preco: 12, descricao: "Branco, com faixa vermelha, branca e preta." },
+  { slug: "bone-verde", lote: "futebol", slot: "cabeca", nome: "Boné verde e branco", preco: 12, descricao: "Verde, com aba e botão brancos." },
+  { slug: "bone-alvinegro", lote: "futebol", slot: "cabeca", nome: "Boné alvinegro", preco: 12, descricao: "Branco, com aba e detalhes pretos." },
+  { slug: "bone-listrado-pb", lote: "futebol", slot: "cabeca", nome: "Boné listrado preto e branco", preco: 12, descricao: "Listras verticais em preto e branco." },
+
+  // Calças e bermudas
+  { slug: "calca-moletom", lote: "guarda-roupa", slot: "calca", nome: "Calça de moletom", preco: 6, descricao: "Cinza, com punho nos tornozelos." },
+  { slug: "calca-social", lote: "guarda-roupa", slot: "calca", nome: "Calça social", preco: 8, descricao: "Azul-marinho, com vinco. Pronto para a reunião." },
+  { slug: "calca-sarja", lote: "guarda-roupa", slot: "calca", nome: "Calça de sarja", preco: 7, descricao: "Bege, estilo casual." },
+  { slug: "calca-preta", lote: "guarda-roupa", slot: "calca", nome: "Calça preta", preco: 6, descricao: "Básica e combina com tudo." },
+  { slug: "legging", lote: "guarda-roupa", slot: "calca", nome: "Legging", preco: 6, descricao: "Preta, bem justinha, para treinar." },
+  { slug: "bermuda-jeans", lote: "guarda-roupa", slot: "calca", nome: "Bermuda jeans", preco: 5, descricao: "Azul, com barra dobrada." },
+  { slug: "bermuda-cargo", lote: "guarda-roupa", slot: "calca", nome: "Bermuda cargo", preco: 6, descricao: "Verde-oliva, com bolsos laterais." },
+  { slug: "shorts-praia", lote: "guarda-roupa", slot: "calca", nome: "Shorts de praia", preco: 5, descricao: "Laranja, com faixa branca." },
+  { slug: "shorts-academia", lote: "guarda-roupa", slot: "calca", nome: "Shorts de academia", preco: 5, descricao: "Azul-marinho, com faixa dourada." },
+  { slug: "shorts-rosa", lote: "guarda-roupa", slot: "calca", nome: "Shortinho rosa", preco: 5, descricao: "Rosa, com cós branco.", menina: true },
+
+  // Vestidos e saias (menina)
+  { slug: "saia-rosa", lote: "meninas", slot: "calca", cat: "vestidos", menina: true, nome: "Saia plissada rosa", preco: 6, descricao: "Rodadinha, com pregas." },
+  { slug: "saia-jeans", lote: "meninas", slot: "calca", cat: "vestidos", menina: true, nome: "Saia jeans", preco: 6, descricao: "Azul, com costura dourada." },
+  { slug: "saia-xadrez", lote: "meninas", slot: "calca", cat: "vestidos", menina: true, nome: "Saia xadrez", preco: 8, descricao: "Vermelha, estilo colegial." },
+  { slug: "saia-tutu", lote: "meninas", slot: "calca", cat: "vestidos", menina: true, nome: "Saia de tule", preco: 10, descricao: "Lilás, armadinha como de bailarina." },
+  { slug: "vestido-floral", lote: "meninas", slot: "roupa", cat: "vestidos", menina: true, nome: "Vestido floral", preco: 12, descricao: "Amarelo, com florzinhas." },
+  { slug: "vestido-xadrez", lote: "meninas", slot: "roupa", cat: "vestidos", menina: true, nome: "Vestido xadrez", preco: 12, descricao: "Vermelho e branco, com laço na cintura." },
+  { slug: "vestido-festa", lote: "meninas", slot: "roupa", cat: "vestidos", menina: true, nome: "Vestido de festa", preco: 15, descricao: "Azul-marinho, com cinto dourado e brilhos." },
+  { slug: "vestido-princesa", lote: "meninas", slot: "roupa", cat: "vestidos", menina: true, nome: "Vestido de princesa", preco: 18, descricao: "Rosa, com mangas bufantes e saia armada." },
+
+  // Laços (menina)
+  { slug: "laco-vermelho", lote: "meninas", slot: "laco", menina: true, nome: "Laço vermelho", preco: 4, descricao: "Clássico, no alto da cabeça." },
+  { slug: "laco-rosa", lote: "meninas", slot: "laco", menina: true, nome: "Laço rosa", preco: 4, descricao: "Rosa-chiclete." },
+  { slug: "laco-poa", lote: "meninas", slot: "laco", menina: true, nome: "Laço de poá", preco: 5, descricao: "Azul-marinho com bolinhas brancas." },
+  { slug: "laco-dourado", lote: "meninas", slot: "laco", menina: true, nome: "Laço dourado", preco: 6, descricao: "Para dias de estrela de ouro." },
+  { slug: "laco-lilas", lote: "meninas", slot: "laco", menina: true, nome: "Laço lilás", preco: 4, descricao: "Delicado, combina com a saia de tule." },
+  { slug: "laco-xadrez", lote: "meninas", slot: "laco", menina: true, nome: "Laço xadrez", preco: 5, descricao: "Vermelho e branco, estilo junino." },
   { slug: "chapeu-pescador", lote: "chapeus", slot: "cabeca", nome: "Chapéu de pescador", preco: 10, descricao: "Bege, aba caída, perfeito para o sol." },
 ];
 

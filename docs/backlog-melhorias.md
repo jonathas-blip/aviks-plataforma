@@ -18,10 +18,11 @@ Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
    fica com ele (migration 20261120001500). Na aba Cabelo e cor o penteado não comprado mostra o preço; tocar
    experimenta no Vicks e aparece "Comprar por N". Compra fica em avatar_purchases como `cabelo-<penteado>`.
    **O primeiro penteado é presente** (quem ainda não tem nenhum `cabelo-*` escolhe um de graça; `hairPriceFor`).
-4. ⬜ **Bonés nas cores dos 4 times** (tricolor, verde e branco, alvinegro, preto e branco listrado), sem escudo.
-5. ⬜ **Lote de calças e bermudas** (jeans, moletom, bermuda, shorts etc.), aproveitando o corpo novo. Pedido de
-   20/11: mais opções de calças e shorts; para menina, aba **Vestidos e saias** e aba **Laços** (só aparecem quando o
-   Vicks é menina).
+4. ✅ **Bonés nas cores dos 4 times** (tricolor, verde e branco, alvinegro, preto e branco listrado), sem escudo
+   (TEAM_CAPS em avatar.tsx, lote futebol).
+5. ✅ **Lote de calças e bermudas + coleção das meninas** (21/11): 10 calças/bermudas/shorts (lote guarda-roupa);
+   aba **Vestidos e saias** (4 saias rodadas + 4 vestidos) e aba **Laços** (6 laços, slot novo `laco`, some com
+   chapéu). As duas abas e as peças `menina: true` só aparecem quando o Vicks é menina.
 5a. ✅ **Cadastro aberto + tela de entrada nova** (20/11): quem recebe o link cria a conta com o próprio e-mail
    (aba Criar conta em /login, link direto /cadastro). Tela de entrada azul com o Vicks acenando e cartão branco.
 6. ⬜ **Canal de sugestões dos amigos**: botão "Avaliar e sugerir" no menu (nota de 1 a 5, sugestão de melhoria,

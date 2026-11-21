@@ -79,11 +79,15 @@ export function Shop({
     });
 
   // Itens da aba: novidades (lotes mais recentes) primeiro, depois do mais barato ao mais caro.
-  const items = ITEMS.filter((i) => categoryOf(i) === tab).sort(
+  // Vestidos, saias e laços só aparecem quando o Vicks é menina.
+  const girl = look.base === "mulher";
+  const categories = SHOP_CATEGORIES.filter((c) => !c.menina || girl);
+  const forMe = (i: Item) => !i.menina || girl;
+  const items = ITEMS.filter((i) => forMe(i) && categoryOf(i) === tab).sort(
     (a, b) => (LOTE_ORDER.get(a.lote) ?? 0) - (LOTE_ORDER.get(b.lote) ?? 0) || a.preco - b.preco,
   );
   const kits = tab === "conjuntos" ? KITS : [];
-  const count = (c: ShopCategory) => (c === "visual" ? null : ITEMS.filter((i) => categoryOf(i) === c).length + (c === "conjuntos" ? KITS.length : 0));
+  const count = (c: ShopCategory) => (c === "visual" ? null : ITEMS.filter((i) => forMe(i) && categoryOf(i) === c).length +(c === "conjuntos" ? KITS.length : 0));
 
   const renderKit = (kit: Kit) => {
     const price = kitPriceFor(kit, has);
@@ -267,7 +271,7 @@ export function Shop({
         {/* Categorias: toque para ver só os itens daquela categoria */}
         <nav aria-label="Categorias da loja" className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
           <ul className="flex gap-2 sm:flex-wrap">
-            {SHOP_CATEGORIES.map((c) => {
+            {categories.map((c) => {
               const n = count(c.id);
               return (
                 <li key={c.id} className="shrink-0">

@@ -654,6 +654,10 @@ const HAT_FIT: Record<string, { dy: number; ds: number }> = {
   // Bonés grandes: copa funda, cobrem mais a cabeça.
   "bone-preto": { dy: 15, ds: 1.12 },
   "bone-branco": { dy: 15, ds: 1.12 },
+  "bone-tricolor": { dy: 15, ds: 1.12 },
+  "bone-verde": { dy: 15, ds: 1.12 },
+  "bone-alvinegro": { dy: 15, ds: 1.12 },
+  "bone-listrado-pb": { dy: 15, ds: 1.12 },
 };
 
 const LINE = { stroke: INK, strokeWidth: 2.6, fill: "none", strokeLinecap: "round" as const };
@@ -1177,19 +1181,203 @@ function Outfit({
   );
 }
 
+/** Bonés nas cores dos times (copa, aba, botão/costuras, faixas horizontais ou listras verticais). */
+const TEAM_CAPS: Record<string, { crown: string; brim: string; detail: string; bands?: string[]; vstripes?: string }> = {
+  "bone-tricolor": { crown: "#f8fafc", brim: "#d62828", detail: "#1d1d1f", bands: ["#d62828", "#f8fafc", "#1d1d1f"] },
+  "bone-verde": { crown: "#17803d", brim: "#f8fafc", detail: "#f8fafc" },
+  "bone-alvinegro": { crown: "#f8fafc", brim: "#1d1d1f", detail: "#1d1d1f" },
+  "bone-listrado-pb": { crown: "#f8fafc", brim: "#1d1d1f", detail: "#1d1d1f", vstripes: "#1d1d1f" },
+};
+
 /**
- * Calças e bermudas. `long` = cobre a perninha até o tornozelo; sem isso é bermuda/calção.
- * `stripe` = faixa lateral; `band` = cós.
+ * Calças, bermudas e saias. `long` = cobre a perninha até o tornozelo; sem isso é bermuda/shorts.
+ * `stripe` = faixa lateral; `band` = cós; `seam` = costura no meio; `skirt` = saia (rodada, sem perninhas).
  */
-const BOTTOMS: Record<string, { fill: string; band: string; stripe?: string; long?: boolean; seam?: string }> = {
+type Bottom = {
+  fill: string;
+  band: string;
+  stripe?: string;
+  long?: boolean;
+  seam?: string;
+  cuff?: boolean;
+  pockets?: boolean;
+  skirt?: "pregas" | "xadrez" | "tule" | "lisa";
+};
+const BOTTOMS: Record<string, Bottom> = {
   "calcao-pb": { fill: "#1d1d1f", stripe: "#f8fafc", band: "#f8fafc" },
   "calca-basica": { fill: "#3b5f8f", band: "#2c4a72", long: true, seam: "#c9a96e" },
+  "calca-moletom": { fill: "#9aa3ad", band: "#7d8690", long: true, cuff: true },
+  "calca-social": { fill: "#1f2f4a", band: "#172338", long: true, seam: "#30466b" },
+  "calca-sarja": { fill: "#c8b48a", band: "#a8956c", long: true, pockets: true },
+  "calca-preta": { fill: "#26262b", band: "#18181b", long: true },
+  legging: { fill: "#1d1d1f", band: "#34343a", long: true, stripe: "#3a3a40" },
+  "bermuda-jeans": { fill: "#4a72a8", band: "#3b5f8f", seam: "#c9a96e", cuff: true },
+  "bermuda-cargo": { fill: "#6b7347", band: "#555c37", pockets: true },
+  "shorts-praia": { fill: "#ff8a2a", band: "#fff", stripe: "#fff" },
+  "shorts-academia": { fill: "#1b2d52", band: "#c5a15b", stripe: "#c5a15b" },
+  "shorts-rosa": { fill: "#f48fb1", band: "#fff" },
+  "saia-rosa": { fill: "#f48fb1", band: "#e06b97", skirt: "pregas" },
+  "saia-jeans": { fill: "#4a72a8", band: "#3b5f8f", seam: "#c9a96e", skirt: "lisa" },
+  "saia-xadrez": { fill: "#c62828", band: "#8e1c1c", skirt: "xadrez" },
+  "saia-tutu": { fill: "#c9a7f0", band: "#a27fd6", skirt: "tule" },
 };
+
+/** Formato da saia rodada (coordenadas do tronco): da cintura até um pouco abaixo do corpo. */
+const SKIRT = `M-56 ${WAIST} L56 ${WAIST} L68 100 Q0 110 -68 100Z`;
+
+/** Saia por cima do corpo (sem recorte), com pregas, xadrez ou camadas de tule. */
+function Skirt({ b, u }: { b: Bottom; u: string }) {
+  return (
+    <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
+      <defs>
+        <clipPath id={`${u}sk`}>
+          <path d={SKIRT} />
+        </clipPath>
+      </defs>
+      {b.skirt === "tule" && <path d={`M-62 ${WAIST + 6} L62 ${WAIST + 6} L76 102 q-7 6 -14 0 q-7 6 -14 0 q-7 6 -14 0 q-7 6 -14 0 q-7 6 -14 0 q-7 6 -14 0 q-7 6 -14 0 q-7 6 -14 0 q-7 6 -14 0 q-7 6 -14 0Z`} fill={tone(b.fill, 1.25)} />}
+      <path d={SKIRT} fill={b.fill} />
+      <g clipPath={`url(#${u}sk)`} stroke="none">
+        {b.skirt === "pregas" && [-48, -32, -16, 0, 16, 32, 48].map((x) => <path key={x} d={`M${x * 0.9} ${WAIST + 5} L${x * 1.15} 108`} stroke={tone(b.fill, 0.8)} strokeWidth="2" />)}
+        {b.skirt === "xadrez" && (
+          <>
+            {[-50, -30, -10, 10, 30, 50].map((x) => <rect key={x} x={x - 3} y={WAIST} width="6" height="34" fill="#fff" opacity=".35" />)}
+            {[86, 96].map((y) => <rect key={y} x="-70" y={y} width="140" height="4" fill="#fff" opacity=".35" />)}
+          </>
+        )}
+        {b.skirt === "tule" && [90, 98].map((y) => <path key={y} d={`M-70 ${y} Q-35 ${y - 4} 0 ${y} T70 ${y}`} stroke="#fff" strokeOpacity=".45" strokeWidth="2" fill="none" />)}
+        {b.seam && <path d={`M0 ${WAIST + 5} V110`} stroke={b.seam} strokeWidth="1.6" strokeDasharray="3 2" />}
+        <rect x="-70" y={WAIST} width="140" height="5" fill={b.band} />
+      </g>
+      <path d={SKIRT} fill="none" />
+    </g>
+  );
+}
+
+/** Vestidos: corpo inteiro numa cor, com saia rodada por cima; cada um com o seu detalhe. */
+const DRESSES: Record<string, { top: string; skirt: string; detail: (u: string) => ReactNode }> = {
+  "vestido-floral": {
+    top: "#ffd54f",
+    skirt: "#ffca28",
+    detail: () =>
+      [
+        [-30, 88],
+        [6, 94],
+        [36, 86],
+        [-12, 102],
+        [-44, 98],
+        [44, 100],
+        [-18, 58],
+        [20, 64],
+      ].map(([x, y]) => (
+        <g key={`${x}${y}`}>
+          {[0, 72, 144, 216, 288].map((a) => (
+            <circle key={a} cx={x + 3.4 * Math.cos((a * Math.PI) / 180)} cy={y + 3.4 * Math.sin((a * Math.PI) / 180)} r="2.6" fill="#fff" />
+          ))}
+          <circle cx={x} cy={y} r="2" fill="#f06292" />
+        </g>
+      )),
+  },
+  "vestido-xadrez": {
+    top: "#e53935",
+    skirt: "#e53935",
+    detail: () => (
+      <>
+        {[-50, -30, -10, 10, 30, 50].map((x) => <rect key={x} x={x - 3} y="40" width="6" height="72" fill="#fff" opacity=".4" />)}
+        {[52, 64, 88, 100].map((y) => <rect key={y} x="-80" y={y} width="160" height="5" fill="#fff" opacity=".4" />)}
+        <path d={`M0 ${WAIST} l-12 -6 v12Z M0 ${WAIST} l12 -6 v12Z`} fill="#fff" stroke={INK} strokeWidth="1.5" />
+        <circle cx="0" cy={WAIST} r="3" fill="#fff" stroke={INK} strokeWidth="1.5" />
+      </>
+    ),
+  },
+  "vestido-festa": {
+    top: "#1b2d52",
+    skirt: "#22386a",
+    detail: () => (
+      <>
+        <rect x="-70" y={WAIST - 3} width="140" height="6" fill="#c5a15b" />
+        {[
+          [-40, 90],
+          [-14, 98],
+          [12, 88],
+          [38, 96],
+          [-26, 56],
+          [24, 60],
+          [0, 104],
+        ].map(([x, y]) => (
+          <path key={`${x}${y}`} d={`M${x} ${y - 4} L${x + 1.2} ${y - 1.2} L${x + 4} ${y} L${x + 1.2} ${y + 1.2} L${x} ${y + 4} L${x - 1.2} ${y + 1.2} L${x - 4} ${y} L${x - 1.2} ${y - 1.2}Z`} fill="#f9d36b" />
+        ))}
+      </>
+    ),
+  },
+  "vestido-princesa": {
+    top: "#f48fb1",
+    skirt: "#f8a5c2",
+    detail: () => (
+      <>
+        <path d="M-62 42 Q0 56 62 42" stroke="#fff" strokeWidth="5" fill="none" />
+        <path d={`M-64 102 q8 6 16 0 q8 6 16 0 q8 6 16 0 q8 6 16 0 q8 6 16 0 q8 6 16 0 q8 6 16 0 q8 6 16 0`} stroke="#fff" strokeWidth="3" fill="none" />
+        <circle cx="0" cy="60" r="4" fill="#fff" />
+      </>
+    ),
+  },
+};
+
+function Dress({ slug, u, outline }: { slug: string; u: string; outline: string }) {
+  const d = DRESSES[slug];
+  return (
+    <g>
+      <defs>
+        <clipPath id={`${u}dr`}>
+          <path d={BODY} />
+          <path d={SKIRT} />
+        </clipPath>
+        <clipPath id={`${u}drb`}>
+          <path d={BODY} />
+        </clipPath>
+      </defs>
+      <rect x="-70" y="38" width="140" height="70" fill={d.top} clipPath={`url(#${u}drb)`} />
+      <path d={BODY} fill="none" stroke={outline} strokeWidth="3" />
+      <path d={SKIRT} fill={d.skirt} stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+      <g clipPath={`url(#${u}dr)`}>{d.detail(u)}</g>
+      <path d={SKIRT} fill="none" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+    </g>
+  );
+}
+
+/** Laços no alto da cabeça (só aparecem sem chapéu). */
+const BOWS: Record<string, { fill: string; dots?: string; plaid?: boolean }> = {
+  "laco-vermelho": { fill: "#e53935" },
+  "laco-rosa": { fill: "#f06292" },
+  "laco-poa": { fill: "#1b2d52", dots: "#fff" },
+  "laco-dourado": { fill: "#e0b552" },
+  "laco-lilas": { fill: "#b39ddb" },
+  "laco-xadrez": { fill: "#d32f2f", plaid: true },
+};
+function Bow({ slug, y }: { slug?: string; y: number }) {
+  const b = slug ? BOWS[slug] : undefined;
+  if (!b) return null;
+  const loop = (s: number) => `M0 0 C${s * 8} -13 ${s * 26} -13 ${s * 24} 0 C${s * 26} 13 ${s * 8} 13 0 0Z`;
+  return (
+    <g transform={`translate(30 ${y}) rotate(18)`} stroke={INK} strokeWidth="2.2" strokeLinejoin="round">
+      <path d="M-3 2 L-10 17 L-4 15 L-1 19Z M3 2 L10 17 L4 15 L1 19Z" fill={tone(b.fill, 0.85)} />
+      {[-1, 1].map((s) => (
+        <g key={s}>
+          <path d={loop(s)} fill={b.fill} />
+          {b.dots && [7, 14, 19].map((x, i) => <circle key={x} cx={s * x} cy={i === 1 ? -4 : 3} r="1.8" fill={b.dots} stroke="none" />)}
+          {b.plaid && <path d={`M${s * 8} -8 V8 M${s * 16} -9 V9 M${s * 4} -3 H${s * 23} M${s * 4} 4 H${s * 23}`} stroke="#fff" strokeOpacity=".6" strokeWidth="1.6" />}
+        </g>
+      ))}
+      <circle cx="0" cy="0" r="5" fill={tone(b.fill, 0.85)} />
+      <path d="M-14 -5 q4 -3 8 -1" stroke="#fff" strokeOpacity=".5" strokeWidth="1.6" fill="none" />
+    </g>
+  );
+}
 
 /** Parte da calça no tronco (coordenadas do tronco, recortada no corpo). */
 function BottomsTorso({ slug, u, outline }: { slug?: string; u: string; outline: string }) {
   const b = slug ? BOTTOMS[slug] : undefined;
   if (!b) return null;
+  if (b.skirt) return <Skirt b={b} u={u} />;
   return (
     <g>
       <defs>
@@ -1202,7 +1390,8 @@ function BottomsTorso({ slug, u, outline }: { slug?: string; u: string; outline:
         <rect x="-62" y={WAIST} width="124" height="5" fill={b.band} />
         {b.stripe && <path d={`M-46 ${WAIST + 5} V104 M46 ${WAIST + 5} V104`} stroke={b.stripe} strokeWidth="4" />}
         {b.seam && <path d={`M0 ${WAIST + 5} V104`} stroke={b.seam} strokeWidth="1.6" strokeDasharray="3 2" />}
-        {b.long && <rect x="-3" y={WAIST + 0.5} width="6" height="4" rx="1" fill="#e3c27a" stroke={INK} strokeWidth=".8" />}
+        {b.seam && b.long && <rect x="-3" y={WAIST + 0.5} width="6" height="4" rx="1" fill="#e3c27a" stroke={INK} strokeWidth=".8" />}
+        {b.pockets && <path d={`M-40 ${WAIST + 6} q6 8 14 8 M40 ${WAIST + 6} q-6 8 -14 8`} stroke={tone(b.fill, 0.7)} strokeWidth="2" fill="none" />}
       </g>
       <path d={BODY} fill="none" stroke={outline} strokeWidth="3" />
     </g>
@@ -1212,7 +1401,7 @@ function BottomsTorso({ slug, u, outline }: { slug?: string; u: string; outline:
 /** Perninhas da calça (coordenadas da tela, desenhadas antes do corpo). */
 function BottomsLegs({ slug, outline }: { slug?: string; outline: string }) {
   const b = slug ? BOTTOMS[slug] : undefined;
-  if (!b) return null;
+  if (!b || b.skirt) return null;
   const h = b.long ? 25 : 14;
   return (
     <g>
@@ -1220,7 +1409,12 @@ function BottomsLegs({ slug, outline }: { slug?: string; outline: string }) {
         <g key={cx}>
           <rect x={cx - 9.5} y="72" width="19" height={h} rx="4" fill={b.fill} stroke={outline} strokeWidth="2.5" />
           {b.stripe && <path d={`M${cx + (cx < 0 ? -6 : 6)} 74 V${72 + h - 1}`} stroke={b.stripe} strokeWidth="3" />}
-          {b.long && <path d={`M${cx - 8} ${72 + h - 4} H${cx + 8}`} stroke={b.band} strokeWidth="2" />}
+          {b.pockets && <rect x={cx + (cx < 0 ? -9 : 2)} y="76" width="7" height="7" rx="1.5" fill={tone(b.fill, 0.85)} stroke={outline} strokeWidth="1.2" />}
+          {b.cuff ? (
+            <rect x={cx - 9.5} y={72 + h - 5} width="19" height="5" rx="2" fill={b.band} stroke={outline} strokeWidth="1.5" />
+          ) : (
+            b.long && <path d={`M${cx - 8} ${72 + h - 4} H${cx + 8}`} stroke={b.band} strokeWidth="2" />
+          )}
         </g>
       ))}
     </g>
@@ -1422,6 +1616,10 @@ const SLEEVE: Record<string, string> = {
   "camisa-ciclismo": "#1d4ed8",
   agasalho: "#1b2d52",
   "camiseta-basica": "#f5f7fa",
+  "vestido-floral": "#ffd54f",
+  "vestido-xadrez": "#e53935",
+  "vestido-festa": "#1b2d52",
+  "vestido-princesa": "#f8a5c2",
 };
 
 const FEET = [-15, 15];
@@ -1913,6 +2111,28 @@ function HatShape({ slug, u }: { slug?: string; u: string }) {
         <path d="M-74 9 H74" stroke="#fff" strokeOpacity=".12" strokeWidth="1.5" />
       </g>
     );
+  const team = slug ? TEAM_CAPS[slug] : undefined;
+  if (team)
+    // Bonés nas cores dos times: mesma forma do boné branco, só cores e listras (sem escudo).
+    return (
+      <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
+        <defs>
+          <Lg id={`${u}tc`} from={tone(team.crown, 1.15)} to={team.crown} />
+          <clipPath id={`${u}tcc`}>
+            <path d="M-70 10 C-74 -74 74 -74 70 10Z" />
+          </clipPath>
+        </defs>
+        <path d="M-70 10 C-74 -74 74 -74 70 10Z" fill={`url(#${u}tc)`} />
+        <g clipPath={`url(#${u}tcc)`} stroke="none">
+          {team.vstripes && [-48, -24, 0, 24, 48].map((x) => <rect key={x} x={x - 6} y="-80" width="12" height="92" fill={team.vstripes} />)}
+          {team.bands?.map((c, i) => <rect key={i} x="-80" y={-26 + i * 7} width="160" height="7" fill={c} />)}
+        </g>
+        <path d="M-70 10 C-74 -74 74 -74 70 10Z" fill="none" />
+        <path d="M0 -60 V8 M-38 -48 Q-34 -20 -36 8 M38 -48 Q34 -20 36 8" stroke={team.detail} strokeOpacity={0.45} strokeWidth="2" fill="none" />
+        <circle cx="0" cy="-60" r="5.5" fill={team.detail} />
+        <path d="M-64 8 Q0 38 64 8 Q0 20 -64 8Z" fill={team.brim} />
+      </g>
+    );
   if (slug === "bone-branco")
     return (
       <g stroke={INK} strokeWidth="3" strokeLinejoin="round">
@@ -2191,12 +2411,13 @@ export function Avatar({
             strokeLinecap="round"
             opacity=".45"
           />
-          <Outfit slug={eq.roupa} u={u} outline={outline} />
+          {eq.roupa && DRESSES[eq.roupa] ? <Dress slug={eq.roupa} u={u} outline={outline} /> : <Outfit slug={eq.roupa} u={u} outline={outline} />}
           {!full && <BottomsTorso slug={eq.calca} u={u} outline={outline} />}
           </g>
           <Shoes slug={eq.sapatos} />
           <g transform={`translate(0 ${-LIFT})`}>
           {hair.front}
+          {!eq.cabeca && <Bow slug={eq.laco} y={hat.y - 12} />}
           {expr === "doente" && <ellipse cx="0" cy="8" rx="44" ry="34" fill="#9ccc65" opacity=".22" />}
           <Face girl={look.base === "mulher"} blink={animated} expr={expr} />
           {wave && (
