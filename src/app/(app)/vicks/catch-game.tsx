@@ -128,7 +128,7 @@ export function CatchGame({ look, disabled, reason, onFinish }: { look: AvatarLo
         <div className="absolute bottom-0 h-6 w-full bg-[#6cc24a]" />
         <div className="absolute bottom-1 h-24 w-20 transition-[left] duration-75" style={{ left: `calc(${x * 100}% - 2.5rem)` }}>
           {/* cestinho na cabeça para pegar as frutas */}
-          <span aria-hidden className="absolute -top-6 left-1/2 z-10 -translate-x-1/2 text-[2.6rem] leading-none drop-shadow">
+          <span aria-hidden className="absolute -top-9 left-1/2 z-10 -translate-x-1/2 text-[2.6rem] leading-none drop-shadow">
             🧺
           </span>
           <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated expression={flash === "ouch" ? "triste" : flash === "yum" ? "feliz" : "normal"} bare className="size-full" title="Vicks" />

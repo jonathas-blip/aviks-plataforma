@@ -70,6 +70,8 @@ export const LOTES: Lote[] = [
 export const ITEMS: Item[] = [
   // Básico (grátis)
   { slug: "fundo-escritorio", lote: "basico", slot: "fundo", nome: "Escritório", preco: 0, descricao: "Um dia comum de trabalho." },
+  { slug: "camiseta-basica", lote: "basico", slot: "roupa", nome: "Camiseta básica", preco: 0, descricao: "Branca, gola redonda. Combina com tudo." },
+  { slug: "calca-basica", lote: "basico", slot: "calca", nome: "Calça jeans básica", preco: 0, descricao: "Azul, com costura dourada." },
 
   // Natal 2026
   { slug: "gorro-noel", lote: "natal-2026", slot: "cabeca", nome: "Gorro de Papai Noel", preco: 15, descricao: "O clássico vermelho com pompom." },
@@ -250,4 +252,11 @@ export const HAIR_COLORS: Record<HairColor, { nome: string; fill: string }> = {
 };
 
 export type AvatarLook = { base: Base; hair: Hair; color: BodyColor; hairColor: HairColor; equipped: Partial<Record<Slot, string>> };
-export const DEFAULT_LOOK: AvatarLook = { base: "homem", hair: "mechas", color: "azul", hairColor: "preto", equipped: { fundo: "fundo-escritorio" } };
+/** Vicks novo: careca, de camiseta e calça básicas (grátis). */
+export const DEFAULT_LOOK: AvatarLook = {
+  base: "homem",
+  hair: "careca",
+  color: "azul",
+  hairColor: "preto",
+  equipped: { fundo: "fundo-escritorio", roupa: "camiseta-basica", calca: "calca-basica" },
+};

@@ -10,9 +10,10 @@ Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
    Não resolveu no iPhone (app da Tela de Início deslocava o fixo, aparentemente pelo teclado "fantasma").
    Decisão do usuário: **bolinha flutuante removida**; o recado do Vicks virou um balão no topo da tela inicial
    (dentro da página, X esconde até amanhã).
-2. ⬜ **Vicks novo: corpo um pouco maior e roupa em duas peças (blusa + calça)**. As roupas atuais viram blusas (só a
-   parte de cima); calças/bermudas aparecem nas perninhas maiores; conjuntos completos seguem cobrindo tudo.
-   Vicks novo começa **careca** e com blusa + calça básicas grátis.
+2. ✅ **Vicks novo: corpo um pouco maior e roupa em duas peças (blusa + calça)**. Tronco mais cheio e perninhas mais
+   longas à mostra; as roupas viraram blusas (até a cintura) e calças/bermudas cobrem a parte de baixo e as perninhas;
+   conjuntos completos seguem cobrindo tudo. Vicks novo começa **careca** com camiseta branca e calça jeans grátis;
+   quem estava sem blusa ou sem calça ganhou as básicas vestidas (migration 20261120001400).
 3. ⬜ **Cabelos pagos**: cada penteado custa 2 a 5 Vicoins (careca grátis). Quem já usa um penteado fica com ele
    (ganha de graça na migração). Compra na aba Cabelo e cor.
 4. ⬜ **Bonés nas cores dos 4 times** (tricolor, verde e branco, alvinegro, preto e branco listrado), sem escudo.

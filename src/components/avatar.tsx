@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from "react";
 import {
   BODY_COLORS,
+  FULL_OUTFITS,
   HAIR_COLORS,
   STARS,
   type AvatarLook,
@@ -56,8 +57,12 @@ export function StarIcon({
 // Tela: x −100…100, y −110…112. Corpo alto o bastante para as roupas ficarem abaixo do rosto.
 // ---------------------------------------------------------------------------
 const VB = { x: -100, y: -110, w: 200, h: 222 };
+// Corpinho mais cheio, com a base reta para a calça. Cabeça e tronco ficam LIFT acima (perninhas mais longas à mostra).
 const BODY =
-  "M-50 24 C-56 -12 -36 -52 0 -52 C38 -52 56 -12 52 24 C56 50 56 72 40 82 C26 90 -4 90 -12 88 C-18 94 -28 92 -30 86 C-50 82 -58 54 -50 24Z";
+  "M-50 24 C-56 -12 -36 -52 0 -52 C38 -52 56 -12 52 24 C56 50 60 78 48 90 C36 100 -36 100 -48 90 C-60 78 -56 50 -50 24Z";
+const LIFT = 18;
+/** Cintura (coordenadas do tronco): a blusa vai até aqui e a calça começa aqui. */
+const WAIST = 78;
 const INK = "#1d2b44";
 
 /** Escurece (k < 1) ou clareia (k > 1) uma cor hexadecimal. */
@@ -1151,24 +1156,38 @@ function Outfit({
     );
   else if (slug && SPORT_OUTFIT[slug]) content = SPORT_OUTFIT[slug]();
   if (!content) return null;
+  // Blusas vão só até a cintura (a calça aparece embaixo); conjuntos completos cobrem o corpo todo.
+  const top = !FULL_OUTFITS.has(slug ?? "");
   return (
     <g>
       <defs>
         <clipPath id={`${u}body`}>
           <path d={BODY} />
         </clipPath>
+        <clipPath id={`${u}top`}>
+          <rect x="-80" y="-60" width="160" height={WAIST + 60} />
+        </clipPath>
       </defs>
-      <g clipPath={`url(#${u}body)`}>{content}</g>
+      <g clipPath={`url(#${u}body)`}>
+        <g clipPath={top ? `url(#${u}top)` : undefined}>{content}</g>
+        {top && <path d={`M-62 ${WAIST} H62`} stroke={INK} strokeWidth="1.5" opacity=".3" />}
+      </g>
       <path d={BODY} fill="none" stroke={outline} strokeWidth="3" />
     </g>
   );
 }
 
-/** Parte de baixo (calções/bermudas): faixa na base do corpo, recortada como as roupas, com barra nas perninhas. */
-const BOTTOMS: Record<string, { fill: string; stripe: string; band: string }> = {
+/**
+ * Calças e bermudas. `long` = cobre a perninha até o tornozelo; sem isso é bermuda/calção.
+ * `stripe` = faixa lateral; `band` = cós.
+ */
+const BOTTOMS: Record<string, { fill: string; band: string; stripe?: string; long?: boolean; seam?: string }> = {
   "calcao-pb": { fill: "#1d1d1f", stripe: "#f8fafc", band: "#f8fafc" },
+  "calca-basica": { fill: "#3b5f8f", band: "#2c4a72", long: true, seam: "#c9a96e" },
 };
-function Bottoms({ slug, u, outline }: { slug?: string; u: string; outline: string }) {
+
+/** Parte da calça no tronco (coordenadas do tronco, recortada no corpo). */
+function BottomsTorso({ slug, u, outline }: { slug?: string; u: string; outline: string }) {
   const b = slug ? BOTTOMS[slug] : undefined;
   if (!b) return null;
   return (
@@ -1179,16 +1198,29 @@ function Bottoms({ slug, u, outline }: { slug?: string; u: string; outline: stri
         </clipPath>
       </defs>
       <g clipPath={`url(#${u}bodyb)`}>
-        <rect x="-62" y="71" width="124" height="34" fill={b.fill} />
-        <rect x="-62" y="71" width="124" height="4" fill={b.band} />
-        <path d="M-44 75 V104 M44 75 V104" stroke={b.stripe} strokeWidth="4" />
+        <rect x="-62" y={WAIST} width="124" height="30" fill={b.fill} />
+        <rect x="-62" y={WAIST} width="124" height="5" fill={b.band} />
+        {b.stripe && <path d={`M-46 ${WAIST + 5} V104 M46 ${WAIST + 5} V104`} stroke={b.stripe} strokeWidth="4" />}
+        {b.seam && <path d={`M0 ${WAIST + 5} V104`} stroke={b.seam} strokeWidth="1.6" strokeDasharray="3 2" />}
+        {b.long && <rect x="-3" y={WAIST + 0.5} width="6" height="4" rx="1" fill="#e3c27a" stroke={INK} strokeWidth=".8" />}
       </g>
       <path d={BODY} fill="none" stroke={outline} strokeWidth="3" />
-      {/* perninhas do calção sobre as pernas */}
+    </g>
+  );
+}
+
+/** Perninhas da calça (coordenadas da tela, desenhadas antes do corpo). */
+function BottomsLegs({ slug, outline }: { slug?: string; outline: string }) {
+  const b = slug ? BOTTOMS[slug] : undefined;
+  if (!b) return null;
+  const h = b.long ? 25 : 14;
+  return (
+    <g>
       {FEET.map((cx) => (
         <g key={cx}>
-          <rect x={cx - 10} y="80" width="20" height="10" rx="3" fill={b.fill} stroke={outline} strokeWidth="2.5" />
-          <path d={`M${cx + (cx < 0 ? -6 : 6)} 81 V89`} stroke={b.stripe} strokeWidth="3" />
+          <rect x={cx - 9.5} y="72" width="19" height={h} rx="4" fill={b.fill} stroke={outline} strokeWidth="2.5" />
+          {b.stripe && <path d={`M${cx + (cx < 0 ? -6 : 6)} 74 V${72 + h - 1}`} stroke={b.stripe} strokeWidth="3" />}
+          {b.long && <path d={`M${cx - 8} ${72 + h - 4} H${cx + 8}`} stroke={b.band} strokeWidth="2" />}
         </g>
       ))}
     </g>
@@ -1210,6 +1242,14 @@ const CREW = (fill: string) => <path d="M-62 40 Q0 56 62 40" stroke={fill} strok
 
 /** Uniformes esportivos (recortados no corpo, como as demais roupas). */
 const SPORT_OUTFIT: Record<string, () => ReactNode> = {
+  // Camiseta básica (grátis): branca, gola redonda cinza.
+  "camiseta-basica": () => (
+    <>
+      <rect x="-62" y="38" width="124" height="62" fill="#f5f7fa" />
+      {CREW("#c5cdd8")}
+      <path d="M-30 58 q4 3 8 0" stroke="#dde3ea" strokeWidth="2" fill="none" />
+    </>
+  ),
   "camisa-futebol": () => (
     <>
       <rect x="-62" y="38" width="124" height="62" fill="#ffd23f" />
@@ -1381,6 +1421,7 @@ const SLEEVE: Record<string, string> = {
   "camiseta-corrida": "#b6f03c",
   "camisa-ciclismo": "#1d4ed8",
   agasalho: "#1b2d52",
+  "camiseta-basica": "#f5f7fa",
 };
 
 const FEET = [-15, 15];
@@ -2059,9 +2100,10 @@ export function Avatar({
     l: tone(hc, 1.45),
   });
   const hat = HAT[look.hair] ?? HAT.mechas;
+  const full = FULL_OUTFITS.has(eq.roupa ?? "");
   return (
     <svg
-      viewBox={crop ? "-92 -98 184 184" : `${VB.x} ${VB.y} ${VB.w} ${VB.h}`}
+      viewBox={crop ? "-92 -112 184 184" :`${VB.x} ${VB.y} ${VB.w} ${VB.h}`}
       className={cn("block", className)}
       role="img"
       aria-label={title ?? "Seu Vicks"}
@@ -2082,8 +2124,8 @@ export function Avatar({
           opacity=".15"
         />
         <g className={motion}>
-          {!(eq.cabeca && look.hair === "coque") && hair.back}
-          {/* perninhas e pezinhos */}
+          <g transform={`translate(0 ${-LIFT})`}>{!(eq.cabeca && look.hair === "coque") && hair.back}</g>
+          {/* perninhas e pezinhos (na altura do chão; o resto do corpo fica LIFT acima) */}
           {FEET.map((cx) => (
             <g key={cx}>
               {wave && (
@@ -2091,11 +2133,11 @@ export function Avatar({
                 <animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="0.9s" begin={cx < 0 ? "0s" : "0.45s"} repeatCount="indefinite" />
               )}
               <rect
-                x={cx - 7}
-                y="72"
-                width="14"
-                height="28"
-                rx="7"
+                x={cx - 8}
+                y="66"
+                width="16"
+                height="34"
+                rx="8"
                 fill={body}
                 stroke={outline}
                 strokeWidth="2.5"
@@ -2111,6 +2153,8 @@ export function Avatar({
               />
             </g>
           ))}
+          {!full && <BottomsLegs slug={eq.calca} outline={outline} />}
+          <g transform={`translate(0 ${-LIFT})`}>
           {/* bracinhos */}
           {(wave ? [-1] : [-1, 1]).map((s) => (
             <g key={s}>
@@ -2148,8 +2192,10 @@ export function Avatar({
             opacity=".45"
           />
           <Outfit slug={eq.roupa} u={u} outline={outline} />
-          <Bottoms slug={eq.calca} u={u} outline={outline} />
+          {!full && <BottomsTorso slug={eq.calca} u={u} outline={outline} />}
+          </g>
           <Shoes slug={eq.sapatos} />
+          <g transform={`translate(0 ${-LIFT})`}>
           {hair.front}
           {expr === "doente" && <ellipse cx="0" cy="8" rx="44" ry="34" fill="#9ccc65" opacity=".22" />}
           <Face girl={look.base === "mulher"} blink={animated} expr={expr} />
@@ -2174,8 +2220,13 @@ export function Avatar({
           )}
           {expr === "comendo" && <MoodFx expr={expr} treat={treat} />}
           {(expr === "doente" || expr === "machucado") && <MoodFx expr={expr} />}
+          </g>
         </g>
-        {expr !== "comendo" && expr !== "doente" && expr !== "machucado" && <MoodFx expr={expr} />}
+        {expr !== "comendo" && expr !== "doente" && expr !== "machucado" && (
+          <g transform={`translate(0 ${-LIFT})`}>
+            <MoodFx expr={expr} />
+          </g>
+        )}
       </g>
     </svg>
   );
