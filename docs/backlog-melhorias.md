@@ -90,18 +90,17 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
 - ✅ Vídeos de impulso (20/11/2026): seção **/impulso** no menu (ícone foguete), trilha `impulso` (migration
   20261120001200), conteúdo em `content/impulso/MM-AA.md` no formato das aulas de vendas, tela própria por aula
   (vídeo primeiro, depois teoria, prática, caso e síntese) com botão "Marcar impulso como concluído". Módulo 01 "Mente
-  que cresce" com 5 aulas, vídeos TED conferidos no YouTube (legenda pt-BR): 01 Carol Dweck (o poder do "ainda"),
-  02 Angela Duckworth (garra), 03 Simon Sinek (comece pelo porquê), 04 Simon Sinek (líderes e segurança),
-  05 Eduardo Briceño (zona de aprendizado), 06 Josh Kaufman (as primeiras 20 horas), 07 Joel Moraes (mini-hábitos,
-  TEDxSantos, em português). **Próxima: 01-08.** Candidatos em português já conferidos (TEDx Talks, título/duração/id
-  em 20/11): Kau Mascarenhas "Como reiniciar a sua mente e praticar bons hábitos" (crXlh_maURY, 14:07), Milena Brentan
-  "À propósito, vamos falar de propósito" (Z6vo5I8eN8w, 18:05), Murilo Gun "Escolas matam a aprendizagem"
-  (WauIURFTpEc, 15:49). A transcrição do YouTube não abre pela ferramenta: escrever a aula pelo tema e pedir ao aluno
-  que anote as ideias do vídeo, sem atribuir falas ao palestrante.
+  que cresce" com **10 aulas** e vídeos conferidos no YouTube: 01 Carol Dweck (o poder do "ainda"), 02 Angela
+  Duckworth (garra), 03 Simon Sinek (comece pelo porquê), 04 Simon Sinek (líderes e segurança), 05 Eduardo Briceño
+  (zona de aprendizado), 06 Josh Kaufman (as primeiras 20 horas) — TED/TEDx com legenda pt-BR —, e em português:
+  07 Joel Moraes (mini-hábitos), 08 Kau Mascarenhas (reiniciar a mente), 09 Milena Brentan (propósito), 10 Murilo Gun
+  (aprender de verdade). **⏸️ PAUSADO com 10 aulas (decisão do usuário, 21/11/2026); mais tarde faremos mais —
+  próxima seria 01-11 (ou Módulo 02).** Ao retomar: a transcrição do YouTube não abre pela ferramenta; escrever a aula
+  pelo tema e pedir ao aluno que anote as ideias do vídeo, sem atribuir falas ao palestrante.
 
 ## Produção de conteúdo (sessões simultâneas, até 5, com teto comum de 50% da janela de 5h)
 Próxima janela (renova 20/11 às 17h30): retomar juntas CFO (06.4), inglês Nível 1 (Unidade 13, 1085–1091), Provérbios
-(caps. 3–15), vendas para estética (03-01) e vídeos de impulso (01-08).
+(caps. 3–15) e vendas para estética (03-01). Vídeos de impulso: pausados com 10 aulas (não produzir até novo pedido).
 Os itens de conteúdo grande (curso de vendas para estética, mais cursos iniciais, vídeos de impulso e Provérbios)
 são produzidos pelo mesmo sistema das aulas de inglês: skill `aula-ingles` + regras de economia da `melhoria-plataforma`,
 parada automática em 50% e ponto de parada registrado aqui. Fila: inglês (níveis em andamento) → Curso de Formação de CFO → Provérbios → curso de
