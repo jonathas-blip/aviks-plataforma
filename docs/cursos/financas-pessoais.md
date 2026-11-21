@@ -1,0 +1,123 @@
+# Curso: Finanças pessoais
+
+Slug na plataforma: `financas-pessoais` (trilha `financas-pessoais`, opção em `COURSES` de `src/lib/rotina.ts`, "em
+breve" até ter aulas). Aulas em `content/cursos/financas-pessoais/MM-AA.md` (MM = módulo, AA = aula no módulo),
+sincronizadas por `syncFormacao` (`scripts/conteudo.mjs`), igual a Vendas para Estética.
+
+## Público e objetivo
+
+- **Público:** adultos brasileiros que querem pôr a vida financeira em ordem — quem vive no aperto, quem está
+  endividado, quem ganha bem mas não sobra nada, casais e famílias. Não precisa saber matemática financeira.
+- **Objetivo:** sair do curso com o dinheiro organizado, um plano para quitar as dívidas, a reserva de emergência
+  começando e os primeiros investimentos feitos com segurança — e com hábitos que duram.
+- **Regras de conteúdo:**
+  - Educação financeira, **não recomendação de investimento**: a aula explica como cada produto funciona, riscos e
+    custos, e a pessoa decide (cada aula de investimento traz esse aviso).
+  - Nada de promessa de rentabilidade, "fique rico rápido", day trade ou criptomoeda como atalho. Golpes e pirâmides
+    ganham aula própria.
+  - Números e regras brasileiras (Pix, cartão rotativo, cheque especial, FGC, Tesouro Direto, IR). Taxas e limites
+    mudam: a aula diz onde conferir (Banco Central, Tesouro, B3, Receita) e a data da conferência.
+  - O orçamento tem lugar para contribuições e generosidade (dízimo, ofertas, doações), com respeito à fé de cada um.
+  - Personagens fictícios nos estudos de caso (família Souza, a jovem Bia, o casal Marcos e Lu).
+
+## Duração: cerca de 30 dias
+
+Curso livre (decisão de 21/11/2026): **30 aulas de ~30 min**, uma por dia no tempo mínimo da seção Cursos.
+Orçamento por aula igual ao do curso do Claude: teoria ~8 min (≈ 1.300 palavras), vídeo até 8 min, prática + caso
+~10 min (`minutos_aplicacao: 6`), síntese 3 min (`minutos_sintese: 3`).
+
+## Formato das aulas (igual a Vendas para Estética)
+
+- Frontmatter: `curso: financas-pessoais`, `modulo`, `objetivo_modulo`, `aula`, `titulo`, `objetivos` (separados por
+  `|`), `competencias`, `prerequisitos`, `capa` (`img:<chave de content/imagens.json>`), `complexidade`,
+  `minutos_aplicacao`, `minutos_sintese`.
+- Seções: `# Teoria` (`## 1.`, `## 2.`…), `# Aplicação prática` (exercício com a própria vida financeira: planilha,
+  lista, cálculo), `# Estudo de caso`, `# Síntese executiva`, `# Referências`; no fim, o bloco ` ```json videos ``` `
+  com UM vídeo de apoio e o trecho (`inicio`/`fim` em segundos).
+
+## Critério dos vídeos
+
+Só autoridades e instituições reconhecidas, de preferência em português:
+**Banco Central do Brasil** (Cidadania Financeira, "Eu e meu dinheiro"), **CVM** (Portal do Investidor / CVM
+Educacional), **B3** (B3 Educação), **Tesouro Nacional** (Tesouro Direto), **ANBIMA** (Como Investir), **Febraban**
+(Meu Bolso em Dia), **Receita Federal**, **gov.br/Senacon** (Desenrola, consumidor.gov.br), **Sebrae**, **FGV**,
+**Procon-SP**. Vídeo em inglês só se nenhuma fonte brasileira cobrir o tema (marcar EN, legenda em pt-BR).
+Cada vídeo é conferido no YouTube (título, canal, duração e capítulos) **na produção da aula**, com a data.
+Abaixo vai a **fonte preferida** de cada aula; "a confirmar" = link ainda não conferido; nunca inventar link.
+
+## Módulos e aulas (6 módulos × 5 aulas = 30 aulas)
+
+### Módulo 01 — Dinheiro e você: o ponto de partida
+Objetivo: entender a própria relação com o dinheiro, descobrir para onde ele vai e definir metas.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 01-01 | Por que o dinheiro some: comportamento e hábitos | a confirmar (Banco Central — Cidadania Financeira) | — |
+| 01-02 | Raio-X financeiro: quanto entra, quanto sai, quanto deve | a confirmar (Febraban — Meu Bolso em Dia) | — |
+| 01-03 | Anotar os gastos por 30 dias (app, planilha ou caderno) | a confirmar (Banco Central) | — |
+| 01-04 | Sonhos viram metas: curto, médio e longo prazo | a confirmar (CVM Educacional) | — |
+| 01-05 | Dinheiro em família: conversar sem brigar | a confirmar (Sebrae / FGV) | — |
+
+### Módulo 02 — Orçamento que funciona
+Objetivo: montar um orçamento mensal simples, cortar desperdícios sem sofrimento e gastar com consciência.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 02-01 | O orçamento em três caixas: essencial, escolhas e futuro | a confirmar (Banco Central) | — |
+| 02-02 | Contas fixas: aluguel, energia, internet, assinaturas | a confirmar (Procon-SP / Febraban) | — |
+| 02-03 | Generosidade no orçamento: dízimo, ofertas e doações | a confirmar (FGV / Banco Central — planejamento) | — |
+| 02-04 | Compras por impulso, cartão e o "só desta vez" | a confirmar (Banco Central) | — |
+| 02-05 | Renda extra: aumentar a entrada com o que você já sabe | a confirmar (Sebrae) | — |
+
+### Módulo 03 — Sair das dívidas
+Objetivo: conhecer o custo real de cada dívida, priorizar, negociar e não voltar a se endividar.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 03-01 | Juros compostos contra você: rotativo, cheque especial e empréstimos | a confirmar (Banco Central — "Eu e meu dinheiro") | — |
+| 03-02 | Lista de dívidas e ordem de ataque (a mais cara primeiro) | a confirmar (Banco Central) | — |
+| 03-03 | Negociar com o banco: portabilidade, Registrato e Desenrola | a confirmar (Banco Central / gov.br) | — |
+| 03-04 | Nome sujo, cadastro positivo e score | a confirmar (Banco Central / Procon-SP) | — |
+| 03-05 | Golpes e pirâmides: Pix falso, "investimento garantido" e falso parente | a confirmar (Febraban / CVM) | — |
+
+### Módulo 04 — Reserva de emergência e proteção
+Objetivo: montar a reserva de emergência, saber onde guardá-la e proteger a família contra imprevistos.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 04-01 | Quanto guardar: o tamanho da sua reserva | a confirmar (ANBIMA — Como Investir) | — |
+| 04-02 | Onde deixar a reserva: liquidez, segurança e o FGC | a confirmar (Banco Central / B3 Educação) | — |
+| 04-03 | Poupança, CDB de liquidez diária e Tesouro Selic | a confirmar (Tesouro Direto) | — |
+| 04-04 | Seguros e plano de saúde: quando valem a pena | a confirmar (SUSEP / FGV) | — |
+| 04-05 | Previdência: INSS, aposentadoria e planos privados | a confirmar (gov.br — INSS / CVM) | — |
+
+### Módulo 05 — Começar a investir com segurança
+Objetivo: entender os investimentos básicos, risco e prazo, e fazer o primeiro investimento sem medo.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 05-01 | Risco, retorno, prazo e liquidez: o tripé de qualquer investimento | a confirmar (CVM Educacional) | — |
+| 05-02 | Renda fixa: Tesouro Direto, CDB, LCI e LCA | a confirmar (Tesouro Direto / B3 Educação) | — |
+| 05-03 | Fundos e previdência privada: taxas que comem o rendimento | a confirmar (ANBIMA) | — |
+| 05-04 | Ações, FIIs e ETFs: o básico da renda variável | a confirmar (B3 Educação) | — |
+| 05-05 | Abrir conta na corretora e fazer o primeiro investimento | a confirmar (B3 Educação / CVM) | — |
+
+### Módulo 06 — Plano financeiro para a vida
+Objetivo: juntar tudo num plano de longo prazo — impostos, grandes compras, aposentadoria e legado.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 06-01 | Imposto de Renda sem medo: declarar e aproveitar deduções | a confirmar (Receita Federal) | — |
+| 06-02 | Casa própria, carro e grandes compras: financiar, consórcio ou juntar | a confirmar (Banco Central) | — |
+| 06-03 | Aposentadoria: quanto juntar para a independência financeira | a confirmar (CVM / FGV) | — |
+| 06-04 | Ensinar os filhos sobre dinheiro e deixar legado | a confirmar (Banco Central — educação financeira nas escolas) | — |
+| 06-05 | Seu plano financeiro de 12 meses (com revisão mensal) | a confirmar (Banco Central / Sebrae) | — |
+
+## Produção
+
+Cada aula ≈ 30 min (ver orçamento acima). Fila: **depois do curso do Claude** (item 9 do backlog). Produzir por
+módulo; registrar aqui o ponto de parada.
+
+| Aula | Status |
+|---|---|
+| 01-01 a 06-05 | a escrever (vídeos a confirmar na produção) |

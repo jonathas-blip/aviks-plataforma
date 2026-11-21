@@ -57,11 +57,14 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
      Lucas 1–6, João 1, Salmo 90. Próximo (decidido em 21/11): terminar **Lucas (7–24)** e seguir com **Atos (1–28)**.
 9. ⬜ **Curso "Claude do básico ao avançado"** — prioridade: começa **assim que o Impulso parar** (não espera
    Vendas). Ver Cursos abaixo.
-10. ⬜ Mais cursos iniciais — temas escolhidos em 21/11: **Finanças pessoais** (organizar o dinheiro, sair das
-   dívidas, reserva, começar a investir), **Liderança e gestão** (liderar pessoas, feedback, reuniões, equipes) e
-   **Comunicação e oratória** (falar em público, apresentar, escrever com clareza, negociar). Mesmo formato de Vendas
-   (teoria, vídeo verificado, prática, caso, síntese), cada um com plano em `docs/cursos/` aprovado pelo usuário
-   antes de produzir; entram em COURSES (src/lib/rotina.ts) e Meus Cursos. Fila de produção: depois do curso do Claude.
+10. 🔨 Mais cursos iniciais — **planos aprovados em 21/11** e cursos no ar como **"em breve"**: **Finanças pessoais**
+   (`docs/cursos/financas-pessoais.md`), **Liderança e gestão** (`lideranca-gestao.md`) e **Comunicação e oratória**
+   (`comunicacao-oratoria.md`), cada um com 6 módulos × 5 aulas de ~30 min (~30 dias), mesmo formato de Vendas.
+   Ligados: trilhas por migration (`20261121000700_cursos_livres_planejados.sql`), `COURSES` com `ativo: false`,
+   caixas em Meus Cursos e páginas `/cursos/<slug>` com o plano (dados em `src/lib/cursos-planejados.ts`).
+   Vídeos: fonte preferida por aula no plano; links a conferir na produção. **Fila de produção: depois do curso do
+   Claude.** Ao produzir: adicionar `syncFormacao` da pasta `content/cursos/<slug>` em `scripts/conteudo.mjs`, trocar
+   a página "em breve" por uma como a de Vendas, tirar o curso de `cursos-planejados.ts` e ligar `ativo: true`.
 11. 🔨 **Curso de francês (pedido de 21/11)** — estrutura **aprovada** e plataforma pronta (21/11, plano em
    `docs/curso-frances.md`): 4 níveis × 91 aulas, sequência 21001–24091 em `content/frances/`, teste de nível próprio
    (20 questões A1–B1+), nível guardado por idioma, voz e reconhecimento em francês, troca de idioma em /plano pelo

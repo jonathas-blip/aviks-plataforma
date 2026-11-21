@@ -1,0 +1,120 @@
+# Curso: Liderança e gestão
+
+Slug na plataforma: `lideranca-gestao` (trilha `lideranca-gestao`, opção em `COURSES` de `src/lib/rotina.ts`, "em
+breve" até ter aulas). Aulas em `content/cursos/lideranca-gestao/MM-AA.md` (MM = módulo, AA = aula no módulo),
+sincronizadas por `syncFormacao` (`scripts/conteudo.mjs`), igual a Vendas para Estética.
+
+## Público e objetivo
+
+- **Público:** quem lidera ou vai liderar pessoas — novos gestores, coordenadores, supervisores, donos de pequenos
+  negócios, líderes de ministério e de voluntários. Serve para quem foi promovido "por ser bom tecnicamente" e agora
+  precisa cuidar de gente.
+- **Objetivo:** liderar com clareza e respeito — conhecer o próprio estilo, dar e receber feedback, conduzir reuniões
+  produtivas, delegar, montar e desenvolver equipes, lidar com conflitos e entregar resultado sem perder as pessoas.
+- **Regras de conteúdo:**
+  - Prático: cada aula termina com uma ferramenta para usar na segunda-feira (roteiro, checklist, modelo de 1:1).
+  - Liderança como serviço e exemplo (caráter, integridade, cuidado com as pessoas), sem frases de efeito vazias.
+  - Temas de RH e lei (demissão, assédio, CLT) com o cuidado de mandar procurar o RH ou o jurídico da empresa.
+  - Personagens fictícios nos estudos de caso (a supervisora Carla recém-promovida, o dono de padaria Seu Antônio,
+    a líder de voluntários Renata).
+
+## Duração: cerca de 30 dias
+
+Curso livre (decisão de 21/11/2026): **30 aulas de ~30 min**, uma por dia no tempo mínimo da seção Cursos.
+Orçamento por aula igual ao do curso do Claude: teoria ~8 min (≈ 1.300 palavras), vídeo até 8 min, prática + caso
+~10 min (`minutos_aplicacao: 6`), síntese 3 min (`minutos_sintese: 3`).
+
+## Formato das aulas (igual a Vendas para Estética)
+
+- Frontmatter: `curso: lideranca-gestao`, `modulo`, `objetivo_modulo`, `aula`, `titulo`, `objetivos` (separados por
+  `|`), `competencias`, `prerequisitos`, `capa` (`img:<chave de content/imagens.json>`), `complexidade`,
+  `minutos_aplicacao`, `minutos_sintese`.
+- Seções: `# Teoria` (`## 1.`, `## 2.`…), `# Aplicação prática` (ferramenta para aplicar na equipe real),
+  `# Estudo de caso`, `# Síntese executiva`, `# Referências`; no fim, o bloco ` ```json videos ``` ` com UM vídeo de
+  apoio e o trecho (`inicio`/`fim` em segundos).
+
+## Critério dos vídeos
+
+Só escolas e autoridades reconhecidas, de preferência em português: **FGV**, **Fundação Dom Cabral**, **Insper**,
+**USP/FEA**, **Sebrae**, **Senac**; em inglês (marcar EN, legenda em pt-BR): **Harvard Business Review**, **Harvard
+Business School**, **Stanford GSB**, **Knowledge at Wharton**, **INSEAD**, **MIT Sloan**, e palestras TED de autores
+reconhecidos no tema (ex.: Simon Sinek, Amy Edmondson, Kim Scott). Cada vídeo é conferido no YouTube (título, canal,
+duração e capítulos) **na produção da aula**, com a data. Abaixo vai a **fonte preferida** de cada aula;
+"a confirmar" = link ainda não conferido; nunca inventar link.
+
+## Módulos e aulas (6 módulos × 5 aulas = 30 aulas)
+
+### Módulo 01 — O que é liderar
+Objetivo: entender a diferença entre chefiar e liderar, conhecer o próprio estilo e o peso do exemplo.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 01-01 | De colega a líder: a virada de chave | a confirmar (HBR / FGV) | — |
+| 01-02 | Liderança é serviço: caráter, exemplo e confiança | a confirmar (Fundação Dom Cabral / TED — Simon Sinek) | — |
+| 01-03 | Estilos de liderança e quando usar cada um | a confirmar (FGV / HBR) | — |
+| 01-04 | Propósito: explicar o porquê antes do como | a confirmar (TED — Simon Sinek) | — |
+| 01-05 | Autoconhecimento: forças, pontos cegos e inteligência emocional | a confirmar (HBR / Insper) | — |
+
+### Módulo 02 — Feedback que faz crescer
+Objetivo: dar e receber feedback com franqueza e cuidado, elogiar bem e corrigir sem humilhar.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 02-01 | Por que o feedback falha (e como fazer dar certo) | a confirmar (HBR / Stanford GSB) | — |
+| 02-02 | O modelo SCI: situação, comportamento e impacto | a confirmar (FGV / Insper) | — |
+| 02-03 | Franqueza com cuidado: ser direto sem ser duro | a confirmar (TED/HBR — Kim Scott, Radical Candor) | — |
+| 02-04 | Reconhecer e elogiar: o feedback positivo que motiva | a confirmar (Wharton / FGV) | — |
+| 02-05 | Receber feedback (inclusive do seu chefe e da equipe) | a confirmar (HBR) | — |
+
+### Módulo 03 — Reuniões e conversas que resolvem
+Objetivo: conduzir reuniões curtas e produtivas, fazer conversas individuais (1:1) e encaminhar decisões.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 03-01 | Reunião precisa existir? Objetivo, pauta e convidados certos | a confirmar (HBR / Sebrae) | — |
+| 03-02 | Conduzir a reunião: tempo, foco e participação de todos | a confirmar (FGV / HBR) | — |
+| 03-03 | Decisões e próximos passos: a ata que funciona | a confirmar (Sebrae / Insper) | — |
+| 03-04 | A conversa 1:1: o encontro mais importante do líder | a confirmar (Stanford GSB / HBR) | — |
+| 03-05 | Conversas difíceis: desempenho, atrasos e comportamento | a confirmar (HBR / Harvard PON) | — |
+
+### Módulo 04 — Montar e desenvolver equipes
+Objetivo: contratar bem, integrar quem chega, delegar com clareza e desenvolver as pessoas.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 04-01 | Contratar bem: perfil, entrevista e decisão | a confirmar (Sebrae / HBR) | — |
+| 04-02 | Os primeiros 90 dias de quem chega (onboarding) | a confirmar (Fundação Dom Cabral / HBR) | — |
+| 04-03 | Delegar: o quê, para quem e como acompanhar | a confirmar (FGV / HBR) | — |
+| 04-04 | Desenvolver pessoas: plano de desenvolvimento e sucessores | a confirmar (Insper / FGV) | — |
+| 04-05 | Segurança psicológica: a equipe que fala e aprende | a confirmar (TED — Amy Edmondson / HBS) | — |
+
+### Módulo 05 — Gestão do dia a dia e resultados
+Objetivo: transformar estratégia em metas claras, acompanhar indicadores e organizar o trabalho da equipe.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 05-01 | Metas que todos entendem (SMART e OKR sem complicação) | a confirmar (FGV / MIT Sloan) | — |
+| 05-02 | Indicadores: o painel da equipe | a confirmar (Sebrae / FGV) | — |
+| 05-03 | Prioridades e tempo do líder: urgente, importante e o "não" | a confirmar (HBR / Insper) | — |
+| 05-04 | Melhorar processos: PDCA e o erro como aprendizado | a confirmar (Sebrae / Senac) | — |
+| 05-05 | Motivação e engajamento: o que realmente move as pessoas | a confirmar (TED — Dan Pink / Wharton) | — |
+
+### Módulo 06 — Conflitos, mudanças e o líder que você quer ser
+Objetivo: mediar conflitos, conduzir mudanças, cuidar da cultura e de si mesmo, e montar o plano de liderança.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 06-01 | Conflitos na equipe: mediar sem tomar partido | a confirmar (Harvard PON / FGV) | — |
+| 06-02 | Liderar mudanças: comunicar, ouvir e sustentar | a confirmar (HBS — John Kotter / FDC) | — |
+| 06-03 | Cultura e ética: o que você tolera é o que você ensina | a confirmar (Wharton / FGV) | — |
+| 06-04 | Liderar em tempos difíceis sem se esgotar | a confirmar (HBR / Insper) | — |
+| 06-05 | Seu plano de liderança para os próximos 90 dias | a confirmar (Fundação Dom Cabral / FGV) | — |
+
+## Produção
+
+Cada aula ≈ 30 min (ver orçamento acima). Fila: **depois do curso do Claude** (item 9 do backlog). Produzir por
+módulo; registrar aqui o ponto de parada.
+
+| Aula | Status |
+|---|---|
+| 01-01 a 06-05 | a escrever (vídeos a confirmar na produção) |

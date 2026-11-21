@@ -5,6 +5,7 @@ import { getSessionContext } from "@/lib/auth";
 import { CFO_MODULES, courseLessons, getMyLessonProgress, getTrack } from "@/lib/data/formacao";
 import { getFinanceBlockProgress } from "@/lib/data/plano";
 import { PageHeader } from "@/components/ui";
+import { CursosEmBreve } from "./curso-planejado";
 
 export const metadata: Metadata = { title: "Meus Cursos" };
 
@@ -98,6 +99,8 @@ export default async function MeusCursosPage() {
             </span>
           </div>
         </Link>
+
+        <CursosEmBreve />
       </div>
     </div>
   );

@@ -1,0 +1,123 @@
+# Curso: Comunicação e oratória
+
+Slug na plataforma: `comunicacao-oratoria` (trilha `comunicacao-oratoria`, opção em `COURSES` de
+`src/lib/rotina.ts`, "em breve" até ter aulas). Aulas em `content/cursos/comunicacao-oratoria/MM-AA.md`
+(MM = módulo, AA = aula no módulo), sincronizadas por `syncFormacao` (`scripts/conteudo.mjs`), igual a Vendas para
+Estética.
+
+## Público e objetivo
+
+- **Público:** qualquer adulto que precisa se comunicar melhor — quem trava para falar em público, profissionais que
+  apresentam em reuniões, líderes, vendedores, professores, quem fala na igreja ou em eventos, quem vai fazer
+  entrevista de emprego.
+- **Objetivo:** falar com segurança e clareza em qualquer situação — vencer o nervosismo, estruturar uma fala,
+  apresentar ideias com slides e histórias, escrever e-mails e textos claros, ouvir de verdade e negociar ganhando
+  junto com o outro.
+- **Regras de conteúdo:**
+  - Muito exercício: gravar a própria voz no celular, cronometrar, reescrever, ensaiar (cada aula tem um).
+  - Comunicação honesta: persuadir com argumentos e respeito, nunca manipular.
+  - Exemplos do dia a dia brasileiro (reunião de trabalho, apresentação na faculdade, palavra na igreja, entrevista,
+    negociação de salário, conversa com o cliente).
+  - Personagens fictícios nos estudos de caso (o analista Diego que trava em reunião, a professora Sandra, o
+    microempreendedor Paulo).
+
+## Duração: cerca de 30 dias
+
+Curso livre (decisão de 21/11/2026): **30 aulas de ~30 min**, uma por dia no tempo mínimo da seção Cursos.
+Orçamento por aula igual ao do curso do Claude: teoria ~8 min (≈ 1.300 palavras), vídeo até 8 min, prática + caso
+~10 min (`minutos_aplicacao: 6`), síntese 3 min (`minutos_sintese: 3`).
+
+## Formato das aulas (igual a Vendas para Estética)
+
+- Frontmatter: `curso: comunicacao-oratoria`, `modulo`, `objetivo_modulo`, `aula`, `titulo`, `objetivos` (separados
+  por `|`), `competencias`, `prerequisitos`, `capa` (`img:<chave de content/imagens.json>`), `complexidade`,
+  `minutos_aplicacao`, `minutos_sintese`.
+- Seções: `# Teoria` (`## 1.`, `## 2.`…), `# Aplicação prática` (exercício de fala ou escrita), `# Estudo de caso`,
+  `# Síntese executiva`, `# Referências`; no fim, o bloco ` ```json videos ``` ` com UM vídeo de apoio e o trecho
+  (`inicio`/`fim` em segundos).
+
+## Critério dos vídeos
+
+Só escolas e autoridades reconhecidas, de preferência em português: **FGV**, **Insper**, **USP**, **Senac**,
+**Sebrae**, **Fundação Dom Cabral**; em inglês (marcar EN, legenda em pt-BR): **Stanford GSB** (Matt Abrahams, "Think
+Fast, Talk Smart"), **Harvard Business Review**, **Harvard Program on Negotiation**, **Knowledge at Wharton**, e
+palestras **TED** de autores reconhecidos no tema (ex.: Chris Anderson, Julian Treasure, William Ury). Cada vídeo é
+conferido no YouTube (título, canal, duração e capítulos) **na produção da aula**, com a data. Abaixo vai a **fonte
+preferida** de cada aula; "a confirmar" = link ainda não conferido; nunca inventar link.
+
+## Módulos e aulas (6 módulos × 5 aulas = 30 aulas)
+
+### Módulo 01 — Fundamentos da boa comunicação
+Objetivo: entender o que faz uma mensagem chegar ao outro, conhecer o próprio jeito de falar e aprender a ouvir.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 01-01 | Comunicar é ser entendido: emissor, mensagem e ouvinte | a confirmar (FGV / Senac) | — |
+| 01-02 | Escuta ativa: ouvir para entender, não para responder | a confirmar (TED — Julian Treasure / HBR) | — |
+| 01-03 | Voz, ritmo e pausas: o instrumento que você já tem | a confirmar (TED — Julian Treasure) | — |
+| 01-04 | Linguagem corporal: postura, olhar e gestos | a confirmar (Stanford GSB / HBR) | — |
+| 01-05 | Clareza: falar simples sem ser simplista | a confirmar (Stanford GSB — Matt Abrahams) | — |
+
+### Módulo 02 — Vencer o medo de falar em público
+Objetivo: entender o nervosismo, usá-lo a favor e ganhar confiança com preparo e prática.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 02-01 | Por que dá frio na barriga (e por que é normal) | a confirmar (Stanford GSB — Matt Abrahams) | — |
+| 02-02 | Técnicas para acalmar o corpo antes e durante a fala | a confirmar (Stanford GSB / HBR) | — |
+| 02-03 | Preparação e ensaio: o segredo de quem parece natural | a confirmar (TED — Chris Anderson) | — |
+| 02-04 | Falar de improviso: responder bem sem ter preparado | a confirmar (Stanford GSB — "Think Fast, Talk Smart") | — |
+| 02-05 | Lidar com branco, erro e pergunta difícil | a confirmar (Stanford GSB / Insper) | — |
+
+### Módulo 03 — Estruturar e apresentar ideias
+Objetivo: organizar uma fala com começo, meio e fim, contar histórias e usar slides que ajudam.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 03-01 | Estrutura de uma boa fala: abertura, mensagem central e fecho | a confirmar (TED — Chris Anderson) | — |
+| 03-02 | Contar histórias que prendem a atenção | a confirmar (Stanford GSB / Wharton) | — |
+| 03-03 | Slides que ajudam (e os que atrapalham) | a confirmar (HBR / FGV) | — |
+| 03-04 | Apresentar números e resultados para a diretoria | a confirmar (HBR / Insper) | — |
+| 03-05 | Falar em reuniões, vídeo-chamadas e para pequenos grupos | a confirmar (HBR / Senac) | — |
+
+### Módulo 04 — Escrever com clareza
+Objetivo: escrever e-mails, mensagens e textos profissionais claros, curtos e corretos.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 04-01 | A regra de ouro: o leitor primeiro (e o mais importante no começo) | a confirmar (HBR / FGV) | — |
+| 04-02 | E-mails profissionais que são lidos e respondidos | a confirmar (Senac / Sebrae) | — |
+| 04-03 | WhatsApp e mensagens no trabalho: tom, áudio ou texto | a confirmar (Sebrae) | — |
+| 04-04 | Relatórios e resumos executivos | a confirmar (FGV / Insper) | — |
+| 04-05 | Revisar: cortar, simplificar e corrigir (com ajuda da IA) | a confirmar (USP / FGV) | — |
+
+### Módulo 05 — Persuadir e negociar
+Objetivo: defender ideias com bons argumentos e negociar acordos em que os dois lados ganham.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 05-01 | Persuasão ética: argumentos, credibilidade e emoção | a confirmar (Wharton / HBR) | — |
+| 05-02 | Negociação: interesses, não posições | a confirmar (TED — William Ury / Harvard PON) | — |
+| 05-03 | Preparar uma negociação: alternativas, limites e concessões | a confirmar (Harvard PON / FGV) | — |
+| 05-04 | Negociar salário, prazo e preço no dia a dia | a confirmar (HBR / Insper) | — |
+| 05-05 | Dizer "não" e lidar com objeções sem romper a relação | a confirmar (Harvard PON / HBR) | — |
+
+### Módulo 06 — Comunicação em situações especiais
+Objetivo: aplicar tudo em momentos que pesam — entrevistas, conversas difíceis, crises e falas especiais.
+
+| Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
+|---|---|---|---|
+| 06-01 | Entrevista de emprego: contar a sua história | a confirmar (Insper / Senac) | — |
+| 06-02 | Conversas difíceis com empatia (comunicação não violenta) | a confirmar (HBR / FGV) | — |
+| 06-03 | Falar em ocasiões especiais: homenagem, culto, casamento, despedida | a confirmar (TED / Senac) | — |
+| 06-04 | Comunicação em crise: errar, admitir e reconstruir confiança | a confirmar (HBR / Wharton) | — |
+| 06-05 | Seu plano de prática: a apresentação final gravada | a confirmar (Stanford GSB / TED) | — |
+
+## Produção
+
+Cada aula ≈ 30 min (ver orçamento acima). Fila: **depois do curso do Claude** (item 9 do backlog). Produzir por
+módulo; registrar aqui o ponto de parada.
+
+| Aula | Status |
+|---|---|
+| 01-01 a 06-05 | a escrever (vídeos a confirmar na produção) |
