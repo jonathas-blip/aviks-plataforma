@@ -78,42 +78,34 @@ Objetivo: precificar com segurança, montar pacotes e planos de manutenção e f
 
 | 04-05 | Converter quem "só está olhando" | [Como vender para quem só olha? 6 dicas](https://www.youtube.com/watch?v=lZK0nDV-ayA) (Sebrae PR, 6:40) | 0:00–6:40 |
 
+> **Reorganização de 21/11/2026:** cursos livres têm ~30 dias (6 módulos × 5 aulas). O curso passa a ter 30 aulas: o
+> antigo Módulo 06 (Instagram) virou a aula 05-05, e o módulo do Claude passou a ser o Módulo 06, com 5 aulas. A métrica
+> "números das vendas" já está coberta na aula 02-05 (funil). Vídeos novos devem ter até ~8 min (aula de 20–30 min).
+
 ### Módulo 05 — Pós-venda, fidelização e indicação
-Objetivo: fazer a cliente voltar, indicar e confiar — com acompanhamento, cuidado nas reclamações e números simples.
+Objetivo: fazer a cliente voltar, indicar e confiar — com acompanhamento, cuidado nas reclamações e presença no Instagram.
 
 | Aula | Título | Vídeo de apoio (canal) | Trecho |
 |---|---|---|---|
-| 05-01 | Pós-venda que encanta | [Como ter um pós-venda de sucesso sendo MEI](https://www.youtube.com/watch?v=dHQcRNEacvg) (Sebrae PR, 11:34) | 0:00–11:34 |
+| 05-01 | Pós-venda que encanta | [3 passos práticos para encantar seus clientes](https://www.youtube.com/watch?v=3D6QGBYljlE) (Sebrae PR, 7:15) | 0:28–6:28 (capítulos "O que é encantamento?" a "Como criar expectativa") |
 | 05-02 | O que faz a cliente voltar | [Descubra o que faz seus clientes voltarem](https://www.youtube.com/watch?v=HgMAJiFplRk) (Sebrae, 7:58) | 0:00–7:58 |
 | 05-03 | Reclamações e clientes insatisfeitas | [Como agir com clientes insatisfeitos? 4 dicas](https://www.youtube.com/watch?v=I7ltAxVEOn0) (Sebrae PR, 6:14) | 0:00–6:14 |
-| 05-04 | Relacionamento e indicações | [Marketing de relacionamento: a chave para melhores resultados](https://www.youtube.com/watch?v=EXc0s5vkGiY) (Sebrae PR, 41:25) | trecho a confirmar (sem capítulos; escolher ~10 min) |
-| 05-05 | Os números das vendas da clínica | a confirmar | — |
+| 05-04 | Relacionamento, recorrência e indicações | [Como transformar clientes em vendas recorrentes — Tainá Froner](https://www.youtube.com/watch?v=eUqea7QHRvk) (Sebrae Talks, 5:14) | 0:00–5:14 |
+| 05-05 | Instagram que atrai a cliente certa (sem promessas) | [Por que meu Instagram não traz clientes?](https://www.youtube.com/watch?v=-ANe_M15bEs) (Sebrae PR, 7:24) | 0:00–7:24 |
 
-### Módulo 06 — Instagram e conteúdo que atrai clientes
-Objetivo: usar o Instagram para atrair a cliente certa com conteúdo educativo, sem promessas de resultado.
-
-| Aula | Título | Vídeo de apoio (canal) | Trecho |
-|---|---|---|---|
-| 06-01 | Perfil profissional que transmite confiança | [Por que meu Instagram não traz clientes?](https://www.youtube.com/watch?v=-ANe_M15bEs) (Sebrae PR, 7:24) | 0:00–7:24 |
-| 06-02 | Conteúdo educativo sem promessa de resultado | a confirmar | — |
-| 06-03 | Do seguidor à conversa no direct | [Encontre novos clientes com o Instagram](https://www.youtube.com/watch?v=0wsp2-GHtgE) (Sebrae PR, 1:10:30) | trecho a confirmar (sem capítulos; escolher ~10 min) |
-| 06-04 | Calendário de conteúdo da clínica | a confirmar | — |
-
-### Módulo 07 — Como usar o Claude para potencializar as vendas
+### Módulo 06 — Como usar o Claude para potencializar as vendas
 Objetivo: usar o Claude como assistente comercial — com prompts prontos para atendimento, WhatsApp, pós-venda, roteiro de
 avaliação, objeções e Instagram — sempre revisando o texto e protegendo os dados das clientes.
 
 | Aula | Título | Vídeo de apoio (canal) | Trecho |
 |---|---|---|---|
-| 07-01 | Primeiros passos com o Claude | [Getting started with Claude.ai](https://www.youtube.com/watch?v=0vZ_UVLhSQQ) (Anthropic, 5:19, EN) | 0:00–5:19 |
-| 07-02 | Como fazer bons pedidos (prompts) | [Prompting 101 — Code w/ Claude](https://www.youtube.com/watch?v=ysPbXH0LpIE) (Anthropic, 24:52, EN) | 3:57–13:07 (capítulos "Prompt structure" a "Background detail") |
-| 07-03 | Um projeto "Minha clínica" no Claude | [Getting started with projects in Claude.ai](https://www.youtube.com/watch?v=GJ5jTgcbRHA) (Anthropic, 7:08, EN) | 0:00–7:08 |
-| 07-04 | Prompts para atendimento e WhatsApp | [Behind the prompt: Prompting tips for Claude.ai](https://www.youtube.com/watch?v=OfUn6HjwXhI) (Anthropic, 3:36, EN) | 1:05–3:09 (capítulos "Prompt Engineering" a "Thinking tags") |
-| 07-05 | Prompts para o roteiro de avaliação e para objeções | [Prompting 101 — Code w/ Claude](https://www.youtube.com/watch?v=ysPbXH0LpIE) (Anthropic, EN) | 13:07–15:55 (capítulo "Examples") |
-| 07-06 | Prompts para pós-venda e conteúdo de Instagram | a confirmar | — |
-| 07-07 | Cuidados: LGPD, revisão humana e ética no uso de IA | a confirmar | — |
+| 06-01 | Primeiros passos com o Claude e o projeto "Minha clínica" | [Getting started with Claude.ai](https://www.youtube.com/watch?v=0vZ_UVLhSQQ) (Anthropic, 5:19, EN) | 0:00–5:19 |
+| 06-02 | Como fazer bons pedidos (prompts) | [Prompting 101 — Code w/ Claude](https://www.youtube.com/watch?v=ysPbXH0LpIE) (Anthropic, 24:52, EN) | 3:57–8:47 (capítulos "Prompt structure" e "Task context") |
+| 06-03 | Prompts para atendimento, WhatsApp e roteiro de avaliação | [Getting started with projects in Claude.ai](https://www.youtube.com/watch?v=GJ5jTgcbRHA) (Anthropic, 7:08, EN) | 0:00–7:08 |
+| 06-04 | Prompts para objeções, pós-venda e Instagram | [Behind the prompt: Prompting tips for Claude.ai](https://www.youtube.com/watch?v=OfUn6HjwXhI) (Anthropic, 3:36, EN) | 1:05–3:09 (capítulos "Prompt Engineering" a "Thinking tags") |
+| 06-05 | Cuidados: LGPD, revisão humana e ética no uso de IA | [Prompting 101 — Code w/ Claude](https://www.youtube.com/watch?v=ysPbXH0LpIE) (Anthropic, EN) | 13:07–15:55 (capítulo "Examples") — provisório; trocar por vídeo sobre privacidade/uso responsável se encontrar um de fonte reconhecida |
 
-Prompts que o módulo 07 vai trazer (prontos para copiar e adaptar):
+Prompts que o módulo 06 vai trazer (prontos para copiar e adaptar):
 - **Atendimento:** resposta cordial a quem pergunta "quanto custa?" sem jogar só o preço; convite para avaliação.
 - **WhatsApp:** confirmação de horário, lembrete na véspera, retomada de quem sumiu, mensagem de remarcação.
 - **Roteiro de consulta de avaliação:** perguntas de diagnóstico a partir da queixa; checklist do que explicar.
@@ -137,11 +129,13 @@ Produzir por módulo; registrar aqui o ponto de parada.
 | 02-01 a 02-05 | prontas (vídeos confirmados); commitadas, aguardando publicação |
 | 03-01 a 03-05 | prontas (vídeos confirmados); commitadas no branch, aguardando publicação |
 | 04-01 a 04-05 | prontas (vídeos confirmados; 04-03 trocou para o vídeo do Sebrae sobre descontos); commitadas no branch, aguardando publicação |
-| 05-01 a 07-07 | a escrever (vídeos de 05-05, 06-02, 06-04, 07-06, 07-07 a confirmar; trechos de 05-04 e 06-03 a escolher) |
+| 05-01 e 05-02 | prontas (vídeos confirmados); commitadas no branch |
+| 05-03 a 06-05 | a escrever (todos com vídeo definido; 05-04 conferido só pela busca do YouTube; 06-05 com vídeo provisório) |
 
-**Ponto de parada (20/11/2026, 3ª sessão):** Módulos 01 a 04 completos (20 aulas). Próximo: aula 05-01. Módulos 03 e
-04 escritos com a janela de 19% → ~41% (5 produções juntas). Publicação dos Módulos 03 e 04 pendente: push bloqueado
-nesta sessão; commits no branch `claude/curso-vendas-estetica-b6ff88`.
+**Ponto de parada (21/11/2026, 4ª sessão):** Módulos 01 a 04 publicados; 05-01 e 05-02 prontas. Próximo: aula 05-03.
+Plano reorganizado para 6 módulos × 5 aulas (30 aulas). Janela de 21% → 41% (4 produções juntas; parei antes de 50%).
+
+Histórico — 3ª sessão: Módulos 03 e 04 (publicados pela sessão principal).
 
 Histórico — 2ª sessão: Módulo 02 (publicado pela sessão principal).
 
