@@ -435,10 +435,18 @@ export async function getStudyStats(userId: string) {
       group by study_date order by study_date`;
     const byDate = new Map(days.map((d) => [d.date, d]));
 
-    // Sequência: dias seguidos com ao menos uma seção concluída (hoje conta quando já houver conclusão).
+    // Dia ativo = ao menos uma seção da rotina concluída: aula/estudo, treino ou meta de leitura do dia.
+    const extra = await tx<{ date: string }[]>`
+      select to_char(checkin_date, 'YYYY-MM-DD') as date from public.workout_checkins where user_id = ${userId}
+      union
+      select to_char(log_date, 'YYYY-MM-DD') from public.reading_logs where user_id = ${userId}
+      group by log_date having sum(pages) >= max(goal)`;
+    const active = new Set([...days.filter((d) => d.done > 0).map((d) => d.date), ...extra.map((e) => e.date)]);
+
+    // Sequência: dias ativos seguidos (hoje conta quando já houver conclusão).
     let streak = 0;
-    let cursor = byDate.get(today)?.done ? today : addDays(today, -1);
-    while (byDate.get(cursor)?.done) {
+    let cursor = active.has(today) ? today : addDays(today, -1);
+    while (active.has(cursor)) {
       streak++;
       cursor = addDays(cursor, -1);
     }
@@ -446,10 +454,10 @@ export async function getStudyStats(userId: string) {
     let bestStreak = 0;
     let run = 0;
     let prev: string | null = null;
-    for (const d of days) {
-      run = d.done > 0 ? (prev && addDays(prev, 1) === d.date && run > 0 ? run + 1 : 1) : 0;
+    for (const date of [...active].sort()) {
+      run = prev && addDays(prev, 1) === date ? run + 1 : 1;
       bestStreak = Math.max(bestStreak, run);
-      prev = d.date;
+      prev = date;
     }
 
     const sections = days.reduce((sum, d) => sum + d.done, 0);
