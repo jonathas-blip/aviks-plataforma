@@ -165,8 +165,10 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
         </button>
         <p className={cn("mt-2 text-center text-xs", pet.sleeping ? "text-white/80" : "text-navy-900/70")}>
           {pet.sleeping
-            ? `😴 Dormindo: +${SLEEP_PER_HOUR} de energia por hora · cheio em ~${fmtWait(minutesToFull(pet.energia))}`
-            : `O sono recupera ${SLEEP_PER_HOUR} de energia por hora: a barra vazia enche em 2h30.`}
+            ? pet.energia >= 100
+              ? "⚡ Energia cheia! Ele continua dormindo até você acordar."
+              : `😴 Dormindo: +${SLEEP_PER_HOUR} de energia por hora · cheio em ~${fmtWait(minutesToFull(pet.energia))}`
+            : `O sono recupera ${SLEEP_PER_HOUR} de energia por hora. Ele dorme até você acordar: bom para a noite.`}
         </p>
         {msg && !msg.ok && (
           <p role="alert" className="mt-2 rounded-lg bg-[#b42318]/85 px-3 py-2 text-center text-sm font-semibold text-white">

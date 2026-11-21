@@ -1,12 +1,14 @@
 /**
  * Vicks bichinho virtual: quatro barras de 0 a 100 que mudam com o tempo e com os cuidados.
- * - Fome (100 = de barriga cheia): cai 1,5/h (~36 por dia). Comida do mercado repõe.
- * - Energia: cai 1/h acordado e sobe 40/h dormindo (vazia → cheia em 2h30). Brincar gasta 10.
- * - Alegria: cai 1,2/h. Brincar (grátis) e algumas comidas repõem.
+ * Ritmo pensado para 3 visitas por dia (manhã, almoço, noite), com desafio mas sem tomar o dia da pessoa:
+ * - Fome (100 = de barriga cheia): cai 6/h acordado e 2/h dormindo (~2 refeições por dia). Comida do mercado repõe.
+ * - Energia: cai 4/h acordado e sobe 40/h dormindo (vazia → cheia em 2h30). Brincar gasta 15: precisa dormir todo dia.
+ *   Dorme até a pessoa acordar (pode passar a noite dormindo, gastando pouco).
+ * - Alegria: cai 4/h acordado e 1/h dormindo (~3 brincadeiras por dia). Brincar (grátis) e algumas comidas repõem.
  * - Saúde: cai com descuido (fome, sem dormir, sem brincar) e volta sozinha quando ele está bem cuidado.
  * Condições (a farmácia não dá vida, só cura): saúde < SICK_AT = doente (remédio); azar ao brincar = machucado (curativo).
  * Doente ou machucado, o Vicks não brinca e a alegria cai mais rápido até ser tratado.
- * Economia: itens de 1 a 3 Vicoins; manter o Vicks bem custa ~1 a 2 Vicoins por dia (o dia rende até ~14),
+ * Economia: itens de 1 a 3 Vicoins; manter o Vicks bem custa ~4 Vicoins por dia (o dia rende até ~14),
  * para sobrar para roupas e cenários.
  */
 
@@ -49,7 +51,7 @@ export const consumableBySlug = (slug: string) => CONSUMABLES.find((c) => c.slug
 export const START: Bars = { fome: 80, energia: 80, alegria: 80, saude: 100 };
 /** Saúde abaixo disto = doente. Ao tomar o remédio, a saúde volta a pelo menos CURED_HEALTH (para não recair na hora). */
 export const SICK_AT = 30;
-/** Sono: 40 pontos de energia por hora (barra vazia enche em 2h30; 15 min = 1 brincadeira). Acorda sozinho no 100. */
+/** Sono: 40 pontos de energia por hora (barra vazia enche em 2h30). Dorme até a pessoa acordar. */
 export const SLEEP_PER_HOUR = 40;
 /** Minutos de sono que faltam para a energia encher. */
 export const minutesToFull = (energia: number) => Math.ceil(((100 - energia) / SLEEP_PER_HOUR) * 60);
@@ -64,22 +66,26 @@ export function advance(s: PetState, now = new Date(), onHour?: (at: Date, hours
   let at = new Date(s.updatedAt).getTime();
   const b: Bars = { fome: s.fome, energia: s.energia, alegria: s.alegria, saude: s.saude };
   let sick = s.sick;
+  let sleeping = s.sleeping;
   // Avança de hora em hora. A saúde cai com descuido (fome, sem dormir, sem brincar) e volta sozinha quando ele
   // está bem cuidado. Saúde abaixo de SICK_AT = fica doente, e só o remédio cura.
   while (h > 0) {
     const step = Math.min(1, h);
-    b.fome -= 1.5 * step;
-    b.alegria -= (1.2 + (s.hurt ? 1 : 0) + (sick ? 1 : 0)) * step;
-    b.energia += (s.sleeping ? SLEEP_PER_HOUR : -1) * step;
-    const bad = (b.fome < 25 ? 2 : 0) + (b.energia < 15 ? 1.5 : 0) + (b.alegria < 20 ? 1 : 0) + (sick ? 1 : 0);
-    b.saude += bad ? -bad * step : b.fome > 50 && b.energia > 40 && b.alegria > 40 ? 1 * step : 0;
+    // Dormindo gasta menos; acorda sozinho quando a energia enche (aí volta ao ritmo de acordado).
+    // Dorme até alguém acordar (como apagar a luz à noite); com a barra cheia só descansa.
+    const asleep = sleeping;
+    b.fome -= (asleep ? 2 : 6) * step;
+    b.alegria -= ((asleep ? 1 : 4) + (s.hurt ? 3 : 0) + (sick ? 3 : 0)) * step;
+    b.energia += (asleep ? SLEEP_PER_HOUR : -4) * step;
+    const bad = (b.fome < 25 ? 2.5 : 0) + (b.energia < 15 ? 1.5 : 0) + (b.alegria < 20 ? 1.5 : 0) + (sick ? 1 : 0);
+    b.saude += bad ? -bad * step : b.fome > 50 && b.energia > 40 && b.alegria > 40 ? 1.5 * step : 0;
     for (const k of Object.keys(b) as (keyof Bars)[]) b[k] = clamp(b[k]);
     if (b.saude < SICK_AT) sick = true;
     onHour?.(new Date(at), step, wellbeing(b, sick, s.hurt));
     at += step * 3_600_000;
     h -= step;
   }
-  return { ...b, sleeping: s.sleeping && b.energia < 100, hurt: s.hurt, sick, updatedAt: now.toISOString() };
+  return { ...b, sleeping, hurt: s.hurt, sick, updatedAt: now.toISOString() };
 }
 
 /** Bem-estar de 0 a 100 numa hora: média das barras, com desconto se doente ou machucado. Base da nota semanal. */
@@ -140,7 +146,7 @@ export function expressionOf(s: PetState): Expression {
 }
 
 /** Brincar: cada gol vale alegria; a partida gasta energia. */
-export const PLAY_ENERGY = 10;
+export const PLAY_ENERGY = 15;
 export const GOAL_JOY = 5;
 export const KICKS = 5;
 

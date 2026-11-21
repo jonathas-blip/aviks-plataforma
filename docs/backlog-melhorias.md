@@ -23,6 +23,10 @@ Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
 5. ✅ **Lote de calças e bermudas + coleção das meninas** (21/11): 10 calças/bermudas/shorts (lote guarda-roupa);
    aba **Vestidos e saias** (4 saias rodadas + 4 vestidos) e aba **Laços** (6 laços, slot novo `laco`, some com
    chapéu). As duas abas e as peças `menina: true` só aparecem quando o Vicks é menina.
+5b. ✅ **Vicks com desafio** (21/11, "baixou praticamente nada, zero desafio"): fome −6/h, alegria −4/h, energia −4/h
+   acordado; dormindo gasta pouco (fome −2/h, alegria −1/h) e dorme até a pessoa acordar. Brincar gasta 15 de energia.
+   Ritmo para 3 visitas por dia + sono à noite (~5 Vicoins/dia de comida); um dia sem visita deixa a saúde perto de
+   doente, um dia e meio deixa doente.
 5a. ✅ **Cadastro aberto + tela de entrada nova** (20/11): quem recebe o link cria a conta com o próprio e-mail
    (aba Criar conta em /login, link direto /cadastro). Tela de entrada azul com o Vicks acenando e cartão branco.
 6. ⬜ **Canal de sugestões dos amigos**: botão "Avaliar e sugerir" no menu (nota de 1 a 5, sugestão de melhoria,
