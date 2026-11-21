@@ -6,7 +6,8 @@ import { Loader2, Moon, Pencil, ShoppingBag, Sun } from "lucide-react";
 import { Avatar } from "@/components/avatar";
 import { VicoinIcon } from "@/components/vicoin";
 import { cn } from "@/lib/cn";
-import type { AvatarLook } from "@/lib/gamificacao/catalogo";
+import { BODY_COLORS, type AvatarLook } from "@/lib/gamificacao/catalogo";
+import type { CatchBoard } from "@/lib/data/pet";
 import { BAR_INFO, CONSUMABLES, KICKS, PLAY_ENERGY, SLEEP_PER_HOUR, expressionOf, minutesToFull, mood, type Bars, type Expression, type PetState } from "@/lib/gamificacao/pet";
 import { finishCatch, finishMatch, giveItem, toggleSleep, type PetResult } from "./actions";
 import { CatchGame } from "./catch-game";
@@ -16,7 +17,7 @@ const fmtWait = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h${String(
 type Tab = "mercado" | "farmacia" | "brincar";
 type Game = "chute" | "frutas";
 
-export function PetRoom({ initial, look, balance }: { initial: PetState; look: AvatarLook; balance: number }) {
+export function PetRoom({ initial, look, balance, board }: { initial: PetState; look: AvatarLook; balance: number; board: CatchBoard }) {
   const [pet, setPet] = useState(initial);
   const [coins, setCoins] = useState(balance);
   const [tab, setTab] = useState<Tab>("mercado");
@@ -123,7 +124,7 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
         <div className="relative isolate mx-auto mt-2 h-56 w-44">
           {/* Lápis: editar o básico do Vicks (menino ou menina, cabelo e cores) */}
           <Link
-            href="/loja?aba=visual"
+            href="/armario"
             aria-label="Editar o Vicks: menino ou menina, cabelo e cores"
             title="Editar o Vicks"
             className="absolute -top-1 -right-3 z-20 flex size-11 items-center justify-center rounded-full bg-white text-navy-800 shadow-lg ring-2 ring-gold-500 transition-transform hover:scale-105"
@@ -263,9 +264,11 @@ export function PetRoom({ initial, look, balance }: { initial: PetState; look: A
           ) : (
             <CatchGame
               look={look}
+              bodyColor={(BODY_COLORS[look.color] ?? BODY_COLORS.azul).fill}
+              board={board}
               disabled={!!playBlock}
               reason={playBlock}
-              onFinish={(score) => run(() => finishCatch(score), 0, () => score >= 5 && react({ expr: "feliz" }))}
+              onFinish={(score, seconds) => run(() => finishCatch(score, seconds), 0, () => score >= 5 && react({ expr: "feliz" }))}
             />
           )}
         </div>

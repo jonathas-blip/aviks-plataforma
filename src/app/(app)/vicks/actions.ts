@@ -95,16 +95,28 @@ export async function toggleSleep(): Promise<PetResult> {
   return r;
 }
 
-/** Fim de uma rodada da chuva de frutas: frutas pegas viram alegria (e um pouco de comida). */
-export async function finishCatch(score: number): Promise<PetResult> {
+/**
+ * Fim de uma rodada da chuva de frutas (acaba na 3ª pedra): frutas viram alegria (e um pouco de comida);
+ * o tempo que o Vicks aguentou vira recorde se for o melhor da pessoa.
+ */
+export async function finishCatch(score: number, seconds = 0): Promise<PetResult> {
   const ctx = await getSessionContext();
   const s = z.number().int().min(0).max(CATCH_MAX).parse(score);
+  const sec = z.number().int().min(0).max(3600).parse(Math.round(seconds));
   const r = await withUser(ctx.userId, async (tx) => {
     const pet = await readPet(tx, ctx.userId);
     const no = cannotPlay(pet);
     if (no) return { ok: false, message: no };
     const next: PetState = { ...pet, ...apply(pet, catchReward(s)) };
-    const message = maybeHurt(next, pet.energia, s >= 15 ? `Uau, ${s} frutas! O Vicks está nas nuvens!` : `${s} ${s === 1 ? "fruta" : "frutas"}! Que delícia de brincadeira.`);
+    const [prev] = await tx<{ best_seconds: number }[]>`select best_seconds from public.vicks_catch_records where user_id = ${ctx.userId}`;
+    await tx`insert into public.vicks_catch_records (user_id, best_seconds, best_fruits, games) values (${ctx.userId}, ${sec}, ${s}, 1)
+      on conflict (user_id) do update set
+        best_fruits = case when excluded.best_seconds > vicks_catch_records.best_seconds then excluded.best_fruits else vicks_catch_records.best_fruits end,
+        best_seconds = greatest(vicks_catch_records.best_seconds, excluded.best_seconds),
+        games = vicks_catch_records.games + 1, updated_at = now()`;
+    const record = sec > 0 && sec > (prev?.best_seconds ?? 0);
+    const base = s >= 15 ? `Uau, ${s} frutas! O Vicks está nas nuvens!` : `${s} ${s === 1 ? "fruta" : "frutas"}! Que delícia de brincadeira.`;
+    const message = maybeHurt(next, pet.energia, record ? `🏆 Novo recorde: ${sec}s! ${base}` : base);
     await savePet(tx, ctx.userId, next);
     await countPlay(tx, ctx.userId);
     return { ok: true, message, pet: next };

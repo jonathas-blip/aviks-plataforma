@@ -25,6 +25,8 @@ async function saveLook(tx: Tx, userId: string, look: AvatarLook) {
 
 const done = () => {
   revalidatePath("/loja");
+  revalidatePath("/armario");
+  revalidatePath("/vicks");
   revalidatePath("/estrelas");
   revalidatePath("/dashboard");
 };

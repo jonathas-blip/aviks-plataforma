@@ -150,9 +150,12 @@ export const PLAY_ENERGY = 15;
 export const GOAL_JOY = 5;
 export const KICKS = 5;
 
-/** Chuva de frutas: 30 s pegando frutas (desviando das pedras). Frutas viram alegria e matam um pouco a fome. */
-export const CATCH_SECONDS = 30;
-export const CATCH_MAX = 60;
+/**
+ * Chuva de frutas: pega frutas e desvia das pedras; na 3ª pedra acaba (vale o tempo que aguentou, recorde e ranking).
+ * Frutas viram alegria e matam um pouco a fome.
+ */
+export const CATCH_LIVES = 3;
+export const CATCH_MAX = 500;
 export const catchReward = (score: number) => ({
   energia: -PLAY_ENERGY,
   alegria: Math.min(25, 3 + score),

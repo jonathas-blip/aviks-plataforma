@@ -77,6 +77,19 @@ export async function readCareReport(tx: Tx, userId: string): Promise<CareReport
   return { weekStart, score, coins: careCoins(score) };
 }
 
+export type CatchRank = { pos: number; nome: string; best_seconds: number; best_fruits: number; is_me: boolean };
+export type CatchBoard = { mine: { seconds: number; fruits: number } | null; ranking: CatchRank[] };
+
+/** Recorde da chuva de frutas da pessoa e o ranking geral (10 maiores tempos). */
+export async function getCatchBoard(userId: string): Promise<CatchBoard> {
+  return withUser(userId, async (tx) => {
+    const [r] = await tx<{ best_seconds: number; best_fruits: number }[]>`
+      select best_seconds, best_fruits from public.vicks_catch_records where user_id = ${userId}`;
+    const ranking = await tx<CatchRank[]>`select * from public.vicks_catch_ranking()`;
+    return { mine: r ? { seconds: r.best_seconds, fruits: r.best_fruits } : null, ranking: [...ranking] };
+  });
+}
+
 export async function getCareReport(userId: string) {
   return withUser(userId, (tx) => readCareReport(tx, userId));
 }

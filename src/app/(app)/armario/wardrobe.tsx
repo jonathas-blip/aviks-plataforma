@@ -2,11 +2,29 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { Check, Coins, Gift, Loader2, Shirt, Store } from "lucide-react";
+import { Check, Coins, Gift, Loader2, Pencil, Shirt, Store } from "lucide-react";
 import { Avatar } from "@/components/avatar";
-import { ITEMS, KITS, LOTES, SLOTS, itemBySlug, type AvatarLook, type Item } from "@/lib/gamificacao/catalogo";
+import {
+  BASES,
+  BODY_COLORS,
+  HAIR_COLORS,
+  HAIR_GROUPS,
+  HAIRS,
+  ITEMS,
+  KITS,
+  LOTES,
+  SLOTS,
+  itemBySlug,
+  ownsHair,
+  type AvatarLook,
+  type Base,
+  type BodyColor,
+  type Hair,
+  type HairColor,
+  type Item,
+} from "@/lib/gamificacao/catalogo";
 import { cn } from "@/lib/cn";
-import { equipItem, type ShopResult } from "../loja/actions";
+import { equipItem, setAppearance, type ShopResult } from "../loja/actions";
 
 /**
  * Armário do Vicks: tudo o que a pessoa comprou ou ganhou, separado por tipo de peça.
@@ -18,7 +36,7 @@ export function Wardrobe({ look, owned, balance, gifts }: { look: AvatarLook; ow
   const [msg, setMsg] = useState<ShopResult | null>(null);
   const has = new Set(owned);
   const giftSet = new Set(gifts);
-  const mine = ITEMS.filter((i) => has.has(i.slug) && i.preco > 0);
+  const mine = ITEMS.filter((i) => has.has(i.slug));
   const kits = KITS.filter((k) => k.itens.every((s) => has.has(s)));
 
   const run = (key: string, fn: () => Promise<ShopResult>) => {
@@ -60,6 +78,7 @@ export function Wardrobe({ look, owned, balance, gifts }: { look: AvatarLook; ow
       </aside>
 
       <div className="space-y-6">
+        <LookEditor look={look} has={has} pending={pending} run={run} />
         {mine.length === 0 && (
           <div className="rounded-2xl border border-dashed border-line bg-surface p-6 text-center text-sm text-ink-soft">
             Seu armário ainda está vazio. Ganhe estrelas, troque na loja ou escolha seu esporte em Treinos para ganhar o primeiro kit.
@@ -110,6 +129,90 @@ export function Wardrobe({ look, owned, balance, gifts }: { look: AvatarLook; ow
         })}
       </div>
     </div>
+  );
+}
+
+/** Edição do Vicks no armário: menino/menina, penteados que a pessoa já tem, cor do corpo e do cabelo. */
+function LookEditor({ look, has, pending, run }: { look: AvatarLook; has: Set<string>; pending: boolean; run: (key: string, fn: () => Promise<ShopResult>) => void }) {
+  const group = HAIR_GROUPS[look.base === "mulher" ? "menina" : "menino"] as readonly Hair[];
+  const hairs = group.filter((h) => ownsHair(has, h));
+  return (
+    <section id="editar" className="rounded-2xl border border-line bg-surface p-4">
+      <h2 className="flex items-center gap-2 font-display text-lg font-bold text-navy-800">
+        <Pencil className="size-4 text-gold-600" aria-hidden /> Editar meu Vicks
+      </h2>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        {(Object.keys(BASES) as Base[]).map((b) => (
+          <button
+            key={b}
+            type="button"
+            disabled={pending}
+            onClick={() => {
+              const g = HAIR_GROUPS[b === "mulher" ? "menina" : "menino"] as readonly Hair[];
+              run(`base-${b}`, () => setAppearance(g.includes(look.hair) ? { base: b } : { base: b, hair: "careca" }));
+            }}
+            className={cn("min-h-11 rounded-lg border text-sm font-semibold", look.base === b ? "border-navy-800 bg-navy-800 text-white" : "border-line text-navy-800 hover:bg-mist")}
+          >
+            {BASES[b]}
+          </button>
+        ))}
+      </div>
+
+      <p className="mt-4 text-xs font-bold tracking-[0.14em] text-ink-soft uppercase">Meus penteados</p>
+      <div className="mt-2 grid grid-cols-4 gap-1.5 sm:grid-cols-6">
+        {hairs.map((h) => (
+          <button
+            key={h}
+            type="button"
+            disabled={pending}
+            onClick={() => look.hair !== h && run(`hair-${h}`, () => setAppearance({ hair: h }))}
+            aria-label={HAIRS[h]}
+            title={HAIRS[h]}
+            className={cn("rounded-xl border-2 p-0.5", look.hair === h ? "border-gold-500 ring-2 ring-gold-500/40" : "border-transparent hover:border-line")}
+          >
+            <Avatar look={{ ...look, hair: h, equipped: {} }} className="w-full rounded-lg" title={HAIRS[h]} />
+          </button>
+        ))}
+        <Link
+          href="/loja?aba=visual"
+          className="flex aspect-[200/222] flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-line p-1 text-center text-[11px] font-semibold text-navy-800 hover:bg-mist"
+        >
+          <Store className="size-4 text-gold-600" aria-hidden /> Mais penteados
+        </Link>
+      </div>
+
+      <p className="mt-4 text-xs font-bold tracking-[0.14em] text-ink-soft uppercase">Cor do Vicks</p>
+      <div className="mt-2 grid grid-cols-8 gap-1.5 sm:max-w-md">
+        {(Object.keys(BODY_COLORS) as BodyColor[]).map((c) => (
+          <button
+            key={c}
+            type="button"
+            disabled={pending}
+            onClick={() => run(`cor-${c}`, () => setAppearance({ color: c }))}
+            aria-label={BODY_COLORS[c].nome}
+            title={BODY_COLORS[c].nome}
+            className={cn("aspect-square w-full rounded-full border-2", look.color === c ? "border-navy-800 ring-2 ring-gold-500" : "border-white shadow-sm")}
+            style={{ background: BODY_COLORS[c].fill }}
+          />
+        ))}
+      </div>
+
+      <p className="mt-4 text-xs font-bold tracking-[0.14em] text-ink-soft uppercase">Cor do cabelo</p>
+      <div className="mt-2 grid grid-cols-8 gap-1.5 sm:max-w-md">
+        {(Object.keys(HAIR_COLORS) as HairColor[]).map((c) => (
+          <button
+            key={c}
+            type="button"
+            disabled={pending}
+            onClick={() => run(`cabelo-${c}`, () => setAppearance({ hairColor: c }))}
+            aria-label={HAIR_COLORS[c].nome}
+            title={HAIR_COLORS[c].nome}
+            className={cn("aspect-square w-full rounded-full border-2", look.hairColor === c ? "border-navy-800 ring-2 ring-gold-500" : "border-white shadow-sm")}
+            style={{ background: HAIR_COLORS[c].fill }}
+          />
+        ))}
+      </div>
+    </section>
   );
 }
 

@@ -23,6 +23,11 @@ Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
 5. ✅ **Lote de calças e bermudas + coleção das meninas** (21/11): 10 calças/bermudas/shorts (lote guarda-roupa);
    aba **Vestidos e saias** (4 saias rodadas + 4 vestidos) e aba **Laços** (6 laços, slot novo `laco`, some com
    chapéu). As duas abas e as peças `menina: true` só aparecem quando o Vicks é menina.
+5c. ✅ **Lápis do Vicks abre o Armário** (21/11) com "Editar meu Vicks": menino/menina, penteados já comprados (+ link
+   para mais na loja), cor do corpo e do cabelo. O armário passou a mostrar também as peças grátis.
+5d. ✅ **Chuva de frutas com desafio** (21/11): o Vicks segura a cestinha com as mãos (não mais na cabeça); 3 vidas,
+   cada pedra tira uma e na 3ª acaba; vale o tempo que aguentou. Recorde pessoal (vicks_catch_records) e ranking dos
+   10 maiores tempos entre todos, só com o primeiro nome (função vicks_catch_ranking).
 5b. ✅ **Vicks com desafio** (21/11, "baixou praticamente nada, zero desafio"): fome −6/h, alegria −4/h, energia −4/h
    acordado; dormindo gasta pouco (fome −2/h, alegria −1/h) e dorme até a pessoa acordar. Brincar gasta 15 de energia.
    Ritmo para 3 visitas por dia + sono à noite (~5 Vicoins/dia de comida); um dia sem visita deixa a saúde perto de
