@@ -15,6 +15,7 @@ import {
   Library,
   LogOut,
   Menu,
+  MessageSquareHeart,
   Newspaper,
   PanelLeftClose,
   PanelLeftOpen,
@@ -51,6 +52,7 @@ const NAV: NavItem[] = [
   { href: "/armario", label: "Armário do Vicks", icon: Shirt },
   { href: "/conquistas", label: "Conquistas", icon: Trophy },
   { href: "/certificados", label: "Certificados", icon: Award },
+  { href: "/avaliar", label: "Avaliar e sugerir", icon: MessageSquareHeart },
   { href: "/configuracoes", label: "Configurações", icon: Settings },
 ];
 const ADMIN_ITEM: NavItem = { href: "/admin", label: "Administração", icon: ShieldCheck };

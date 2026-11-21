@@ -39,8 +39,9 @@ Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
    doente, um dia e meio deixa doente.
 5a. ✅ **Cadastro aberto + tela de entrada nova** (20/11): quem recebe o link cria a conta com o próprio e-mail
    (aba Criar conta em /login, link direto /cadastro). Tela de entrada azul com o Vicks acenando e cartão branco.
-6. ⬜ **Canal de sugestões dos amigos**: botão "Avaliar e sugerir" no menu (nota de 1 a 5, sugestão de melhoria,
-   ideia de curso), salvo no banco e lista para o admin. O convite enviado aos amigos promete isso.
+6. ✅ **Canal de sugestões dos amigos** (21/11): "Avaliar e sugerir" no menu (/avaliar: estrelas 1–5, sugestão de
+   melhoria, ideia de curso; até 5 envios por dia; mostra o que a pessoa já mandou). Tabela `feedback` (RLS: próprio
+   ou equipe). Lista para a equipe em /admin/sugestoes (média, distribuição, ideias de curso), com card no /admin.
 7. ⬜ **Inglês: aula de abertura** ("o que vamos aprender") orientando a baixar o **Duolingo** e o **ChatGPT**
    (para treinar conversação), com links.
 Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):

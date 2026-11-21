@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { withUser } from "@/lib/db";
 import { Card, PageHeader, StatusBadge } from "@/components/ui";
@@ -16,7 +17,8 @@ function tally(rows: readonly { status: string }[], keys: readonly string[]) {
 
 export default async function AdminPage() {
   const ctx = await requireStaff();
-  const { courses, modules, lessons, resources, editions, students } = await withUser(ctx.userId, async (tx) => ({
+  const { courses, modules, lessons, resources, editions, students, feedbacks } = await withUser(ctx.userId, async (tx) => ({
+    feedbacks: (await tx<{ n: number }[]>`select count(*)::int as n from public.feedback`)[0].n,
     courses: await tx<{ status: string }[]>`select status::text from public.courses`,
     modules: await tx<{ status: string }[]>`select status::text from public.modules`,
     lessons: await tx<{ status: string }[]>`select status::text from public.lessons`,
@@ -68,6 +70,11 @@ export default async function AdminPage() {
           <h2 className="font-display font-semibold text-navy-800">Alunos cadastrados</h2>
           <p className="mt-4 font-display text-3xl font-bold text-navy-800">{students}</p>
         </Card>
+        <Link href="/admin/sugestoes" className="block rounded-2xl border-2 border-gold-500 bg-gold-100 p-5 hover:bg-gold-500/20 sm:p-6">
+          <h2 className="font-display font-semibold text-navy-800">⭐ Avaliações e sugestões</h2>
+          <p className="mt-4 font-display text-3xl font-bold text-navy-800">{feedbacks}</p>
+          <p className="mt-1 text-sm text-ink-soft">Notas, melhorias e ideias de curso dos alunos ›</p>
+        </Link>
       </div>
     </>
   );
