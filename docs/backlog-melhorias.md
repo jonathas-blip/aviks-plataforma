@@ -14,8 +14,9 @@ Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
    longas à mostra; as roupas viraram blusas (até a cintura) e calças/bermudas cobrem a parte de baixo e as perninhas;
    conjuntos completos seguem cobrindo tudo. Vicks novo começa **careca** com camiseta branca e calça jeans grátis;
    quem estava sem blusa ou sem calça ganhou as básicas vestidas (migration 20261120001400).
-3. ⬜ **Cabelos pagos**: cada penteado custa 2 a 5 Vicoins (careca grátis). Quem já usa um penteado fica com ele
-   (ganha de graça na migração). Compra na aba Cabelo e cor.
+3. ✅ **Cabelos pagos**: cada penteado custa 2 a 5 Vicoins (careca grátis, também para menina). Quem já usa um penteado
+   fica com ele (migration 20261120001500). Na aba Cabelo e cor o penteado não comprado mostra o preço; tocar
+   experimenta no Vicks e aparece "Comprar por N". Compra fica em avatar_purchases como `cabelo-<penteado>`.
 4. ⬜ **Bonés nas cores dos 4 times** (tricolor, verde e branco, alvinegro, preto e branco listrado), sem escudo.
 5. ⬜ **Lote de calças e bermudas** (jeans, moletom, bermuda, saia/legging etc.), aproveitando o corpo novo.
 6. ⬜ **Canal de sugestões dos amigos**: botão "Avaliar e sugerir" no menu (nota de 1 a 5, sugestão de melhoria,

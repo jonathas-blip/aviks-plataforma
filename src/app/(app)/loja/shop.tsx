@@ -8,6 +8,7 @@ import {
   BODY_COLORS,
   HAIR_COLORS,
   HAIR_GROUPS,
+  HAIR_PRICES,
   HAIRS,
   ITEMS,
   KITS,
@@ -16,6 +17,7 @@ import {
   categoryOf,
   itemBySlug,
   kitPriceFor,
+  ownsHair,
   type Kit,
   type AvatarLook,
   type Base,
@@ -26,7 +28,7 @@ import {
   type ShopCategory,
 } from "@/lib/gamificacao/catalogo";
 import { cn } from "@/lib/cn";
-import { buyItem, buyKit, claimMonthlyGift, equipItem, setAppearance, type ShopResult } from "./actions";
+import { buyHair, buyItem, buyKit, claimMonthlyGift, equipItem, setAppearance, type ShopResult } from "./actions";
 
 const LOTE_ORDER = new Map([...LOTES].reverse().map((l, i) => [l.slug, i]));
 const loteOf = (slug: string) => LOTES.find((l) => l.slug === slug);
@@ -55,7 +57,14 @@ export function Shop({
     ...look,
     equipped: { ...look.equipped, ...Object.fromEntries(kit.itens.map((s) => [itemBySlug(s)?.slot, s])) },
   });
-  const shown: AvatarLook = kitPreview ? kitLook(kitPreview) : preview ? { ...look, equipped: { ...look.equipped, [preview.slot]: preview.slug } } : look;
+  const [hairPreview, setHairPreview] = useState<Hair | null>(null);
+  const shown: AvatarLook = kitPreview
+    ? kitLook(kitPreview)
+    : preview
+      ? { ...look, equipped: { ...look.equipped, [preview.slot]: preview.slug } }
+      : hairPreview
+        ? { ...look, hair: hairPreview }
+        : look;
   const run = (fn: () => Promise<ShopResult>) =>
     start(async () => {
       const r = await fn();
@@ -63,6 +72,7 @@ export function Shop({
       if (r.ok) {
         setPreview(null);
         setKitPreview(null);
+        setHairPreview(null);
       }
     });
 
@@ -282,7 +292,8 @@ export function Shop({
         <section className="mt-4">
           {tab === "visual" ? (
             <div className="rounded-2xl border border-line bg-surface p-4">
-              <p className="text-sm font-bold text-navy-800">Monte o seu Vicks (grátis)</p>
+              <p className="text-sm font-bold text-navy-800">Monte o seu Vicks</p>
+              <p className="text-xs text-ink-soft">Menino ou menina e as cores são grátis. Cada penteado custa de 2 a 5 Vicoins e é seu para sempre.</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 {(Object.keys(BASES) as Base[]).map((b) => (
                   <button
@@ -290,9 +301,10 @@ export function Shop({
                     type="button"
                     disabled={pending}
                     onClick={() => {
-                      // Cada base tem os próprios penteados: ao trocar, o cabelo vira o primeiro do grupo se não servir.
+                      // Cada base tem os próprios penteados: ao trocar, o cabelo vira careca (grátis) se não servir.
                       const group = HAIR_GROUPS[b === "mulher" ? "menina" : "menino"] as readonly Hair[];
-                      run(() => setAppearance(group.includes(look.hair) ? { base: b } : { base: b, hair: group[0] }));
+                      setHairPreview(null);
+                      run(() => setAppearance(group.includes(look.hair) ? { base: b } : { base: b, hair: "careca" }));
                     }}
                     className={cn("min-h-11 rounded-lg border text-sm font-semibold", look.base === b ? "border-navy-800 bg-navy-800 text-white" : "border-line text-navy-800 hover:bg-mist")}
                   >
@@ -303,20 +315,61 @@ export function Shop({
 
               <p className="mt-4 text-xs font-bold tracking-[0.14em] text-ink-soft uppercase">Penteados · {look.base === "mulher" ? "Menina" : "Menino"}</p>
               <div className="mt-2 grid grid-cols-4 gap-1.5 sm:grid-cols-6 lg:grid-cols-7">
-                {(HAIR_GROUPS[look.base === "mulher" ? "menina" : "menino"] as readonly Hair[]).map((h) => (
-                  <button
-                    key={h}
-                    type="button"
-                    disabled={pending}
-                    onClick={() => run(() => setAppearance({ hair: h }))}
-                    aria-label={HAIRS[h]}
-                    title={HAIRS[h]}
-                    className={cn("rounded-xl border-2 p-0.5", look.hair === h ? "border-gold-500 ring-2 ring-gold-500/40" : "border-transparent hover:border-line")}
-                  >
-                    <Avatar look={{ ...look, hair: h, equipped: {} }} className="w-full rounded-lg" title={HAIRS[h]} />
-                  </button>
-                ))}
+                {(HAIR_GROUPS[look.base === "mulher" ? "menina" : "menino"] as readonly Hair[]).map((h) => {
+                  const mine = ownsHair(has, h);
+                  return (
+                    <button
+                      key={h}
+                      type="button"
+                      disabled={pending}
+                      onClick={() => {
+                        setPreview(null);
+                        setKitPreview(null);
+                        // Penteado já comprado: usa na hora. Ainda não: experimenta no Vicks e mostra o botão de compra.
+                        if (mine) {
+                          setHairPreview(null);
+                          if (look.hair !== h) run(() => setAppearance({ hair: h }));
+                        } else setHairPreview(h);
+                      }}
+                      aria-label={mine ? HAIRS[h] : `${HAIRS[h]}, ${HAIR_PRICES[h]} Vicoins`}
+                      title={HAIRS[h]}
+                      className={cn(
+                        "relative rounded-xl border-2 p-0.5",
+                        look.hair === h ? "border-gold-500 ring-2 ring-gold-500/40" : hairPreview === h ? "border-navy-800 ring-2 ring-navy-800/30" : "border-transparent hover:border-line",
+                      )}
+                    >
+                      <Avatar look={{ ...look, hair: h, equipped: {} }} className="w-full rounded-lg" title={HAIRS[h]} />
+                      {!mine && (
+                        <span className="absolute right-1 bottom-1 inline-flex items-center gap-0.5 rounded-full bg-navy-800/90 px-1.5 py-0.5 text-[10px] font-bold text-gold-300">
+                          <Coins className="size-2.5" aria-hidden /> {HAIR_PRICES[h]}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
+              {hairPreview && (
+                <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-gold-500/50 bg-gold-100 p-3">
+                  <p className="min-w-0 flex-1 text-sm text-navy-800">
+                    Experimentando <b>{HAIRS[hairPreview]}</b>
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setHairPreview(null)}
+                    className="min-h-10 rounded-lg border border-line bg-surface px-3 text-xs font-semibold text-navy-800 hover:bg-mist"
+                  >
+                    Desistir
+                  </button>
+                  <button
+                    type="button"
+                    disabled={pending || balance < HAIR_PRICES[hairPreview]}
+                    onClick={() => run(() => buyHair(hairPreview))}
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#b42318] px-3 text-xs font-bold text-white hover:bg-[#8e1a12] disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {balance < HAIR_PRICES[hairPreview] ? <Lock className="size-3.5" aria-hidden /> : <Coins className="size-3.5" aria-hidden />} Comprar por {HAIR_PRICES[hairPreview]}
+                  </button>
+                </div>
+              )}
 
               <p className="mt-4 text-xs font-bold tracking-[0.14em] text-ink-soft uppercase">Cor do Vicks</p>
               <div className="mt-2 grid grid-cols-8 gap-1.5 sm:max-w-md">

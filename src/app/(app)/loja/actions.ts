@@ -7,7 +7,7 @@ import { withUser, type Tx } from "@/lib/db";
 import { readBalance, readLook, readOwned } from "@/lib/data/estrelas";
 import { readPresence } from "@/lib/data/conquistas";
 import { MONTH_GIFT_CHECKINS } from "@/lib/gamificacao/conquistas";
-import { BASES, BODY_COLORS, DEFAULT_LOOK, HAIR_COLORS, HAIRS, itemBySlug, kitBySlug, kitPriceFor, type AvatarLook, type Base, type BodyColor, type Hair, type HairColor } from "@/lib/gamificacao/catalogo";
+import { BASES, BODY_COLORS, DEFAULT_LOOK, HAIR_COLORS, HAIR_PRICES, HAIRS, hairSlug, itemBySlug, ownsHair, kitBySlug, kitPriceFor, type AvatarLook, type Base, type BodyColor, type Hair, type HairColor } from "@/lib/gamificacao/catalogo";
 
 export type ShopResult = { ok: boolean; message: string };
 
@@ -95,7 +95,7 @@ const LOOK = z.object({
   hairColor: z.enum(Object.keys(HAIR_COLORS) as [HairColor, ...HairColor[]]),
 });
 
-/** Monta o Vicks: menino/menina, penteado, cor do corpo e do cabelo. Grátis. */
+/** Monta o Vicks: menino/menina, cor do corpo e do cabelo (grátis) e penteados já comprados. */
 export async function setAppearance(change: Partial<z.infer<typeof LOOK>>): Promise<ShopResult> {
   const ctx = await getSessionContext();
   const result = await withUser(ctx.userId, async (tx) => {
@@ -103,8 +103,33 @@ export async function setAppearance(change: Partial<z.infer<typeof LOOK>>): Prom
     const look = await readLook(tx, ctx.userId);
     const p = LOOK.safeParse({ base: look.base, hair: look.hair, color: look.color, hairColor: look.hairColor, ...change });
     if (!p.success) return { ok: false, message: "Opção inválida." };
+    if (p.data.hair !== look.hair && !ownsHair(await readOwned(tx, ctx.userId), p.data.hair))
+      return { ok: false, message: "Compre o penteado antes de usar." };
     await saveLook(tx, ctx.userId, { ...look, ...p.data });
     return { ok: true, message: "Vicks atualizado." };
+  });
+  done();
+  return result;
+}
+
+/** Compra um penteado com Vicoins (preço do catálogo) e já o usa. */
+export async function buyHair(hair: string): Promise<ShopResult> {
+  const ctx = await getSessionContext();
+  const p = LOOK.shape.hair.safeParse(hair);
+  if (!p.success) return { ok: false, message: "Penteado não encontrado." };
+  const h = p.data;
+  const result = await withUser(ctx.userId, async (tx) => {
+    await lockAvatar(tx, ctx.userId);
+    const look = await readLook(tx, ctx.userId);
+    if (!ownsHair(await readOwned(tx, ctx.userId), h)) {
+      const price = HAIR_PRICES[h];
+      const { balance } = await readBalance(tx);
+      if (balance < price) return { ok: false, message: `Faltam ${price - balance} Vicoins. Conclua as seções de hoje para ganhar mais estrelas.` };
+      await tx`insert into public.avatar_purchases (user_id, item_slug, price) values (${ctx.userId}, ${hairSlug(h)}, ${price})
+        on conflict (user_id, item_slug) do nothing`;
+    }
+    await saveLook(tx, ctx.userId, { ...look, hair: h });
+    return { ok: true, message: `Penteado ${HAIRS[h]} é seu! Já está no seu Vicks.` };
   });
   done();
   return result;

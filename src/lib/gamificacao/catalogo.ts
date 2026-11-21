@@ -192,7 +192,7 @@ export const BASES: Record<Base, string> = { homem: "Menino", mulher: "Menina" }
 /** Penteados do Vicks, em dois grupos (menino e menina), inspirados em desenhos e animes. */
 export const HAIR_GROUPS = {
   menino: ["mechas", "repartido", "topete", "careca", "cachos", "espetado", "moicano", "undercut", "afro", "dreads", "samurai", "tigela", "emo"],
-  menina: ["chanel", "ondas", "rabo", "coque", "cachos-longos", "chiquinhas", "tranca", "liso-longo", "hime", "coque-duplo", "afro-puff", "pixie", "rabo-alto", "volumoso"],
+  menina: ["careca", "chanel","ondas", "rabo", "coque", "cachos-longos", "chiquinhas", "tranca", "liso-longo", "hime", "coque-duplo", "afro-puff", "pixie", "rabo-alto", "volumoso"],
 } as const;
 
 export type Hair = (typeof HAIR_GROUPS)["menino"][number] | (typeof HAIR_GROUPS)["menina"][number];
@@ -226,6 +226,40 @@ export const HAIRS: Record<Hair, string> = {
   "rabo-alto": "Rabo alto",
   volumoso: "Cacheado volumoso",
 };
+
+/** Preço de cada penteado em Vicoins (careca é grátis). Comprado uma vez, fica para sempre. */
+export const HAIR_PRICES: Record<Hair, number> = {
+  careca: 0,
+  mechas: 2,
+  repartido: 2,
+  tigela: 2,
+  topete: 3,
+  cachos: 3,
+  undercut: 3,
+  emo: 3,
+  espetado: 4,
+  moicano: 4,
+  samurai: 4,
+  afro: 5,
+  dreads: 5,
+  chanel: 2,
+  rabo: 2,
+  pixie: 2,
+  ondas: 3,
+  coque: 3,
+  "liso-longo": 3,
+  hime: 3,
+  "rabo-alto": 3,
+  "cachos-longos": 4,
+  chiquinhas: 4,
+  tranca: 4,
+  "coque-duplo": 4,
+  "afro-puff": 5,
+  volumoso: 5,
+};
+/** Compra de penteado fica em avatar_purchases com este slug. */
+export const hairSlug = (h: Hair) => `cabelo-${h}`;
+export const ownsHair = (owned: Set<string>, h: Hair) => HAIR_PRICES[h] === 0 || owned.has(hairSlug(h));
 
 /** Cores do corpo do Vicks. */
 export type BodyColor = "azul" | "rosa" | "amarelo" | "vermelho" | "verde" | "roxo" | "laranja" | "agua";
