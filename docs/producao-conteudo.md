@@ -65,7 +65,9 @@ Ferramentas de curadoria: `scripts/videos.mjs` (YouTube: título, canal, duraç�
 | 06.3 | Custo de capital | Publicada | Damodaran, Session 6: Cost of Debt and Capital (15:08) |
 | 06.4 | CAPM e risco | Publicada | Damodaran, Session 5: Betas (13:24) |
 | 06.5 | Avaliação de projetos de investimento | Publicada | Damodaran, Session 15: Investment Returns II (17:04) |
-| 06.6 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
+| 06.6 | Fluxo de caixa descontado | Publicada | Damodaran, Session 9: Terminal Value (10:07) |
+| 06.7 | Valuation por múltiplos | Publicada | Damodaran, Session 14: Relative Valuation - First Principles (18:09) |
+| 06.8 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
 
 Avaliações finais (item 24 do Projeto Pedagógico): `content/avaliacoes/MM.md`, uma por módulo, com revisão, questões de aplicação e gabarito comentado. Prontas: Módulo 01 (14 questões), Módulo 02 (16 questões, caso-base Distribuidora Vale Verde) Módulo 03 (17 questões, caso-base Boa Mesa Alimentos) Módulo 04 (18 questões, caso-base Construtiva Distribuidora) e Módulo 05 (18 questões, caso-base Rede Movimento Academias). Próxima: Módulo 06, ao fim das aulas 06.x. Alternativas sem negrito ou itálico (o sync recusa).
 
@@ -75,7 +77,7 @@ Caso-base do Módulo 04: Construtiva Distribuidora (materiais de construção; r
 
 Caso-base do Módulo 05: Rede Movimento Academias (20 unidades, 30 mil alunos, mensalidade R$ 150, churn 4%, capacidade 1.800 alunos por unidade; erro de reajuste na 05.1; equilíbrio da base 32.500 na 05.2; unidade com EBITDA 64,65 mil/mês e equilíbrio de 1.043 alunos na 05.3; modelo integrado 2027 com lucro 4,29 e caixa 5,92 na 05.4; 13 semanas com semana crítica 10 na 05.5; sensibilidade alunos × mensalidade na 05.6; nova unidade com VPL +0,08 na 05.7).
 
-Caso-base do Módulo 06: Itaúna Embalagens (capital fechado, preparando IPO; Flexíveis com ROIC 18% e Rígidas com ROIC 10%, WACC 12%, na 06.1; financiamento de máquina de R$ 10 mi, banco a 1,2% a.m. × BNDES a 13% a.a., na 06.2; WACC nominal de 16,1% na 06.3, que corrige os 12% usados na 06.1; beta bottom-up 1,09 e Ke em dólares convertido de 14,4% na 06.4; nova linha de Flexíveis com VPL +1,2 dependente do residual na 06.5).
+Caso-base do Módulo 06: Itaúna Embalagens (capital fechado, preparando IPO; Flexíveis com ROIC 18% e Rígidas com ROIC 10%, WACC 12%, na 06.1; financiamento de máquina de R$ 10 mi, banco a 1,2% a.m. × BNDES a 13% a.a., na 06.2; WACC nominal de 16,1% na 06.3, que corrige os 12% usados na 06.1; beta bottom-up 1,09 e Ke em dólares convertido de 14,4% na 06.4; nova linha de Flexíveis com VPL +1,2 dependente do residual na 06.5; DCF com patrimônio de 229 na 06.6; múltiplos de 280 a 300 na 06.7).
 
 Caso-base do Módulo 03: Boa Mesa Alimentos (receita 240; linhas Tradicional e Premium; projeção de 266,6 na aula 03.3; DRE projetada com GAO ≈ 2,8 na aula 03.4; DRE gerencial de outubro na 03.5; preço/volume/mix de novembro na 03.6; painel na 03.7; desconto Premium na 03.8).
 
