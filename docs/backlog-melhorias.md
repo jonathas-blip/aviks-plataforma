@@ -56,8 +56,12 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    - Bíblia (publicado até Lucas 10; próximo: Lucas 11, depois Atos 1–28; só uma sessão por dia). 66 estudos no ar
      em 21/11 — Provérbios 1–31, Eclesiastes 1–12, Cânticos 1–8, Isaías 9, Mateus 1–2, Lucas 1–10, João 1, Salmo 90.
      Texto bíblico de Lucas 11–24 e Atos 1–28 já está em `content/biblia/blivre.json`.
-9. ⬜ **Curso "Claude do básico ao avançado"** — prioridade: começa **assim que o Impulso parar** (não espera
-   Vendas). Ver Cursos abaixo.
+9. 🔨 **Curso "Claude do básico ao avançado"** (21/11): plano aprovado em `docs/cursos/claude-basico-avancado.md`
+   — **6 módulos × 5 aulas de ~20–25 min (~30 dias)**, regra do usuário para cursos livres que não são de nível
+   pós-graduação. Ligado à plataforma: trilha `claude` (migration `20261121000600_curso_claude.sql`), opção em
+   `COURSES`, caixa em Meus Cursos, página `/cursos/claude`, `syncFormacao` de `content/cursos/claude`.
+   **Módulo 01 no ar (5 aulas)**, vídeos oficiais da Anthropic/Claude conferidos em 21/11. **Próxima: 02-01.**
+   Candidatos já achados nos canais oficiais (IDs na tabela do plano) para quase todas as aulas.
 10. 🔨 Mais cursos iniciais — **planos aprovados em 21/11** e cursos no ar como **"em breve"**: **Finanças pessoais**
    (`docs/cursos/financas-pessoais.md`), **Liderança e gestão** (`lideranca-gestao.md`) e **Comunicação e oratória**
    (`comunicacao-oratoria.md`), cada um com 6 módulos × 5 aulas de ~30 min (~30 dias), mesmo formato de Vendas.
@@ -69,8 +73,9 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
 11. 🔨 **Curso de francês (pedido de 21/11)** — estrutura **aprovada** e plataforma pronta (21/11, plano em
    `docs/curso-frances.md`): 4 níveis × 91 aulas, sequência 21001–24091 em `content/frances/`, teste de nível próprio
    (20 questões A1–B1+), nível guardado por idioma, voz e reconhecimento em francês, troca de idioma em /plano pelo
-   mesmo modelo do curso (20 Vicoins, `course_switches`). Francês ainda "em breve" na rotina. **Próximo: piloto
-   Unidade 1 (21001–21007)**, depois ativar o francês em `LANGUAGES` e publicar. Pedido original: mesmo formato do inglês (nivelamento/exame de proficiência, Duolingo e
+   mesmo modelo do curso (20 Vicoins, `course_switches`). **Piloto no ar (21/11)**: Unidade 1 (21001–21007) publicada
+   e francês ativo em Minha rotina. Produção segue por unidades (7 aulas) no teto de 50%; **próxima: Unidade 2
+   (21008)**, ponto de parada em `docs/curso-frances.md`. Pedido original: mesmo formato do inglês (nivelamento/exame de proficiência, Duolingo e
    ChatGPT na aula de abertura, evolução por nível, prática, conversa com IA). Duração de **1 ano** (não 18 meses),
    do zero ao **intermediário (B1)**: viajar e conversar naturalmente. Curso aberto a todos (deixar legado), não só
    para quem pediu. **Idioma é um por vez**, como o curso livre: a pessoa escolhe inglês OU francês (troca, não
@@ -106,7 +111,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
   (`getFinanceBlockProgress(userId, track)`); o bloco Cursos da trilha abre o curso escolhido.
 - ✅ Página de detalhes de Vendas para Estética (/cursos/vendas-estetica): 7 módulos, aulas, etapas e progresso, como a do CFO.
 - ⬜ Mais cursos na lista de cursos iniciais.
-- ⬜ **Curso "Claude do básico ao avançado"** (pedido de 20/11/2026): prioridade; entra na produção assim que o Impulso
+- 🔨 **Curso "Claude do básico ao avançado"** (pedido de 20/11/2026; Módulo 01 no ar em 21/11, ver item 9): prioridade; entra na produção assim que o Impulso
   parar em 10 aulas (decisão de 21/11; não espera Vendas). Ensinar os usuários a usar o Claude desde o básico (conversa, bons pedidos, arquivos e
   imagens, Projetos, artefatos, pesquisa, uso no trabalho, até recursos avançados), no formato das aulas de vendas,
   com vídeos de apoio verificados. Nova trilha + caixa em Meus Cursos + opção em COURSES (src/lib/rotina.ts).

@@ -72,7 +72,7 @@ export const courseName = (course: string | null | undefined) => COURSES.find((c
 export const LANGUAGES = [
   { slug: "ingles", nome: "Inglês", emoji: "🇺🇸", ativo: true },
   { slug: "espanhol", nome: "Espanhol", emoji: "🇪🇸", ativo: false },
-  { slug: "frances", nome: "Francês", emoji: "🇫🇷", ativo: false },
+  { slug: "frances", nome: "Francês", emoji: "🇫🇷", ativo: true },
 ] as const;
 
 export type CourseSlug = (typeof COURSES)[number]["slug"];

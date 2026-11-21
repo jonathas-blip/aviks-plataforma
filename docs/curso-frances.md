@@ -18,14 +18,16 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
   O sincronizador grava em `study_contents` (area `idiomas`) e recusa sequência fora da faixa.
 - Formato igual ao do inglês (skill `aula-ingles`). No bloco `json pratica`, o texto em francês vai no campo `en`
   (mesmo nome de campo; a tela usa a voz e o reconhecimento em francês pela sequência). `trilha: "Nível 1"`.
-  Na `conversa`, o roteiro para a IA em francês simples, com "Astuce : tu peux dire …" e feedback em português.
+  Na `conversa`, o roteiro em **português** para a IA (assim o aluno entende o que foi pedido): papel, nível A1,
+  "fale SOMENTE em francês simples", o que me fazer usar, dica "Astuce : vous pouvez dire « … »" e retorno em português.
+- Capas: obras francesas de `content/imagens.json` combinam bem (caillebotte-rua-chuva, renoir-*, monet-*, van-gogh-*).
 
 ## Plataforma (pronta em 21/11)
 - Um idioma por vez (como o curso livre): escolha em /plano; trocar custa 20 Vicoins se o idioma atual já tem aula
   concluída (registro em `course_switches` como `idioma:ingles` → `idioma:frances`). Cada idioma guarda nível e ponto.
 - Nível por idioma: `english_enrollment (user_id, language)`. Teste de nível do francês: 20 questões A1–B1+
   (`FRENCH_PLACEMENT` em `src/lib/ingles/nivelamento.ts`). Níveis em `FRENCH_LEVELS`/`LANGS` (`src/lib/ingles/niveis.ts`).
-- **Ativar**: em `src/lib/rotina.ts`, `LANGUAGES` → francês `ativo: true`, junto com a publicação do piloto.
+- Francês **ativo** em `LANGUAGES` (`src/lib/rotina.ts`) desde a publicação do piloto (21/11).
 
 ## Nível 1 (A1) — unidades
 1. Bonjour ! — cumprimentos, *je m'appelle*, *tu/vous*, *ça va ?*, despedidas (21001 é a aula de abertura: Duolingo e ChatGPT modo de voz, com links e alerta de apps falsos).
@@ -48,4 +50,6 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
 - B1+: futuro simples, condicional, subjuntivo básico, hipóteses com *si*, narrar com detalhes, negociar, cultura.
 
 ## Progresso
-- Piloto (Unidade 1, 21001–21007): **a produzir** (pausado em 45% da janela de 21/11; retomar na próxima).
+- Unidade 1 (21001–21007) ✅ publicada em 21/11 (piloto): Bonjour · Tu ou vous · Je suis brésilien · Merci et les
+  nombres 0–10 · Au revoir / Je ne comprends pas · Révision · Défi (bilhete do hotel).
+- **Próxima: Unidade 2 (21008–21014)** — Sons e letras: alfabeto, soletrar, letras mudas, números 11–20.
