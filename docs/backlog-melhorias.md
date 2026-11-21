@@ -57,8 +57,16 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
      Lucas 1–6, João 1, Salmo 90. Próximo (decidido em 21/11): terminar **Lucas (7–24)** e seguir com **Atos (1–28)**.
 9. ⬜ **Curso "Claude do básico ao avançado"** — prioridade: começa **assim que o Impulso parar** (não espera
    Vendas). Ver Cursos abaixo.
-10. ⬜ Mais cursos iniciais (temas a escolher com o usuário).
-11. ⬜ **Curso de francês (pedido de 21/11)**: mesmo formato do inglês (nivelamento/exame de proficiência, Duolingo e
+10. ⬜ Mais cursos iniciais — temas escolhidos em 21/11: **Finanças pessoais** (organizar o dinheiro, sair das
+   dívidas, reserva, começar a investir), **Liderança e gestão** (liderar pessoas, feedback, reuniões, equipes) e
+   **Comunicação e oratória** (falar em público, apresentar, escrever com clareza, negociar). Mesmo formato de Vendas
+   (teoria, vídeo verificado, prática, caso, síntese), cada um com plano em `docs/cursos/` aprovado pelo usuário
+   antes de produzir; entram em COURSES (src/lib/rotina.ts) e Meus Cursos. Fila de produção: depois do curso do Claude.
+11. 🔨 **Curso de francês (pedido de 21/11)** — estrutura **aprovada** e plataforma pronta (21/11, plano em
+   `docs/curso-frances.md`): 4 níveis × 91 aulas, sequência 21001–24091 em `content/frances/`, teste de nível próprio
+   (20 questões A1–B1+), nível guardado por idioma, voz e reconhecimento em francês, troca de idioma em /plano pelo
+   mesmo modelo do curso (20 Vicoins, `course_switches`). Francês ainda "em breve" na rotina. **Próximo: piloto
+   Unidade 1 (21001–21007)**, depois ativar o francês em `LANGUAGES` e publicar. Pedido original: mesmo formato do inglês (nivelamento/exame de proficiência, Duolingo e
    ChatGPT na aula de abertura, evolução por nível, prática, conversa com IA). Duração de **1 ano** (não 18 meses),
    do zero ao **intermediário (B1)**: viajar e conversar naturalmente. Curso aberto a todos (deixar legado), não só
    para quem pediu. **Idioma é um por vez**, como o curso livre: a pessoa escolhe inglês OU francês (troca, não
@@ -162,7 +170,8 @@ vendas para estética → (ao terminar vendas) curso Claude do básico ao avanç
 - ✅ Nota semanal do cuidado: bem-estar do Vicks somado hora a hora (vicks_care_days); às segundas sobe um pop-up com a
   nota de 0 a 100, estrelas, recado ao tutor e o botão de resgate (até 10 Vicoins, nota/10; vicks_care_rewards entra
   no star_balance).
-- ⬜ Lote de calças e bermudas (mais peças): o desenho do Vicks precisa de um espaço novo para a parte de baixo (slot e migration).
+- ✅ Lote de calças e bermudas (mais peças): feito com o corpo novo (blusa e calça separadas), 10 calças/bermudas,
+  saias, vestidos e laços (21/11).
 - ✅ Chapéus e bonés na loja (lote Chapéus e bonés: boné Aviks, aba reta, panamá, cowboy, boina, pescador).
 
 ## Já entregue
