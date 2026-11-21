@@ -8,7 +8,11 @@ import { readCareReport, readPet, savePet } from "@/lib/data/pet";
 import type { Tx } from "@/lib/db";
 import { CATCH_MAX, CURED_HEALTH, GOAL_JOY, KICKS, PLAY_ENERGY, apply, catchReward, consumableBySlug, hurtChance, type PetState } from "@/lib/gamificacao/pet";
 
-export type PetResult = { ok: boolean; message: string; pet?: PetState };
+/** `earned`: Vicoins ganhos nesta ação (prêmio da brincadeira do dia). */
+export type PetResult = { ok: boolean; message: string; pet?: PetState; earned?: number };
+
+/** Brincar rende PLAY_COINS Vicoins uma vez por dia (a primeira brincadeira do dia). */
+const PLAY_COINS = 2;
 
 /** Motivo para não brincar agora (ou null). */
 function cannotPlay(pet: PetState): string | null {
@@ -19,10 +23,16 @@ function cannotPlay(pet: PetState): string | null {
   return null;
 }
 
-/** Conta a partida para as conquistas de brincar com o Vicks. */
-async function countPlay(tx: Tx, userId: string) {
+/** Conta a partida para as conquistas e paga o prêmio da primeira brincadeira do dia. Devolve os Vicoins ganhos. */
+async function countPlay(tx: Tx, userId: string): Promise<number> {
   await tx`update public.vicks_state set play_count = play_count + 1 where user_id = ${userId}`;
+  const paid = await tx`insert into public.vicks_play_rewards (user_id, day, coins)
+    values (${userId}, (now() at time zone 'America/Sao_Paulo')::date, ${PLAY_COINS})
+    on conflict do nothing returning 1`;
+  return paid.length ? PLAY_COINS : 0;
 }
+
+const withCoins = (message: string, earned: number) => (earned ? `${message} 🪙 +${earned} Vicoins pela brincadeira de hoje!` : message);
 
 /** Resgata o prêmio do cuidado da semana passada (nota calculada no servidor; uma vez por semana). */
 export async function claimCareReward(): Promise<{ ok: boolean; message: string }> {
@@ -118,8 +128,8 @@ export async function finishCatch(score: number, seconds = 0): Promise<PetResult
     const base = s >= 15 ? `Uau, ${s} frutas! O Vicks está nas nuvens!` : `${s} ${s === 1 ? "fruta" : "frutas"}! Que delícia de brincadeira.`;
     const message = maybeHurt(next, pet.energia, record ? `🏆 Novo recorde: ${sec}s! ${base}` : base);
     await savePet(tx, ctx.userId, next);
-    await countPlay(tx, ctx.userId);
-    return { ok: true, message, pet: next };
+    const earned = await countPlay(tx, ctx.userId);
+    return { ok: true, message: withCoins(message, earned), pet: next, earned };
   });
   refresh();
   return r;
@@ -136,8 +146,8 @@ export async function finishMatch(goals: number): Promise<PetResult> {
     const next: PetState = { ...pet, ...apply(pet, { energia: -PLAY_ENERGY, alegria: g * GOAL_JOY + 3 }) };
     const message = maybeHurt(next, pet.energia, g >= 4 ? `Golaço! ${g} gols, o Vicks está radiante!` : `${g} ${g === 1 ? "gol" : "gols"}! O Vicks adorou brincar.`);
     await savePet(tx, ctx.userId, next);
-    await countPlay(tx, ctx.userId);
-    return { ok: true, message, pet: next };
+    const earned = await countPlay(tx, ctx.userId);
+    return { ok: true, message: withCoins(message, earned), pet: next, earned };
   });
   refresh();
   return r;

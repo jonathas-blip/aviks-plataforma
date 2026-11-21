@@ -219,7 +219,7 @@ export function CatchGame({
           >
             {last !== null ? "Jogar de novo" : "Começar"} · gasta {PLAY_ENERGY}% de energia
           </button>
-          <p className="mt-2 text-center text-xs text-navy-900/80">{reason ?? "Cada fruta deixa o Vicks mais feliz e ainda mata um pouquinho a fome."}</p>
+          <p className="mt-2 text-center text-xs text-navy-900/80">{reason ?? "Cada fruta deixa o Vicks mais feliz e ainda mata um pouquinho a fome. A 1ª brincadeira do dia vale 2 Vicoins."}</p>
           <Ranking board={board} />
         </>
       )}

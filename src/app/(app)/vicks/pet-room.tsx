@@ -53,6 +53,7 @@ export function PetRoom({ initial, look, balance, board }: { initial: PetState; 
       setMsg(r);
       if (r.pet) setPet(r.pet);
       if (r.ok && cost) setCoins((c) => c - cost);
+      if (r.earned) setCoins((c) => c + (r.earned ?? 0));
       if (r.ok) onOk?.();
     });
 
@@ -171,6 +172,11 @@ export function PetRoom({ initial, look, balance, board }: { initial: PetState; 
               : `😴 Dormindo: +${SLEEP_PER_HOUR} de energia por hora · cheio em ~${fmtWait(minutesToFull(pet.energia))}`
             : `O sono recupera ${SLEEP_PER_HOUR} de energia por hora. Ele dorme até você acordar: bom para a noite.`}
         </p>
+        {msg?.ok && msg.earned ? (
+          <p role="status" className="vicks-pop mt-2 rounded-lg bg-gold-500 px-3 py-2 text-center text-sm font-bold text-navy-950">
+            🪙 +{msg.earned} Vicoins pela brincadeira de hoje! Amanhã tem mais.
+          </p>
+        ) : null}
         {msg && !msg.ok && (
           <p role="alert" className="mt-2 rounded-lg bg-[#b42318]/85 px-3 py-2 text-center text-sm font-semibold text-white">
             {msg.message}
@@ -372,7 +378,7 @@ function PenaltyGame({ disabled, reason, onFinish }: { disabled: boolean; reason
           >
             {kicks.length ? "Jogar de novo" : "Começar partida"} · gasta {PLAY_ENERGY}% de energia
           </button>
-          <p className="mt-2 text-center text-xs text-white/85">{reason ?? "Escolha o canto na hora certa, longe do goleiro. Cada gol deixa o Vicks mais feliz."}</p>
+          <p className="mt-2 text-center text-xs text-white/85">{reason ?? "Escolha o canto na hora certa, longe do goleiro. Cada gol deixa o Vicks mais feliz. A 1ª brincadeira do dia vale 2 Vicoins."}</p>
         </>
       )}
     </section>
