@@ -129,11 +129,14 @@ Produzir por módulo; registrar aqui o ponto de parada.
 | 02-01 a 02-05 | prontas (vídeos confirmados); commitadas, aguardando publicação |
 | 03-01 a 03-05 | prontas (vídeos confirmados); commitadas no branch, aguardando publicação |
 | 04-01 a 04-05 | prontas (vídeos confirmados; 04-03 trocou para o vídeo do Sebrae sobre descontos); commitadas no branch, aguardando publicação |
-| 05-01 e 05-02 | prontas (vídeos confirmados); commitadas no branch |
-| 05-03 a 06-05 | a escrever (todos com vídeo definido; 05-04 conferido só pela busca do YouTube; 06-05 com vídeo provisório) |
+| 05-01 e 05-02 | publicadas |
+| 05-03 a 06-03 | prontas; commitadas no branch, aguardando publicação (05-04: vídeo conferido só pela busca, sem data de publicação) |
+| 06-04 e 06-05 | a escrever (06-05 com vídeo provisório; trocar se achar um sobre privacidade/uso responsável de IA) |
 
-**Ponto de parada (21/11/2026, 4ª sessão):** Módulos 01 a 04 publicados; 05-01 e 05-02 prontas. Próximo: aula 05-03.
-Plano reorganizado para 6 módulos × 5 aulas (30 aulas). Janela de 21% → 41% (4 produções juntas; parei antes de 50%).
+**Ponto de parada (21/11/2026, 5ª sessão):** 28 de 30 aulas prontas. Próximo: aula 06-04. Janela de 55% → 68%
+(teto 80%, 4 produções juntas, francês com prioridade; parei para deixar margem).
+
+Histórico — 4ª sessão: plano reorganizado em 6 × 5; aulas 05-01 e 05-02.
 
 Histórico — 3ª sessão: Módulos 03 e 04 (publicados pela sessão principal).
 
