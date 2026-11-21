@@ -26,6 +26,10 @@ export default async function MeusCursosPage() {
   const vendasLessons = vendasIds.length;
   const vendasDone = vendasIds.filter((id) => done.has(id)).length;
   const vendasPct = vendas.total ? Math.round((vendas.done / vendas.total) * 100) : 0;
+  const claude = await getFinanceBlockProgress(ctx.userId, "claude");
+  const claudeIds = [...claude.byLesson.keys()];
+  const claudeDone = claudeIds.filter((id) => done.has(id)).length;
+  const claudePct = claude.total ? Math.round((claude.done / claude.total) * 100) : 0;
 
   return (
     <div className="space-y-6">
@@ -95,6 +99,41 @@ export default async function MeusCursosPage() {
               <div className="h-full rounded-full bg-gradient-to-r from-[#9d3d6b] to-[#e8a0bf]" style={{ width: `${vendasPct}%` }} />
             </div>
             <span className="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#9d3d6b] text-sm font-semibold text-white group-hover:bg-[#7a2c55]">
+              Ver o curso <ArrowRight className="size-4" aria-hidden />
+            </span>
+          </div>
+        </Link>
+
+        <Link
+          href="/cursos/claude"
+          className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+        >
+          <div className="relative h-36 overflow-hidden bg-gradient-to-br from-[#6b2a14] via-[#c15f3c] to-[#f0b896] p-4 text-white">
+            <span aria-hidden className="absolute -right-2 -bottom-6 text-[7rem] opacity-20">
+              ✨
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#8f3f22]">
+              <GraduationCap className="size-4" aria-hidden /> Curso livre · ~30 dias
+            </span>
+            <p className="absolute right-4 bottom-3 left-4 font-display text-xl leading-tight font-bold">Claude do básico ao avançado</p>
+          </div>
+          <div className="flex flex-1 flex-col p-4">
+            <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft">
+              <span className="inline-flex items-center gap-1">
+                <Layers className="size-3.5" aria-hidden /> 6 módulos
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <BookOpen className="size-3.5" aria-hidden /> {claudeDone}/{claudeIds.length} aulas concluídas
+              </span>
+            </p>
+            <div className="mt-3 flex items-center justify-between text-xs text-ink-soft">
+              <span>Seu progresso</span>
+              <span className="font-bold text-navy-800">{claudePct}%</span>
+            </div>
+            <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-mist">
+              <div className="h-full rounded-full bg-gradient-to-r from-[#c15f3c] to-[#f0b896]" style={{ width: `${claudePct}%` }} />
+            </div>
+            <span className="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#c15f3c] text-sm font-semibold text-white group-hover:bg-[#8f3f22]">
               Ver o curso <ArrowRight className="size-4" aria-hidden />
             </span>
           </div>

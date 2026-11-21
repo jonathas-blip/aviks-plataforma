@@ -420,6 +420,6 @@ export async function syncContent(sql, root) {
   const impulso = await syncFormacao(sql, root, images, { folder: "impulso", track: "impulso" });
   const exams = await syncAvaliacoes(sql, root, images);
   console.log(
-    `Conteúdo sincronizado: ${lessons} aula(s) da Formação Executiva, ${vendas} aula(s) de Vendas para Estética, ${claude} aula(s) do curso Claude,${impulso} aula(s) de Vídeos de Impulso, ${exams} avaliação(ões), ${bible} estudo(s) bíblico(s), ${lang} aula(s) de inglês, ${frances} aula(s) de francês, ${news} edição(ões) do News.`,
+    `Conteúdo sincronizado: ${lessons} aula(s) da Formação Executiva, ${vendas} aula(s) de Vendas para Estética, ${claude} aula(s) do curso Claude, ${impulso} aula(s) de Vídeos de Impulso, ${exams} avaliação(ões), ${bible} estudo(s) bíblico(s), ${lang} aula(s) de inglês, ${frances} aula(s) de francês, ${news} edição(ões) do News.`,
   );
 }
