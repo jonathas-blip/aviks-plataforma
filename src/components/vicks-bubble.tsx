@@ -1,17 +1,34 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { Avatar } from "@/components/avatar";
 import type { AvatarLook } from "@/lib/gamificacao/catalogo";
 import { RELEASE_REMINDER, missedPhrase, type Missed } from "@/lib/vicks-recados";
 
-const KEY = "aviks:vicks-fechado";
+/** Dia em que a pessoa fechou o balão (não abre sozinho de novo hoje) e dia em que escondeu a bolinha. */
+const KEY_BALLOON = "aviks:vicks-balao-fechado";
+const KEY_HIDDEN = "aviks:vicks-fechado";
+
+const read = (k: string) => {
+  try {
+    return localStorage.getItem(k);
+  } catch {
+    return null;
+  }
+};
+const write = (k: string, v: string) => {
+  try {
+    localStorage.setItem(k, v);
+  } catch {}
+};
 
 /**
- * Bolinha do Vicks no canto da tela inicial: acena e sorri, abre um balão com o recado do dia
- * e pode ser fechada no X (volta no dia seguinte).
+ * Bolinha do Vicks flutuando no canto da tela inicial. Abre um balão de fala com o recado do dia;
+ * o X do balão fecha o recado (tocar na bolinha abre de novo) e o X da bolinha esconde o Vicks até amanhã.
+ * Vai direto para o <body> (portal): assim nada da página empurra a bolinha para fora do lugar no iPhone.
  */
 export function VicksBubble({
   look,
@@ -32,43 +49,41 @@ export function VicksBubble({
   newsOn?: boolean;
   petAlert?: string | null;
 }) {
-  const [visible, setVisible] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [hidden, setHidden] = useState(true);
   const [open, setOpen] = useState(false);
   const [recado, setRecado] = useState<string | null>(null);
 
-  // De vez em quando o recado muda: o que ficou para trás, o lembrete das edições ou as estrelas.
   // O que ficou para trás ontem tem prioridade; sem isso, alterna o lembrete das edições e o recado das estrelas.
   const optionsKey = (petAlert ? [petAlert] : missed.length ? missed.map(missedPhrase) : remaining > 0 && newsOn ? [RELEASE_REMINDER, ""] : []).join("\n");
 
   useEffect(() => {
-    let closed = false;
-    try {
-      closed = localStorage.getItem(KEY) === today;
-    } catch {}
-    // A bolinha aparece sempre. O balão abre sozinho por alguns segundos, a não ser que o recado já tenha sido
-    // fechado hoje (aí só abre ao tocar na bolinha).
+    const options = optionsKey ? optionsKey.split("\n") : [];
+    const hiddenToday = read(KEY_HIDDEN) === today;
+    const balloonClosed = read(KEY_BALLOON) === today;
     const appear = setTimeout(() => {
-      const options = optionsKey ? optionsKey.split("\n") : [];
+      setMounted(true);
       setRecado(options.length ? options[Math.floor(Math.random() * options.length)] || null : null);
-      setVisible(true);
-    }, 300);
-    // Fechado hoje no X: não aparece mais até amanhã.
-    const show = setTimeout(() => !closed && setOpen(true), 350);
+      setHidden(hiddenToday);
+    }, 400);
+    // O balão abre sozinho uma vez por dia, um instante depois da bolinha.
+    const talk = setTimeout(() => !hiddenToday && !balloonClosed && setOpen(true), 1100);
     return () => {
       clearTimeout(appear);
-      clearTimeout(show);
+      clearTimeout(talk);
     };
   }, [today, optionsKey]);
 
-  if (!visible || !open) return null;
+  if (!mounted || hidden) return null;
 
-  const close = () => {
-    try {
-      localStorage.setItem(KEY, today);
-    } catch {}
-    // Esconde o recado até amanhã.
+  const closeBalloon = () => {
+    write(KEY_BALLOON, today);
     setOpen(false);
-    setVisible(false);
+  };
+  const hideVicks = () => {
+    write(KEY_HIDDEN, today);
+    setOpen(false);
+    setHidden(true);
   };
 
   const falta = 4 - done;
@@ -79,30 +94,70 @@ export function VicksBubble({
       : done === 0
         ? "Bora começar? Cada seção concluída vira estrela e Vicoin."
         : `Faltam ${falta} ${falta === 1 ? "seção" : "seções"} para a estrela de ouro. Você consegue!`);
+  const petTalk = petAlert && recado === petAlert;
+  const link = petTalk ? "/vicks" : done >= 4 ? "/loja" : "/estrelas";
+  const linkText = petTalk ? "Cuidar do Vicks" : done >= 4 ? "Ir para a lojinha" : "Ver minhas estrelas";
 
-  // Recado do Vicks dentro da página (não flutua): no app do iPhone, o que fica preso ao canto da tela saía do lugar.
-  const link = petAlert && recado === petAlert ? "/vicks" : done >= 4 ? "/loja" : "/estrelas";
-  return (
-    <div className="vicks-pop flex items-start gap-3" role="status">
-      <span className="size-14 shrink-0 overflow-hidden rounded-full bg-gradient-to-b from-[#eef4fb] to-[#cfdcec] shadow ring-2 ring-gold-500">
-        <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated crop className="size-full" title="Vicks acenando" />
-      </span>
-      <div className="relative min-w-0 flex-1 rounded-2xl border border-line bg-surface px-4 py-3 pr-11 text-sm shadow-sm">
-        <span aria-hidden className="absolute top-5 -left-1.5 size-3 rotate-45 border-b border-l border-line bg-surface" />
-        <p className="font-semibold text-navy-800">Oi, {name}!</p>
-        <p className="mt-0.5 leading-snug text-ink-soft">{message}</p>
-        <Link href={link} className="mt-1.5 inline-block text-xs font-semibold text-gold-600 hover:underline">
-          {petAlert && recado === petAlert ? "Cuidar do Vicks" : done >= 4 ? "Ir para a lojinha" : "Ver minhas estrelas"} ›
-        </Link>
+  return createPortal(
+    <div
+      className="pointer-events-none fixed z-30 flex flex-col items-end gap-2"
+      style={{ right: "max(1rem, env(safe-area-inset-right))", bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
+    >
+      {open && (
+        <div
+          role="status"
+          className="vicks-pop pointer-events-auto relative mr-2 w-[min(18rem,calc(100vw-2rem))] origin-bottom-right rounded-3xl border-2 border-gold-500 bg-white px-4 pt-3 pb-3.5 pr-11 text-sm shadow-2xl"
+        >
+          {/* Rabinho do balão apontando para o Vicks */}
+          <span aria-hidden className="absolute -bottom-2 right-8 size-4 rotate-45 border-r-2 border-b-2 border-gold-500 bg-white" />
+          <p className="font-display text-base font-bold text-navy-800">Oi, {name}! 👋</p>
+          <p className="mt-1 leading-snug text-ink-soft">{message}</p>
+          <Link
+            href={link}
+            className="mt-2.5 inline-flex min-h-9 items-center rounded-full bg-gold-500 px-3.5 text-xs font-bold text-navy-800 shadow-sm hover:bg-gold-600 hover:text-white"
+          >
+            {linkText} ›
+          </Link>
+          <button
+            type="button"
+            onClick={closeBalloon}
+            aria-label="Fechar o recado do Vicks"
+            className="absolute top-2 right-2 flex size-9 items-center justify-center rounded-full text-ink-soft hover:bg-mist hover:text-navy-800"
+          >
+            <X className="size-4" aria-hidden />
+          </button>
+        </div>
+      )}
+
+      <div className="pointer-events-auto relative">
         <button
           type="button"
-          onClick={close}
-          aria-label="Esconder o recado do Vicks até amanhã"
-          className="absolute top-2 right-2 flex size-8 items-center justify-center rounded-full text-ink-soft hover:bg-mist hover:text-navy-800"
+          onClick={() => (open ? closeBalloon() : setOpen(true))}
+          aria-label={open ? "Fechar o recado do Vicks" : "Ver o recado do Vicks"}
+          aria-expanded={open}
+          className="vicks-pop block size-16 overflow-hidden rounded-full bg-gradient-to-b from-[#eef4fb] to-[#cfdcec] shadow-xl ring-4 ring-gold-500 transition-transform active:scale-95 sm:size-[4.5rem]"
         >
-          <X className="size-4" aria-hidden />
+          <Avatar look={{ ...look, equipped: { ...look.equipped, fundo: undefined } }} animated crop className="size-full" title="Vicks acenando" />
         </button>
+        {!open && (
+          <>
+            {/* Bolinha de aviso: tem recado esperando */}
+            <span aria-hidden className="absolute -top-0.5 -left-0.5 flex size-4">
+              <span className="absolute inset-0 animate-ping rounded-full bg-gold-500 opacity-75" />
+              <span className="relative size-4 rounded-full border-2 border-white bg-gold-500" />
+            </span>
+            <button
+              type="button"
+              onClick={hideVicks}
+              aria-label="Esconder o Vicks até amanhã"
+              className="absolute -top-2 -right-2 flex size-7 items-center justify-center rounded-full border-2 border-white bg-navy-800 text-white shadow-md hover:bg-wine"
+            >
+              <X className="size-3.5" aria-hidden />
+            </button>
+          </>
+        )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

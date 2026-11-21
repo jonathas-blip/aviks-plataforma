@@ -25,6 +25,9 @@ Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
    chapéu). As duas abas e as peças `menina: true` só aparecem quando o Vicks é menina.
 5e. ✅ **Brincar rende 2 Vicoins, uma vez por dia** (21/11): a 1ª brincadeira do dia (chute ou frutas, dia de São
    Paulo) paga 2 Vicoins (tabela vicks_play_rewards, somada no star_balance); as outras só dão alegria.
+5f. ✅ **Bolinha do Vicks flutuante na tela inicial** (21/11): sai o recado fixo no topo; volta a bolinha no canto
+   (portal no body, respeita a área segura do iPhone) com balão de fala que abre sozinho 1x por dia. X do balão fecha
+   o recado (tocar na bolinha reabre); X da bolinha esconde o Vicks até amanhã.
 5c. ✅ **Lápis do Vicks abre o Armário** (21/11) com "Editar meu Vicks": menino/menina, penteados já comprados (+ link
    para mais na loja), cor do corpo e do cabelo. O armário passou a mostrar também as peças grátis.
 5d. ✅ **Chuva de frutas com desafio** (21/11): o Vicks segura a cestinha com as mãos (não mais na cabeça); 3 vidas,
