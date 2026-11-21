@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Copy, ExternalLink, Mic, MessagesSquare, RotateCcw, Volume2, X } from "lucide-react";
 import type { Exercise, Practice as PracticeData } from "@/lib/data/estudos";
 import { cn } from "@/lib/cn";
@@ -18,23 +18,27 @@ function shuffle<T>(items: T[], seedText: string) {
 }
 
 const normalize = (s: string) =>
-  s.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/œ/g, "oe").replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
 const tokens = (s: string) => s.replace(/\s+/g, " ").trim().split(" ");
 
-function speak(text: string, rate = 0.92) {
+/** Idioma da aula (voz do navegador e nome para os textos). */
+type Lang = { tts: string; name: string };
+const LangCtx = createContext<Lang>({ tts: "en-US", name: "inglês" });
+
+function speak(text: string, rate = 0.92, lang = "en-US") {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
+  u.lang = lang;
   u.rate = rate;
-  const voice = window.speechSynthesis.getVoices().find((v) => v.lang.startsWith("en-US")) ?? window.speechSynthesis.getVoices().find((v) => v.lang.startsWith("en"));
+  const voice = window.speechSynthesis.getVoices().find((v) => v.lang.startsWith(lang)) ?? window.speechSynthesis.getVoices().find((v) => v.lang.startsWith(lang.slice(0, 2)));
   if (voice) u.voice = voice;
   window.speechSynthesis.speak(u);
 }
 
 type Result = "certo" | "errado" | null;
 
-export function Practice({ practice }: { practice: PracticeData }) {
+export function Practice({ practice, lang = { tts: "en-US", name: "inglês" } }: { practice: PracticeData; lang?: Lang }) {
   const list = practice.exercicios ?? [];
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState<Result>(null);
@@ -56,6 +60,7 @@ export function Practice({ practice }: { practice: PracticeData }) {
   }
 
   return (
+    <LangCtx.Provider value={lang}>
     <section aria-labelledby="praticar" className="mt-12">
       <div aria-hidden className="mb-8 flex items-center justify-center gap-3 text-gold-500">
         <span className="h-px w-16 bg-gold-500/60" /> ✦ <span className="h-px w-16 bg-gold-500/60" />
@@ -99,6 +104,7 @@ export function Practice({ practice }: { practice: PracticeData }) {
         <DuolingoButton />
       </div>
     </section>
+    </LangCtx.Provider>
   );
 }
 
@@ -194,11 +200,12 @@ function Feedback({ result, correct, onNext }: { result: Result; correct?: strin
 }
 
 function ExerciseView({ exercise, result, onAnswer, onNext }: { exercise: Exercise; result: Result; onAnswer: (ok: boolean) => void; onNext: () => void }) {
+  const L = useContext(LangCtx);
   switch (exercise.tipo) {
     case "montar":
       return (
         <WordBuilder
-          label="Monte a frase em inglês"
+          label={`Monte a frase em ${L.name}`}
           prompt={<p className="font-serif text-xl text-navy-800">{exercise.pt}</p>}
           answer={exercise.en}
           extras={exercise.extras}
@@ -213,10 +220,10 @@ function ExerciseView({ exercise, result, onAnswer, onNext }: { exercise: Exerci
           label="Escute e monte o que ouviu"
           prompt={
             <div className="flex gap-2">
-              <button type="button" onClick={() => speak(exercise.en)} className="flex size-14 items-center justify-center rounded-xl bg-navy-800 text-white hover:bg-navy-700" aria-label="Ouvir a frase">
+              <button type="button" onClick={() => speak(exercise.en, 0.92, L.tts)} className="flex size-14 items-center justify-center rounded-xl bg-navy-800 text-white hover:bg-navy-700" aria-label="Ouvir a frase">
                 <Volume2 className="size-7" aria-hidden />
               </button>
-              <button type="button" onClick={() => speak(exercise.en, 0.6)} className="flex h-14 items-center rounded-xl border border-paper-3 px-3 text-sm font-semibold text-navy-800 hover:bg-paper-2" aria-label="Ouvir devagar">
+              <button type="button" onClick={() => speak(exercise.en, 0.6, L.tts)} className="flex h-14 items-center rounded-xl border border-paper-3 px-3 text-sm font-semibold text-navy-800 hover:bg-paper-2" aria-label="Ouvir devagar">
                 devagar
               </button>
             </div>
@@ -344,11 +351,12 @@ const EXPAND: Record<string, string> = {
   "can't": "can not", "cannot": "can not", "won't": "will not", "wouldn't": "would not", "i'll": "i will", "i'd": "i would",
   "i've": "i have", "you've": "you have", "we've": "we have", "o'clock": "oclock",
 };
+const NUM_FR = ["zero", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix sept", "dix huit", "dix neuf", "vingt"];
 const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
-const speechWords = (s: string) =>
-  normalize(s)
+const speechWords = (s: string, fr = false) =>
+  normalize(s.replace(/-/g, " "))
     .split(" ")
-    .flatMap((w) => (EXPAND[w] ?? (/^\d+$/.test(w) && Number(w) <= 20 ? NUM[Number(w)] : w)).split(" "))
+    .flatMap((w) => ((fr ? undefined : EXPAND[w]) ?? (/^\d+$/.test(w) && Number(w) <= 20 ? (fr ? NUM_FR : NUM)[Number(w)] : w)).split(" "))
     .map((w) => w.replace(/'s$/, "").replace(/'/g, ""))
     .filter(Boolean);
 
@@ -364,9 +372,9 @@ function close(a: string, b: string) {
 }
 
 /** Quanto da frase-alvo apareceu no que foi dito (0 a 1). */
-function matchScore(target: string, said: string) {
-  const t = speechWords(target);
-  const pool = speechWords(said);
+function matchScore(target: string, said: string, fr = false) {
+  const t = speechWords(target, fr);
+  const pool = speechWords(said, fr);
   let hits = 0;
   for (const w of t) {
     const k = pool.findIndex((p) => close(w, p));
@@ -397,6 +405,8 @@ function Speak({ exercise, result, onAnswer, onNext }: { exercise: Extract<Exerc
   const [error, setError] = useState<string | null>(null);
   const rec = useRef<Recognition | null>(null);
   const best = useRef<{ text: string; score: number }>({ text: "", score: 0 });
+  const L = useContext(LangCtx);
+  const fr = L.tts.startsWith("fr");
 
   useEffect(() => {
     const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
@@ -407,13 +417,13 @@ function Speak({ exercise, result, onAnswer, onNext }: { exercise: Extract<Exerc
       return;
     }
     const r = new Ctor();
-    r.lang = "en-US";
+    r.lang = L.tts;
     r.interimResults = true; // mostra o texto enquanto a pessoa fala
     r.maxAlternatives = 5; // compara todas as interpretações do reconhecedor
     r.continuous = false;
     rec.current = r;
     return () => r.abort();
-  }, []);
+  }, [L.tts]);
 
   function listen() {
     const r = rec.current;
@@ -427,7 +437,7 @@ function Speak({ exercise, result, onAnswer, onNext }: { exercise: Extract<Exerc
         const res = e.results[i];
         for (let k = 0; k < res.length; k++) {
           const text = res[k].transcript;
-          const sc = matchScore(exercise.en, text);
+          const sc = matchScore(exercise.en, text, fr);
           if (sc >= best.current.score) best.current = { text, score: sc };
         }
         setHeard(best.current.text || res[0].transcript);
@@ -459,15 +469,15 @@ function Speak({ exercise, result, onAnswer, onNext }: { exercise: Extract<Exerc
   return (
     <div>
       <p className="text-xs font-bold tracking-[0.14em] text-wine uppercase">Fale em voz alta</p>
-      <p className="mt-3 font-serif text-xl text-navy-800" lang="en">
+      <p className="mt-3 font-serif text-xl text-navy-800" lang={L.tts.slice(0, 2)}>
         {exercise.en}
       </p>
       <p className="mt-1 text-sepia">{exercise.pt}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" onClick={() => speak(exercise.en)} className="flex min-h-12 items-center gap-2 rounded-lg border border-paper-3 bg-white px-4 font-semibold text-navy-800 hover:bg-paper-2">
+        <button type="button" onClick={() => speak(exercise.en, 0.92, L.tts)} className="flex min-h-12 items-center gap-2 rounded-lg border border-paper-3 bg-white px-4 font-semibold text-navy-800 hover:bg-paper-2">
           <Volume2 className="size-5" aria-hidden /> Ouvir
         </button>
-        <button type="button" onClick={() => speak(exercise.en, 0.7)} className="flex min-h-12 items-center gap-2 rounded-lg border border-paper-3 bg-white px-4 font-semibold text-navy-800 hover:bg-paper-2">
+        <button type="button" onClick={() => speak(exercise.en, 0.7, L.tts)} className="flex min-h-12 items-center gap-2 rounded-lg border border-paper-3 bg-white px-4 font-semibold text-navy-800 hover:bg-paper-2">
           <Volume2 className="size-5" aria-hidden /> Devagar
         </button>
       </div>
@@ -497,7 +507,7 @@ function Speak({ exercise, result, onAnswer, onNext }: { exercise: Extract<Exerc
           </div>
         ))}
       {heard && (
-        <p className="mt-3 text-sm text-sepia" lang="en">
+        <p className="mt-3 text-sm text-sepia" lang={L.tts.slice(0, 2)}>
           Entendi: “{heard}”{pct !== null && ` · ${pct}% da frase`}
         </p>
       )}

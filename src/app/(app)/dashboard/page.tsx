@@ -65,7 +65,7 @@ const EMPTY: Record<CardArea, string> = {
   financeiro: "As próximas aulas do Curso de Formação de CFO aparecem aqui assim que forem publicadas.",
   news: "Não há edição nova disponível hoje. A próxima aparece aqui automaticamente.",
   espiritualidade: "O próximo capítulo do Caderno de Formação Bíblica aparece aqui automaticamente.",
-  idiomas: "A próxima aula de inglês aparece aqui automaticamente.",
+  idiomas: "A próxima aula do seu idioma aparece aqui automaticamente.",
 };
 
 const WEEKDAYS = ["S", "T", "Q", "Q", "S", "S", "D"];

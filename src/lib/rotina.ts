@@ -55,6 +55,7 @@ export const ROUTINE: Record<RoutineKey, { label: string; short: string; descrip
 export const COURSES = [
   { slug: "formacao-cfo", nome: "Curso de Formação de CFO", emoji: "🎓", ativo: true, track: "formacao-executiva" },
   { slug: "vendas-estetica", nome: "Vendas para Estética", emoji: "💆", ativo: true, track: "vendas-estetica" },
+  { slug: "claude", nome: "Claude do básico ao avançado", emoji: "✨", ativo: true, track: "claude" },
 ] as const;
 
 /** Trocar o curso em andamento por outro custa Vicoins (incentivo a concluir o que começou). */

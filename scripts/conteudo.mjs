@@ -2,6 +2,7 @@
 //
 //   content/espiritualidade/*.md   Caderno de Formação Bíblica  → study_contents (area espiritualidade)
 //   content/idiomas/*.md           Aviks Idiomas (inglês)       → study_contents (area idiomas)
+//   content/frances/*.md           Aviks Français (20000+)      → study_contents (area idiomas)
 //   content/news/*.md              Aviks News                   → news_editions (+ fontes e capa)
 //   content/avaliacoes/*.md        avaliações finais de módulo   → assessments (+ questões)
 //   content/imagens.json           catálogo de imagens (URL, crédito, licença, fonte)
@@ -72,9 +73,9 @@ const INTRO = {
 4. **Prática** — mini-teste no fim da página.
 5. **Missão de conversa** — a conversa de revisão com a IA.
 :::`,
-  desafio: (min) => `:::destaque Como fazer o desafio (${min} minutos)
+  desafio: (min, lingua = "inglês") => `:::destaque Como fazer o desafio (${min} minutos)
 1. **Escuta longa** — ouça o áudio logo abaixo três vezes: sem texto, com texto e repetindo junto.
-2. **Leitura** — leia em inglês e tente entender antes de traduzir.
+2. **Leitura** — leia em ${lingua} e tente entender antes de traduzir.
 3. **Desafio de fala** — grave você falando, sem ler.
 4. **Prática** — exercícios no fim da página.
 5. **Missão de conversa** — com a IA.
@@ -88,7 +89,7 @@ const INTRO = {
 };
 const AGO = (d) => (d === 1 ? "ontem" : `há ${d} dias`);
 
-function englishBoilerplate(meta, body, seq, lembretes) {
+function englishBoilerplate(meta, body, seq, lembretes, lingua) {
   let out = body;
   const tipo = meta.tipo ?? "aula";
   const min = Number(meta.leitura) || 25;
@@ -101,15 +102,16 @@ function englishBoilerplate(meta, body, seq, lembretes) {
       .map(([d, s]) => `- Aula ${s % 1000} (${AGO(d)}): ${lembretes.get(s)}`);
     if (lines.length) out = `## Revisão espaçada\n\n${lines.join("\n")}\n\n${out}`;
   }
-  if (!hasIntro && INTRO[tipo]) out = `${INTRO[tipo](min)}\n\n${out}`;
+  if (!hasIntro && INTRO[tipo]) out = `${INTRO[tipo](min, lingua)}\n\n${out}`;
   return out;
 }
 
 const words = (s) => (s.trim() ? s.trim().split(/\s+/).length : 0);
 const plainWords = (md) => words(md.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/[#>*_:\-]/g, " "));
 
-async function syncStudy(sql, root, area, images) {
-  const dir = join(root, "content", area);
+async function syncStudy(sql, root, area, images, folder = area) {
+  const dir = join(root, "content", folder);
+  const lingua = folder === "frances" ? "francês" : "inglês";
   if (!existsSync(dir)) return 0;
   let n = 0;
   const files = readdirSync(dir).filter((x) => x.endsWith(".md")).sort();
@@ -121,11 +123,13 @@ async function syncStudy(sql, root, area, images) {
       if (meta.lembrete) lembretes.set(Number(meta.sequencia), meta.lembrete);
     }
   for (const f of files) {
-    const where = `${area}/${f}`;
+    const where = `${folder}/${f}`;
     const { meta, body: rawBody, blocks } = parseFile(join(dir, f));
     const seq = Number(meta.sequencia);
     if (!seq || !meta.slug || !meta.titulo) throw new Error(`${where}: sequencia, slug e titulo são obrigatórios`);
-    const body = area === "idiomas" ? englishBoilerplate(meta, rawBody, seq, lembretes) : rawBody;
+    if (folder === "frances" && (seq < 20000 || seq >= 30000)) throw new Error(`${where}: aulas de francês usam sequência 20000 + nível × 1000 + aula`);
+    if (folder === "idiomas" && seq >= 10000) throw new Error(`${where}: sequência de francês fica em content/frances`);
+    const body = area === "idiomas" ? englishBoilerplate(meta, rawBody, seq, lembretes, lingua) : rawBody;
     const md = images.resolve(body, where);
     const minutes = Number(meta.leitura) || Math.max(1, Math.round(plainWords(md) / 200));
     const extra = { ...(blocks.pratica ? { practice: blocks.pratica } : {}), ...(meta.capa ? { cover: images.get(meta.capa.replace(/^img:/, ""), where) } : {}) };
@@ -408,12 +412,14 @@ export async function syncContent(sql, root) {
   const images = makeImageResolver(root);
   const bible = await syncStudy(sql, root, "espiritualidade", images);
   const lang = await syncStudy(sql, root, "idiomas", images);
+  const frances = await syncStudy(sql, root, "idiomas", images, "frances");
   const news = await syncNews(sql, root, images);
   const lessons = await syncFormacao(sql, root, images);
   const vendas = await syncFormacao(sql, root, images, { folder: "cursos/vendas-estetica", track: "vendas-estetica" });
+  const claude = await syncFormacao(sql, root, images, { folder: "cursos/claude", track: "claude" });
   const impulso = await syncFormacao(sql, root, images, { folder: "impulso", track: "impulso" });
   const exams = await syncAvaliacoes(sql, root, images);
   console.log(
-    `Conteúdo sincronizado: ${lessons} aula(s) da Formação Executiva, ${vendas} aula(s) de Vendas para Estética, ${impulso} aula(s) de Vídeos de Impulso, ${exams} avaliação(ões), ${bible} estudo(s) bíblico(s), ${lang} aula(s) de inglês, ${news} edição(ões) do News.`,
+    `Conteúdo sincronizado: ${lessons} aula(s) da Formação Executiva, ${vendas} aula(s) de Vendas para Estética, ${claude} aula(s) do curso Claude,${impulso} aula(s) de Vídeos de Impulso, ${exams} avaliação(ões), ${bible} estudo(s) bíblico(s), ${lang} aula(s) de inglês, ${frances} aula(s) de francês, ${news} edição(ões) do News.`,
   );
 }

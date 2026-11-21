@@ -11,11 +11,11 @@ function voicesFor(lang = "en") {
   return window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang));
 }
 
-function speak(text: string, opts: { rate?: number; voice?: SpeechSynthesisVoice | null } = {}) {
+function speak(text: string, opts: { rate?: number; voice?: SpeechSynthesisVoice | null; lang?: string } = {}) {
   return new Promise<void>((resolve) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return resolve();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = opts.voice?.lang ?? "en-US";
+    u.lang = opts.voice?.lang ?? opts.lang ?? "en-US";
     u.rate = opts.rate ?? 0.92;
     if (opts.voice) u.voice = opts.voice;
     u.onend = () => resolve();
@@ -30,7 +30,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
  * "Escuta primeiro": o diálogo da aula em áudio (voz do navegador), com uma voz por personagem.
  * Modos: ouvir tudo, ouvir frase por frase e shadowing (ouve, pausa para repetir, segue).
  */
-export function DialogueAudio({ lines }: { lines: DialogueLine[] }) {
+export function DialogueAudio({ lines, tts = "en-US" }: { lines: DialogueLine[]; tts?: string }) {
   const [playing, setPlaying] = useState<"tudo" | "shadowing" | null>(null);
   const [current, setCurrent] = useState<number | null>(null);
   const [showText, setShowText] = useState(false);
@@ -41,7 +41,7 @@ export function DialogueAudio({ lines }: { lines: DialogueLine[] }) {
   useEffect(() => () => window.speechSynthesis?.cancel(), []);
 
   const voiceOf = (quem: string) => {
-    const vs = voicesFor();
+    const vs = voicesFor(tts.slice(0, 2));
     if (!vs.length) return null;
     return vs[speakers.indexOf(quem) % vs.length] ?? null;
   };
@@ -52,7 +52,7 @@ export function DialogueAudio({ lines }: { lines: DialogueLine[] }) {
     for (let i = 0; i < lines.length; i++) {
       if (stop.current) break;
       setCurrent(i);
-      await speak(lines[i].en, { rate: slow ? 0.7 : 0.92, voice: voiceOf(lines[i].quem) });
+      await speak(lines[i].en, { rate: slow ? 0.7 : 0.92, voice: voiceOf(lines[i].quem), lang: tts });
       if (stop.current) break;
       // Shadowing: pausa proporcional ao tamanho da frase para você repetir em voz alta.
       await wait(mode === "shadowing" ? 900 + lines[i].en.split(" ").length * 420 : 350);
@@ -111,7 +111,7 @@ export function DialogueAudio({ lines }: { lines: DialogueLine[] }) {
           <li key={i} className={cn("flex gap-3 rounded-lg p-2 transition-colors", current === i && "bg-white shadow")}>
             <button
               type="button"
-              onClick={() => speak(l.en, { rate: slow ? 0.7 : 0.92, voice: voiceOf(l.quem) })}
+              onClick={() => speak(l.en, { rate: slow ? 0.7 : 0.92, voice: voiceOf(l.quem), lang: tts })}
               aria-label={`Ouvir a fala ${i + 1}`}
               className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[#2f6b4f] ring-1 ring-[#2f6b4f]/30"
             >
@@ -121,7 +121,7 @@ export function DialogueAudio({ lines }: { lines: DialogueLine[] }) {
               <span className="font-bold text-navy-800">{l.quem}: </span>
               {showText ? (
                 <>
-                  <span className="text-[#2a2118]">{l.en}</span>
+                  <span className="text-[#2a2118]" lang={tts.slice(0, 2)}>{l.en}</span>
                   <span className="block text-sm text-sepia italic">{l.pt}</span>
                 </>
               ) : (

@@ -198,6 +198,12 @@ export function PlanForm({
                         );
                       })}
                     </div>
+                    {k === "idiomas" && !firstTime && language !== initialLanguage && (
+                      <p className="mt-2 rounded-lg bg-gold-100 px-3 py-2 text-xs text-navy-800">
+                        Trocar de idioma custa <strong>{COURSE_SWITCH_PRICE} Vicoins</strong> se você já fez aulas do idioma atual. O progresso de cada
+                        idioma fica guardado e, se voltar, você continua de onde parou.
+                      </p>
+                    )}
                     {k === "financeiro" && !firstTime && course !== initialCourse && (
                       <p className="mt-2 rounded-lg bg-gold-100 px-3 py-2 text-xs text-navy-800">
                         Trocar de curso custa <strong>{COURSE_SWITCH_PRICE} Vicoins</strong>. O progresso do curso atual fica guardado e, se voltar, você
@@ -217,7 +223,7 @@ export function PlanForm({
         <span>
           <strong className="text-navy-800">Você não precisa fazer tudo de uma vez.</strong> Faça cada seção no momento do dia que preferir: o News no café da manhã, o
           inglês no almoço, o treino e a leitura à noite. O painel mostra o que falta.
-          {values.idiomas > 0 && firstTime && " Ao salvar, você faz o teste rápido de nível de inglês (cerca de 10 minutos) para começar no nível certo."}
+          {values.idiomas > 0 && firstTime && ` Ao salvar, você faz o teste rápido de nível de ${language === "frances" ? "francês" : "inglês"} (cerca de 10 minutos) para começar no nível certo.`}
         </span>
       </p>
 

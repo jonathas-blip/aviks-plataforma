@@ -4,35 +4,54 @@ import { ArrowRight, CheckCircle2, Flag, MapPin } from "lucide-react";
 import { StudyHistory } from "@/components/study-history";
 import { getSessionContext } from "@/lib/auth";
 import { withUser } from "@/lib/db";
-import { LEVELS, LESSONS_PER_LEVEL, levelOf } from "@/lib/ingles/niveis";
+import { userLanguage } from "@/lib/data/plano";
+import { LANGS, LESSONS_PER_LEVEL, langRange, levelOf } from "@/lib/ingles/niveis";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = { title: "Aviks Idiomas" };
 
 export default async function IdiomasPage() {
   const ctx = await getSessionContext();
-  const { enrolled, lastSeq, perLevel } = await withUser(ctx.userId, async (tx) => {
-    const [e] = await tx<{ level: number }[]>`select level from public.english_enrollment where user_id = ${ctx.userId}`;
+  const { lang, enrolled, lastSeq, perLevel } = await withUser(ctx.userId, async (tx) => {
+    const lang = await userLanguage(tx, ctx.userId);
+    const [lo, hi] = langRange(lang);
+    const [e] = await tx<{ level: number }[]>`select level from public.english_enrollment where user_id = ${ctx.userId} and language = ${lang}`;
     const [last] = await tx<{ sequence: number }[]>`
       select c.sequence from public.study_assignments a join public.study_contents c on c.id = a.content_id
-      where a.user_id = ${ctx.userId} and a.area = 'idiomas' order by a.study_date desc limit 1`;
+      where a.user_id = ${ctx.userId} and a.area = 'idiomas' and c.sequence >= ${lo} and c.sequence < ${hi}
+      order by a.study_date desc limit 1`;
     const rows = await tx<{ level: number; n: number }[]>`
-      select (sequence / 1000)::int as level, count(*)::int as n from public.study_contents
-      where area = 'idiomas' and published group by 1`;
-    return { enrolled: e?.level ?? null, lastSeq: last?.sequence ?? null, perLevel: new Map(rows.map((r) => [r.level, r.n])) };
+      select ((sequence % 10000) / 1000)::int as level, count(*)::int as n from public.study_contents
+      where area = 'idiomas' and published and sequence >= ${lo} and sequence < ${hi} group by 1`;
+    return { lang, enrolled: e?.level ?? null, lastSeq: last?.sequence ?? null, perLevel: new Map(rows.map((r) => [r.level, r.n])) };
   });
+  const L = LANGS[lang];
   const current = (lastSeq ? levelOf(lastSeq)?.n : null) ?? enrolled;
   const inLevel = lastSeq ? lastSeq % 1000 : 0;
+  const fr = lang === "frances";
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1d4632] via-[#2f6b4f] to-[#5f9e7e] p-5 text-white shadow-xl sm:p-7">
-        <p className="text-xs font-semibold tracking-[0.18em] text-white/80 uppercase">Aviks English · do básico ao avançado</p>
-        <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">
-          {current ? `Você está no Nível ${current} · ${LEVELS.find((l) => l.n === current)?.cefr}` : "Descubra o seu nível"}
+      <section
+        className={cn(
+          "relative overflow-hidden rounded-3xl bg-gradient-to-br p-5 text-white shadow-xl sm:p-7",
+          fr ? "from-[#1b2f6b] via-[#2d4a9a] to-[#c8505a]" : "from-[#1d4632] via-[#2f6b4f] to-[#5f9e7e]",
+        )}
+      >
+        <span aria-hidden className="pointer-events-none absolute -top-2 right-3 text-6xl opacity-90 sm:text-7xl">
+          {fr ? "🇫🇷" : "🇺🇸"}
+        </span>
+        <p className="pr-16 text-xs font-semibold tracking-[0.18em] text-white/80 uppercase">{L.brand} · {fr ? "do zero ao B1" : "do básico ao avançado"}</p>
+        <h1 className="mt-1 pr-16 font-display text-2xl font-bold sm:text-3xl">
+          {current ? `Você está no Nível ${current} · ${L.levels.find((l) => l.n === current)?.cefr}` : "Descubra o seu nível"}
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-white/85">
-          Curso de 18 meses do A1 ao B2, em 6 níveis de cerca de 3 meses, com uma prova no fim de cada nível — e um Nível 7 (C1) opcional. Uma aula por dia, dentro da sua rotina.
+        <p className="mt-2 max-w-2xl text-sm text-white/85">{L.journey}</p>
+        <p className="mt-2 text-xs text-white/75">
+          Um idioma por vez: para trocar, vá em{" "}
+          <Link href="/plano" className="font-semibold underline">
+            Minha rotina
+          </Link>
+          . Cada idioma guarda o seu ponto.
         </p>
         {current && lastSeq && (
           <div className="mt-4">
@@ -47,7 +66,7 @@ export default async function IdiomasPage() {
         )}
         <Link
           href="/idiomas/nivelamento"
-          className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-[#1d4632] hover:bg-gold-100"
+          className={cn("mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold hover:bg-gold-100", fr ? "text-[#1b2f6b]" : "text-[#1d4632]")}
         >
           {current ? "Refazer o teste de nível" : "Fazer o teste rápido de nível"} <ArrowRight className="size-4" aria-hidden />
         </Link>
@@ -58,7 +77,7 @@ export default async function IdiomasPage() {
           <Flag className="size-5 text-gold-600" aria-hidden /> Sua jornada
         </h2>
         <ol className="space-y-2">
-          {LEVELS.map((l) => {
+          {L.levels.map((l) => {
             const done = current !== null && l.n < current;
             const here = l.n === current;
             const ready = perLevel.get(l.n) ?? 0;
@@ -89,7 +108,7 @@ export default async function IdiomasPage() {
                   <p className="mt-0.5 text-sm text-ink-soft">{l.foco}</p>
                   <p className="mt-1 text-xs text-ink-soft">
                     ~{l.meses} meses · {ready >= LESSONS_PER_LEVEL ? `${LESSONS_PER_LEVEL} aulas` : ready > 0 ? `${ready} de ${LESSONS_PER_LEVEL} aulas publicadas` : "em produção"}
-                    {l.n === 7 && " · opcional"}
+                    {!fr && l.n === 7 && " · opcional"}
                   </p>
                 </div>
               </li>

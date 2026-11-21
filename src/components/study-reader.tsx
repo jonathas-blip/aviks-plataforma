@@ -8,7 +8,7 @@ import { ShareButtons } from "@/components/share-buttons";
 import { EditorialBody, Masthead, PaperPage } from "@/components/editorial";
 import { BackLink } from "@/components/back-link";
 
-import { LESSONS_PER_LEVEL, levelOf } from "@/lib/ingles/niveis";
+import { LESSONS_PER_LEVEL, langOfSeq, levelOf } from "@/lib/ingles/niveis";
 
 const MASTHEAD: Record<StudyContent["area"], { title: string; accent: string; lines: (c: StudyContent) => string[] }> = {
   espiritualidade: { title: "CADERNO DE", accent: "FORMAÇÃO BÍBLICA", lines: () => ["Estudo bíblico diário", "Conhecimento é poder"] },
@@ -17,7 +17,8 @@ const MASTHEAD: Record<StudyContent["area"], { title: string; accent: string; li
     accent: "Idiomas",
     lines: (c) => {
       const l = levelOf(c.sequence);
-      return ["Aviks English · do básico ao avançado", l ? `Nível ${l.n} (${l.cefr}) · Aula ${c.sequence % 1000} de ${LESSONS_PER_LEVEL}` : "Conhecimento é poder"];
+      const fr = langOfSeq(c.sequence) === "frances";
+      return [fr ? "Aviks Français · do zero ao B1" : "Aviks English · do básico ao avançado", l ? `Nível ${l.n} (${l.cefr}) · Aula ${c.sequence % 1000} de ${LESSONS_PER_LEVEL}` : "Conhecimento é poder"];
     },
   },
 };

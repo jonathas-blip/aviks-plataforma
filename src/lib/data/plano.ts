@@ -1,5 +1,5 @@
 import "server-only";
-import { LESSONS_PER_LEVEL } from "@/lib/ingles/niveis";
+import { LANGS, LESSONS_PER_LEVEL, langCode, langRange, type LanguageCode } from "@/lib/ingles/niveis";
 import { withUser, type Tx } from "@/lib/db";
 import { getTrack, courseLessons } from "@/lib/data/formacao";
 import { loadPublishedTrack, mixesLessons, packDay, positionOf, type Span } from "@/lib/data/formacao-dia";
@@ -29,8 +29,8 @@ export const AREA_INFO: Record<Area, { label: string; short: string; description
   },
   idiomas: {
     label: "Aviks Idiomas",
-    short: "Inglês",
-    description: "Inglês do básico ao avançado: escuta, prática, pronúncia e conversa com IA.",
+    short: "Idiomas",
+    description: "Inglês ou francês, um por vez: escuta, prática, pronúncia e conversa com IA.",
     defaultMinutes: 30,
   },
 };
@@ -67,6 +67,12 @@ export async function getStudyPlan(userId: string): Promise<StudyPlan | null> {
 // ---------------------------------------------------------------------------
 type SeqItem = { id: string; sequence?: number };
 
+/** Idioma escolhido na rotina (inglês ou francês; um por vez). */
+export async function userLanguage(tx: Tx, userId: string): Promise<LanguageCode> {
+  const [p] = await tx<{ language: string }[]>`select language from public.study_plans where user_id = ${userId}`;
+  return langCode(p?.language);
+}
+
 /** Ordem completa dos conteúdos publicados de uma seção. */
 async function sequenceOf(tx: Tx, userId: string, area: Area): Promise<SeqItem[]> {
   if (area === "financeiro") {
@@ -78,6 +84,12 @@ async function sequenceOf(tx: Tx, userId: string, area: Area): Promise<SeqItem[]
       select id from public.news_editions
       where editorial_status = 'publicado' or (editorial_status = 'agendado' and publish_at <= now())
       order by edition_number`;
+  }
+  if (area === "idiomas") {
+    const [lo, hi] = langRange(await userLanguage(tx, userId));
+    return tx<SeqItem[]>`
+      select id, sequence from public.study_contents
+      where area = 'idiomas' and published and sequence >= ${lo} and sequence < ${hi} order by sequence`;
   }
   return tx<SeqItem[]>`
     select id, sequence from public.study_contents where area = ${area} and published order by sequence`;
@@ -149,19 +161,29 @@ async function resolveArea(tx: Tx, userId: string, area: Area, today: string): P
   if (current?.content_id) return current;
 
   const seq = await sequenceOf(tx, userId, area);
-  const [last] = await tx<AssignmentRow[]>`
-    select content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date
-    from public.study_assignments
-    where user_id = ${userId} and area = ${area} and study_date < ${today} and content_id is not null
-    order by study_date desc limit 1`;
+  // Idiomas: o último dia do idioma atual (cada idioma guarda o seu ponto; trocar e voltar retoma de onde parou).
+  const lang = area === "idiomas" ? await userLanguage(tx, userId) : null;
+  const [lo, hi] = lang ? langRange(lang) : [0, 0];
+  const [last] = lang
+    ? await tx<AssignmentRow[]>`
+        select a.content_id, a.completed_at, to_char(a.study_date, 'YYYY-MM-DD') as study_date
+        from public.study_assignments a join public.study_contents c on c.id = a.content_id
+        where a.user_id = ${userId} and a.area = 'idiomas' and a.study_date < ${today}
+          and c.sequence >= ${lo} and c.sequence < ${hi}
+        order by a.study_date desc limit 1`
+    : await tx<AssignmentRow[]>`
+        select content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date
+        from public.study_assignments
+        where user_id = ${userId} and area = ${area} and study_date < ${today} and content_id is not null
+        order by study_date desc limit 1`;
 
   // Inglês: o teste de nivelamento define o ponto de entrada. Vale para quem ainda não tem histórico
   // ou refez o teste depois da última aula (reposiciona no nível indicado).
   let placedStart: number | null = null;
-  if (area === "idiomas") {
+  if (lang) {
     const [e] = await tx<{ start_sequence: number; placed: string }[]>`
       select start_sequence, to_char(placed_at at time zone 'America/Sao_Paulo', 'YYYY-MM-DD') as placed
-      from public.english_enrollment where user_id = ${userId}`;
+      from public.english_enrollment where user_id = ${userId} and language = ${lang}`;
     if (e && (!last || e.placed > last.study_date)) placedStart = e.start_sequence;
   }
 
@@ -234,15 +256,19 @@ export async function getToday(userId: string, plan: StudyPlan): Promise<{ date:
       }
       // Inglês: quem nunca estudou e ainda não fez o nivelamento começa pelo teste rápido de nível.
       if (area === "idiomas") {
+        const lang = langCode(plan.language);
+        const [lo, hi] = langRange(lang);
         const [st] = await tx<{ enrolled: boolean; history: boolean }[]>`
-          select exists (select 1 from public.english_enrollment where user_id = ${userId}) as enrolled,
-                 exists (select 1 from public.study_assignments where user_id = ${userId} and area = 'idiomas' and content_id is not null) as history`;
+          select exists (select 1 from public.english_enrollment where user_id = ${userId} and language = ${lang}) as enrolled,
+                 exists (select 1 from public.study_assignments a join public.study_contents c on c.id = a.content_id
+                         where a.user_id = ${userId} and a.area = 'idiomas' and c.sequence >= ${lo} and c.sequence < ${hi}) as history`;
         if (!st.enrolled && !st.history) {
+          const L = LANGS[lang];
           items.push({
             ...base,
-            kicker: "Aviks English · cerca de 10 minutos",
+            kicker: `${L.brand} · cerca de 10 minutos`,
             title: "Teste rápido de nível",
-            subtitle: "Descubra em que nível do curso de inglês (A1 a C1) você deve começar.",
+            subtitle: `Descubra em que nível do curso de ${L.name} (${L.levels[0].cefr} a ${L.levels[L.levels.length - 1].cefr}) você deve começar.`,
             href: "/idiomas/nivelamento",
           });
           continue;

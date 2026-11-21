@@ -7,6 +7,7 @@ import { getSessionContext } from "@/lib/auth";
 import { withUser } from "@/lib/db";
 import { finishedLessonsOfToday, todaySP, type Area } from "@/lib/data/plano";
 import { COURSES, COURSE_SWITCH_PRICE, LANGUAGES, ROUTINE, ROUTINE_KEYS, fmtMinutes, type RoutineKey } from "@/lib/rotina";
+import { langCode, langRange } from "@/lib/ingles/niveis";
 
 export type PlanState = { error?: string };
 
@@ -40,7 +41,7 @@ export async function savePlan(_: PlanState, formData: FormData): Promise<PlanSt
   try {
     placement = await withUser(ctx.userId, async (tx) => {
       // Troca de curso com o atual já em andamento custa Vicoins (o progresso de cada curso fica guardado).
-      const [prev] = await tx<{ course: string }[]>`select course_slug as course from public.study_plans where user_id = ${ctx.userId} for update`;
+      const [prev] = await tx<{ course: string; language: string }[]>`select course_slug as course, language from public.study_plans where user_id = ${ctx.userId} for update`;
       if (prev && prev.course !== p.course && p.financeiro > 0) {
         const [started] = await tx<{ ok: boolean }[]>`
           select exists (select 1 from public.study_assignments where user_id = ${ctx.userId} and area = 'financeiro' and completed_at is not null) as ok`;
@@ -53,6 +54,27 @@ export async function savePlan(_: PlanState, formData: FormData): Promise<PlanSt
           await tx`insert into public.course_switches (user_id, from_course, to_course, price)
             values (${ctx.userId}, ${prev.course}, ${p.course}, ${COURSE_SWITCH_PRICE})`;
         }
+      }
+      // Troca de idioma (um por vez): mesma regra do curso, se o idioma atual já tem aula concluída.
+      if (prev && langCode(prev.language) !== langCode(p.language) && p.idiomas > 0) {
+        const [lo, hi] = langRange(langCode(prev.language));
+        const [started] = await tx<{ ok: boolean }[]>`
+          select exists (select 1 from public.study_assignments a join public.study_contents c on c.id = a.content_id
+            where a.user_id = ${ctx.userId} and a.area = 'idiomas' and a.completed_at is not null
+              and c.sequence >= ${lo} and c.sequence < ${hi}) as ok`;
+        if (started.ok) {
+          const [b] = await tx<{ balance: number }[]>`select balance from public.star_balance()`;
+          // O saldo já desconta uma troca de curso feita agora mesmo (mesma transação); sem saldo, desfaz tudo.
+          if (b.balance < COURSE_SWITCH_PRICE) {
+            blocked = `Trocar de idioma custa ${COURSE_SWITCH_PRICE} Vicoins e você tem ${b.balance}. Que tal continuar o idioma atual?`;
+            throw new Error("saldo");
+          }
+          await tx`insert into public.course_switches (user_id, from_course, to_course, price)
+            values (${ctx.userId}, ${`idioma:${prev.language}`}, ${`idioma:${p.language}`}, ${COURSE_SWITCH_PRICE})`;
+        }
+        // A aula de hoje (não concluída) é recalculada no novo idioma.
+        await tx`delete from public.study_assignments
+          where user_id = ${ctx.userId} and area = 'idiomas' and study_date = ${todaySP()} and completed_at is null`;
       }
       await tx`
         insert into public.study_plans (user_id, financeiro_minutes, news_minutes, espiritualidade_minutes, idiomas_minutes,
@@ -67,11 +89,14 @@ export async function savePlan(_: PlanState, formData: FormData): Promise<PlanSt
       if (p.idiomas === 0) return false;
       // Escolheu inglês e ainda não tem nível definido nem aulas feitas: segue direto para o teste de nível.
       const [st] = await tx<{ pending: boolean }[]>`
-        select not exists (select 1 from public.english_enrollment where user_id = ${ctx.userId})
-           and not exists (select 1 from public.study_assignments where user_id = ${ctx.userId} and area = 'idiomas' and completed_at is not null) as pending`;
+        select not exists (select 1 from public.english_enrollment where user_id = ${ctx.userId} and language = ${langCode(p.language)})
+           and not exists (select 1 from public.study_assignments a join public.study_contents c on c.id = a.content_id
+             where a.user_id = ${ctx.userId} and a.area = 'idiomas' and a.completed_at is not null
+               and c.sequence >= ${langRange(langCode(p.language))[0]} and c.sequence < ${langRange(langCode(p.language))[1]}) as pending`;
       return st.pending;
     });
   } catch {
+    if (blocked) return { error: blocked };
     return { error: "Não foi possível salvar. Tente novamente." };
   }
   if (blocked) return { error: blocked };

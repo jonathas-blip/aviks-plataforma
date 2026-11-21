@@ -85,14 +85,73 @@ export const PLACEMENT: PlacementQuestion[] = [
   { id: "c1-5", band: 6, kind: "escuta", prompt: "Ouça. O que quem fala admite?", audio: "Admittedly, we underestimated how long the integration would take, and that's on us.", options: ["Que a culpa foi do fornecedor", "Que subestimaram o prazo e assumem a responsabilidade", "Que a integração foi rápida", "Que vão cancelar o projeto"], answer: 1 },
 ];
 
-/** Perguntas sem o gabarito, para o navegador. */
-export const publicQuestions = () => PLACEMENT.map(({ answer: _answer, ...q }) => q);
+/** Francês: 5 questões por faixa (A1, A2, B1, B1+). Mesma regra; acertando tudo, Nível 4. */
+export const FRENCH_PLACEMENT: PlacementQuestion[] = [
+  // A1
+  { id: "fr-a1-1", band: 1, kind: "gramatica", prompt: "Complete: « Je ___ brésilien. »", options: ["suis", "es", "est", "sommes"], answer: 0 },
+  { id: "fr-a1-2", band: 1, kind: "vocabulario", prompt: "O que quer dizer « Où sont les toilettes ? »", options: ["Quando abre o banheiro?", "Onde fica o banheiro?", "O banheiro está limpo?", "Quem está no banheiro?"], answer: 1 },
+  { id: "fr-a1-3", band: 1, kind: "gramatica", prompt: "Complete: « Nous ___ deux enfants. »", options: ["a", "avons", "avez", "ont"], answer: 1 },
+  { id: "fr-a1-4", band: 1, kind: "escuta", prompt: "Ouça e escolha o valor que você escutou.", audio: "Ça fait vingt-cinq euros, s'il vous plaît.", options: ["15 €", "20 €", "25 €", "35 €"], answer: 2 },
+  { id: "fr-a1-5", band: 1, kind: "gramatica", prompt: "Escolha o jeito educado de pedir:", options: ["Je voudrais un café, s'il vous plaît.", "Je veux café.", "Donne café moi.", "Un café je voudrais pas."], answer: 0 },
 
-/** Nível de entrada: o primeiro em que a pessoa acertou menos de 4 de 5 (acertando tudo, Nível 6). */
-export function placementResult(answers: Record<string, number>) {
-  const byBand = [1, 2, 3, 4, 5, 6].map((band) => PLACEMENT.filter((q) => q.band === band).filter((q) => answers[q.id] === q.answer).length);
+  // A2
+  { id: "fr-a2-1", band: 2, kind: "gramatica", prompt: "Complete: « Hier, j'___ un film au cinéma. »", options: ["vois", "ai vu", "vais voir", "verrai"], answer: 1 },
+  { id: "fr-a2-2", band: 2, kind: "gramatica", prompt: "Complete: « Hier soir, nous ___ au restaurant. »", options: ["sommes allés", "avons allé", "allons", "irons"], answer: 0 },
+  { id: "fr-a2-3", band: 2, kind: "vocabulario", prompt: "« Je voudrais réserver une chambre. » O que a pessoa quer?", options: ["Reservar um quarto", "Limpar o quarto", "Comprar uma cama", "Fechar a conta"], answer: 0 },
+  {
+    id: "fr-a2-4",
+    band: 2,
+    kind: "leitura",
+    prompt: "Leia e responda: a que horas sai o trem?",
+    passage: "Salut Marie ! Le musée ouvre à 10 heures, mais le train part à 9 h 15. Ne sois pas en retard ! — Paul",
+    options: ["9h", "9h15", "10h", "10h15"],
+    answer: 1,
+  },
+  { id: "fr-a2-5", band: 2, kind: "escuta", prompt: "Ouça. De qual plataforma sai o trem?", audio: "Le prochain train pour Lyon part du quai numéro trois.", options: ["1", "2", "3", "13"], answer: 2 },
+
+  // B1
+  { id: "fr-b1-1", band: 3, kind: "gramatica", prompt: "Complete: « Quand j'étais petit, je ___ au foot tous les samedis. »", options: ["ai joué", "jouais", "jouerai", "joue"], answer: 1 },
+  { id: "fr-b1-2", band: 3, kind: "gramatica", prompt: "Complete: « C'est le livre ___ je t'ai parlé. »", options: ["que", "qui", "dont", "où"], answer: 2 },
+  { id: "fr-b1-3", band: 3, kind: "vocabulario", prompt: "« Je n'en peux plus. » A pessoa está:", options: ["esgotada, sem aguentar mais", "com fome", "muito feliz", "atrasada"], answer: 0 },
+  {
+    id: "fr-b1-4",
+    band: 3,
+    kind: "leitura",
+    prompt: "Leia: por que o voo foi cancelado?",
+    passage: "Notre vol a été annulé à cause de la grève. La compagnie nous a proposé un hôtel pour la nuit et un nouveau vol demain matin.",
+    options: ["Mau tempo", "Uma greve", "Problema no avião", "Falta de passageiros"],
+    answer: 1,
+  },
+  { id: "fr-b1-5", band: 3, kind: "escuta", prompt: "Ouça. O que a pessoa sugere?", audio: "Je pense qu'on devrait partir plus tôt pour éviter les bouchons.", options: ["Sair mais cedo para fugir do trânsito", "Ficar em casa", "Ir de trem", "Chegar atrasado"], answer: 0 },
+
+  // B1+
+  { id: "fr-bp-1", band: 4, kind: "gramatica", prompt: "Complete: « Si j'avais plus de temps, j'___ le français tous les jours. »", options: ["étudie", "étudierai", "étudierais", "ai étudié"], answer: 2 },
+  { id: "fr-bp-2", band: 4, kind: "gramatica", prompt: "Complete: « Il faut que tu ___ avant midi. »", options: ["viens", "viennes", "viendras", "venir"], answer: 1 },
+  { id: "fr-bp-3", band: 4, kind: "vocabulario", prompt: "« Ça vaut le coup. » Quer dizer:", options: ["Vale a pena", "Custa caro", "É perigoso", "Deu errado"], answer: 0 },
+  {
+    id: "fr-bp-4",
+    band: 4,
+    kind: "leitura",
+    prompt: "Leia: por que escolheram o apartamento?",
+    passage: "Même si le centre-ville est plus cher, nous avons choisi cet appartement parce qu'il est près du travail et que nous n'aurons plus besoin de voiture.",
+    options: ["É mais barato", "Fica perto do trabalho e dispensa o carro", "Tem garagem", "Fica longe do centro"],
+    answer: 1,
+  },
+  { id: "fr-bp-5", band: 4, kind: "escuta", prompt: "Ouça. Qual é a posição de quem fala?", audio: "Je comprends ton point de vue, mais je ne suis pas tout à fait d'accord avec toi.", options: ["Concorda totalmente", "Discorda com educação", "Não entendeu a ideia", "Quer mudar de assunto"], answer: 1 },
+];
+
+const BANK = { ingles: PLACEMENT, frances: FRENCH_PLACEMENT } as const;
+
+/** Perguntas sem o gabarito, para o navegador. */
+export const publicQuestions = (lang: keyof typeof BANK = "ingles") => BANK[lang].map(({ answer: _answer, ...q }) => q);
+
+/** Nível de entrada: o primeiro em que a pessoa acertou menos de 4 de 5 (acertando tudo, o último nível do teste). */
+export function placementResult(answers: Record<string, number>, lang: keyof typeof BANK = "ingles") {
+  const bank = BANK[lang];
+  const bands = [...new Set(bank.map((q) => q.band))].sort((a, b) => a - b);
+  const byBand = bands.map((band) => bank.filter((q) => q.band === band).filter((q) => answers[q.id] === q.answer).length);
   const total = byBand.reduce((s, n) => s + n, 0);
   const firstWeak = byBand.findIndex((n) => n < 4);
-  const level = firstWeak === -1 ? 6 : firstWeak + 1;
-  return { level, byBand, score: Math.round((total / PLACEMENT.length) * 100) };
+  const level = firstWeak === -1 ? bands.length : firstWeak + 1;
+  return { level, byBand, score: Math.round((total / bank.length) * 100) };
 }

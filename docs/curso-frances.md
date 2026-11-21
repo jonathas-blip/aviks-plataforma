@@ -1,0 +1,51 @@
+# Aviks Français — plano do curso (aprovado em 21/11/2026)
+
+Objetivo: em **1 ano**, do zero ao **intermediário (B1)**, para viajar e conversar com naturalidade. Curso aberto a todos.
+Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pronúncia aproximada para brasileiros.
+
+## Estrutura
+- 4 níveis × 91 aulas = 364 aulas, uma por dia (~3 meses por nível).
+  | Nível | QECR | Nome |
+  |---|---|---|
+  | 1 | A1 | Débutant |
+  | 2 | A2 | Élémentaire |
+  | 3 | B1 | Intermédiaire |
+  | 4 | B1+ | Intermédiaire avancé |
+- 13 unidades de 7 aulas por nível. Unidades 1–12: aulas 1–5 novas, 6 = `revisao`, 7 = `desafio`.
+  Unidade 13: 85–89 aulas, 90 = revisão geral, 91 = `prova` (nota 0–100, aprovação 70).
+- **Sequência = 20000 + nível × 1000 + aula** (21001 … 24091). Inglês fica abaixo de 10000; espanhol, no futuro, 30000+.
+- Arquivos em `content/frances/NNNNN-slug.md`, slug com prefixo `fr-a1-`, `fr-a2-`, `fr-b1-`, `fr-b1p-`.
+  O sincronizador grava em `study_contents` (area `idiomas`) e recusa sequência fora da faixa.
+- Formato igual ao do inglês (skill `aula-ingles`). No bloco `json pratica`, o texto em francês vai no campo `en`
+  (mesmo nome de campo; a tela usa a voz e o reconhecimento em francês pela sequência). `trilha: "Nível 1"`.
+  Na `conversa`, o roteiro para a IA em francês simples, com "Astuce : tu peux dire …" e feedback em português.
+
+## Plataforma (pronta em 21/11)
+- Um idioma por vez (como o curso livre): escolha em /plano; trocar custa 20 Vicoins se o idioma atual já tem aula
+  concluída (registro em `course_switches` como `idioma:ingles` → `idioma:frances`). Cada idioma guarda nível e ponto.
+- Nível por idioma: `english_enrollment (user_id, language)`. Teste de nível do francês: 20 questões A1–B1+
+  (`FRENCH_PLACEMENT` em `src/lib/ingles/nivelamento.ts`). Níveis em `FRENCH_LEVELS`/`LANGS` (`src/lib/ingles/niveis.ts`).
+- **Ativar**: em `src/lib/rotina.ts`, `LANGUAGES` → francês `ativo: true`, junto com a publicação do piloto.
+
+## Nível 1 (A1) — unidades
+1. Bonjour ! — cumprimentos, *je m'appelle*, *tu/vous*, *ça va ?*, despedidas (21001 é a aula de abertura: Duolingo e ChatGPT modo de voz, com links e alerta de apps falsos).
+2. Sons e letras — alfabeto, soletrar, letras mudas, números 0–20.
+3. *Être* — nacionalidades, de onde você é, profissões.
+4. *Avoir* — família, idade, números até 100.
+5. No café — *je voudrais*, artigos *un/une/le/la*, *l'addition*.
+6. Verbos em -er — rotina, dias da semana.
+7. Horas e compromissos — *quelle heure est-il ?*, *rendez-vous*.
+8. Pela cidade — *où est… ?*, *à gauche / à droite*, *il y a*, transporte.
+9. Compras — *combien ?*, cores, roupas, tamanhos, euros.
+10. Restaurante — cardápio, pedir, *j'aime / je préfère*, negação *ne… pas*.
+11. Hotel e viagem — *réserver*, *aller/venir*, futuro próximo (*aller* + infinitivo).
+12. Tempo e convites — clima, estações, *pouvoir/vouloir*.
+13. Revisão geral do A1 + prova.
+
+## Níveis 2–4 (temas)
+- A2: passé composé (*avoir/être*), futuro próximo, reflexivos, comparações, hotel/trem/aeroporto, saúde, e-mails curtos.
+- B1: imperfeito × passé composé, pronomes *y/en*, relativos *qui/que/dont/où*, conversa social, imprevistos, opinião.
+- B1+: futuro simples, condicional, subjuntivo básico, hipóteses com *si*, narrar com detalhes, negociar, cultura.
+
+## Progresso
+- Piloto (Unidade 1, 21001–21007): **a produzir** (pausado em 45% da janela de 21/11; retomar na próxima).

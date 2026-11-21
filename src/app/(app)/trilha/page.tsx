@@ -8,7 +8,7 @@ import { getMyLessonProgress } from "@/lib/data/formacao";
 import { getFinanceBlockProgress, getStudyPlan, getStudyStats, todaySP } from "@/lib/data/plano";
 import { getReading } from "@/lib/data/leitura";
 import { getWorkouts } from "@/lib/data/treinos";
-import { LEVELS } from "@/lib/ingles/niveis";
+import { LANGS, langCode } from "@/lib/ingles/niveis";
 import { ROUTINE, ROUTINE_KEYS, courseName, trackOf, type RoutineKey } from "@/lib/rotina";
 import { PageHeader } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -48,13 +48,13 @@ export default async function TrilhaPage() {
     getMyLessonProgress(ctx.userId),
     getReading(ctx.userId),
     getWorkouts(ctx.userId, today.slice(0, 7)),
-    withUser(ctx.userId, (tx) => tx<{ level: number }[]>`select level from public.english_enrollment where user_id = ${ctx.userId}`),
+    withUser(ctx.userId, (tx) => tx<{ level: number }[]>`select level from public.english_enrollment where user_id = ${ctx.userId} and language = ${langCode(plan.language)}`),
   ]);
 
   const lessonIds = [...blocks.byLesson.keys()];
   const doneLessons = new Set(progress.filter((p) => p.status === "concluida").map((p) => p.lesson_id));
   const lessonsDone = lessonIds.filter((id) => doneLessons.has(id)).length;
-  const level = english[0] ? LEVELS.find((l) => l.n === english[0].level) : null;
+  const level = english[0] ? LANGS[langCode(plan.language)].levels.find((l) => l.n === english[0].level) : null;
   const book = reading.current;
 
   const info: Record<RoutineKey, BlockInfo> = {
@@ -64,7 +64,7 @@ export default async function TrilhaPage() {
       percent: blocks.total ? (blocks.done / blocks.total) * 100 : 0,
     },
     idiomas: {
-      main: level ? `Nível ${level.n} · ${level.cefr}` : "Teste de nível pendente",
+      main: `${LANGS[langCode(plan.language)].brand.replace("Aviks ", "")} · ${level ? `Nível ${level.n} · ${level.cefr}` : "teste de nível pendente"}`,
       detail: `${stats.counts.english} ${stats.counts.english === 1 ? "aula concluída" : "aulas concluídas"}`,
       percent: null,
     },

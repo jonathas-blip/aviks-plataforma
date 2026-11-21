@@ -6,7 +6,7 @@ export type Missed = { area: MissedArea; title: string };
 
 const ONTEM: Record<MissedArea, string> = {
   financeiro: "não estudou a Formação de CFO",
-  idiomas: "não fez a aula de inglês",
+  idiomas: "não fez a aula de idiomas",
   news: "não leu o Aviks News",
   espiritualidade: "não fez o estudo bíblico",
   leitura: "não bateu a meta de leitura",
