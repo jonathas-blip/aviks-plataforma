@@ -1,4 +1,4 @@
-# Backlog de melhorias (pedidos do Jonathas, 17 a 20/11/2026)
+﻿# Backlog de melhorias (pedidos do Jonathas, 17 a 20/11/2026)
 
 Fonte única da lista. Toda sessão nova começa por aqui e atualiza o status ao terminar um item.
 Legenda: ✅ feito e publicado · 🔨 em andamento · ⬜ a fazer · 🔎 conferir se já está pronto
@@ -81,7 +81,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    para quem pediu. **Idioma é um por vez**, como o curso livre: a pessoa escolhe inglês OU francês (troca, não
    soma). Proposta: 4 níveis de ~91 aulas (A1, A2, B1, B1+) ≈ 364 aulas; sequência própria; produzir por
    unidades junto com as outras sessões, dentro do teto de 50%. Inglês em 21/11: 322 de 546 aulas (faltam 224:
-   N2 49, N4 77, N5 49, N6 49).
+   N2 49, N4 77, N5 49, N6 49). N4 em 21/11: 4001–4028 publicadas; próxima 4029 (Unidade 5).
 
 ## Rotina e painel
 - ✅ **Painel superior com 6 seções**: esporte e leitura contam como seção, além de Financeiro, News, Bíblia e Inglês.

@@ -1,4 +1,4 @@
-# Nível 4 (B1+) — Intermediate · produção
+﻿# Nível 4 (B1+) — Intermediate · produção
 
 Plano geral em `docs/curso-ingles.md`; formato em `.claude/skills/aula-ingles/SKILL.md`. Slugs `b1p-`. Trilhas
 alternadas `Trabalho` / `Viagem`; `Revisão` nas revisões e desafios; `Prova` na 4091. Mais inglês na própria aula
@@ -8,6 +8,8 @@ alternadas `Trabalho` / `Viagem`; `Revisão` nas revisões e desafios; `Prova` n
 |---|---|---|---|
 | 1 | 4001–4007 | Present perfect: carreira, for/since (continuous), just/already/yet/still, experiências (ever, been × gone), simple × continuous; desafio: avaliação anual | Publicada |
 | 2 | 4008–4014 | Segundo condicional (estratégia, viagens dos sonhos), wish/if only, in case/unless/otherwise, cenários de risco (0/1º/2º); desafio: "If I Ran the Company" | Publicada |
+| 3 | 4015–4021 | Passiva em vários tempos (has been / is being), avisos de aeroporto, passiva com modais em políticas, it is said that em passeios, have/get something done no trabalho; desafio: comunicado de imprensa | Publicada |
+| 4 | 4022–4028 | Reported speech: backshift completo e tempo/lugar, perguntas na imigração, reporting verbs (warn, admit, insist), novidades informais, e-mail de resumo de ligação; desafio: entrevista de desligamento | Publicada |
 
 ## Programa planejado (próximas unidades)
 
@@ -23,4 +25,4 @@ alternadas `Trabalho` / `Viagem`; `Revisão` nas revisões e desafios; `Prova` n
 - U12 4078–4084: viagens a trabalho (itinerário, imigração, visita a filial, anfitrião em jantar, relatório da viagem).
 - U13 4085–4091: consolidação, revisão geral e Prova do Nível 4.
 
-**Ponto de parada (20/11/2026):** pausado em 60% da janela de uso depois da Unidade 2. Retomar pela **Unidade 3 (4015)**, no formato enxuto da skill (com `tipo` e `lembrete`).
+**Ponto de parada (21/11/2026):** Unidades 1–4 publicadas (4001–4028). Retomar pela **Unidade 5 (4029)** — modais de dedução.
