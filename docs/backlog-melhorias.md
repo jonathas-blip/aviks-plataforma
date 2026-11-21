@@ -48,7 +48,7 @@ Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
    (para treinar conversação), com links. Conferido em 21/11: a aula 1001 (`content/idiomas/1001-hello.md`) já tem
    "Dois aplicativos para treinar fora da aula" com links, modo de voz do ChatGPT e alerta de apps falsos.
 Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
-8. ⬜ CFO (próxima 06.4) · Inglês Nível 1 (Unidade 13) e demais níveis · Provérbios (cap. 3–15) · Vendas (03-01;
+8. ⬜ CFO (próxima 06.4) · Inglês Nível 1 (Unidade 13) e demais níveis · Bíblia (publicado até Lucas 8; próximo: Lucas 9, depois Atos 1–28) · Vendas (03-01;
    confirmar vídeos das aulas 03-03 e 04-04) · Impulso (01-06).
 9. ⬜ **Curso "Claude do básico ao avançado"**: começa assim que Vendas para Estética terminar (ver Cursos abaixo).
 10. ⬜ Mais cursos iniciais (temas a escolher com o usuário).
