@@ -260,6 +260,9 @@ export const HAIR_PRICES: Record<Hair, number> = {
 /** Compra de penteado fica em avatar_purchases com este slug. */
 export const hairSlug = (h: Hair) => `cabelo-${h}`;
 export const ownsHair = (owned: Set<string>, h: Hair) => HAIR_PRICES[h] === 0 || owned.has(hairSlug(h));
+/** O primeiro penteado é presente: quem ainda não tem nenhum escolhe um de graça. */
+export const firstHairFree = (owned: Set<string>) => ![...owned].some((s) => s.startsWith("cabelo-"));
+export const hairPriceFor = (owned: Set<string>, h: Hair) => (ownsHair(owned, h) || firstHairFree(owned) ? 0 : HAIR_PRICES[h]);
 
 /** Cores do corpo do Vicks. */
 export type BodyColor = "azul" | "rosa" | "amarelo" | "vermelho" | "verde" | "roxo" | "laranja" | "agua";

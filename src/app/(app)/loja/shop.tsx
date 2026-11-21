@@ -8,7 +8,8 @@ import {
   BODY_COLORS,
   HAIR_COLORS,
   HAIR_GROUPS,
-  HAIR_PRICES,
+  firstHairFree,
+  hairPriceFor,
   HAIRS,
   ITEMS,
   KITS,
@@ -58,6 +59,7 @@ export function Shop({
     equipped: { ...look.equipped, ...Object.fromEntries(kit.itens.map((s) => [itemBySlug(s)?.slot, s])) },
   });
   const [hairPreview, setHairPreview] = useState<Hair | null>(null);
+  const hairPrice = (h: Hair) => hairPriceFor(has, h);
   const shown: AvatarLook = kitPreview
     ? kitLook(kitPreview)
     : preview
@@ -293,7 +295,7 @@ export function Shop({
           {tab === "visual" ? (
             <div className="rounded-2xl border border-line bg-surface p-4">
               <p className="text-sm font-bold text-navy-800">Monte o seu Vicks</p>
-              <p className="text-xs text-ink-soft">Menino ou menina e as cores são grátis. Cada penteado custa de 2 a 5 Vicoins e é seu para sempre.</p>
+              <p className="text-xs text-ink-soft">Menino ou menina e as cores são grátis. O primeiro penteado é presente; os outros custam de 2 a 5 Vicoins e são seus para sempre.</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 {(Object.keys(BASES) as Base[]).map((b) => (
                   <button
@@ -314,6 +316,11 @@ export function Shop({
               </div>
 
               <p className="mt-4 text-xs font-bold tracking-[0.14em] text-ink-soft uppercase">Penteados · {look.base === "mulher" ? "Menina" : "Menino"}</p>
+              {firstHairFree(has) && (
+                <p className="mt-2 flex items-center gap-1.5 rounded-xl bg-gold-100 px-3 py-2 text-sm font-semibold text-navy-800">
+                  <Gift className="size-4 shrink-0 text-gold-600" aria-hidden /> Seu primeiro penteado é presente: escolha um de graça!
+                </p>
+              )}
               <div className="mt-2 grid grid-cols-4 gap-1.5 sm:grid-cols-6 lg:grid-cols-7">
                 {(HAIR_GROUPS[look.base === "mulher" ? "menina" : "menino"] as readonly Hair[]).map((h) => {
                   const mine = ownsHair(has, h);
@@ -331,7 +338,7 @@ export function Shop({
                           if (look.hair !== h) run(() => setAppearance({ hair: h }));
                         } else setHairPreview(h);
                       }}
-                      aria-label={mine ? HAIRS[h] : `${HAIRS[h]}, ${HAIR_PRICES[h]} Vicoins`}
+                      aria-label={mine ? HAIRS[h] : `${HAIRS[h]}, ${hairPrice(h) ? `${hairPrice(h)} Vicoins` : "grátis"}`}
                       title={HAIRS[h]}
                       className={cn(
                         "relative rounded-xl border-2 p-0.5",
@@ -341,7 +348,13 @@ export function Shop({
                       <Avatar look={{ ...look, hair: h, equipped: {} }} className="w-full rounded-lg" title={HAIRS[h]} />
                       {!mine && (
                         <span className="absolute right-1 bottom-1 inline-flex items-center gap-0.5 rounded-full bg-navy-800/90 px-1.5 py-0.5 text-[10px] font-bold text-gold-500">
-                          <Coins className="size-2.5" aria-hidden /> {HAIR_PRICES[h]}
+                          {hairPrice(h) ? (
+                            <>
+                              <Coins className="size-2.5" aria-hidden /> {hairPrice(h)}
+                            </>
+                          ) : (
+                            "Grátis"
+                          )}
                         </span>
                       )}
                     </button>
@@ -362,11 +375,19 @@ export function Shop({
                   </button>
                   <button
                     type="button"
-                    disabled={pending || balance < HAIR_PRICES[hairPreview]}
+                    disabled={pending || balance < hairPrice(hairPreview)}
                     onClick={() => run(() => buyHair(hairPreview))}
                     className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#b42318] px-3 text-xs font-bold text-white hover:bg-[#8e1a12] disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    {balance < HAIR_PRICES[hairPreview] ? <Lock className="size-3.5" aria-hidden /> : <Coins className="size-3.5" aria-hidden />} Comprar por {HAIR_PRICES[hairPreview]}
+                    {hairPrice(hairPreview) === 0 ? (
+                      <>
+                        <Gift className="size-3.5" aria-hidden /> Pegar de presente
+                      </>
+                    ) : (
+                      <>
+                        {balance < hairPrice(hairPreview) ? <Lock className="size-3.5" aria-hidden /> : <Coins className="size-3.5" aria-hidden />} Comprar por {hairPrice(hairPreview)}
+                      </>
+                    )}
                   </button>
                 </div>
               )}

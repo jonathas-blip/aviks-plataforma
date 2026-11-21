@@ -7,7 +7,7 @@ import { withUser, type Tx } from "@/lib/db";
 import { readBalance, readLook, readOwned } from "@/lib/data/estrelas";
 import { readPresence } from "@/lib/data/conquistas";
 import { MONTH_GIFT_CHECKINS } from "@/lib/gamificacao/conquistas";
-import { BASES, BODY_COLORS, DEFAULT_LOOK, HAIR_COLORS, HAIR_PRICES, HAIRS, hairSlug, itemBySlug, ownsHair, kitBySlug, kitPriceFor, type AvatarLook, type Base, type BodyColor, type Hair, type HairColor } from "@/lib/gamificacao/catalogo";
+import { BASES, BODY_COLORS, DEFAULT_LOOK, HAIR_COLORS, HAIRS, hairPriceFor, hairSlug, itemBySlug, ownsHair, kitBySlug, kitPriceFor, type AvatarLook, type Base, type BodyColor, type Hair, type HairColor } from "@/lib/gamificacao/catalogo";
 
 export type ShopResult = { ok: boolean; message: string };
 
@@ -121,15 +121,17 @@ export async function buyHair(hair: string): Promise<ShopResult> {
   const result = await withUser(ctx.userId, async (tx) => {
     await lockAvatar(tx, ctx.userId);
     const look = await readLook(tx, ctx.userId);
-    if (!ownsHair(await readOwned(tx, ctx.userId), h)) {
-      const price = HAIR_PRICES[h];
+    const owned = await readOwned(tx, ctx.userId);
+    if (!ownsHair(owned, h)) {
+      const price = hairPriceFor(owned, h);
       const { balance } = await readBalance(tx);
       if (balance < price) return { ok: false, message: `Faltam ${price - balance} Vicoins. Conclua as seções de hoje para ganhar mais estrelas.` };
       await tx`insert into public.avatar_purchases (user_id, item_slug, price) values (${ctx.userId}, ${hairSlug(h)}, ${price})
         on conflict (user_id, item_slug) do nothing`;
     }
     await saveLook(tx, ctx.userId, { ...look, hair: h });
-    return { ok: true, message: `Penteado ${HAIRS[h]} é seu! Já está no seu Vicks.` };
+    const gift = !ownsHair(owned, h) && hairPriceFor(owned, h) === 0;
+    return { ok: true, message: gift ? `Presente! ${HAIRS[h]} é o seu primeiro penteado, de graça.` : `Penteado ${HAIRS[h]} é seu! Já está no seu Vicks.` };
   });
   done();
   return result;
