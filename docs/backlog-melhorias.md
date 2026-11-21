@@ -74,8 +74,8 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    `docs/curso-frances.md`): 4 níveis × 91 aulas, sequência 21001–24091 em `content/frances/`, teste de nível próprio
    (20 questões A1–B1+), nível guardado por idioma, voz e reconhecimento em francês, troca de idioma em /plano pelo
    mesmo modelo do curso (20 Vicoins, `course_switches`). **Piloto no ar (21/11)**: Unidade 1 (21001–21007) publicada
-   e francês ativo em Minha rotina. Produção segue por unidades (7 aulas) no teto de 50%; **próxima: Unidade 2
-   (21008)**, ponto de parada em `docs/curso-frances.md`. Pedido original: mesmo formato do inglês (nivelamento/exame de proficiência, Duolingo e
+   e francês ativo em Minha rotina. Produção segue por unidades (7 aulas) no teto de 50%; **Unidade 2 no ar; próxima: Unidade 3
+   (21015)**, ponto de parada em `docs/curso-frances.md`. Pedido original: mesmo formato do inglês (nivelamento/exame de proficiência, Duolingo e
    ChatGPT na aula de abertura, evolução por nível, prática, conversa com IA). Duração de **1 ano** (não 18 meses),
    do zero ao **intermediário (B1)**: viajar e conversar naturalmente. Curso aberto a todos (deixar legado), não só
    para quem pediu. **Idioma é um por vez**, como o curso livre: a pessoa escolhe inglês OU francês (troca, não

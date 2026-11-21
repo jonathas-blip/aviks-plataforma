@@ -52,4 +52,7 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
 ## Progresso
 - Unidade 1 (21001–21007) ✅ publicada em 21/11 (piloto): Bonjour · Tu ou vous · Je suis brésilien · Merci et les
   nombres 0–10 · Au revoir / Je ne comprends pas · Révision · Défi (bilhete do hotel).
-- **Próxima: Unidade 2 (21008–21014)** — Sons e letras: alfabeto, soletrar, letras mudas, números 11–20.
+- Unidade 2 (21008–21014) ✅ publicada em 21/11: Alfabeto e acentos · u/ou e nasais · Letras mudas e liaison ·
+  Números 11–20 e preços · Telefone e e-mail · Révision · Défi (reserva em Arles).
+- **Próxima: Unidade 3 (21015–21021)** — *Être*: nacionalidades (revisão rápida), profissões, *il/elle/nous/ils*,
+  *c'est / il est*, perguntas com *Qu'est-ce que vous faites ?*.
