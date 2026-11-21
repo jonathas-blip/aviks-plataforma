@@ -66,7 +66,7 @@ export function advance(s: PetState, now = new Date(), onHour?: (at: Date, hours
   let at = new Date(s.updatedAt).getTime();
   const b: Bars = { fome: s.fome, energia: s.energia, alegria: s.alegria, saude: s.saude };
   let sick = s.sick;
-  let sleeping = s.sleeping;
+  const sleeping = s.sleeping;
   // Avança de hora em hora. A saúde cai com descuido (fome, sem dormir, sem brincar) e volta sozinha quando ele
   // está bem cuidado. Saúde abaixo de SICK_AT = fica doente, e só o remédio cura.
   while (h > 0) {
