@@ -340,7 +340,7 @@ export function Shop({
                     >
                       <Avatar look={{ ...look, hair: h, equipped: {} }} className="w-full rounded-lg" title={HAIRS[h]} />
                       {!mine && (
-                        <span className="absolute right-1 bottom-1 inline-flex items-center gap-0.5 rounded-full bg-navy-800/90 px-1.5 py-0.5 text-[10px] font-bold text-gold-300">
+                        <span className="absolute right-1 bottom-1 inline-flex items-center gap-0.5 rounded-full bg-navy-800/90 px-1.5 py-0.5 text-[10px] font-bold text-gold-500">
                           <Coins className="size-2.5" aria-hidden /> {HAIR_PRICES[h]}
                         </span>
                       )}

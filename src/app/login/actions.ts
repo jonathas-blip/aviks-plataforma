@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { sql } from "@/lib/db";
-import { getDummyHash, verifyPassword } from "@/lib/password";
+import { getDummyHash, hashPassword, PASSWORD_MIN_LENGTH, verifyPassword } from "@/lib/password";
 import { createSession } from "@/lib/session";
 
 export type AuthFormState = { error?: string; email?: string };
@@ -21,6 +21,56 @@ const credentials = z.object({
 function safeNext(value: FormDataEntryValue | null) {
   const next = typeof value === "string" ? value : "";
   return next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/dashboard";
+}
+
+export type SignUpState = { error?: string; name?: string; email?: string };
+
+const SIGNUPS_PER_HOUR = 60;
+
+const signUpData = z
+  .object({
+    name: z.string().trim().min(2, "Informe seu nome.").max(80),
+    email: z.string().trim().toLowerCase().email("Informe um e-mail válido.").max(254),
+    password: z.string().min(PASSWORD_MIN_LENGTH, `A senha precisa ter pelo menos ${PASSWORD_MIN_LENGTH} caracteres.`).max(200),
+    confirm: z.string(),
+  })
+  .refine((d) => d.password === d.confirm, { message: "As duas senhas não são iguais.", path: ["confirm"] });
+
+/** Cadastro aberto: a pessoa cria a própria conta com o e-mail dela e já entra (papel aluno). */
+export async function signUp(_: SignUpState, formData: FormData): Promise<SignUpState> {
+  const name = String(formData.get("name") ?? "").slice(0, 80);
+  const typedEmail = String(formData.get("email") ?? "").slice(0, 254);
+  // Campo escondido que só robô preenche.
+  if (formData.get("site")) return { error: "Não foi possível criar a conta.", name, email: typedEmail };
+  const parsed = signUpData.safeParse({
+    name: formData.get("name"),
+    email: formData.get("email"),
+    password: formData.get("password"),
+    confirm: formData.get("confirm"),
+  });
+  if (!parsed.success) return { error: parsed.error.issues[0].message, name, email: typedEmail };
+  const { email, password } = parsed.data;
+  const db = sql();
+
+  const [{ recent }] = await db<{ recent: number }[]>`
+    select count(*)::int as recent from auth.users where created_at > now() - interval '1 hour'`;
+  if (recent >= SIGNUPS_PER_HOUR) return { error: "Muitos cadastros agora. Tente de novo daqui a pouco.", name, email };
+
+  const [exists] = await db`select 1 from auth.users where email = ${email}`;
+  if (exists) return { error: "Este e-mail já tem conta. Use a aba Entrar com a sua senha.", name, email };
+
+  const hash = await hashPassword(password);
+  const [user] = await db<{ id: string }[]>`
+    insert into auth.users (email, password_hash, must_change_password, raw_user_meta_data)
+    values (${email}, ${hash}, false, ${db.json({ full_name: parsed.data.name })})
+    on conflict (email) do nothing
+    returning id`;
+  if (!user) return { error: "Este e-mail já tem conta. Use a aba Entrar com a sua senha.", name, email };
+
+  await db`insert into auth.login_attempts (email, succeeded) values (${email}, true)`;
+  await db`update auth.users set last_login_at = now() where id = ${user.id}`;
+  await createSession(user.id, (await headers()).get("user-agent"));
+  redirect("/dashboard");
 }
 
 export async function signIn(_: AuthFormState, formData: FormData): Promise<AuthFormState> {
