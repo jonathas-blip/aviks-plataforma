@@ -60,7 +60,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    — **6 módulos × 5 aulas de ~20–25 min (~30 dias)**, regra do usuário para cursos livres que não são de nível
    pós-graduação. Ligado à plataforma: trilha `claude` (migration `20261121000600_curso_claude.sql`), opção em
    `COURSES`, caixa em Meus Cursos, página `/cursos/claude`, `syncFormacao` de `content/cursos/claude`.
-   **Módulos 01 e 02 no ar (10 aulas)**, vídeos oficiais da Anthropic/Claude conferidos em 21/11. **Próxima: 03-01.**
+   **Módulos 01 a 03 no ar (15 aulas)**, vídeos oficiais da Anthropic/Claude conferidos em 21/11. **Próxima: 04-01.**
    Candidatos já achados nos canais oficiais (IDs na tabela do plano) para quase todas as aulas.
 10. 🔨 Mais cursos iniciais — **planos aprovados em 21/11** e cursos no ar como **"em breve"**: **Finanças pessoais**
    (`docs/cursos/financas-pessoais.md`), **Liderança e gestão** (`lideranca-gestao.md`) e **Comunicação e oratória**
@@ -75,7 +75,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    (20 questões A1–B1+), nível guardado por idioma, voz e reconhecimento em francês, troca de idioma em /plano pelo
    mesmo modelo do curso (20 Vicoins, `course_switches`). **Piloto no ar (21/11)**: Unidade 1 (21001–21007) publicada
    e francês ativo em Minha rotina. Produção segue por unidades (7 aulas) no teto de 50%; **Unidade 2 no ar; próxima: Unidade 3
-   (21015)**, ponto de parada em `docs/curso-frances.md`. Pedido original: mesmo formato do inglês (nivelamento/exame de proficiência, Duolingo e
+   (21015)**. N3 (B1) Unidade 1 (23001–23007) no ar em 21/11 para quem foi indicado ao N3 (próxima do N3: 23008), ponto de parada em `docs/curso-frances.md`. Pedido original: mesmo formato do inglês (nivelamento/exame de proficiência, Duolingo e
    ChatGPT na aula de abertura, evolução por nível, prática, conversa com IA). Duração de **1 ano** (não 18 meses),
    do zero ao **intermediário (B1)**: viajar e conversar naturalmente. Curso aberto a todos (deixar legado), não só
    para quem pediu. **Idioma é um por vez**, como o curso livre: a pessoa escolhe inglês OU francês (troca, não
@@ -111,7 +111,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
   (`getFinanceBlockProgress(userId, track)`); o bloco Cursos da trilha abre o curso escolhido.
 - ✅ Página de detalhes de Vendas para Estética (/cursos/vendas-estetica): 7 módulos, aulas, etapas e progresso, como a do CFO.
 - ⬜ Mais cursos na lista de cursos iniciais.
-- 🔨 **Curso "Claude do básico ao avançado"** (pedido de 20/11/2026; Módulos 01 e 02 no ar em 21/11, ver item 9): prioridade; entra na produção assim que o Impulso
+- 🔨 **Curso "Claude do básico ao avançado"** (pedido de 20/11/2026; Módulos 01 a 03 no ar em 21/11, ver item 9): prioridade; entra na produção assim que o Impulso
   parar em 10 aulas (decisão de 21/11; não espera Vendas). Ensinar os usuários a usar o Claude desde o básico (conversa, bons pedidos, arquivos e
   imagens, Projetos, artefatos, pesquisa, uso no trabalho, até recursos avançados), no formato das aulas de vendas,
   com vídeos de apoio verificados. Nova trilha + caixa em Meus Cursos + opção em COURSES (src/lib/rotina.ts).

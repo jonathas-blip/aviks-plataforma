@@ -1,5 +1,5 @@
 import "server-only";
-import { LANGS, LESSONS_PER_LEVEL, langCode, langRange, type LanguageCode } from "@/lib/ingles/niveis";
+import { LANGS, LESSONS_PER_LEVEL, langCode, langRange, levelStart, type LanguageCode } from "@/lib/ingles/niveis";
 import { withUser, type Tx } from "@/lib/db";
 import { getTrack, courseLessons } from "@/lib/data/formacao";
 import { loadPublishedTrack, mixesLessons, packDay, positionOf, type Span } from "@/lib/data/formacao-dia";
@@ -154,7 +154,29 @@ async function resolveFinance(tx: Tx, userId: string, today: string, minutes: nu
  * - último conteúdo concluído → o próximo;
  * - último conteúdo não concluído → repete.
  */
+/**
+ * Idiomas: quem foi indicado para um nível ainda em produção começou num nível abaixo. Quando a primeira aula do
+ * nível indicado é publicada, a pessoa sobe para ele (como o resultado do teste promete). A aula de hoje ainda não
+ * concluída do nível de baixo é trocada pela do nível certo.
+ */
+async function catchUpLevel(tx: Tx, userId: string, today: string) {
+  const lang = await userLanguage(tx, userId);
+  const [e] = await tx<{ level: number; start_sequence: number }[]>`
+    select level, start_sequence from public.english_enrollment where user_id = ${userId} and language = ${lang}`;
+  if (!e) return;
+  const target = levelStart(e.level, lang);
+  if (e.start_sequence >= target) return;
+  const [ok] = await tx<{ ok: boolean }[]>`
+    select exists (select 1 from public.study_contents where area = 'idiomas' and published and sequence = ${target}) as ok`;
+  if (!ok.ok) return;
+  await tx`update public.english_enrollment set start_sequence = ${target} where user_id = ${userId} and language = ${lang}`;
+  await tx`delete from public.study_assignments a using public.study_contents c
+    where c.id = a.content_id and a.user_id = ${userId} and a.area = 'idiomas' and a.study_date = ${today}
+      and a.completed_at is null and c.sequence < ${target}`;
+}
+
 async function resolveArea(tx: Tx, userId: string, area: Area, today: string): Promise<AssignmentRow> {
+  if (area === "idiomas") await catchUpLevel(tx, userId, today);
   const [current] = await tx<AssignmentRow[]>`
     select content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date
     from public.study_assignments where user_id = ${userId} and area = ${area} and study_date = ${today}`;
@@ -165,26 +187,26 @@ async function resolveArea(tx: Tx, userId: string, area: Area, today: string): P
   const lang = area === "idiomas" ? await userLanguage(tx, userId) : null;
   const [lo, hi] = lang ? langRange(lang) : [0, 0];
   const [last] = lang
-    ? await tx<AssignmentRow[]>`
-        select a.content_id, a.completed_at, to_char(a.study_date, 'YYYY-MM-DD') as study_date
+    ? await tx<(AssignmentRow & { sequence?: number })[]>`
+        select a.content_id, a.completed_at, to_char(a.study_date, 'YYYY-MM-DD') as study_date, c.sequence
         from public.study_assignments a join public.study_contents c on c.id = a.content_id
         where a.user_id = ${userId} and a.area = 'idiomas' and a.study_date < ${today}
           and c.sequence >= ${lo} and c.sequence < ${hi}
         order by a.study_date desc limit 1`
-    : await tx<AssignmentRow[]>`
+    : await tx<(AssignmentRow & { sequence?: number })[]>`
         select content_id, completed_at, to_char(study_date, 'YYYY-MM-DD') as study_date
         from public.study_assignments
         where user_id = ${userId} and area = ${area} and study_date < ${today} and content_id is not null
         order by study_date desc limit 1`;
 
-  // Inglês: o teste de nivelamento define o ponto de entrada. Vale para quem ainda não tem histórico
-  // ou refez o teste depois da última aula (reposiciona no nível indicado).
+  // Idiomas: o teste de nivelamento define o ponto de entrada. Vale para quem ainda não tem histórico,
+  // refez o teste depois da última aula ou ficou abaixo do ponto de entrada (nível indicado acabou de ser publicado).
   let placedStart: number | null = null;
   if (lang) {
     const [e] = await tx<{ start_sequence: number; placed: string }[]>`
       select start_sequence, to_char(placed_at at time zone 'America/Sao_Paulo', 'YYYY-MM-DD') as placed
       from public.english_enrollment where user_id = ${userId} and language = ${lang}`;
-    if (e && (!last || e.placed > last.study_date)) placedStart = e.start_sequence;
+    if (e && (!last || e.placed > last.study_date || (last.sequence ?? 0) < e.start_sequence)) placedStart = e.start_sequence;
   }
 
   let contentId: string | null;
