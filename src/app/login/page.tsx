@@ -38,7 +38,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
         </span>
       ))}
 
-      <div className="relative mx-auto grid min-h-dvh w-full max-w-5xl items-center gap-8 px-4 py-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:px-8">
+      <div className="relative mx-auto grid min-h-dvh w-full max-w-5xl content-center items-center gap-8 px-4 py-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:px-8">
         <section className="text-center lg:text-left">
           <div className="flex justify-center lg:justify-start">
             <Wordmark />
@@ -46,8 +46,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
           <div className="mx-auto mt-6 size-36 overflow-hidden rounded-full bg-gradient-to-b from-[#eef4fb] to-[#cfdcec] shadow-xl ring-4 ring-gold-500 sm:size-44 lg:mx-0">
             <Avatar look={{ ...DEFAULT_LOOK, equipped: { ...DEFAULT_LOOK.equipped, fundo: undefined } }} animated crop className="size-full" title="Vicks acenando" />
           </div>
-          <p className="mt-5 text-xs font-semibold tracking-[0.2em] text-gold-500 uppercase">Gestão de rotina</p>
-          <h1 className="mt-2 font-display text-3xl leading-tight font-bold sm:text-4xl">Sua rotina, um dia de cada vez.</h1>
+          <h1 className="mt-5 font-display text-3xl leading-tight font-bold sm:text-4xl">Sua rotina, um dia de cada vez.</h1>
           <p className="mx-auto mt-3 max-w-md text-base text-white/75 lg:mx-0">
             Estudo, fé, inglês, leitura e treino no mesmo lugar. Cada dia bem vivido vira estrela, e o Vicks cresce com você.
           </p>
