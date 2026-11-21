@@ -49,6 +49,10 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
 - B1: imperfeito × passé composé, pronomes *y/en*, relativos *qui/que/dont/où*, conversa social, imprevistos, opinião.
 - B1+: futuro simples, condicional, subjuntivo básico, hipóteses com *si*, narrar com detalhes, negociar, cultura.
 
+## Prioridade de produção (regra permanente, 21/11)
+- **N3 e depois N4 primeiro**: sempre à frente da rotina da aluna que começou no N3 (esposa do Jonathas), para ela
+  nunca ficar sem aula. N1 e N2 só avançam com o que sobrar da cota.
+
 ## Progresso
 - Unidade 1 (21001–21007) ✅ publicada em 21/11 (piloto): Bonjour · Tu ou vous · Je suis brésilien · Merci et les
   nombres 0–10 · Au revoir / Je ne comprends pas · Révision · Défi (bilhete do hotel).
