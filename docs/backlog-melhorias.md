@@ -60,7 +60,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    — **6 módulos × 5 aulas de ~20–25 min (~30 dias)**, regra do usuário para cursos livres que não são de nível
    pós-graduação. Ligado à plataforma: trilha `claude` (migration `20261121000600_curso_claude.sql`), opção em
    `COURSES`, caixa em Meus Cursos, página `/cursos/claude`, `syncFormacao` de `content/cursos/claude`.
-   **Módulo 01 no ar (5 aulas)**, vídeos oficiais da Anthropic/Claude conferidos em 21/11. **Próxima: 02-01.**
+   **Módulos 01 e 02 no ar (10 aulas)**, vídeos oficiais da Anthropic/Claude conferidos em 21/11. **Próxima: 03-01.**
    Candidatos já achados nos canais oficiais (IDs na tabela do plano) para quase todas as aulas.
 10. 🔨 Mais cursos iniciais — **planos aprovados em 21/11** e cursos no ar como **"em breve"**: **Finanças pessoais**
    (`docs/cursos/financas-pessoais.md`), **Liderança e gestão** (`lideranca-gestao.md`) e **Comunicação e oratória**
@@ -111,7 +111,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
   (`getFinanceBlockProgress(userId, track)`); o bloco Cursos da trilha abre o curso escolhido.
 - ✅ Página de detalhes de Vendas para Estética (/cursos/vendas-estetica): 7 módulos, aulas, etapas e progresso, como a do CFO.
 - ⬜ Mais cursos na lista de cursos iniciais.
-- 🔨 **Curso "Claude do básico ao avançado"** (pedido de 20/11/2026; Módulo 01 no ar em 21/11, ver item 9): prioridade; entra na produção assim que o Impulso
+- 🔨 **Curso "Claude do básico ao avançado"** (pedido de 20/11/2026; Módulos 01 e 02 no ar em 21/11, ver item 9): prioridade; entra na produção assim que o Impulso
   parar em 10 aulas (decisão de 21/11; não espera Vendas). Ensinar os usuários a usar o Claude desde o básico (conversa, bons pedidos, arquivos e
   imagens, Projetos, artefatos, pesquisa, uso no trabalho, até recursos avançados), no formato das aulas de vendas,
   com vídeos de apoio verificados. Nova trilha + caixa em Meus Cursos + opção em COURSES (src/lib/rotina.ts).

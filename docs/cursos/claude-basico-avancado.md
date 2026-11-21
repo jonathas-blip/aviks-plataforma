@@ -71,11 +71,13 @@ Objetivo: escrever pedidos claros, com contexto, exemplos e formato, e refinar a
 
 | Aula | Título | Vídeo de apoio (canal) | Trecho |
 |---|---|---|---|
-| 02-01 | A receita do bom pedido: contexto, tarefa e formato | [Prompting 101 — Code w/ Claude](https://www.youtube.com/watch?v=ysPbXH0LpIE) (Anthropic, 24:52, EN) | trecho de até 8 min em "Prompt structure" |
-| 02-02 | Mostrar exemplos e definir o tom | [Prompting 101](https://www.youtube.com/watch?v=ysPbXH0LpIE) (Anthropic, EN) | 13:07–15:55 ("Examples") |
-| 02-03 | Pedir para pensar passo a passo | [Behind the prompt: Prompting tips for Claude.ai](https://www.youtube.com/watch?v=OfUn6HjwXhI) (Anthropic, 3:36, EN) | 1:05–3:09 |
-| 02-04 | Conversar para melhorar: pedir ajustes até ficar bom | a confirmar | — |
-| 02-05 | Biblioteca de pedidos prontos para o dia a dia | a confirmar | — |
+| 02-01 | A receita do bom pedido: contexto, tarefa e formato | [AI Fluency L6: Description](https://www.youtube.com/watch?v=DmgujoZ1mmk) (Anthropic, 4:21, EN) | inteiro |
+| 02-02 | Mostrar exemplos e definir o tom | [AI Fluency L7: Effective prompting techniques](https://www.youtube.com/watch?v=2YCaBqP8muw) (Anthropic, 11:54, EN) | 2:01–5:36 |
+| 02-03 | Pedir para pensar passo a passo | [AI Fluency L7](https://www.youtube.com/watch?v=2YCaBqP8muw) | 5:36–8:45 |
+| 02-04 | Conversar para melhorar: pedir ajustes até ficar bom | [AI Fluency L7](https://www.youtube.com/watch?v=2YCaBqP8muw) | 8:45–11:54 |
+| 02-05 | Biblioteca de pedidos prontos para o dia a dia | [AI Fluency L4: Delegation](https://www.youtube.com/watch?v=EljzyfdYkrc) (Anthropic, 5:49, EN) | inteiro |
+
+Reservas conferidas em 21/11 (não usadas): Prompting 101 `ysPbXH0LpIE` (24:52, capítulos "Output formatting" 20:04, "Extended thinking" 23:23) e Behind the prompt `OfUn6HjwXhI` (3:36, 2023).
 
 ### Módulo 03 — Arquivos, imagens, Projetos e memória
 Objetivo: trabalhar com PDFs, fotos e planilhas, pedir arquivos prontos e organizar assuntos em Projetos.
@@ -139,4 +141,5 @@ Cada aula ≈ 20–30 min (ver orçamento acima; o Módulo 01 ficou com ~20–23
 | Aula | Status |
 |---|---|
 | 01-01 a 01-05 | prontas e publicadas em 21/11/2026 (vídeos conferidos; ~20–23 min cada pelo sincronizador) |
-| 02-01 a 06-05 | a escrever |
+| 02-01 a 02-05 | prontas e publicadas em 21/11/2026 (vídeos AI Fluency conferidos; 19–22 min cada) |
+| 03-01 a 06-05 | a escrever |
