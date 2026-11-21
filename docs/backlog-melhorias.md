@@ -54,7 +54,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    - **Inglês e francês se revezam por janela**: uma rodada de francês, a seguinte de inglês, e assim por diante. A
      próxima rodada é de **francês** (as sessões de inglês ficam paradas nessa janela).
    - Bíblia em 21/11: 62 estudos no ar — Provérbios 1–31, Eclesiastes 1–12, Cânticos 1–8, Isaías 9, Mateus 1–2,
-     Lucas 1–6, João 1, Salmo 90. Próximo livro a definir com o usuário.
+     Lucas 1–6, João 1, Salmo 90. Próximo (decidido em 21/11): terminar **Lucas (7–24)** e seguir com **Atos (1–28)**.
 9. ⬜ **Curso "Claude do básico ao avançado"** — prioridade: começa **assim que o Impulso parar** (não espera
    Vendas). Ver Cursos abaixo.
 10. ⬜ Mais cursos iniciais (temas a escolher com o usuário).
