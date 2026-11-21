@@ -84,11 +84,11 @@ Objetivo: trabalhar com PDFs, fotos e planilhas, pedir arquivos prontos e organi
 
 | Aula | Título | Vídeo | Trecho |
 |---|---|---|---|
-| 03-01 | PDFs e documentos: resumir e tirar dúvidas | a confirmar | — |
-| 03-02 | Fotos e imagens: explicar, ler texto e comparar | a confirmar | — |
-| 03-03 | Planilhas e arquivos prontos (Word, Excel, PowerPoint) | a confirmar | — |
+| 03-01 | PDFs e documentos: resumir e tirar dúvidas | [Quick tips: Long context file uploads](https://www.youtube.com/watch?v=-pa9MHGrZSQ) (Anthropic, 0:35, EN) | inteiro |
+| 03-02 | Fotos e imagens: explicar, ler texto e comparar | [Prompting 101](https://www.youtube.com/watch?v=ysPbXH0LpIE) (Anthropic, 24:52, EN) | 0:57–3:40 (análise de formulário e desenho) |
+| 03-03 | Planilhas e arquivos prontos (Word, Excel, PowerPoint) | [Claude can create and edit files](https://www.youtube.com/watch?v=EV89Ws8Ui9Y) (Anthropic, 1:00, sem fala) | inteiro |
 | 03-04 | Projetos: um lugar para cada assunto | [Getting started with projects in Claude.ai](https://www.youtube.com/watch?v=GJ5jTgcbRHA) (Anthropic, 7:08, EN) | 0:00–7:08 |
-| 03-05 | Memória e preferências: o Claude lembrando de você | a confirmar | — |
+| 03-05 | Memória e preferências: o Claude lembrando de você | [Claude now has memory](https://www.youtube.com/watch?v=PupmfSttxlc) (Anthropic, 0:59, sem fala) | inteiro |
 
 ### Módulo 04 — Artefatos e pesquisa
 Objetivo: criar documentos, ferramentas e gráficos com o Claude e pesquisar na internet conferindo as fontes.
@@ -142,4 +142,5 @@ Cada aula ≈ 20–30 min (ver orçamento acima; o Módulo 01 ficou com ~20–23
 |---|---|
 | 01-01 a 01-05 | prontas e publicadas em 21/11/2026 (vídeos conferidos; ~20–23 min cada pelo sincronizador) |
 | 02-01 a 02-05 | prontas e publicadas em 21/11/2026 (vídeos AI Fluency conferidos; 19–22 min cada) |
-| 03-01 a 06-05 | a escrever |
+| 03-01 a 03-05 | prontas e publicadas em 21/11/2026 (vídeos oficiais conferidos; 16–23 min cada) |
+| 04-01 a 06-05 | a escrever |
