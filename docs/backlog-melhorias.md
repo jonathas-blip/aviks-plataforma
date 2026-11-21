@@ -44,8 +44,9 @@ Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
 6. ✅ **Canal de sugestões dos amigos** (21/11): "Avaliar e sugerir" no menu (/avaliar: estrelas 1–5, sugestão de
    melhoria, ideia de curso; até 5 envios por dia; mostra o que a pessoa já mandou). Tabela `feedback` (RLS: próprio
    ou equipe). Lista para a equipe em /admin/sugestoes (média, distribuição, ideias de curso), com card no /admin.
-7. ⬜ **Inglês: aula de abertura** ("o que vamos aprender") orientando a baixar o **Duolingo** e o **ChatGPT**
-   (para treinar conversação), com links.
+7. ✅ **Inglês: aula de abertura** ("o que vamos aprender") orientando a baixar o **Duolingo** e o **ChatGPT**
+   (para treinar conversação), com links. Conferido em 21/11: a aula 1001 (`content/idiomas/1001-hello.md`) já tem
+   "Dois aplicativos para treinar fora da aula" com links, modo de voz do ChatGPT e alerta de apps falsos.
 Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
 8. ⬜ CFO (próxima 06.4) · Inglês Nível 1 (Unidade 13) e demais níveis · Provérbios (cap. 3–15) · Vendas (03-01;
    confirmar vídeos das aulas 03-03 e 04-04) · Impulso (01-06).
