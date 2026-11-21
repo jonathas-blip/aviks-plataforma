@@ -48,10 +48,23 @@ Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
    (para treinar conversação), com links. Conferido em 21/11: a aula 1001 (`content/idiomas/1001-hello.md`) já tem
    "Dois aplicativos para treinar fora da aula" com links, modo de voz do ChatGPT e alerta de apps falsos.
 Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
-8. ⬜ CFO (próxima 06.4) · Inglês Nível 1 (Unidade 13) e demais níveis · Bíblia (publicado até Lucas 8; próximo: Lucas 9, depois Atos 1–28; só uma sessão por dia) · Vendas (03-01;
-   confirmar vídeos das aulas 03-03 e 04-04) · Impulso (01-06).
-9. ⬜ **Curso "Claude do básico ao avançado"**: começa assim que Vendas para Estética terminar (ver Cursos abaixo).
+8. ⬜ CFO (próxima 06.6) · Inglês (N2, N4, N5, N6) · Vendas (05-01) · Impulso (01-08).
+   Regras de 21/11:
+   - **Impulso para em 10 aulas** (01-08 a 01-10 e pausa; depois fazemos mais).
+   - **Inglês e francês se revezam por janela**: uma rodada de francês, a seguinte de inglês, e assim por diante. A
+     próxima rodada é de **francês** (as sessões de inglês ficam paradas nessa janela).
+   - Bíblia em 21/11: 62 estudos no ar — Provérbios 1–31, Eclesiastes 1–12, Cânticos 1–8, Isaías 9, Mateus 1–2,
+     Lucas 1–6, João 1, Salmo 90. Próximo livro a definir com o usuário.
+9. ⬜ **Curso "Claude do básico ao avançado"** — prioridade: começa **assim que o Impulso parar** (não espera
+   Vendas). Ver Cursos abaixo.
 10. ⬜ Mais cursos iniciais (temas a escolher com o usuário).
+11. ⬜ **Curso de francês (pedido de 21/11)**: mesmo formato do inglês (nivelamento/exame de proficiência, Duolingo e
+   ChatGPT na aula de abertura, evolução por nível, prática, conversa com IA). Duração de **1 ano** (não 18 meses),
+   do zero ao **intermediário (B1)**: viajar e conversar naturalmente. Curso aberto a todos (deixar legado), não só
+   para quem pediu. **Idioma é um por vez**, como o curso livre: a pessoa escolhe inglês OU francês (troca, não
+   soma). Proposta: 4 níveis de ~91 aulas (A1, A2, B1, B1+) ≈ 364 aulas; sequência própria; produzir por
+   unidades junto com as outras sessões, dentro do teto de 50%. Inglês em 21/11: 322 de 546 aulas (faltam 224:
+   N2 49, N4 77, N5 49, N6 49).
 
 ## Rotina e painel
 - ✅ **Painel superior com 6 seções**: esporte e leitura contam como seção, além de Financeiro, News, Bíblia e Inglês.
@@ -81,8 +94,8 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
   (`getFinanceBlockProgress(userId, track)`); o bloco Cursos da trilha abre o curso escolhido.
 - ✅ Página de detalhes de Vendas para Estética (/cursos/vendas-estetica): 7 módulos, aulas, etapas e progresso, como a do CFO.
 - ⬜ Mais cursos na lista de cursos iniciais.
-- ⬜ **Curso "Claude do básico ao avançado"** (pedido de 20/11/2026): entra na fila de produção logo depois de terminar
-  Vendas para Estética. Ensinar os usuários a usar o Claude desde o básico (conversa, bons pedidos, arquivos e
+- ⬜ **Curso "Claude do básico ao avançado"** (pedido de 20/11/2026): prioridade; entra na produção assim que o Impulso
+  parar em 10 aulas (decisão de 21/11; não espera Vendas). Ensinar os usuários a usar o Claude desde o básico (conversa, bons pedidos, arquivos e
   imagens, Projetos, artefatos, pesquisa, uso no trabalho, até recursos avançados), no formato das aulas de vendas,
   com vídeos de apoio verificados. Nova trilha + caixa em Meus Cursos + opção em COURSES (src/lib/rotina.ts).
 - 🔨 Curso de vendas para estética (esposa): NO AR com os Módulos 01 e 02 (10 aulas, publicado em 20/11/2026); Módulos 03 e 04 (10 aulas) commitados no branch claude/curso-vendas-estetica-b6ff88, aguardando publicação; próxima aula 05-01 (ver docs/cursos/vendas-estetica.md). Produção segue aos poucos, até 50%. em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
