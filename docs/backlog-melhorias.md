@@ -62,7 +62,9 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    `COURSES`, caixa em Meus Cursos, página `/cursos/claude`, `syncFormacao` de `content/cursos/claude`.
    **Módulos 01 a 03 no ar (15 aulas)**, vídeos oficiais da Anthropic/Claude conferidos em 21/11. **Próxima: 04-01.**
    Candidatos já achados nos canais oficiais (IDs na tabela do plano) para quase todas as aulas.
-10. 🔨 Mais cursos iniciais — **planos aprovados em 21/11** e cursos no ar como **"em breve"**: **Finanças pessoais**
+10. 🔨 Mais cursos iniciais — **22/11: quando Vendas para Estética terminar (faltam 06-04 e 06-05), a vaga dela na
+   rodada passa para Finanças pessoais**, depois Liderança e depois Oratória (um curso novo por vez; o Claude segue
+   junto até o fim). Planos aprovados em 21/11 e cursos no ar como **"em breve"**: **Finanças pessoais**
    (`docs/cursos/financas-pessoais.md`), **Liderança e gestão** (`lideranca-gestao.md`) e **Comunicação e oratória**
    (`comunicacao-oratoria.md`), cada um com 6 módulos × 5 aulas de ~30 min (~30 dias), mesmo formato de Vendas.
    Ligados: trilhas por migration (`20261121000700_cursos_livres_planejados.sql`), `COURSES` com `ativo: false`,
