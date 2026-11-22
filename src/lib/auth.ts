@@ -51,6 +51,13 @@ export async function requireStaff() {
   return ctx;
 }
 
+/** Painel do administrador: só o papel admin (editores e alunos não veem). */
+export async function requireAdmin() {
+  const ctx = await getSessionContext();
+  if (!ctx.isAdmin) redirect("/dashboard");
+  return ctx;
+}
+
 export function firstName(ctx: Pick<SessionContext, "fullName" | "email">) {
   const base = ctx.fullName?.trim() || ctx.email.split("@")[0];
   return base.split(/\s+/)[0];

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, Star } from "lucide-react";
-import { requireStaff } from "@/lib/auth";
+import { Star } from "lucide-react";
+import { requireAdmin } from "@/lib/auth";
+import { AdminNav } from "../admin-nav";
 import { withUser } from "@/lib/db";
 import { Card, PageHeader } from "@/components/ui";
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Avaliações e sugestões" };
 type Row = { id: number; rating: number; suggestion: string | null; course_idea: string | null; created_at: Date; name: string | null };
 
 export default async function SugestoesPage() {
-  const ctx = await requireStaff();
+  const ctx = await requireAdmin();
   const rows = await withUser(ctx.userId, (tx) => tx<Row[]>`
     select f.id, f.rating, f.suggestion, f.course_idea, f.created_at, p.full_name as name
     from public.feedback f left join public.profiles p on p.id = f.user_id
@@ -22,10 +22,8 @@ export default async function SugestoesPage() {
 
   return (
     <>
-      <Link href="/admin" className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-navy-800">
-        <ArrowLeft className="size-4" aria-hidden /> Administração
-      </Link>
-      <PageHeader eyebrow="Equipe Aviks" title="Avaliações e sugestões" description="O que os alunos mandaram pelo botão Avaliar e sugerir." />
+      <PageHeader eyebrow="Só você vê" title="Avaliações e sugestões" description="O que os alunos mandaram pelo botão Avaliar e sugerir." />
+      <AdminNav active="/admin/sugestoes" />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Card>

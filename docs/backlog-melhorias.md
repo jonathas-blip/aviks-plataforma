@@ -85,7 +85,11 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    soma). Proposta: 4 níveis de ~91 aulas (A1, A2, B1, B1+) ≈ 364 aulas; sequência própria; produzir por
    unidades junto com as outras sessões, dentro do teto de 50%. Inglês em 21/11: 322 de 546 aulas (faltam 224:
    N2 49, N4 77, N5 49, N6 49). N4 em 21/11: 4001–4028 publicadas; próxima 4029 (Unidade 5).
-12. ⏳ **Painel do administrador (pedido de 22/11)** — só o Jonathas (papel `admin`) vê o botão "Painel do
+12. ✅ **Painel do administrador (pedido de 22/11; no ar em 22/11)** — menu "Painel do administrador" só para o papel
+   admin (`requireAdmin`); abas `/admin/usuarios` (lista + adesão por seção, cursos, idiomas/níveis e tempo de rotina),
+   ficha `/admin/usuarios/[id]` com o Vicks, `/admin/chamados`, `/admin/sugestoes`, `/admin/convidar`, `/admin` (conteúdo).
+   Aluno abre chamado em `/ajuda`. Banco: `support_tickets` e funções `admin_users`, `admin_area_stats`, `admin_user_vicks`.
+   Pedido original: — só o Jonathas (papel `admin`) vê o botão "Painel do
    administrador" no menu lateral; editores e alunos veem só o comum. Conteúdo:
    a) lista de **todos os usuários** com resumo do que cada um usa (curso, idioma e nível, seções da rotina, dias
       seguidos, último acesso);

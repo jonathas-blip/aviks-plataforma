@@ -12,6 +12,7 @@ import {
   GraduationCap,
   Languages,
   LayoutDashboard,
+  LifeBuoy,
   Library,
   LogOut,
   Menu,
@@ -53,9 +54,11 @@ const NAV: NavItem[] = [
   { href: "/conquistas", label: "Conquistas", icon: Trophy },
   { href: "/certificados", label: "Certificados", icon: Award },
   { href: "/avaliar", label: "Avaliar e sugerir", icon: MessageSquareHeart },
+  { href: "/ajuda", label: "Ajuda e chamados", icon: LifeBuoy },
   { href: "/configuracoes", label: "Configurações", icon: Settings },
 ];
-const ADMIN_ITEM: NavItem = { href: "/admin", label: "Administração", icon: ShieldCheck };
+/** Só o administrador vê (editores e alunos ficam com o menu comum). */
+const ADMIN_ITEM: NavItem = { href: "/admin/usuarios", label: "Painel do administrador", icon: ShieldCheck };
 
 const STORAGE_KEY = "aviks:sidebar-collapsed";
 
@@ -64,14 +67,14 @@ type Props = {
   userName: string;
   userEmail: string;
   roleLabel: string;
-  isStaff: boolean;
+  isAdmin: boolean;
 };
 
-export function AppShell({ children, userName, userEmail, roleLabel, isStaff }: Props) {
+export function AppShell({ children, userName, userEmail, roleLabel, isAdmin }: Props) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const items = isStaff ? [...NAV, ADMIN_ITEM] : NAV;
+  const items = isAdmin ? [ADMIN_ITEM, ...NAV] : NAV;
 
   // Preferência local do usuário (conveniência; a página funciona sem ela).
   useEffect(() => {

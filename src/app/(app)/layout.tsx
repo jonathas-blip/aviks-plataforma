@@ -28,7 +28,7 @@ async function AuthenticatedShell({ children }: { children: React.ReactNode }) {
   if (!ctx) return <SetupNotice />;
   const mainRole = ctx.isAdmin ? "admin" : ctx.isStaff ? "editor" : "aluno";
   return (
-    <AppShell userName={ctx.fullName ?? ctx.email} userEmail={ctx.email} roleLabel={ROLE_LABEL[mainRole]} isStaff={ctx.isStaff}>
+    <AppShell userName={ctx.fullName ?? ctx.email} userEmail={ctx.email} roleLabel={ROLE_LABEL[mainRole]} isAdmin={ctx.isAdmin}>
       <AutoUpdate />
       {children}
     </AppShell>

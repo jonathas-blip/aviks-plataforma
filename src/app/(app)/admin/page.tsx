@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { withUser } from "@/lib/db";
 import { Card, PageHeader, StatusBadge } from "@/components/ui";
+import { AdminNav } from "./admin-nav";
 
 export const metadata: Metadata = { title: "Administração" };
 
@@ -48,6 +49,7 @@ export default async function AdminPage() {
         title="Administração"
         description="Visão geral do estado editorial da plataforma. Conteúdo só chega aos alunos depois de aprovado e publicado."
       />
+      {ctx.isAdmin && <AdminNav active="/admin" />}
       <p className="mb-6 rounded-lg border border-gold-500/40 bg-gold-100 px-4 py-3 text-sm text-ink">
         Etapa atual: painel de acompanhamento. As telas de criação e edição de cursos, aulas, vídeos e edições do News entram nas próximas
         etapas do plano.
