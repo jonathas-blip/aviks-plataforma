@@ -85,6 +85,27 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    soma). Proposta: 4 níveis de ~91 aulas (A1, A2, B1, B1+) ≈ 364 aulas; sequência própria; produzir por
    unidades junto com as outras sessões, dentro do teto de 50%. Inglês em 21/11: 322 de 546 aulas (faltam 224:
    N2 49, N4 77, N5 49, N6 49). N4 em 21/11: 4001–4028 publicadas; próxima 4029 (Unidade 5).
+12. ⏳ **Painel do administrador (pedido de 22/11)** — só o Jonathas (papel `admin`) vê o botão "Painel do
+   administrador" no menu lateral; editores e alunos veem só o comum. Conteúdo:
+   a) lista de **todos os usuários** com resumo do que cada um usa (curso, idioma e nível, seções da rotina, dias
+      seguidos, último acesso);
+   b) **dashboard de adesão por categoria**: quais cursos, idiomas e seções da rotina têm mais gente e mais conclusão
+      (o que atrai e o que funciona);
+   c) **ficha completa de cada usuário** com os dados dele e a fotinho do Vicks que ele montou;
+   d) aba **Chamados**: o aluno abre um chamado (nova tela "Ajuda / abrir chamado"); o admin vê, responde e fecha;
+   e) aba **Sugestões** (já existe `/admin/sugestoes`, entra no painel);
+   f) botão **Enviar convite** (link de convite para novas pessoas).
+13. ⏳ **Amigos e ofensiva (pedido de 22/11)** — aba lateral **Amigos** com a fotinho do Vicks de cada amigo e o que ele
+   está fazendo agora ("Juliana está aprendendo francês"). Adicionar amigo dá Vicoins e conta para premiações.
+   **Ofensiva com amigos** (como o Duolingo): dupla que cumpre a rotina no mesmo dia mantém a chama; marcos dão
+   Vicoins, escolhas e caixa surpresa.
+   **Caixa surpresa**: até 2 por mês por usuário — 1 pelo check-in/progresso do mês e 1 pela ofensiva com amigos.
+   Sorteia um item da loja conforme raridade e preço; com muita sorte vem uma roupa completa. As mais raras agora são
+   as do Papai Noel e sua turma.
+14. ⏳ **Banner de campanha do Vicks (pedido de 22/11)** — ao entrar, aparece um banner da campanha do momento (troca a
+   cada 1–2 meses). Agora: **Natal**, com fala engraçada ("O Papai Noel decidiu se juntar ao mundo Vicks!"), fotos de
+   2 ou 3 kits de Natal da loja e convite para resgatar na loja. Tem a opção **"não mostrar de novo"** (a pessoa vê
+   só uma vez).
 
 ## Rotina e painel
 - ✅ **Painel superior com 6 seções**: esporte e leitura contam como seção, além de Financeiro, News, Bíblia e Inglês.
