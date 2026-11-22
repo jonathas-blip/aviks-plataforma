@@ -102,7 +102,10 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    **Caixa surpresa**: até 2 por mês por usuário — 1 pelo check-in/progresso do mês e 1 pela ofensiva com amigos.
    Sorteia um item da loja conforme raridade e preço; com muita sorte vem uma roupa completa. As mais raras agora são
    as do Papai Noel e sua turma.
-14. ⏳ **Banner de campanha do Vicks (pedido de 22/11)** — ao entrar, aparece um banner da campanha do momento (troca a
+   **Pausa de produção (22/11):** no próximo ciclo de 5h só sai **Vendas 06-04 e 06-05** (fecha o curso); todas as
+   outras produções (inglês, francês, CFO, Claude, cursos novos) ficam **pausadas nesse ciclo** para focar nos itens
+   12–14, e voltam no ciclo seguinte.
+14. ✅ **Banner de campanha do Vicks (pedido de 22/11)** — ao entrar, aparece um banner da campanha do momento (troca a
    cada 1–2 meses). Agora: **Natal**, com fala engraçada ("O Papai Noel decidiu se juntar ao mundo Vicks!"), fotos de
    2 ou 3 kits de Natal da loja e convite para resgatar na loja. Tem a opção **"não mostrar de novo"** (a pessoa vê
    só uma vez).

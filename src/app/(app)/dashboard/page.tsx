@@ -34,6 +34,7 @@ import { GREEN_COINS, sportBySlug } from "@/lib/gamificacao/treinos";
 import { CheckInButton } from "../treinos/workout-controls";
 import { StarIcon } from "@/components/avatar";
 import { VicksBubble } from "@/components/vicks-bubble";
+import { CampaignBanner } from "@/components/campaign-banner";
 import { ReadingDoneButton } from "./reading-done-button";
 import { TopHero } from "./top-hero";
 import { getCareReport, getPet } from "@/lib/data/pet";
@@ -141,6 +142,7 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6">
       <VicksBubble look={stars.look} name={firstName(ctx)} done={stars.done} today={date} missed={missed} remaining={total - done} newsOn={plan.news > 0} petAlert={petMood.alert ? petMood.text : null} />
+      <CampaignBanner look={stars.look} today={date} />
       {careReport && <CareReward report={careReport} look={stars.look} />}
       <TopHero look={stars.look} balance={stars.balance.balance} tier={stars.today} done={stars.done} expression={expressionOf(pet)} moodEmoji={petMood.emoji} />
       {/* Painel do dia */}
