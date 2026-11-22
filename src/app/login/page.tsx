@@ -40,10 +40,10 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
           </div>
           <h1 className="mt-5 font-display text-3xl leading-tight font-bold sm:text-4xl">Sua rotina, um dia de cada vez.</h1>
           <p className="mx-auto mt-3 max-w-md text-base text-white/75 lg:mx-0">
-            Cursos, idiomas, notícias, Bíblia, leitura e treino numa rotina do tamanho do seu tempo. Um pouco a cada dia, e
-            cada passo vira estrela e Vicoins. Enquanto você evolui, o Vicks cresce, ganha roupas novas e comemora cada
-            conquista ao seu lado.
+            Monte uma rotina do tamanho do seu tempo: cursos, idiomas, notícias, Bíblia, leitura e treino, um pouco a cada dia.
+            Pequenos passos, todos os dias, constroem grandes mudanças.
           </p>
+          <p className="mt-3 font-display text-lg font-bold text-gold-500">Junte-se a nós no mundo Vicks! ✨</p>
         </section>
 
         <section className="mx-auto w-full max-w-sm rounded-3xl bg-surface p-5 text-ink shadow-2xl ring-1 ring-gold-500/30 sm:p-6">
