@@ -5,22 +5,10 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ShoppingBag, Sparkles, X } from "lucide-react";
 import { Avatar } from "@/components/avatar";
-import { itemBySlug, kitBySlug, type AvatarLook } from "@/lib/gamificacao/catalogo";
+import { kitBySlug, type AvatarLook } from "@/lib/gamificacao/catalogo";
+import { CAMPAIGN, withKit } from "@/lib/campanha";
 
-/**
- * Campanha do Vicks do momento (troca a cada 1–2 meses: mude só este objeto e o `slug`).
- * O banner aparece ao entrar; "Não mostrar de novo" esconde de vez neste aparelho, e fechar sem marcar esconde só hoje.
- */
-const CAMPAIGN = {
-  slug: "natal-2026",
-  until: "2027-01-06",
-  eyebrow: "Campanha de Natal 🎄",
-  title: "O Papai Noel decidiu se juntar ao mundo Vicks!",
-  text: "E não veio sozinho: a Mamãe Noel e a Rena também querem um Vicks pra chamar de seu. Resgate as roupinhas personalizadas na loja antes que o trenó vá embora!",
-  kits: ["kit-papai-noel", "kit-mamae-noel", "kit-rena"],
-  cta: "Ver o Lote de Natal",
-  href: "/loja?aba=conjuntos",
-};
+/** Banner da campanha (src/lib/campanha.ts). "Não mostrar de novo" esconde de vez neste aparelho; fechar sem marcar esconde só hoje. */
 
 const KEY_NEVER = `aviks:campanha-${CAMPAIGN.slug}:nunca`;
 const KEY_TODAY = `aviks:campanha-${CAMPAIGN.slug}:fechado`;
@@ -54,10 +42,7 @@ export function CampaignBanner({ look, today }: { look: AvatarLook; today: strin
 
   if (!open) return null;
 
-  const kitLook = (slug: string): AvatarLook => {
-    const kit = kitBySlug(slug);
-    return { ...look, equipped: { ...look.equipped, ...Object.fromEntries((kit?.itens ?? []).map((s) => [itemBySlug(s)?.slot, s])) } };
-  };
+  const kitLook = (slug: string) => withKit(look, slug);
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="campanha-titulo">

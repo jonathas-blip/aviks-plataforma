@@ -6,19 +6,11 @@ import { Avatar } from "@/components/avatar";
 import { redirect } from "next/navigation";
 import { isDatabaseConfigured } from "@/lib/db";
 import { getSessionUser } from "@/lib/session";
-import { DEFAULT_LOOK } from "@/lib/gamificacao/catalogo";
+import { CAMPAIGN, mascotLook } from "@/lib/campanha";
 import { AuthForm, type AuthMode } from "./auth-form";
 
 export const metadata: Metadata = { title: "Entrar" };
 
-const FEATURES = [
-  ["📚", "Cursos"],
-  ["🙏", "Fé"],
-  ["🇺🇸", "Inglês"],
-  ["💪", "Treino"],
-  ["📖", "Leitura"],
-  ["⭐", "Estrelas"],
-] as const;
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
@@ -44,19 +36,14 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
             <Wordmark />
           </div>
           <div className="mx-auto mt-6 size-36 overflow-hidden rounded-full bg-gradient-to-b from-[#eef4fb] to-[#cfdcec] shadow-xl ring-4 ring-gold-500 sm:size-44 lg:mx-0">
-            <Avatar look={{ ...DEFAULT_LOOK, equipped: { ...DEFAULT_LOOK.equipped, fundo: undefined } }} animated crop className="size-full" title="Vicks acenando" />
+            <Avatar look={mascotLook()} animated crop className="size-full" title={CAMPAIGN.mascotTitle} />
           </div>
           <h1 className="mt-5 font-display text-3xl leading-tight font-bold sm:text-4xl">Sua rotina, um dia de cada vez.</h1>
           <p className="mx-auto mt-3 max-w-md text-base text-white/75 lg:mx-0">
-            Estudo, fé, inglês, leitura e treino no mesmo lugar. Cada dia bem vivido vira estrela, e o Vicks cresce com você.
+            Cursos, idiomas, notícias, Bíblia, leitura e treino numa rotina do tamanho do seu tempo. Um pouco a cada dia, e
+            cada passo vira estrela e Vicoins. Enquanto você evolui, o Vicks cresce, ganha roupas novas e comemora cada
+            conquista ao seu lado.
           </p>
-          <ul className="mx-auto mt-5 flex max-w-md flex-wrap justify-center gap-2 lg:mx-0 lg:justify-start">
-            {FEATURES.map(([emoji, label]) => (
-              <li key={label} className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-sm font-semibold">
-                <span aria-hidden>{emoji}</span> {label}
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section className="mx-auto w-full max-w-sm rounded-3xl bg-surface p-5 text-ink shadow-2xl ring-1 ring-gold-500/30 sm:p-6">
