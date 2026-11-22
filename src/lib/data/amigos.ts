@@ -18,7 +18,7 @@ export type FriendRow = {
   both_today: boolean;
 };
 
-/** Marcos da ofensiva em dupla e os Vicoins de cada um (iguais à migration 20261122000200). */
+/** Marcos da parceria (dias seguidos da dupla) e os Vicoins de cada um (iguais à migration 20261122000200). */
 export const STREAK_PRIZES = [
   { days: 3, coins: 5 },
   { days: 7, coins: 10 },
@@ -27,7 +27,7 @@ export const STREAK_PRIZES = [
 ] as const;
 export const FRIEND_COINS = 5;
 
-/** Amigos e pedidos (também entrega os prêmios de amizade e ofensiva que a pessoa ganhou). */
+/** Amigos e pedidos (também entrega os prêmios de amizade e parceria que a pessoa ganhou). */
 export async function getFriends(userId: string): Promise<FriendRow[]> {
   return withUser(userId, async (tx) => {
     const rows = await tx<(Omit<FriendRow, "look"> & { base: string | null; hair: string | null; color: string | null; hair_color: string | null; equipped: Record<string, string> | null })[]>`

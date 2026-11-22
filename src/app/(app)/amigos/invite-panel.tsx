@@ -8,7 +8,7 @@ import { inviteByEmail, type FriendState } from "./actions";
 export function InvitePanel({ link, name }: { link: string; name: string }) {
   const [state, action, pending] = useActionState<FriendState, FormData>(inviteByEmail, {});
   const [copied, setCopied] = useState(false);
-  const texto = `${name} quer ser seu amigo no Aviks Rotina! Vamos fazer ofensiva juntos e ganhar Vicoins 🔥 ${link}`;
+  const texto = `${name} quer ser seu amigo no Aviks Rotina! Bora fazer uma parceria de estudos e ganhar Vicoins 🤝 ${link}`;
   async function share() {
     if (navigator.share) return void (await navigator.share({ title: "Aviks Rotina", text: texto }).catch(() => {}));
     await copy();

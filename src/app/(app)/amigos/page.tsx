@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Flame } from "lucide-react";
+import { Handshake } from "lucide-react";
 import { firstName, getSessionContext } from "@/lib/auth";
 import { FRIEND_COINS, STREAK_PRIZES, getFriends, getInviterName, type FriendRow } from "@/lib/data/amigos";
 import { COURSES, LANGUAGES } from "@/lib/rotina";
@@ -45,7 +45,7 @@ export default async function AmigosPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <PageHeader eyebrow="Juntos é mais fácil" title="Amigos" description="Convide amigos, veja o que cada um está estudando e mantenham a ofensiva juntos." />
+      <PageHeader eyebrow="Juntos é mais fácil" title="Amigos" description="Convide amigos, veja o que cada um está estudando e mantenham a parceria de estudos." />
 
       {deId && inviter && !jaAmigo && (
         <form action={acceptLink} className="mb-6 flex flex-wrap items-center gap-3 rounded-3xl border-2 border-gold-500 bg-gold-100 p-4">
@@ -94,18 +94,18 @@ export default async function AmigosPage({ searchParams }: { searchParams: Promi
                             {feitoHoje ? `✅ Já fez ${f.done_today} ${f.done_today === 1 ? "seção" : "seções"} hoje` : "⏳ Ainda não estudou hoje"}
                           </p>
                         </div>
-                        <div className={`flex shrink-0 flex-col items-center rounded-2xl px-3 py-2 ${f.streak ? "bg-gradient-to-b from-orange-400 to-red-500 text-white" : "bg-mist text-ink-soft"}`}>
-                          <Flame className="size-6" aria-hidden />
+                        <div className={`flex shrink-0 flex-col items-center rounded-2xl px-3 py-2 ${f.streak ? "bg-gradient-to-b from-gold-500 to-gold-600 text-white" : "bg-mist text-ink-soft"}`}>
+                          <Handshake className="size-6" aria-hidden />
                           <span className="font-display text-xl leading-none font-bold">{f.streak}</span>
                           <span className="text-[10px] font-semibold uppercase">{f.streak === 1 ? "dia" : "dias"}</span>
                         </div>
                       </div>
                       <p className="mt-3 rounded-xl bg-mist px-3 py-2 text-xs text-navy-800">
                         {f.both_today
-                          ? `🔥 Ofensiva garantida hoje! ${prox ? `Faltam ${prox.days - f.streak} dias para +${prox.coins} Vicoins.` : "Vocês passaram de 30 dias juntos!"}`
+                          ? `🤝 Parceria garantida hoje! ${prox ? `Faltam ${prox.days - f.streak} dias para +${prox.coins} Vicoins.` : "Vocês passaram de 30 dias juntos!"}`
                           : f.streak
-                            ? `Os dois precisam estudar hoje para a chama de ${f.streak} ${f.streak === 1 ? "dia" : "dias"} não apagar.`
-                            : "Estudem no mesmo dia para acender a ofensiva de vocês. 🔥"}
+                            ? `Os dois precisam estudar hoje para a parceria de ${f.streak} ${f.streak === 1 ? "dia" : "dias"} não quebrar.`
+                            : "Estudem no mesmo dia para começar a parceria de vocês. 🤝"}
                       </p>
                       <form action={respond} className="mt-2 text-right">
                         <input type="hidden" name="id" value={f.friendship_id} />
@@ -117,7 +117,7 @@ export default async function AmigosPage({ searchParams }: { searchParams: Promi
               </ul>
             ) : (
               <p className="rounded-2xl bg-mist p-5 text-center text-sm text-ink-soft">
-                Você ainda não tem amigos aqui. Convide alguém ao lado e façam ofensiva juntos! 🔥
+                Você ainda não tem amigos aqui. Convide alguém ao lado e comecem uma parceria de estudos! 🤝
               </p>
             )}
           </section>
@@ -146,9 +146,9 @@ export default async function AmigosPage({ searchParams }: { searchParams: Promi
             <h2 className="font-display text-lg font-bold text-navy-800">🏆 Prêmios em Vicoins</h2>
             <ul className="mt-2 space-y-1.5 text-sm text-navy-800">
               <li>🤝 Cada amizade aceita: <b>+{FRIEND_COINS}</b></li>
-              {STREAK_PRIZES.map((p) => <li key={p.days}>🔥 {p.days} dias de ofensiva juntos: <b>+{p.coins}</b></li>)}
+              {STREAK_PRIZES.map((p) => <li key={p.days}>🤝 {p.days} dias de parceria: <b>+{p.coins}</b></li>)}
             </ul>
-            <p className="mt-3 text-xs text-ink-soft">Ofensiva = dias seguidos em que os dois fizeram algo da rotina (estudo, treino ou leitura).</p>
+            <p className="mt-3 text-xs text-ink-soft">Parceria = dias seguidos em que os dois fizeram algo da rotina (estudo, treino ou leitura).</p>
           </section>
         </aside>
       </div>

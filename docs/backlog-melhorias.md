@@ -101,7 +101,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    f) botão **Enviar convite** (link de convite para novas pessoas).
 13. 🔨 **Amigos e ofensiva (pedido de 22/11)** — ✅ no ar em 22/11: menu "Amigos" (`/amigos`), convite por e-mail
    ou link pessoal (`/amigos?de=<id>`), pedidos (aceitar/recusar/cancelar), card de cada amigo com o Vicks dele, o que
-   está estudando, se já estudou hoje e a 🔥 ofensiva da dupla; Vicoins: +5 por amizade e +5/10/20/40 aos 3/7/14/30 dias
+   está estudando, se já estudou hoje e a 🤝 parceria da dupla (antes "ofensiva"; renomeada em 22/11); Vicoins: +5 por amizade e +5/10/20/40 aos 3/7/14/30 dias
    (`friend_rewards`, somados em `star_balance`). ⏳ Falta: caixa surpresa (2 por mês) e aviso/cutucada ao amigo.
    Pedido original: — aba lateral **Amigos** com a fotinho do Vicks de cada amigo e o que ele
    está fazendo agora ("Juliana está aprendendo francês"). Adicionar amigo dá Vicoins e conta para premiações.
