@@ -79,6 +79,10 @@ body {
 .vicks-bob { animation: vicks-bob 2.4s ease-in-out infinite; }
 .vicks-blink { transform-box: fill-box; transform-origin: center; animation: vicks-blink 4s infinite; }
 .vicks-pop { animation: vicks-pop 0.35s ease-out both; }
+/* Sino com mensagem nova: balança de vez em quando. */
+@keyframes vicks-ring { 0%, 86%, 100% { transform: rotate(0); } 88% { transform: rotate(14deg); } 91% { transform: rotate(-12deg); } 94% { transform: rotate(8deg); } 97% { transform: rotate(-4deg); } }
+.vicks-ring { animation: vicks-ring 3.5s ease-in-out infinite; transform-origin: 50% 10%; }
+@media (prefers-reduced-motion: reduce) { .vicks-ring { animation: none; } }
 /* Nada escapa para os lados: no iPhone, conteúdo mais largo que a tela "afasta" a página e desloca o que é fixo. */
 html,
 body {

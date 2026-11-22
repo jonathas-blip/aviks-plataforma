@@ -122,6 +122,17 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    cada 1–2 meses). Agora: **Natal**, com fala engraçada ("O Papai Noel decidiu se juntar ao mundo Vicks!"), fotos de
    2 ou 3 kits de Natal da loja e convite para resgatar na loja. Tem a opção **"não mostrar de novo"** (a pessoa vê
    só uma vez).
+17. ✅ **Nome do Vicks, busca de amigos, presentes e caixa de mensagens (pedido de 22/11; no ar em 22/11)** —
+   `vicks_names` (único, tela obrigatória `NameVicksGate` no layout, troca em Cuidar do Vicks), `friend_search`,
+   `gifts` + `gift_send`/`gift_claim` (Vicoins 5–50 ou roupinha paga da loja; entra no saldo/armário ao abrir),
+   `inbox_messages` + `message_send` e gatilho de amizade; sino no topo e `/mensagens`. Pedido original:
+   a) todo Vicks tem nome **único** na base; quem ainda não deu nome precisa criar no próximo acesso (o sistema não
+      aceita nome repetido);
+   b) em Amigos, busca pelo **nome do Vicks** (também por semelhança), mostrando o nome da pessoa ao lado, numa lista
+      para escolher; o outro lado aceita o convite para concluir a amizade;
+   c) mandar **presente** a um amigo: Vicoins ou um item da loja (caixinha de presente);
+   d) **sino** no topo do app com a **caixa de mensagens** (como um e-mail): mensagens, presentes recebidos (abrir e
+      resgatar) e pedidos de amizade; mesmo modelo de envio de presente e amizade dos jogos.
 
 ## Rotina e painel
 - ✅ **Painel superior com 6 seções**: esporte e leitura contam como seção, além de Financeiro, News, Bíblia e Inglês.

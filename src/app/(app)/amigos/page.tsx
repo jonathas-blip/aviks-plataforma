@@ -7,6 +7,8 @@ import { Avatar } from "@/components/avatar";
 import { PageHeader } from "@/components/ui";
 import { acceptLink, respond } from "./actions";
 import { InvitePanel } from "./invite-panel";
+import { FriendSearch } from "./friend-search";
+import { GiftBox } from "./gift-box";
 
 export const metadata: Metadata = { title: "Amigos" };
 
@@ -64,7 +66,9 @@ export default async function AmigosPage({ searchParams }: { searchParams: Promi
                 {recebidos.map((f) => (
                   <li key={f.friendship_id} className="flex flex-wrap items-center gap-3 rounded-2xl border-2 border-gold-500 bg-surface p-3">
                     <Mini f={f} />
-                    <p className="min-w-0 flex-1 font-semibold text-navy-800">{f.full_name} quer ser seu amigo</p>
+                    <p className="min-w-0 flex-1 font-semibold text-navy-800">
+                      {f.vicks_name ? <>{f.vicks_name} <span className="font-normal text-ink-soft">({f.full_name})</span></> : f.full_name} quer ser seu amigo
+                    </p>
                     <form action={respond} className="flex gap-2">
                       <input type="hidden" name="id" value={f.friendship_id} />
                       <button name="acao" value="aceitar" className="min-h-11 rounded-xl bg-navy-800 px-4 text-sm font-bold text-white">Aceitar</button>
@@ -88,7 +92,8 @@ export default async function AmigosPage({ searchParams }: { searchParams: Promi
                       <div className="flex items-center gap-3">
                         <Mini f={f} />
                         <div className="min-w-0 flex-1">
-                          <p className="font-display text-lg font-bold text-navy-800">{f.full_name} {langEmoji(f.language)}</p>
+                          <p className="font-display text-lg leading-tight font-bold text-navy-800">{f.vicks_name ?? f.full_name} {langEmoji(f.language)}</p>
+                          {f.vicks_name && <p className="text-xs text-ink-soft">{f.full_name}</p>}
                           <p className="text-sm text-ink">{f.full_name.split(" ")[0]} {doing(f)}</p>
                           <p className={`mt-0.5 text-xs font-semibold ${feitoHoje ? "text-green-700" : "text-ink-soft"}`}>
                             {feitoHoje ? `✅ Já fez ${f.done_today} ${f.done_today === 1 ? "seção" : "seções"} hoje` : "⏳ Ainda não estudou hoje"}
@@ -107,6 +112,7 @@ export default async function AmigosPage({ searchParams }: { searchParams: Promi
                             ? `Os dois precisam estudar hoje para a parceria de ${f.streak} ${f.streak === 1 ? "dia" : "dias"} não quebrar.`
                             : "Estudem no mesmo dia para começar a parceria de vocês. 🤝"}
                       </p>
+                      <GiftBox friendId={f.friend_id} friendName={f.vicks_name ?? f.full_name.split(" ")[0]} look={f.look} />
                       <form action={respond} className="mt-2 text-right">
                         <input type="hidden" name="id" value={f.friendship_id} />
                         <button name="acao" value="desfazer" className="text-xs text-ink-soft underline">Desfazer amizade</button>
@@ -140,7 +146,8 @@ export default async function AmigosPage({ searchParams }: { searchParams: Promi
           )}
         </div>
 
-        <aside className="space-y-4">
+        <aside className="order-first space-y-4 lg:order-none">
+          <FriendSearch />
           <InvitePanel link={`${SITE}/amigos?de=${ctx.userId}`} name={name} />
           <section className="rounded-3xl border-2 border-gold-500 bg-gold-100 p-5">
             <h2 className="font-display text-lg font-bold text-navy-800">🏆 Prêmios em Vicoins</h2>

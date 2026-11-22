@@ -6,6 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import {
   ArrowLeft,
   Award,
+  Bell,
   BookOpen,
   BookMarked,
   Dumbbell,
@@ -41,6 +42,7 @@ type NavItem = { href: string; label: string; icon: LucideIcon };
 const NAV: NavItem[] = [
   { href: "/dashboard", label: "Rotina de hoje", icon: LayoutDashboard },
   { href: "/amigos", label: "Amigos", icon: Users },
+  { href: "/mensagens", label: "Mensagens e presentes", icon: Bell },
   { href: "/treinos", label: "Treinos", icon: Dumbbell },
   { href: "/leitura", label: "Leitura Diária", icon: BookMarked },
   { href: "/trilha", label: "Minha Trilha", icon: Route },
@@ -70,9 +72,28 @@ type Props = {
   userEmail: string;
   roleLabel: string;
   isAdmin: boolean;
+  unread: number;
 };
 
-export function AppShell({ children, userName, userEmail, roleLabel, isAdmin }: Props) {
+/** Sino da caixa de mensagens (presentes, pedidos de amizade e mensagens), com o número de não lidas. */
+function BellLink({ unread, light }: { unread: number; light?: boolean }) {
+  return (
+    <Link
+      href="/mensagens"
+      aria-label={unread ? `Mensagens: ${unread} não ${unread === 1 ? "lida" : "lidas"}` : "Mensagens"}
+      className={cn("relative flex size-11 items-center justify-center rounded-lg", light ? "text-white hover:bg-white/10" : "text-white/80 hover:bg-white/5 hover:text-white")}
+    >
+      <Bell className={cn("size-6", unread && "vicks-ring")} aria-hidden />
+      {unread > 0 && (
+        <span className="absolute top-1 right-1 flex min-w-5 items-center justify-center rounded-full bg-wine px-1 text-[11px] leading-5 font-bold text-white">
+          {unread > 9 ? "9+" : unread}
+        </span>
+      )}
+    </Link>
+  );
+}
+
+export function AppShell({ children, userName, userEmail, roleLabel, isAdmin, unread }: Props) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -183,6 +204,7 @@ export function AppShell({ children, userName, userEmail, roleLabel, isAdmin }: 
       >
         <div className={cn("flex items-center gap-2 px-5 pt-6 pb-4", collapsed && "justify-center px-0")}>
           {!collapsed && <Wordmark className="flex-1" />}
+          {!collapsed && <BellLink unread={unread} />}
           <button
             type="button"
             onClick={toggleCollapsed}
@@ -205,6 +227,8 @@ export function AppShell({ children, userName, userEmail, roleLabel, isAdmin }: 
             <Wordmark compact />
           </Link>
         </div>
+        <div className="flex items-center">
+        <BellLink unread={unread} light />
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
@@ -215,6 +239,7 @@ export function AppShell({ children, userName, userEmail, roleLabel, isAdmin }: 
         >
           <Menu className="size-6" />
         </button>
+        </div>
       </header>
 
       {/* Menu móvel (gaveta) */}
