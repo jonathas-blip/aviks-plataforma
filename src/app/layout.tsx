@@ -12,14 +12,14 @@ const merriweather = Merriweather({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Aviks Gestão de Rotina", template: "%s · Aviks" },
+  title: { default: "Aviks Rotina", template: "%s · Aviks" },
   description:
     "Rotina diária em um só lugar: estudo, fé, inglês, leitura e treinos, com estrelas, conquistas e o Vicks.",
   // Uso restrito: não indexar nem seguir links (complementa o robots.txt e o cabeçalho X-Robots-Tag).
   robots: { index: false, follow: false, nocache: true },
-  applicationName: "Aviks",
+  applicationName: "Aviks Rotina",
   // iPhone: abre em tela cheia quando adicionado à Tela de Início.
-  appleWebApp: { capable: true, title: "Aviks", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Aviks Rotina", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

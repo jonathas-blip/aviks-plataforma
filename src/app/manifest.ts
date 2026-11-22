@@ -4,8 +4,8 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Aviks Gestão de Rotina",
-    short_name: "Aviks",
+    name: "Aviks Rotina",
+    short_name: "Aviks Rotina",
     description: "Rotina diária em um só lugar: estudo, fé, inglês, leitura e treinos, com estrelas, conquistas e o Vicks.",
     lang: "pt-BR",
     start_url: "/dashboard",
