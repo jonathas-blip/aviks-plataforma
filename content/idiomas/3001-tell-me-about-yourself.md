@@ -42,13 +42,13 @@ Para dizer o que você faz **normalmente** — sua função, suas responsabilida
 - I work → She work**s**
 - I manage → The company manage**s**
 
-**Atenção a "I have ... years of experience".** Em português dizemos "tenho 17 anos de experiência". Em inglês é parecido, mas sempre com **of**:
+**Atenção a "I have ... years of experience".** Em português dizemos "tenho 15 anos de experiência". Em inglês é parecido, mas sempre com **of**:
 
-> I **have** seventeen years **of** experience in finance.
+> I **have** fifteen years **of** experience in finance.
 
-E para dizer "há 17 anos", use **for** + tempo com o *present perfect* (você verá com calma em aulas futuras):
+E para dizer "há 15 anos", use **for** + tempo com o *present perfect* (você verá com calma em aulas futuras):
 
-> I've worked in finance **for** seventeen years.
+> I've worked in finance **for** fifteen years.
 
 ## Blocos prontos (chunks)
 
@@ -77,9 +77,9 @@ Use os botões de áudio do diálogo para ouvir e repetir essas palavras dentro 
 
 Adapte com os seus dados e leia em voz alta três vezes:
 
-> I work as a finance manager at a services company. I'm responsible for budgeting, cash flow and financial reporting, and I lead a team of eight people. I have seventeen years of experience in finance. Now I'm looking for an opportunity to grow into a CFO role. That's why I'm interested in this position.
+> I work as a finance manager at a services company. I'm responsible for budgeting, cash flow and financial reporting, and I lead a team of eight people. I have fifteen years of experience in finance. Now I'm looking for an opportunity to grow into a CFO role. That's why I'm interested in this position.
 
-*Trabalho como gerente financeiro em uma empresa de serviços. Sou responsável por orçamento, fluxo de caixa e relatórios financeiros, e lidero uma equipe de oito pessoas. Tenho dezessete anos de experiência em finanças. Agora estou buscando uma oportunidade para crescer para uma posição de CFO. Por isso tenho interesse nesta vaga.*
+*Trabalho como gerente financeiro em uma empresa de serviços. Sou responsável por orçamento, fluxo de caixa e relatórios financeiros, e lidero uma equipe de oito pessoas. Tenho quinze anos de experiência em finanças. Agora estou buscando uma oportunidade para crescer para uma posição de CFO. Por isso tenho interesse nesta vaga.*
 
 ## Resumo para fixação
 
@@ -87,7 +87,7 @@ Adapte com os seus dados e leia em voz alta três vezes:
 - **Tell me about yourself** → presente, passado e futuro.
 - **I work as ... / I'm responsible for ... / I lead a team of ...**
 - Terceira pessoa ganha **-s**: *she works, the company manages*.
-- **I have 17 years of experience in finance** (sempre com *of*).
+- **I have 15 years of experience in finance** (sempre com *of*).
 - **That's why I'm interested in this position.**
 
 **Dica:** grave no celular a sua resposta-modelo hoje. Daqui a 30 dias, grave de novo e compare.
@@ -103,11 +103,11 @@ Adapte com os seus dados e leia em voz alta três vezes:
     { "quem": "Interviewer", "en": "Do you manage a team?", "pt": "Você gerencia uma equipe?" },
     { "quem": "Candidate", "en": "Yes, I lead a team of eight people.", "pt": "Sim, lidero uma equipe de oito pessoas." },
     { "quem": "Interviewer", "en": "And how long have you worked in finance?", "pt": "E há quanto tempo você trabalha com finanças?" },
-    { "quem": "Candidate", "en": "I have seventeen years of experience in finance.", "pt": "Tenho dezessete anos de experiência em finanças." },
+    { "quem": "Candidate", "en": "I have fifteen years of experience in finance.", "pt": "Tenho quinze anos de experiência em finanças." },
     { "quem": "Candidate", "en": "Now I'm looking for an opportunity to grow into a CFO role.", "pt": "Agora estou buscando uma oportunidade de crescer para uma posição de CFO." }
   ],
   "exercicios": [
-    { "tipo": "escolher", "pergunta": "Como dizer \"Tenho 17 anos de experiência em finanças\"?", "opcoes": ["I have 17 years experience on finance.", "I have 17 years of experience in finance.", "I am 17 years of experience in finance."], "correta": 1, "explicacao": "Use have + years OF experience IN + área." },
+    { "tipo": "escolher", "pergunta": "Como dizer \"Tenho 15 anos de experiência em finanças\"?", "opcoes": ["I have 15 years experience on finance.", "I have 15 years of experience in finance.", "I am 15 years of experience in finance."], "correta": 1, "explicacao": "Use have + years OF experience IN + área." },
     { "tipo": "montar", "pt": "Trabalho como gerente financeiro.", "en": "I work as a finance manager", "extras": ["like", "am"] },
     { "tipo": "escolher", "pergunta": "Complete: \"She ___ the budget every year.\"", "opcoes": ["prepare", "prepares", "preparing"], "correta": 1, "explicacao": "Terceira pessoa (she) no presente simples: verbo + s." },
     { "tipo": "ouvir", "en": "I'm responsible for financial reporting", "pt": "Sou responsável pelos relatórios financeiros" },
