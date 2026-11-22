@@ -61,7 +61,9 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
 - **Nível 3 (B1), Unidade 1 (23001–23007) ✅ publicada em 21/11** (pedido urgente: aluna indicada para o N3 pelo teste).
   Porta de entrada para quem chega pelo teste: boas-vindas + apps, revisão do presente · passé composé (revisão A2) ·
   imparfait · imparfait × passé composé (contar história) · dar opinião · Révision · Défi (blog de viagem).
-  Próxima do N3: Unidade 2 (23008). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
+  N3 Unidade 2 (23008–23014) ✅ publicada em 22/11: y/en · reclamar no hotel (condicional de cortesia) · farmácia ·
+  pronomes le/la/lui/leur (mala extraviada) · futuro simples (roteiro na Provence) · Révision · Défi (e-mail formal).
+  **Próxima do N3: Unidade 3 (23015)** — sugestão: trabalho e vida profissional (entrevista, reunião, e-mail de trabalho). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
   (`catchUpLevel` em `src/lib/data/plano.ts`).
 - **Próxima do N1: Unidade 3 (21015–21021)** — *Être*: nacionalidades (revisão rápida), profissões, *il/elle/nous/ils*,
   *c'est / il est*, perguntas com *Qu'est-ce que vous faites ?*.
