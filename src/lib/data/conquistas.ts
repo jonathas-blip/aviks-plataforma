@@ -44,6 +44,7 @@ export async function readStats(tx: Tx, userId: string): Promise<Stats> {
     select to_char(checkin_date, 'YYYY-MM-DD') as date from public.workout_checkins where user_id = ${userId} order by checkin_date`;
   const presence = await tx<{ date: string }[]>`
     select to_char(checkin_date, 'YYYY-MM-DD') as date from public.daily_checkins where user_id = ${userId}`;
+  const [social] = await tx<{ friends: number; best_partnership: number; gifts_sent: number }[]>`select * from public.my_social_stats()`;
   const weeks = new Map<string, number>();
   for (const p of presence) weeks.set(mondayOf(p.date), (weeks.get(mondayOf(p.date)) ?? 0) + 1);
 
@@ -63,6 +64,9 @@ export async function readStats(tx: Tx, userId: string): Promise<Stats> {
     books: c.books,
     readingStreak: bestRun(readingDays.map((d) => d.date)),
     vicksPlays: c.plays,
+    friends: social?.friends ?? 0,
+    partnership: social?.best_partnership ?? 0,
+    giftsSent: social?.gifts_sent ?? 0,
     // Mesma conta do nível em getStudyStats (plano.ts): 10 pontos por seção + 20 por dia completo, 150 por nível.
     level: Math.floor((days.reduce((s, d) => s + d.done, 0) * 10 + days.filter((d) => d.planned > 0 && d.done >= d.planned).length * 20) / 150) + 1,
   };

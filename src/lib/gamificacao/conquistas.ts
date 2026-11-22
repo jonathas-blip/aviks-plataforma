@@ -22,7 +22,10 @@ export type Metric =
   | "books" // livros concluídos
   | "readingStreak" // maior sequência de dias com a meta de leitura
   | "level" // nível da pessoa (pontos de estudo)
-  | "vicksPlays"; // partidas jogadas com o Vicks (chute a gol e chuva de frutas)
+  | "vicksPlays" // partidas jogadas com o Vicks (chute a gol e chuva de frutas)
+  | "friends" // amizades aceitas
+  | "partnership" // maior parceria com um amigo (dias seguidos os dois estudando)
+  | "giftsSent"; // presentes mandados para amigos
 
 export type Family = { id: string; nome: string; icone: string; cor: string };
 
@@ -37,6 +40,7 @@ export const FAMILIES: Family[] = [
   { id: "leitura", nome: "Leitura", icone: "📚", cor: "#6d28d9" },
   { id: "presenca", nome: "Presença", icone: "📅", cor: "#5b3fb0" },
   { id: "vicks", nome: "Vicks", icone: "👕", cor: "#b42318" },
+  { id: "amigos", nome: "Amigos", icone: "🤝", cor: "#0e7490" },
 ];
 
 export type Achievement = { id: string; family: string; label: string; hint: string; metric: Metric; goal: number; coins: number };
@@ -63,6 +67,9 @@ function hintFor(metric: Metric, goal: number) {
     case "readingStreak": return `Cumprir a meta de leitura ${goal} dias seguidos`;
     case "level": return `Chegar ao nível ${goal}`;
     case "vicksPlays": return `Brincar ${goal === 1 ? "pela primeira vez" : `${goal} vezes`} com o Vicks`;
+    case "friends": return goal === 1 ? "Fazer a primeira amizade no Aviks" : `Ter ${goal} amigos no Aviks`;
+    case "partnership": return `Manter uma parceria de ${goal} dias seguidos com um amigo`;
+    case "giftsSent": return goal === 1 ? "Mandar o primeiro presente para um amigo" : `Mandar ${goal} presentes para amigos`;
   }
 }
 
@@ -157,6 +164,21 @@ export const ACHIEVEMENTS: Achievement[] = [
     ["brincar-10", "Parceiro de jogo", 10, 4],
     ["brincar-30", "Melhores amigos", 30, 8],
     ["brincar-100", "Campeão das brincadeiras", 100, 20],
+  ]),
+  ...A("amigos", "friends", [
+    ["amigo-1", "Primeira amizade", 1, 3],
+    ["amigos-3", "Turma formada", 3, 6],
+    ["amigos-5", "Galera do Vicks", 5, 10],
+    ["amigos-10", "Popular no mundo Vicks", 10, 20],
+  ]),
+  ...A("amigos", "partnership", [
+    ["parceria-3", "Parceria começando", 3, 4],
+    ["parceria-7", "Semana em dupla", 7, 10],
+    ["parceria-30", "Parceiros de verdade", 30, 35],
+  ]),
+  ...A("amigos", "giftsSent", [
+    ["presente-1", "Primeiro presente", 1, 2],
+    ["presentes-10", "Mão aberta", 10, 8],
   ]),
 ];
 
