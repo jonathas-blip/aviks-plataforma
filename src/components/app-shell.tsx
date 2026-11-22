@@ -26,6 +26,7 @@ import {
   Heart,
   Trophy,
   ShieldCheck,
+  Users,
   X,
   type LucideIcon,
   Star,
@@ -39,6 +40,7 @@ type NavItem = { href: string; label: string; icon: LucideIcon };
 
 const NAV: NavItem[] = [
   { href: "/dashboard", label: "Rotina de hoje", icon: LayoutDashboard },
+  { href: "/amigos", label: "Amigos", icon: Users },
   { href: "/treinos", label: "Treinos", icon: Dumbbell },
   { href: "/leitura", label: "Leitura Diária", icon: BookMarked },
   { href: "/trilha", label: "Minha Trilha", icon: Route },
