@@ -3,7 +3,7 @@
  * Ritmo pensado para 3 visitas por dia (manhã, almoço, noite), com desafio mas sem tomar o dia da pessoa:
  * - Fome (100 = de barriga cheia): cai 6/h acordado e 2/h dormindo (~2 refeições por dia). Comida do mercado repõe.
  * - Energia: cai 4/h acordado e sobe 40/h dormindo (vazia → cheia em 2h30). Brincar gasta 15: precisa dormir todo dia.
- *   Dorme até a pessoa acordar (pode passar a noite dormindo, gastando pouco).
+ *   Acorda sozinho quando a energia chega a 100% (ou antes, se a pessoa acordar).
  * - Alegria: cai 4/h acordado e 1/h dormindo (~3 brincadeiras por dia). Brincar (grátis) e algumas comidas repõem.
  * - Saúde: cai com descuido (fome, sem dormir, sem brincar) e volta sozinha quando ele está bem cuidado.
  * Condições (a farmácia não dá vida, só cura): saúde < SICK_AT = doente (remédio); azar ao brincar = machucado (curativo).
@@ -51,7 +51,7 @@ export const consumableBySlug = (slug: string) => CONSUMABLES.find((c) => c.slug
 export const START: Bars = { fome: 80, energia: 80, alegria: 80, saude: 100 };
 /** Saúde abaixo disto = doente. Ao tomar o remédio, a saúde volta a pelo menos CURED_HEALTH (para não recair na hora). */
 export const SICK_AT = 30;
-/** Sono: 40 pontos de energia por hora (barra vazia enche em 2h30). Dorme até a pessoa acordar. */
+/** Sono: 40 pontos de energia por hora (barra vazia enche em 2h30). Acorda sozinho com a energia em 100%. */
 export const SLEEP_PER_HOUR = 40;
 /** Minutos de sono que faltam para a energia encher. */
 export const minutesToFull = (energia: number) => Math.ceil(((100 - energia) / SLEEP_PER_HOUR) * 60);
@@ -66,14 +66,16 @@ export function advance(s: PetState, now = new Date(), onHour?: (at: Date, hours
   let at = new Date(s.updatedAt).getTime();
   const b: Bars = { fome: s.fome, energia: s.energia, alegria: s.alegria, saude: s.saude };
   let sick = s.sick;
-  const sleeping = s.sleeping;
+  let sleeping = s.sleeping;
   // Avança de hora em hora. A saúde cai com descuido (fome, sem dormir, sem brincar) e volta sozinha quando ele
   // está bem cuidado. Saúde abaixo de SICK_AT = fica doente, e só o remédio cura.
   while (h > 0) {
-    const step = Math.min(1, h);
-    // Dormindo gasta menos; acorda sozinho quando a energia enche (aí volta ao ritmo de acordado).
-    // Dorme até alguém acordar (como apagar a luz à noite); com a barra cheia só descansa.
+    let step = Math.min(1, h);
+    // Dormindo gasta menos e recupera energia; acorda sozinho no minuto em que a energia chega a 100%
+    // (o resto do tempo já conta no ritmo de acordado).
     const asleep = sleeping;
+    if (asleep && b.energia + SLEEP_PER_HOUR * step >= 100) step = Math.max((100 - b.energia) / SLEEP_PER_HOUR, 1 / 60);
+    step = Math.min(step, h);
     b.fome -= (asleep ? 2 : 6) * step;
     b.alegria -= ((asleep ? 1 : 4) + (s.hurt ? 3 : 0) + (sick ? 3 : 0)) * step;
     b.energia += (asleep ? SLEEP_PER_HOUR : -4) * step;
@@ -81,6 +83,7 @@ export function advance(s: PetState, now = new Date(), onHour?: (at: Date, hours
     b.saude += bad ? -bad * step : b.fome > 50 && b.energia > 40 && b.alegria > 40 ? 1.5 * step : 0;
     for (const k of Object.keys(b) as (keyof Bars)[]) b[k] = clamp(b[k]);
     if (b.saude < SICK_AT) sick = true;
+    if (asleep && b.energia >= 100) sleeping = false;
     onHour?.(new Date(at), step, wellbeing(b, sick, s.hurt));
     at += step * 3_600_000;
     h -= step;

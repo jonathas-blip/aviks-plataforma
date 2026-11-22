@@ -105,7 +105,8 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    **Pausa de produção (22/11):** no próximo ciclo de 5h só sai **Vendas 06-04 e 06-05** (fecha o curso); todas as
    outras produções (inglês, francês, CFO, Claude, cursos novos) ficam **pausadas nesse ciclo** para focar nos itens
    12–14, e voltam no ciclo seguinte.
-15. ⏳ **Vicks (pedido de 22/11)**: a) o Vicks **acorda sozinho** quando a barra de energia chega a 100%; b) nova fala
+15. 🔨 **Vicks (pedido de 22/11)**: a) ✅ o Vicks **acorda sozinho** quando a barra de energia chega a 100% (no servidor
+   e com a tela aberta; `advance` em `src/lib/gamificacao/pet.ts`); b) ⏳ nova fala
    nos diálogos do Vicks: "Cuide bem de mim: isso rende XP e Vicoins por bons cuidados!" (ou parecida).
 16. ✅ **Nome do app instalado** (22/11): agora "Aviks Rotina" no celular e no computador (manifest e layout). O ERP e o
    Empregos ficam nos repositórios deles ("Aviks ERP", "Aviks Empregos").

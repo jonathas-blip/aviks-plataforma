@@ -8,7 +8,7 @@ import { VicoinIcon } from "@/components/vicoin";
 import { cn } from "@/lib/cn";
 import { BODY_COLORS, type AvatarLook } from "@/lib/gamificacao/catalogo";
 import type { CatchBoard } from "@/lib/data/pet";
-import { BAR_INFO, CONSUMABLES, KICKS, PLAY_ENERGY, SLEEP_PER_HOUR, expressionOf, minutesToFull, mood, type Bars, type Expression, type PetState } from "@/lib/gamificacao/pet";
+import { BAR_INFO, CONSUMABLES, KICKS, PLAY_ENERGY, SLEEP_PER_HOUR, advance, expressionOf, minutesToFull, mood, type Bars, type Expression, type PetState } from "@/lib/gamificacao/pet";
 import { finishCatch, finishMatch, giveItem, toggleSleep, type PetResult } from "./actions";
 import { CatchGame } from "./catch-game";
 
@@ -28,6 +28,12 @@ export function PetRoom({ initial, look, balance, board }: { initial: PetState; 
   const [game, setGame] = useState<Game>("chute");
   const [reaction, setReaction] = useState<{ expr: Expression; treat?: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // Com a tela aberta: na hora em que a energia chega a 100%, o Vicks acorda sozinho (mesma regra do servidor).
+  useEffect(() => {
+    if (!pet.sleeping) return;
+    const t = setTimeout(() => setPet((p) => advance(p)), minutesToFull(pet.energia) * 60_000 + 1000);
+    return () => clearTimeout(t);
+  }, [pet]);
   const m = mood(pet);
   const expr = reaction?.expr ?? expressionOf(pet);
   const playBlock = pet.sleeping
@@ -167,10 +173,8 @@ export function PetRoom({ initial, look, balance, board }: { initial: PetState; 
         </button>
         <p className={cn("mt-2 text-center text-xs", pet.sleeping ? "text-white/80" : "text-navy-900/70")}>
           {pet.sleeping
-            ? pet.energia >= 100
-              ? "⚡ Energia cheia! Ele continua dormindo até você acordar."
-              : `😴 Dormindo: +${SLEEP_PER_HOUR} de energia por hora · cheio em ~${fmtWait(minutesToFull(pet.energia))}`
-            : `O sono recupera ${SLEEP_PER_HOUR} de energia por hora. Ele dorme até você acordar: bom para a noite.`}
+            ? `😴 Dormindo: +${SLEEP_PER_HOUR} de energia por hora · acorda sozinho em ~${fmtWait(minutesToFull(pet.energia))}`
+            : `O sono recupera ${SLEEP_PER_HOUR} de energia por hora. Ele acorda sozinho quando a energia chega a 100%.`}
         </p>
         {msg?.ok && msg.earned ? (
           <p role="status" className="vicks-pop mt-2 rounded-lg bg-gold-500 px-3 py-2 text-center text-sm font-bold text-navy-950">
