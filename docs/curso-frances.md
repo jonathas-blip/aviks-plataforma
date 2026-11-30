@@ -63,7 +63,10 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
   imparfait · imparfait × passé composé (contar história) · dar opinião · Révision · Défi (blog de viagem).
   N3 Unidade 2 (23008–23014) ✅ publicada em 22/11: y/en · reclamar no hotel (condicional de cortesia) · farmácia ·
   pronomes le/la/lui/leur (mala extraviada) · futuro simples (roteiro na Provence) · Révision · Défi (e-mail formal).
-  **Próxima do N3: Unidade 3 (23015)** — sugestão: trabalho e vida profissional (entrevista, reunião, e-mail de trabalho). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
+  N3 Unidade 3 (23015–23021) ✅ publicada em 30/11: falar do trabalho · entrevista · e-mail profissional · reunião ·
+  comparativo/superlativo (meilleur × mieux) · Révision · Défi (anúncio de vaga).
+  **Próxima do N3: Unidade 4 (23022)** — sugestão: cultura e lazer (cinema, livros, música; pronomes relativos
+  qui/que/où/dont; contar o enredo de um filme). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
   (`catchUpLevel` em `src/lib/data/plano.ts`).
 - **Próxima do N1: Unidade 3 (21015–21021)** — *Être*: nacionalidades (revisão rápida), profissões, *il/elle/nous/ils*,
   *c'est / il est*, perguntas com *Qu'est-ce que vous faites ?*.
