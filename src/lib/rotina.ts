@@ -58,7 +58,7 @@ export const COURSES = [
   { slug: "claude", nome: "Claude do básico ao avançado", emoji: "✨", ativo: true, track: "claude" },
   { slug: "financas-pessoais", nome: "Finanças pessoais", emoji: "💰", ativo: false, track: "financas-pessoais" },
   { slug: "lideranca-gestao", nome: "Liderança e gestão", emoji: "🧭", ativo: false, track: "lideranca-gestao" },
-  { slug: "comunicacao-oratoria", nome: "Comunicação e oratória", emoji: "🎤", ativo: false, track: "comunicacao-oratoria" },
+  { slug: "comunicacao-oratoria", nome: "Comunicação e oratória", emoji: "🎤", ativo: true, track: "comunicacao-oratoria" },
 ] as const;
 
 /** Trocar o curso em andamento por outro custa Vicoins (incentivo a concluir o que começou). */

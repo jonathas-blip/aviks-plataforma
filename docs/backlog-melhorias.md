@@ -166,7 +166,8 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
   parar em 10 aulas (decisão de 21/11; não espera Vendas). Ensinar os usuários a usar o Claude desde o básico (conversa, bons pedidos, arquivos e
   imagens, Projetos, artefatos, pesquisa, uso no trabalho, até recursos avançados), no formato das aulas de vendas,
   com vídeos de apoio verificados. Nova trilha + caixa em Meus Cursos + opção em COURSES (src/lib/rotina.ts).
-- ✅ Curso de vendas para estética (esposa): COMPLETO em 30/11/2026 — 30 aulas (6 módulos × 5), um vídeo de apoio conferido por aula. 06-04 e 06-05 (e as anteriores ainda não publicadas) no branch claude/curso-vendas-estetica-b6ff88 (ver docs/cursos/vendas-estetica.md). em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
+- ✅ Curso de vendas para estética (esposa): COMPLETO em 30/11/2026 — 30 aulas (6 módulos × 5), um vídeo de apoio conferido por aula. 06-04 e 06-05 (e as anteriores ainda não publicadas) no branch claude/curso-vendas-estetica-b6ff88 (ver docs/cursos/vendas-estetica.md).
+- 🔨 Curso Comunicação e oratória: Módulo 01 (5 aulas) pronto em 30/11/2026 no branch claude/curso-vendas-estetica-b6ff88; curso ativado em COURSES e pasta ligada ao sincronizador (`scripts/conteudo.mjs`); próxima aula 02-01 (ver docs/cursos/comunicacao-oratoria.md). em Conhecimento específico e nos cursos iniciais, um vídeo de apoio por aula
   (só autoridades e escolas renomadas) e um módulo de como usar o Claude para vender mais.
 - ✅ Vídeos de impulso (20/11/2026): seção **/impulso** no menu (ícone foguete), trilha `impulso` (migration
   20261120001200), conteúdo em `content/impulso/MM-AA.md` no formato das aulas de vendas, tela própria por aula

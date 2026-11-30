@@ -418,8 +418,9 @@ export async function syncContent(sql, root) {
   const vendas = await syncFormacao(sql, root, images, { folder: "cursos/vendas-estetica", track: "vendas-estetica" });
   const claude = await syncFormacao(sql, root, images, { folder: "cursos/claude", track: "claude" });
   const impulso = await syncFormacao(sql, root, images, { folder: "impulso", track: "impulso" });
+  const comunicacao = await syncFormacao(sql, root, images, { folder: "cursos/comunicacao-oratoria", track: "comunicacao-oratoria" });
   const exams = await syncAvaliacoes(sql, root, images);
   console.log(
-    `Conteúdo sincronizado: ${lessons} aula(s) da Formação Executiva, ${vendas} aula(s) de Vendas para Estética, ${claude} aula(s) do curso Claude, ${impulso} aula(s) de Vídeos de Impulso, ${exams} avaliação(ões), ${bible} estudo(s) bíblico(s), ${lang} aula(s) de inglês, ${frances} aula(s) de francês, ${news} edição(ões) do News.`,
+    `Conteúdo sincronizado: ${lessons} aula(s) da Formação Executiva, ${vendas} aula(s) de Vendas para Estética, ${claude} aula(s) do curso Claude, ${impulso} aula(s) de Vídeos de Impulso, ${comunicacao} aula(s) de Comunicação e oratória, ${exams} avaliação(ões), ${bible} estudo(s) bíblico(s), ${lang} aula(s) de inglês, ${frances} aula(s) de francês, ${news} edição(ões) do News.`,
   );
 }

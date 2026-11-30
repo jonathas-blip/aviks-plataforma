@@ -52,11 +52,13 @@ Objetivo: entender o que faz uma mensagem chegar ao outro, conhecer o próprio j
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 01-01 | Comunicar é ser entendido: emissor, mensagem e ouvinte | a confirmar (FGV / Senac) | — |
-| 01-02 | Escuta ativa: ouvir para entender, não para responder | a confirmar (TED — Julian Treasure / HBR) | — |
-| 01-03 | Voz, ritmo e pausas: o instrumento que você já tem | a confirmar (TED — Julian Treasure) | — |
-| 01-04 | Linguagem corporal: postura, olhar e gestos | a confirmar (Stanford GSB / HBR) | — |
-| 01-05 | Clareza: falar simples sem ser simplista | a confirmar (Stanford GSB — Matt Abrahams) | — |
+| 01-01 | Comunicar é ser entendido: emissor, mensagem e ouvinte | [A importância da comunicação assertiva](https://www.youtube.com/watch?v=0r9SHwdMIn0) (Sebrae ES, 2:51) | 0:00–2:51 |
+| 01-02 | Escuta ativa: ouvir para entender, não para responder | [5 ways to listen better — Julian Treasure](https://www.youtube.com/watch?v=cSohjlYQI2A) (TED, 7:51, EN) | 0:00–7:51 |
+| 01-03 | Voz, ritmo e pausas: o instrumento que você já tem | [How to speak so that people want to listen — Julian Treasure](https://www.youtube.com/watch?v=eIho2S0ZahI) (TED, 9:59, EN) | 0:00–9:59 |
+| 01-04 | Linguagem corporal: postura, olhar e gestos | [Effective Body Language for Public Speaking — Matt Abrahams](https://www.youtube.com/watch?v=m7SSj5Z5kTo) (Think Fast Talk Smart / Stanford GSB, 6:29, EN) | 0:00–6:29 |
+| 01-05 | Clareza: falar simples sem ser simplista | [How to communicate clearly](https://www.youtube.com/watch?v=btWlBHE0pe4) (TED-Ed, 7:11, EN) | 0:00–7:11 |
+
+Vídeos do Módulo 01 conferidos na busca do YouTube em 30/11/2026 (título, canal e duração; datas não conferidas).
 
 ### Módulo 02 — Vencer o medo de falar em público
 Objetivo: entender o nervosismo, usá-lo a favor e ganhar confiança com preparo e prática.
@@ -120,4 +122,8 @@ módulo; registrar aqui o ponto de parada.
 
 | Aula | Status |
 |---|---|
-| 01-01 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 01-01 a 01-05 | prontas (30/11/2026); curso ativado em COURSES e pasta ligada ao sincronizador |
+| 02-01 a 06-05 | a escrever (vídeos a confirmar na produção) |
+
+**Ponto de parada (30/11/2026):** Módulo 01 completo. Próximo: aula 02-01. Janela de 11% → ~42% nesta rodada
+(Vendas fechado + Módulo 01 de Comunicação; 4 produções juntas).
