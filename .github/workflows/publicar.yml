@@ -1,0 +1,45 @@
+# Publica o main na VPS sempre que o main do GitHub muda (mesmo passo a passo do scripts/publicar.ps1).
+# Precisa do segredo VPS_SSH_KEY (chave privada github_deploy, autorizada no root da VPS).
+name: Publicar na VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-vps
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Chave SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          ssh-keyscan -H 187.77.58.31 >> ~/.ssh/known_hosts
+
+      - name: Enviar para o servidor
+        env:
+          GIT_SSH_COMMAND: ssh -i ~/.ssh/deploy
+        run: |
+          git remote add servidor root@187.77.58.31:/opt/educacao.git
+          # Sem --force: se o servidor tiver algo que o GitHub não tem, falha e nada se perde.
+          git push servidor HEAD:main
+
+      - name: Rebuild e checagem
+        run: |
+          ssh -i ~/.ssh/deploy root@187.77.58.31 "cd /opt/educacao && git pull --ff-only -q && \
+            docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.local.yml --env-file deploy/.env up -d --build app 2>&1 | tail -1 && \
+            sleep 45 && docker logs --since 2m educacao-app 2>&1 | grep -E 'aplicada|sincronizado|rror' | tail -6"
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://educacao.aviks.com.br/saude)
+          echo "saude: $code"
+          test "$code" = "200"
