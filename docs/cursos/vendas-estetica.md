@@ -103,7 +103,7 @@ avaliação, objeções e Instagram — sempre revisando o texto e protegendo os
 | 06-02 | Como fazer bons pedidos (prompts) | [Prompting 101 — Code w/ Claude](https://www.youtube.com/watch?v=ysPbXH0LpIE) (Anthropic, 24:52, EN) | 3:57–8:47 (capítulos "Prompt structure" e "Task context") |
 | 06-03 | Prompts para atendimento, WhatsApp e roteiro de avaliação | [Getting started with projects in Claude.ai](https://www.youtube.com/watch?v=GJ5jTgcbRHA) (Anthropic, 7:08, EN) | 0:00–7:08 |
 | 06-04 | Prompts para objeções, pós-venda e Instagram | [Behind the prompt: Prompting tips for Claude.ai](https://www.youtube.com/watch?v=OfUn6HjwXhI) (Anthropic, 3:36, EN) | 1:05–3:09 (capítulos "Prompt Engineering" a "Thinking tags") |
-| 06-05 | Cuidados: LGPD, revisão humana e ética no uso de IA | [Prompting 101 — Code w/ Claude](https://www.youtube.com/watch?v=ysPbXH0LpIE) (Anthropic, EN) | 13:07–15:55 (capítulo "Examples") — provisório; trocar por vídeo sobre privacidade/uso responsável se encontrar um de fonte reconhecida |
+| 06-05 | Cuidados: LGPD, revisão humana e ética no uso de IA | [How data retention works when using Claude](https://www.youtube.com/watch?v=PQGxYvkMobQ) (canal oficial Claude, 2:18, EN) | 0:00–2:18 |
 
 Prompts que o módulo 06 vai trazer (prontos para copiar e adaptar):
 - **Atendimento:** resposta cordial a quem pergunta "quanto custa?" sem jogar só o preço; convite para avaliação.
@@ -131,9 +131,11 @@ Produzir por módulo; registrar aqui o ponto de parada.
 | 04-01 a 04-05 | prontas (vídeos confirmados; 04-03 trocou para o vídeo do Sebrae sobre descontos); commitadas no branch, aguardando publicação |
 | 05-01 e 05-02 | publicadas |
 | 05-03 a 06-03 | prontas; commitadas no branch, aguardando publicação (05-04: vídeo conferido só pela busca, sem data de publicação) |
-| 06-04 e 06-05 | a escrever (06-05 com vídeo provisório; trocar se achar um sobre privacidade/uso responsável de IA) |
+| 06-04 e 06-05 | prontas (30/11/2026); 06-05 com vídeo do canal oficial do Claude sobre retenção de dados |
 
-**Ponto de parada (21/11/2026, 5ª sessão):** 28 de 30 aulas prontas. Próximo: aula 06-04. Janela de 55% → 68%
+**CURSO COMPLETO (30/11/2026): 30 de 30 aulas.**
+
+Histórico — 5ª sessão (21/11/2026): 28 de 30 aulas prontas. Janela de 55% → 68%
 (teto 80%, 4 produções juntas, francês com prioridade; parei para deixar margem).
 
 Histórico — 4ª sessão: plano reorganizado em 6 × 5; aulas 05-01 e 05-02.
