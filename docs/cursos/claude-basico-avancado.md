@@ -95,11 +95,11 @@ Objetivo: criar documentos, ferramentas e gráficos com o Claude e pesquisar na 
 
 | Aula | Título | Vídeo | Trecho |
 |---|---|---|---|
-| 04-01 | O que são artefatos: documentos e páginas | a confirmar | — |
-| 04-02 | Ferramentas interativas e gráficos | a confirmar | — |
-| 04-03 | Compartilhar e melhorar um artefato | a confirmar | — |
-| 04-04 | Busca na web: respostas com fontes (e como conferi-las) | a confirmar | — |
-| 04-05 | Pesquisa aprofundada: relatórios completos | a confirmar | — |
+| 04-01 | O que são artefatos: documentos e páginas | [How we built Artifacts with Claude](https://www.youtube.com/watch?v=vUdNaAAc4FY) (Anthropic, 3:11, EN, legenda pt-BR) | inteiro |
+| 04-02 | Ferramentas interativas e gráficos | [Turn ideas into interactive artifacts](https://www.youtube.com/watch?v=iSn77jvjojA) (Anthropic, 0:45, EN) | inteiro |
+| 04-03 | Compartilhar e melhorar um artefato | [Collaborate on artifacts in Claude](https://www.youtube.com/watch?v=kJA3fQnntpY) (Claude, 2:40, EN, legenda pt) | inteiro |
+| 04-04 | Busca na web: respostas com fontes (e como conferi-las) | [Can you trust what AI tells you?](https://www.youtube.com/watch?v=cIMlBw2nqfA) (Claude Academy, 5:03, EN, legenda pt-BR) | 3:04–5:03 |
+| 04-05 | Pesquisa aprofundada: relatórios completos | [Getting started with research in Claude.ai](https://www.youtube.com/watch?v=R-KJgjIrh24) (Anthropic, 2:50, EN) | inteiro |
 
 ### Módulo 05 — O Claude no trabalho e no dia a dia
 Objetivo: ganhar tempo no trabalho e em casa, com qualidade, revisão humana e bom senso.
@@ -143,4 +143,5 @@ Cada aula ≈ 20–30 min (ver orçamento acima; o Módulo 01 ficou com ~20–23
 | 01-01 a 01-05 | prontas e publicadas em 21/11/2026 (vídeos conferidos; ~20–23 min cada pelo sincronizador) |
 | 02-01 a 02-05 | prontas e publicadas em 21/11/2026 (vídeos AI Fluency conferidos; 19–22 min cada) |
 | 03-01 a 03-05 | prontas e publicadas em 21/11/2026 (vídeos oficiais conferidos; 16–23 min cada) |
-| 04-01 a 06-05 | a escrever |
+| 04-01 a 04-05 | prontas e publicadas em 30/11/2026 (vídeos oficiais conferidos; 16–19 min cada) |
+| 05-01 a 06-05 | a escrever |

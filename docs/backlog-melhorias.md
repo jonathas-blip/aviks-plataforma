@@ -60,7 +60,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    — **6 módulos × 5 aulas de ~20–25 min (~30 dias)**, regra do usuário para cursos livres que não são de nível
    pós-graduação. Ligado à plataforma: trilha `claude` (migration `20261121000600_curso_claude.sql`), opção em
    `COURSES`, caixa em Meus Cursos, página `/cursos/claude`, `syncFormacao` de `content/cursos/claude`.
-   **Módulos 01 a 03 no ar (15 aulas)**, vídeos oficiais da Anthropic/Claude conferidos em 21/11. **Próxima: 04-01.**
+   **Módulos 01 a 04 no ar (20 aulas)**, vídeos oficiais da Anthropic/Claude conferidos (21 e 30/11). **Próxima: 05-01.**
    Candidatos já achados nos canais oficiais (IDs na tabela do plano) para quase todas as aulas.
 10. 🔨 Mais cursos iniciais — **22/11: quando Vendas para Estética terminar (faltam 06-04 e 06-05), a vaga dela na
    rodada passa para Comunicação e oratória**, depois Liderança e gestão e por último Finanças pessoais (um curso novo por vez; o Claude segue
@@ -162,7 +162,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
   (`getFinanceBlockProgress(userId, track)`); o bloco Cursos da trilha abre o curso escolhido.
 - ✅ Página de detalhes de Vendas para Estética (/cursos/vendas-estetica): 7 módulos, aulas, etapas e progresso, como a do CFO.
 - ⬜ Mais cursos na lista de cursos iniciais.
-- 🔨 **Curso "Claude do básico ao avançado"** (pedido de 20/11/2026; Módulos 01 a 03 no ar em 21/11, ver item 9): prioridade; entra na produção assim que o Impulso
+- 🔨 **Curso "Claude do básico ao avançado"** (pedido de 20/11/2026; Módulos 01 a 04 no ar em 30/11, ver item 9): prioridade; entra na produção assim que o Impulso
   parar em 10 aulas (decisão de 21/11; não espera Vendas). Ensinar os usuários a usar o Claude desde o básico (conversa, bons pedidos, arquivos e
   imagens, Projetos, artefatos, pesquisa, uso no trabalho, até recursos avançados), no formato das aulas de vendas,
   com vídeos de apoio verificados. Nova trilha + caixa em Meus Cursos + opção em COURSES (src/lib/rotina.ts).
