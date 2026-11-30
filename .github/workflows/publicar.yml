@@ -37,6 +37,9 @@ jobs:
 
       - name: Rebuild e checagem
         run: |
+          # Publicado pelo publicar.ps1 do PC? A VPS já está neste commit: não refaz o build.
+          atual=$(ssh -i ~/.ssh/deploy root@187.77.58.31 "git -C /opt/educacao rev-parse HEAD")
+          if [ "$atual" = "$GITHUB_SHA" ]; then echo "VPS já está em $GITHUB_SHA, nada a fazer."; exit 0; fi
           ssh -i ~/.ssh/deploy root@187.77.58.31 "cd /opt/educacao && git pull --ff-only -q && \
             docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.local.yml --env-file deploy/.env up -d --build app 2>&1 | tail -1 && \
             sleep 45 && docker logs --since 2m educacao-app 2>&1 | grep -E 'aplicada|sincronizado|rror' | tail -6"

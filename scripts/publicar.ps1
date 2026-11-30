@@ -18,3 +18,8 @@ $remote = "cd /opt/educacao && git pull --ff-only -q && " +
   "sleep 45 && docker logs --since 2m educacao-app 2>&1 | grep -E 'aplicada|sincronizado|rror' | tail -6; " +
   "echo saude: `$(curl -s -o /dev/null -w '%{http_code}' https://educacao.aviks.com.br/saude)"
 ssh -i $key root@187.77.58.31 $remote
+
+# Mantém o GitHub igual ao servidor (o robô do GitHub vê que a VPS já está neste commit e não refaz o build).
+git push -q origin main 2>&1 | Out-Null
+if ($LASTEXITCODE -ne 0) { Write-Output "AVISO: não consegui enviar ao GitHub (origin). Rode: git push origin main" }
+else { Write-Output "GitHub atualizado." }
