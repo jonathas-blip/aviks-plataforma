@@ -88,7 +88,12 @@ async function apiInfo(ids) {
 export async function videoInfo(id) {
   const viaApi = await apiInfo([id]);
   if (viaApi) return viaApi[0];
-  const html = await (await fetch(`https://www.youtube.com/watch?v=${id}&hl=pt`, { headers: UA })).text();
+  let html;
+  try {
+    html = await (await fetch(`https://www.youtube.com/watch?v=${id}&hl=pt`, { headers: UA })).text();
+  } catch (e) {
+    return { id, ok: false, status: `sem acesso ao YouTube (${e.cause?.code ?? e.message})` };
+  }
   const player = extractJson(html, "ytInitialPlayerResponse");
   const d = player?.videoDetails;
   if (!d || player?.playabilityStatus?.status !== "OK") return { id, ok: false, status: player?.playabilityStatus?.status ?? "desconhecido" };
