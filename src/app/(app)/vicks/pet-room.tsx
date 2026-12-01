@@ -8,7 +8,7 @@ import { VicoinIcon } from "@/components/vicoin";
 import { cn } from "@/lib/cn";
 import { BODY_COLORS, type AvatarLook } from "@/lib/gamificacao/catalogo";
 import type { CatchBoard } from "@/lib/data/pet";
-import { BAR_INFO, CONSUMABLES, PLAY_ENERGY, SLEEP_PER_HOUR, advance, expressionOf, minutesToFull, mood, type Bars, type Expression, type PetState } from "@/lib/gamificacao/pet";
+import { BAR_INFO, CONSUMABLES, PLAY_ENERGY, SLEEP_HEALTH_PER_HOUR, SLEEP_PER_HOUR, advance, expressionOf, minutesToFull, mood, type Bars, type Expression, type PetState } from "@/lib/gamificacao/pet";
 import { finishCatch, finishMemory, finishOdd, giveItem, toggleSleep, type PetResult } from "./actions";
 import { CatchGame } from "./catch-game";
 import { MemoryGame, OddOneGame } from "./calm-games";
@@ -175,8 +175,8 @@ export function PetRoom({ initial, look, balance, board, potionsToday }: { initi
         </button>
         <p className={cn("mt-2 text-center text-xs", pet.sleeping ? "text-white/80" : "text-navy-900/70")}>
           {pet.sleeping
-            ? `😴 Dormindo: +${SLEEP_PER_HOUR} de energia por hora · acorda sozinho em ~${fmtWait(minutesToFull(pet.energia))}`
-            : `O sono recupera ${SLEEP_PER_HOUR} de energia por hora. Ele acorda sozinho quando a energia chega a 100%.`}
+            ? `😴 Dormindo: +${SLEEP_PER_HOUR} de energia e +${SLEEP_HEALTH_PER_HOUR} de saúde por hora · acorda sozinho em ~${fmtWait(minutesToFull(pet.energia))}`
+            : `O sono recupera ${SLEEP_PER_HOUR} de energia e ${SLEEP_HEALTH_PER_HOUR} de saúde por hora. Ele acorda sozinho quando a energia chega a 100%.`}
         </p>
         {msg?.ok && msg.earned ? (
           <p role="status" className="vicks-pop mt-2 rounded-lg bg-gold-500 px-3 py-2 text-center text-sm font-bold text-navy-950">
