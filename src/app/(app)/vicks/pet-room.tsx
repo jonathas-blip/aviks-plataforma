@@ -6,19 +6,19 @@ import { Loader2, Moon, Pencil, ShoppingBag, Sun } from "lucide-react";
 import { Avatar } from "@/components/avatar";
 import { VicoinIcon } from "@/components/vicoin";
 import { cn } from "@/lib/cn";
-import { BODY_COLORS, type AvatarLook } from "@/lib/gamificacao/catalogo";
-import type { CatchBoard } from "@/lib/data/pet";
+import type { AvatarLook } from "@/lib/gamificacao/catalogo";
+import type { TapBoard } from "@/lib/data/pet";
 import { BAR_INFO, CONSUMABLES, PLAY_ENERGY, SLEEP_PER_HOUR, advance, expressionOf, minutesToFull, mood, type Bars, type Expression, type PetState } from "@/lib/gamificacao/pet";
-import { finishCatch, finishMemory, finishOdd, giveItem, toggleSleep, type PetResult } from "./actions";
-import { CatchGame } from "./catch-game";
+import { finishDuel, finishMemory, finishOdd, finishTap, giveItem, toggleSleep, type PetResult } from "./actions";
+import { DuelGame, TapGame } from "./action-games";
 import { MemoryGame, OddOneGame } from "./calm-games";
 
 const fmtWait = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h${String(min % 60).padStart(2, "0")}` : `${min} min`);
 
 type Tab = "mercado" | "farmacia" | "pocao" | "brincar";
-type Game = "memoria" | "diferente" | "frutas";
+type Game = "toque" | "duelo" | "memoria" | "diferente";
 
-export function PetRoom({ initial, look, balance, board, potionsToday }: { initial: PetState; look: AvatarLook; balance: number; board: CatchBoard; potionsToday: string[] }) {
+export function PetRoom({ initial, look, balance, board, potionsToday }: { initial: PetState; look: AvatarLook; balance: number; board: TapBoard; potionsToday: string[] }) {
   const [pet, setPet] = useState(initial);
   const [coins, setCoins] = useState(balance);
   const [tab, setTab] = useState<Tab>("mercado");
@@ -26,7 +26,7 @@ export function PetRoom({ initial, look, balance, board, potionsToday }: { initi
   const [pending, start] = useTransition();
   const [lightsKey, setLightsKey] = useState(0);
   const [tip, setTip] = useState(false);
-  const [game, setGame] = useState<Game>("memoria");
+  const [game, setGame] = useState<Game>("toque");
   const [usedToday, setUsedToday] = useState(() => new Set(potionsToday));
   const [reaction, setReaction] = useState<{ expr: Expression; treat?: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -264,12 +264,13 @@ export function PetRoom({ initial, look, balance, board, potionsToday }: { initi
       ) : (
         <div className="space-y-3">
           {/* Escolha do jogo */}
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             {(
               [
+                ["toque", "⚡", "Toque rápido", "Toque em tudo, menos na bomba"],
+                ["duelo", "🏓", "Duelo com o Vicks", "Defenda o seu gol"],
                 ["memoria", "🧠", "Memória", "Ache os pares de roupinhas"],
                 ["diferente", "🔍", "Ache o diferente", "Qual Vicks trocou a peça?"],
-                ["frutas", "🍓", "Chuva de frutas", "Pegue as frutas, fuja das pedras"],
               ] as [Game, string, string, string][]
             ).map(([id, emoji, name, hint]) => (
               <button
@@ -292,19 +293,14 @@ export function PetRoom({ initial, look, balance, board, potionsToday }: { initi
               </button>
             ))}
           </div>
-          {game === "memoria" ? (
+          {game === "toque" ? (
+            <TapGame board={board} disabled={!!playBlock} reason={playBlock} onFinish={(score, seconds) => run(() => finishTap(score, seconds), 0, () => score >= 15 && react({ expr: "feliz" }))} />
+          ) : game === "duelo" ? (
+            <DuelGame look={look} disabled={!!playBlock} reason={playBlock} onFinish={(me, vicks) => run(() => finishDuel(me, vicks), 0, () => react({ expr: "feliz" }))} />
+          ) : game === "memoria" ? (
             <MemoryGame look={look} disabled={!!playBlock} reason={playBlock} onFinish={(moves) => run(() => finishMemory(moves), 0, () => react({ expr: "feliz" }))} />
-          ) : game === "diferente" ? (
-            <OddOneGame look={look} disabled={!!playBlock} reason={playBlock} onFinish={(hits) => run(() => finishOdd(hits), 0, () => hits >= 3 && react({ expr: "feliz" }))} />
           ) : (
-            <CatchGame
-              look={look}
-              bodyColor={(BODY_COLORS[look.color] ?? BODY_COLORS.azul).fill}
-              board={board}
-              disabled={!!playBlock}
-              reason={playBlock}
-              onFinish={(score, seconds) => run(() => finishCatch(score, seconds), 0, () => score >= 5 && react({ expr: "feliz" }))}
-            />
+            <OddOneGame look={look} disabled={!!playBlock} reason={playBlock} onFinish={(hits) => run(() => finishOdd(hits), 0, () => hits >= 3 && react({ expr: "feliz" }))} />
           )}
         </div>
       )}

@@ -6,7 +6,7 @@ import { getSessionContext } from "@/lib/auth";
 import { withUser } from "@/lib/db";
 import { readCareReport, readPet, readPotionsToday, savePet } from "@/lib/data/pet";
 import type { Tx } from "@/lib/db";
-import { BAR_INFO, CATCH_MAX, CURED_HEALTH, MEMORY_PAIRS, ODD_ROUNDS, PLAY_ENERGY, apply, catchReward, consumableBySlug, hurtChance, memoryReward, oddReward, type PetState } from "@/lib/gamificacao/pet";
+import { BAR_INFO, CURED_HEALTH, DUEL_POINTS, MEMORY_PAIRS, ODD_ROUNDS, PLAY_ENERGY, TAP_MAX, apply, consumableBySlug, duelReward, hurtChance, memoryReward, oddReward, tapReward, type PetState } from "@/lib/gamificacao/pet";
 
 /** `earned`: Vicoins ganhos nesta ação (prêmio da brincadeira do dia). */
 export type PetResult = { ok: boolean; message: string; pet?: PetState; earned?: number; happy?: boolean };
@@ -112,38 +112,35 @@ export async function toggleSleep(): Promise<PetResult> {
   return r;
 }
 
-/**
- * Fim de uma rodada da chuva de frutas (acaba na 3ª pedra): frutas viram alegria (e um pouco de comida);
- * o tempo que o Vicks aguentou vira recorde se for o melhor da pessoa.
- */
-export async function finishCatch(score: number, seconds = 0): Promise<PetResult> {
+/** Fim do Toque rápido: o placar vira alegria; se for o melhor da pessoa, vira recorde (e entra no ranking). */
+export async function finishTap(score: number, seconds = 0): Promise<PetResult> {
   const ctx = await getSessionContext();
-  const s = z.number().int().min(0).max(CATCH_MAX).parse(score);
+  const sc = z.number().int().min(0).max(TAP_MAX).parse(score);
   const sec = z.number().int().min(0).max(3600).parse(Math.round(seconds));
   const r = await withUser(ctx.userId, async (tx) => {
     const pet = await readPet(tx, ctx.userId);
     const no = cannotPlay(pet);
     if (no) return { ok: false, message: no };
-    const next: PetState = { ...pet, ...apply(pet, catchReward(s)) };
-    const [prev] = await tx<{ best_seconds: number }[]>`select best_seconds from public.vicks_catch_records where user_id = ${ctx.userId}`;
-    await tx`insert into public.vicks_catch_records (user_id, best_seconds, best_fruits, games) values (${ctx.userId}, ${sec}, ${s}, 1)
+    const next: PetState = { ...pet, ...apply(pet, tapReward(sc)) };
+    const [prev] = await tx<{ best_score: number }[]>`select best_score from public.vicks_tap_records where user_id = ${ctx.userId}`;
+    await tx`insert into public.vicks_tap_records (user_id, best_score, best_seconds, games) values (${ctx.userId}, ${sc}, ${sec}, 1)
       on conflict (user_id) do update set
-        best_fruits = case when excluded.best_seconds > vicks_catch_records.best_seconds then excluded.best_fruits else vicks_catch_records.best_fruits end,
-        best_seconds = greatest(vicks_catch_records.best_seconds, excluded.best_seconds),
-        games = vicks_catch_records.games + 1, updated_at = now()`;
-    const record = sec > 0 && sec > (prev?.best_seconds ?? 0);
-    const base = s >= 15 ? `Uau, ${s} frutas! O Vicks está nas nuvens!` : `${s} ${s === 1 ? "fruta" : "frutas"}! Que delícia de brincadeira.`;
-    const message = maybeHurt(next, pet.energia, record ? `🏆 Novo recorde: ${sec}s! ${base}` : base);
+        best_seconds = case when excluded.best_score > vicks_tap_records.best_score then excluded.best_seconds else vicks_tap_records.best_seconds end,
+        best_score = greatest(vicks_tap_records.best_score, excluded.best_score),
+        games = vicks_tap_records.games + 1, updated_at = now()`;
+    const record = sc > 0 && sc > (prev?.best_score ?? 0);
+    const base = sc >= 40 ? `${sc} pontos, que dedos rápidos! O Vicks ficou de boca aberta.` : `${sc} ${sc === 1 ? "ponto" : "pontos"}! O Vicks se divertiu.`;
+    const message = maybeHurt(next, pet.energia, record ? `🏆 Novo recorde: ${sc}! ${base}` : base);
     await savePet(tx, ctx.userId, next);
     const earned = await countPlay(tx, ctx.userId);
-    return { ok: true, message: withCoins(message, earned), pet: next, earned };
+    return { ok: true, message: withCoins(message, earned), pet: next, earned, happy: sc >= 15 };
   });
   refresh();
   return r;
 }
 
 /** Resultado de uma partida dos jogos calmos: vira alegria, gasta energia e conta como brincadeira do dia. */
-async function finishCalm(delta: ReturnType<typeof memoryReward>, text: string, happy: boolean): Promise<PetResult> {
+async function finishCalm(delta: Partial<Record<"fome" | "energia" | "alegria" | "saude", number>>, text: string, happy: boolean): Promise<PetResult> {
   const ctx = await getSessionContext();
   const r = await withUser(ctx.userId, async (tx) => {
     const pet = await readPet(tx, ctx.userId);
@@ -164,6 +161,15 @@ export async function finishMemory(moves: number): Promise<PetResult> {
   const m = z.number().int().min(MEMORY_PAIRS).max(200).parse(moves);
   const text = m <= MEMORY_PAIRS + 2 ? `Memória de elefante! ${m} jogadas, o Vicks ficou impressionado.` : `Achou os ${MEMORY_PAIRS} pares em ${m} jogadas! O Vicks adorou.`;
   return finishCalm(memoryReward(m), text, m <= MEMORY_PAIRS + 6);
+}
+
+/** Fim do Duelo com o Vicks (primeiro a DUEL_POINTS): cada ponto seu vira alegria, e vencer vale um bônus. */
+export async function finishDuel(me: number, vicks: number): Promise<PetResult> {
+  const m = z.number().int().min(0).max(DUEL_POINTS).parse(me);
+  const v = z.number().int().min(0).max(DUEL_POINTS).parse(vicks);
+  const won = m === DUEL_POINTS && v < DUEL_POINTS;
+  const text = won ? `Você venceu o Vicks por ${m} a ${v}! Ele já quer a revanche.` : `O Vicks venceu por ${v} a ${m}. Ele está todo orgulhoso!`;
+  return finishCalm(duelReward(m, won), text, true);
 }
 
 /** Fim do "Ache o diferente": acertos de primeira viram alegria. */

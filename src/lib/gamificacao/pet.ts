@@ -171,13 +171,17 @@ export const ODD_ROUNDS = 6;
 export const oddReward = (hits: number) => ({ energia: -PLAY_ENERGY, alegria: Math.min(25, 4 + hits * 3.5) });
 
 /**
- * Chuva de frutas: pega frutas e desvia das pedras; na 3ª pedra acaba (vale o tempo que aguentou, recorde e ranking).
- * Frutas viram alegria e matam um pouco a fome.
+ * Toque rápido: frutas, estrelas e Vicoins caem cada vez mais rápido e é preciso tocar em todas. Tocar numa bomba
+ * acaba na hora; deixar 3 coisas boas caírem também. Vale o placar (recorde e ranking).
  */
-export const CATCH_LIVES = 3;
-export const CATCH_MAX = 500;
-export const catchReward = (score: number) => ({
+export const TAP_LIVES = 3;
+export const TAP_MAX = 2000;
+export const tapReward = (score: number) => ({
   energia: -PLAY_ENERGY,
-  alegria: Math.min(25, 3 + score),
-  fome: Math.min(10, Math.floor(score / 3)),
+  alegria: Math.min(25, 4 + Math.floor(score / 3)),
+  fome: -Math.min(5, Math.floor(score / 20)),
 });
+
+/** Duelo com o Vicks: bolinha quicando, cada um defende o seu gol; ganha quem fizer DUEL_POINTS primeiro. */
+export const DUEL_POINTS = 5;
+export const duelReward = (me: number, won: boolean) => ({ energia: -PLAY_ENERGY, alegria: Math.min(25, 5 + me * 3 + (won ? 5 : 0)) });

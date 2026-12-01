@@ -79,16 +79,16 @@ export async function readCareReport(tx: Tx, userId: string): Promise<CareReport
   return { weekStart, score, coins: careCoins(score) };
 }
 
-export type CatchRank = { pos: number; nome: string; best_seconds: number; best_fruits: number; is_me: boolean };
-export type CatchBoard = { mine: { seconds: number; fruits: number } | null; ranking: CatchRank[] };
+export type TapRank = { pos: number; nome: string; best_score: number; best_seconds: number; is_me: boolean };
+export type TapBoard = { mine: { score: number; seconds: number } | null; ranking: TapRank[] };
 
-/** Recorde da chuva de frutas da pessoa e o ranking geral (10 maiores tempos). */
-export async function getCatchBoard(userId: string): Promise<CatchBoard> {
+/** Recorde do Toque rápido da pessoa e o ranking geral (10 maiores placares). */
+export async function getTapBoard(userId: string): Promise<TapBoard> {
   return withUser(userId, async (tx) => {
-    const [r] = await tx<{ best_seconds: number; best_fruits: number }[]>`
-      select best_seconds, best_fruits from public.vicks_catch_records where user_id = ${userId}`;
-    const ranking = await tx<CatchRank[]>`select * from public.vicks_catch_ranking()`;
-    return { mine: r ? { seconds: r.best_seconds, fruits: r.best_fruits } : null, ranking: [...ranking] };
+    const [r] = await tx<{ best_score: number; best_seconds: number }[]>`
+      select best_score, best_seconds from public.vicks_tap_records where user_id = ${userId}`;
+    const ranking = await tx<TapRank[]>`select * from public.vicks_tap_ranking()`;
+    return { mine: r ? { score: r.best_score, seconds: r.best_seconds } : null, ranking: [...ranking] };
   });
 }
 
