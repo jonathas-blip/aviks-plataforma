@@ -160,7 +160,7 @@ export function TapGame({ board, disabled, reason, onFinish }: { board: GameBoar
           )}
           <StartButton disabled={disabled} again={!!last} onClick={start} />
           <p className="mt-2 text-center text-xs text-white/90">
-            {reason ?? `Toque nas frutas, estrelas e moedas antes que cheguem ao chão. Cuidado com a 💣: tocou, perdeu! Fica cada vez mais rápido. A 1ª brincadeira do dia vale 2 Vicoins.`}
+            {reason ?? `Toque nas frutas, estrelas e moedas antes que cheguem ao chão. Cuidado com a 💣: tocou, perdeu! Fica cada vez mais rápido.`}
           </p>
           <GameRanking title="Ranking do Toque rápido" board={board} scoreLabel={(n) => `${n} pts`} />
         </>
@@ -330,7 +330,7 @@ export function DuelGame({ look, disabled, reason, onFinish }: { look: AvatarLoo
           )}
           <StartButton disabled={disabled} again={!!result} onClick={start} label="Desafiar o Vicks" />
           <p className="mt-2 text-center text-xs text-white/90">
-            {reason ?? `A bolinha quica nas paredes: defenda o seu gol (embaixo) e faça a bola passar pelo Vicks. Quem fizer ${DUEL_POINTS} pontos primeiro vence. A 1ª brincadeira do dia vale 2 Vicoins.`}
+            {reason ?? `A bolinha quica nas paredes: defenda o seu gol (embaixo) e faça a bola passar pelo Vicks. Quem fizer ${DUEL_POINTS} pontos primeiro vence.`}
           </p>
         </>
       )}

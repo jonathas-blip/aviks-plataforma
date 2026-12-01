@@ -111,3 +111,12 @@ export async function readPotionsToday(tx: Tx, userId: string): Promise<string[]
 export async function getPotionsToday(userId: string) {
   return withUser(userId, (tx) => readPotionsToday(tx, userId));
 }
+
+/** Vicoins já ganhos hoje nos jogos (para mostrar quanto falta até o limite do dia). */
+export async function getPlayCoinsToday(userId: string) {
+  return withUser(userId, async (tx) => {
+    const [r] = await tx<{ coins: number }[]>`select coins from public.vicks_play_rewards
+      where user_id = ${userId} and day = (now() at time zone 'America/Sao_Paulo')::date`;
+    return r?.coins ?? 0;
+  });
+}

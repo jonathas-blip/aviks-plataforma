@@ -147,7 +147,7 @@ export function MemoryGame({ look, disabled, reason, onFinish }: { look: AvatarL
           )}
           <StartButton disabled={disabled} again={done !== null} onClick={start} />
           <p className="mt-2 text-center text-xs text-white/80">
-            {reason ?? `Vire duas cartas e ache o Vicks com a mesma roupa. São ${MEMORY_PAIRS} pares: quanto menos jogadas, mais alegria. A 1ª brincadeira do dia vale 2 Vicoins.`}
+            {reason ?? `Vire duas cartas e ache o Vicks com a mesma roupa. São ${MEMORY_PAIRS} pares: quanto menos jogadas, mais alegria.`}
           </p>
         </>
       )}
@@ -299,7 +299,7 @@ export function OddOneGame({ look, board, disabled, reason, onFinish }: { look: 
           <StartButton disabled={disabled} again={done !== null} onClick={start} />
           <p className="mt-2 text-center text-xs text-white/80">
             {reason ??
-              "Ache o Vicks com uma peça trocada antes do tempo acabar. A cada acerto aparecem mais Vicks, a diferença fica mais discreta e o tempo encurta. 3 erros e acabou. A 1ª brincadeira do dia vale 2 Vicoins."}
+              "Ache o Vicks com uma peça trocada antes do tempo acabar. A cada acerto aparecem mais Vicks, a diferença fica mais discreta e o tempo encurta. 3 erros e acabou."}
           </p>
           <GameRanking title="Ranking do Ache o diferente" board={board} scoreLabel={(r) => `rodada ${r}`} />
         </>

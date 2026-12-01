@@ -142,6 +142,11 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
       grade 9 → 12 → 16 → 20 Vicks, peça trocada cada vez mais discreta (roupa → chapéu/calça → calça/sapato →
       sapato/acessório), 3 erros ou tempo esgotado = fim. Recorde = rodada mais alta (empate: menor tempo), ranking em
       `vicks_odd_records`/`vicks_odd_ranking`. Rankings dos dois jogos no componente `vicks/game-ranking.tsx`.
+20. ✅ **Jogos pagam Vicoins pelo resultado (pedido de 01/12; no ar em 01/12)**: 0 a 3 Vicoins por partida, **limite de
+   8 por dia** somando todos os jogos (dia de São Paulo). Substitui os 2 Vicoins fixos da 1ª brincadeira do dia. Faixas em
+   `COIN_TIERS`/`gameCoins` (`gamificacao/pet.ts`): Toque rápido 10/25/45 pts; Ache o diferente rodada 3/7/12; Duelo 2 pontos/
+   vitória/vitória por 5×0 ou 5×1; Memória até 16/12/9 jogadas. Soma na linha do dia de `vicks_play_rewards` (já entra no
+   saldo; migration `20261201000300` dá `update`). Aba Brincar mostra "X de 8 hoje" com barrinha.
 20. ✅ **Dormir recupera saúde (pedido de 01/12, no ar em 01/12)**: dormindo, a saúde sobe 10/h (a energia, 40/h):
    um sono completo devolve ~25 de saúde. Com fome forte (< 25) o sono não recupera; pouca energia não pesa enquanto
    ele dorme; doença continua precisando de remédio (`SLEEP_HEALTH_PER_HOUR` em `src/lib/gamificacao/pet.ts`).

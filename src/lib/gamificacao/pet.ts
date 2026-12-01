@@ -199,3 +199,24 @@ export const tapReward = (score: number) => ({
 /** Duelo com o Vicks: bolinha quicando, cada um defende o seu gol; ganha quem fizer DUEL_POINTS primeiro. */
 export const DUEL_POINTS = 5;
 export const duelReward = (me: number, won: boolean) => ({ energia: -PLAY_ENERGY, alegria: Math.min(25, 5 + me * 3 + (won ? 5 : 0)) });
+
+/**
+ * Vicoins dos jogos: cada partida paga de 0 a 3 conforme o resultado, até GAME_COINS_DAILY por dia (somando todos
+ * os jogos, dia de São Paulo). As faixas ficam aqui para a tela mostrar exatamente a regra que o servidor usa.
+ */
+export const GAME_COINS_DAILY = 8;
+export type GameId = "toque" | "duelo" | "memoria" | "diferente";
+/** [mínimo, Vicoins] em ordem crescente; no Duelo o "resultado" é 1 (2+ pontos), 2 (vitória) ou 3 (vitória por 5×0 ou 5×1). */
+export const COIN_TIERS: Record<GameId, { tiers: [number, number][]; hint: string }> = {
+  toque: { tiers: [[10, 1], [25, 2], [45, 3]], hint: "10 pts = 1 🪙 · 25 = 2 · 45 = 3" },
+  diferente: { tiers: [[3, 1], [7, 2], [12, 3]], hint: "rodada 3 = 1 🪙 · 7 = 2 · 12 = 3" },
+  duelo: { tiers: [[1, 1], [2, 2], [3, 3]], hint: "2 pontos = 1 🪙 · vitória = 2 · vitória por 5×0 ou 5×1 = 3" },
+  memoria: { tiers: [[1, 1], [2, 2], [3, 3]], hint: "até 16 jogadas = 1 🪙 · 12 = 2 · 9 = 3" },
+};
+const tier = (game: GameId, v: number) => COIN_TIERS[game].tiers.reduce((c, [min, coins]) => (v >= min ? coins : c), 0);
+export const gameCoins = {
+  toque: (score: number) => tier("toque", score),
+  diferente: (level: number) => tier("diferente", level),
+  duelo: (me: number, vicks: number) => tier("duelo", me === DUEL_POINTS && vicks <= 1 ? 3 : me === DUEL_POINTS ? 2 : me >= 2 ? 1 : 0),
+  memoria: (moves: number) => tier("memoria", moves <= 9 ? 3 : moves <= 12 ? 2 : moves <= 16 ? 1 : 0),
+};

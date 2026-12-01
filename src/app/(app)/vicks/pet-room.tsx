@@ -8,7 +8,7 @@ import { VicoinIcon } from "@/components/vicoin";
 import { cn } from "@/lib/cn";
 import type { AvatarLook } from "@/lib/gamificacao/catalogo";
 import type { GameBoard } from "@/lib/data/pet";
-import { BAR_INFO, CONSUMABLES, PLAY_ENERGY, SLEEP_HEALTH_PER_HOUR, SLEEP_PER_HOUR, advance, expressionOf, minutesToFull, mood, type Bars, type Expression, type PetState } from "@/lib/gamificacao/pet";
+import { BAR_INFO, COIN_TIERS, CONSUMABLES, GAME_COINS_DAILY, PLAY_ENERGY, SLEEP_HEALTH_PER_HOUR, SLEEP_PER_HOUR, advance, expressionOf, minutesToFull, mood, type Bars, type Expression, type PetState } from "@/lib/gamificacao/pet";
 import { finishDuel, finishMemory, finishOdd, finishTap, giveItem, toggleSleep, type PetResult } from "./actions";
 import { DuelGame, TapGame } from "./action-games";
 import { MemoryGame, OddOneGame } from "./calm-games";
@@ -18,7 +18,7 @@ const fmtWait = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h${String(
 type Tab = "mercado" | "farmacia" | "pocao" | "brincar";
 type Game = "toque" | "duelo" | "memoria" | "diferente";
 
-export function PetRoom({ initial, look, balance, boards, potionsToday }: { initial: PetState; look: AvatarLook; balance: number; boards: { tap: GameBoard; odd: GameBoard }; potionsToday: string[] }) {
+export function PetRoom({ initial, look, balance, boards, potionsToday, playCoinsToday }: { initial: PetState; look: AvatarLook; balance: number; boards: { tap: GameBoard; odd: GameBoard }; potionsToday: string[]; playCoinsToday: number }) {
   const [pet, setPet] = useState(initial);
   const [coins, setCoins] = useState(balance);
   const [tab, setTab] = useState<Tab>("mercado");
@@ -27,6 +27,7 @@ export function PetRoom({ initial, look, balance, boards, potionsToday }: { init
   const [lightsKey, setLightsKey] = useState(0);
   const [tip, setTip] = useState(false);
   const [game, setGame] = useState<Game>("toque");
+  const [gameCoinsToday, setGameCoinsToday] = useState(playCoinsToday);
   const [usedToday, setUsedToday] = useState(() => new Set(potionsToday));
   const [reaction, setReaction] = useState<{ expr: Expression; treat?: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -61,7 +62,10 @@ export function PetRoom({ initial, look, balance, boards, potionsToday }: { init
       setMsg(r);
       if (r.pet) setPet(r.pet);
       if (r.ok && cost) setCoins((c) => c - cost);
-      if (r.earned) setCoins((c) => c + (r.earned ?? 0));
+      if (r.earned) {
+        setCoins((c) => c + (r.earned ?? 0));
+        setGameCoinsToday((c) => c + (r.earned ?? 0));
+      }
       if (r.ok) onOk?.();
     });
 
@@ -180,7 +184,7 @@ export function PetRoom({ initial, look, balance, boards, potionsToday }: { init
         </p>
         {msg?.ok && msg.earned ? (
           <p role="status" className="vicks-pop mt-2 rounded-lg bg-gold-500 px-3 py-2 text-center text-sm font-bold text-navy-950">
-            🪙 +{msg.earned} Vicoins pela brincadeira de hoje! Amanhã tem mais.
+            🪙 +{msg.earned} {msg.earned === 1 ? "Vicoin" : "Vicoins"} pelo seu resultado!
           </p>
         ) : null}
         {msg && !msg.ok && (
@@ -263,6 +267,21 @@ export function PetRoom({ initial, look, balance, boards, potionsToday }: { init
         </div>
       ) : (
         <div className="space-y-3">
+          {/* Prêmio dos jogos: quanto já ganhou hoje e o limite */}
+          <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3">
+            <VicoinIcon className="size-8 shrink-0" />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-bold text-navy-800">
+                Jogos valem Vicoins: {Math.min(gameCoinsToday, GAME_COINS_DAILY)} de {GAME_COINS_DAILY} hoje
+              </p>
+              <div className="mt-1 h-2 overflow-hidden rounded-full bg-mist">
+                <div className="h-full rounded-full bg-gold-500 transition-all" style={{ width: `${(Math.min(gameCoinsToday, GAME_COINS_DAILY) / GAME_COINS_DAILY) * 100}%` }} />
+              </div>
+              <p className="mt-1 text-[11px] text-ink-soft">
+                {gameCoinsToday >= GAME_COINS_DAILY ? "Limite de hoje atingido. Jogue à vontade: amanhã tem mais Vicoins!" : `Até 3 por partida, conforme o resultado: ${COIN_TIERS[game].hint}.`}
+              </p>
+            </div>
+          </div>
           {/* Escolha do jogo */}
           <div className="grid grid-cols-2 gap-2">
             {(

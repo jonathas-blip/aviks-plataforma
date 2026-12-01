@@ -6,13 +6,11 @@ import { getSessionContext } from "@/lib/auth";
 import { withUser } from "@/lib/db";
 import { readCareReport, readPet, readPotionsToday, savePet } from "@/lib/data/pet";
 import type { Tx } from "@/lib/db";
-import { BAR_INFO, CURED_HEALTH, DUEL_POINTS, MEMORY_PAIRS, ODD_MAX, PLAY_ENERGY, TAP_MAX, apply, consumableBySlug, duelReward, hurtChance, memoryReward, oddReward, tapReward, type PetState } from "@/lib/gamificacao/pet";
+import { BAR_INFO, CURED_HEALTH, GAME_COINS_DAILY, gameCoins, DUEL_POINTS, MEMORY_PAIRS, ODD_MAX, PLAY_ENERGY, TAP_MAX, apply, consumableBySlug, duelReward, hurtChance, memoryReward, oddReward, tapReward, type PetState } from "@/lib/gamificacao/pet";
 
-/** `earned`: Vicoins ganhos nesta ação (prêmio da brincadeira do dia). */
+/** `earned`: Vicoins ganhos nesta ação (prêmio do jogo, dentro do limite do dia). */
 export type PetResult = { ok: boolean; message: string; pet?: PetState; earned?: number; happy?: boolean };
 
-/** Brincar rende PLAY_COINS Vicoins uma vez por dia (a primeira brincadeira do dia). */
-const PLAY_COINS = 2;
 
 /** Motivo para não brincar agora (ou null). */
 function cannotPlay(pet: PetState): string | null {
@@ -23,16 +21,29 @@ function cannotPlay(pet: PetState): string | null {
   return null;
 }
 
-/** Conta a partida para as conquistas e paga o prêmio da primeira brincadeira do dia. Devolve os Vicoins ganhos. */
-async function countPlay(tx: Tx, userId: string): Promise<number> {
+/**
+ * Conta a partida para as conquistas e paga os Vicoins do resultado, sem passar de GAME_COINS_DAILY no dia
+ * (somados na linha do dia em vicks_play_rewards, que já entra no saldo). Devolve o que foi pago agora.
+ */
+async function countPlay(tx: Tx, userId: string, coins: number): Promise<{ paid: number; won: number }> {
   await tx`update public.vicks_state set play_count = play_count + 1 where user_id = ${userId}`;
-  const paid = await tx`insert into public.vicks_play_rewards (user_id, day, coins)
-    values (${userId}, (now() at time zone 'America/Sao_Paulo')::date, ${PLAY_COINS})
-    on conflict do nothing returning 1`;
-  return paid.length ? PLAY_COINS : 0;
+  const day = tx`(now() at time zone 'America/Sao_Paulo')::date`;
+  const [row] = await tx<{ coins: number }[]>`select coins from public.vicks_play_rewards where user_id = ${userId} and day = ${day} for update`;
+  const before = row?.coins ?? 0;
+  const paid = Math.max(0, Math.min(coins, GAME_COINS_DAILY - before));
+  if (paid > 0)
+    await tx`insert into public.vicks_play_rewards (user_id, day, coins) values (${userId}, ${day}, ${paid})
+      on conflict (user_id, day) do update set coins = vicks_play_rewards.coins + excluded.coins`;
+  return { paid, won: coins };
 }
 
-const withCoins = (message: string, earned: number) => (earned ? `${message} 🪙 +${earned} Vicoins pela brincadeira de hoje!` : message);
+/** Acrescenta à mensagem o prêmio da partida (ou o aviso de que o limite do dia já foi atingido). */
+const withCoins = (message: string, r: { paid: number; won: number }) =>
+  r.paid
+    ? `${message} 🪙 +${r.paid} ${r.paid === 1 ? "Vicoin" : "Vicoins"} pelo resultado!`
+    : r.won
+      ? `${message} (Você já ganhou os ${GAME_COINS_DAILY} Vicoins de jogos de hoje. Amanhã tem mais!)`
+      : message;
 
 /** Resgata o prêmio do cuidado da semana passada (nota calculada no servidor; uma vez por semana). */
 export async function claimCareReward(): Promise<{ ok: boolean; message: string }> {
@@ -132,15 +143,15 @@ export async function finishTap(score: number, seconds = 0): Promise<PetResult> 
     const base = sc >= 40 ? `${sc} pontos, que dedos rápidos! O Vicks ficou de boca aberta.` : `${sc} ${sc === 1 ? "ponto" : "pontos"}! O Vicks se divertiu.`;
     const message = maybeHurt(next, pet.energia, record ? `🏆 Novo recorde: ${sc}! ${base}` : base);
     await savePet(tx, ctx.userId, next);
-    const earned = await countPlay(tx, ctx.userId);
-    return { ok: true, message: withCoins(message, earned), pet: next, earned, happy: sc >= 15 };
+    const pay = await countPlay(tx, ctx.userId, gameCoins.toque(sc));
+    return { ok: true, message: withCoins(message, pay), pet: next, earned: pay.paid, happy: sc >= 15 };
   });
   refresh();
   return r;
 }
 
 /** Resultado de uma partida dos jogos calmos: vira alegria, gasta energia e conta como brincadeira do dia. */
-async function finishCalm(delta: Partial<Record<"fome" | "energia" | "alegria" | "saude", number>>, text: string, happy: boolean): Promise<PetResult> {
+async function finishCalm(delta: Partial<Record<"fome" | "energia" | "alegria" | "saude", number>>, text: string, happy: boolean, coins: number): Promise<PetResult> {
   const ctx = await getSessionContext();
   const r = await withUser(ctx.userId, async (tx) => {
     const pet = await readPet(tx, ctx.userId);
@@ -149,8 +160,8 @@ async function finishCalm(delta: Partial<Record<"fome" | "energia" | "alegria" |
     const next: PetState = { ...pet, ...apply(pet, delta) };
     const message = maybeHurt(next, pet.energia, text);
     await savePet(tx, ctx.userId, next);
-    const earned = await countPlay(tx, ctx.userId);
-    return { ok: true, message: withCoins(message, earned), pet: next, earned, happy };
+    const pay = await countPlay(tx, ctx.userId, coins);
+    return { ok: true, message: withCoins(message, pay), pet: next, earned: pay.paid, happy };
   });
   refresh();
   return r;
@@ -160,7 +171,7 @@ async function finishCalm(delta: Partial<Record<"fome" | "energia" | "alegria" |
 export async function finishMemory(moves: number): Promise<PetResult> {
   const m = z.number().int().min(MEMORY_PAIRS).max(200).parse(moves);
   const text = m <= MEMORY_PAIRS + 2 ? `Memória de elefante! ${m} jogadas, o Vicks ficou impressionado.` : `Achou os ${MEMORY_PAIRS} pares em ${m} jogadas! O Vicks adorou.`;
-  return finishCalm(memoryReward(m), text, m <= MEMORY_PAIRS + 6);
+  return finishCalm(memoryReward(m), text, m <= MEMORY_PAIRS + 6, gameCoins.memoria(m));
 }
 
 /** Fim do Duelo com o Vicks (primeiro a DUEL_POINTS): cada ponto seu vira alegria, e vencer vale um bônus. */
@@ -169,7 +180,7 @@ export async function finishDuel(me: number, vicks: number): Promise<PetResult> 
   const v = z.number().int().min(0).max(DUEL_POINTS).parse(vicks);
   const won = m === DUEL_POINTS && v < DUEL_POINTS;
   const text = won ? `Você venceu o Vicks por ${m} a ${v}! Ele já quer a revanche.` : `O Vicks venceu por ${v} a ${m}. Ele está todo orgulhoso!`;
-  return finishCalm(duelReward(m, won), text, true);
+  return finishCalm(duelReward(m, won), text, true, gameCoins.duelo(m, v));
 }
 
 /** Fim do "Ache o diferente": a rodada alcançada vira alegria e, se for a melhor da pessoa, recorde e ranking. */
@@ -193,8 +204,8 @@ export async function finishOdd(level: number, seconds = 0): Promise<PetResult> 
     const base = lv >= 10 ? `Rodada ${lv}! Olho de águia, o Vicks está impressionado.` : `Chegou à rodada ${lv}. O Vicks se divertiu!`;
     const message = maybeHurt(next, pet.energia, better && lv > 0 ? `🏆 Novo recorde! ${base}` : base);
     await savePet(tx, ctx.userId, next);
-    const earned = await countPlay(tx, ctx.userId);
-    return { ok: true, message: withCoins(message, earned), pet: next, earned, happy: lv >= 5 };
+    const pay = await countPlay(tx, ctx.userId, gameCoins.diferente(lv));
+    return { ok: true, message: withCoins(message, pay), pet: next, earned: pay.paid, happy: lv >= 5 };
   });
   refresh();
   return r;
