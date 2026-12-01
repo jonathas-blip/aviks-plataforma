@@ -123,8 +123,8 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
       **Jogo da memória** (6 pares do Vicks da pessoa com roupinhas da loja; menos jogadas = mais alegria) e
       **Ache o diferente** (6 rodadas, 9 Vicks, um com uma peça trocada: roupa → chapéu → calça → sapato → acessório).
       A Chuva de frutas continua (tem recorde e ranking). Ações `finishMemory`/`finishOdd`; 1ª brincadeira do dia segue pagando 2 Vicoins.
-   b) ✅ **Poções** (aba "Poções" no Vicks, `tipo: "pocao"` em `CONSUMABLES`): poção de energia (6, +70 energia), poção
-      de vida (8, +60 saúde e cura se doente) e suco de alegria (5, +70 alegria). **Cada poção no máximo 1 vez por dia**
+   b) ✅ **Poções** (aba "Poções" no Vicks, `tipo: "pocao"` em `CONSUMABLES`): poção de energia (4, +70 energia), poção
+      de vida (6, +60 saúde e cura se doente) e suco de alegria (4, +70 alegria; preços baixados em 01/12). **Cada poção no máximo 1 vez por dia**
       (conferido no servidor por `vicks_uses` do dia de São Paulo; recusa se a barra já está acima de 90%).
    c) ✅ **Imagem do Instagram cortada**: o card ia certo, mas o Instagram recorta o 4:5 em quadrado e cobre topo/rodapé
       nos Stories. Agora há dois botões, **Stories** (1080×1920) e **Post no feed** (1080×1350), com tudo num bloco

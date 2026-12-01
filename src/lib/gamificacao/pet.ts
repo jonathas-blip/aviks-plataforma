@@ -49,9 +49,9 @@ export const CONSUMABLES: Consumable[] = [
   { slug: "bolo", tipo: "mercado", nome: "Bolo", emoji: "🍰", preco: 3, efeito: { fome: 35, alegria: 25 }, descricao: "Para os dias especiais." },
   { slug: "curativo", tipo: "farmacia", nome: "Curativo", emoji: "🩹", preco: 1, efeito: { alegria: 5 }, descricao: "Para quando o Vicks se machuca brincando.", cura: "machucado" },
   { slug: "xarope", tipo: "farmacia", nome: "Remédio", emoji: "🧴", preco: 2, efeito: {}, descricao: "Para quando o Vicks fica doente por falta de cuidado.", cura: "doente" },
-  { slug: "pocao-energia", tipo: "pocao", nome: "Poção de energia", emoji: "⚡", preco: 6, efeito: { energia: 70 }, descricao: "Recarrega o Vicks na hora, sem precisar dormir.", trata: "energia" },
-  { slug: "pocao-vida", tipo: "pocao", nome: "Poção de vida", emoji: "❤️‍🩹", preco: 8, efeito: { saude: 60 }, descricao: "Devolve a saúde (e cura se ele estiver doente).", trata: "saude" },
-  { slug: "suco-alegria", tipo: "pocao", nome: "Suco de alegria", emoji: "🧃", preco: 5, efeito: { alegria: 70 }, descricao: "Um golinho e a tristeza vai embora.", trata: "alegria" },
+  { slug: "pocao-energia", tipo: "pocao", nome: "Poção de energia", emoji: "⚡", preco: 4, efeito: { energia: 70 }, descricao: "Recarrega o Vicks na hora, sem precisar dormir.", trata: "energia" },
+  { slug: "pocao-vida", tipo: "pocao", nome: "Poção de vida", emoji: "❤️‍🩹", preco: 6, efeito: { saude: 60 }, descricao: "Devolve a saúde (e cura se ele estiver doente).", trata: "saude" },
+  { slug: "suco-alegria", tipo: "pocao", nome: "Suco de alegria", emoji: "🧃", preco: 4, efeito: { alegria: 70 }, descricao: "Um golinho e a tristeza vai embora.", trata: "alegria" },
 ];
 
 export const consumableBySlug = (slug: string) => CONSUMABLES.find((c) => c.slug === slug);
