@@ -109,15 +109,15 @@ Objetivo: ganhar tempo no trabalho e em casa, com qualidade, revisão humana e b
 | 05-01 | E-mails e mensagens profissionais | [AI Fluency L8: Discernment](https://www.youtube.com/watch?v=Y0KidGr9Z2Y) (Anthropic, 5:23, EN) | inteiro |
 | 05-02 | Reuniões, relatórios e números | [Five brand new ways to use Claude at work](https://www.youtube.com/watch?v=t2Zo3YAJdj4) (Claude, 4:03, EN, 18/11/2026) | inteiro |
 | 05-03 | O Claude como professor: aprender um assunto novo (e idiomas por voz) | [Claude 3 Sonnet as a language learning partner](https://www.youtube.com/watch?v=JTLLe6_6opk) (Anthropic, 2:23, EN, 2024) | inteiro |
-| 05-04 | Rotina, metas e finanças da casa | a confirmar | — |
-| 05-05 | Viagens, receitas, saúde e família — com cuidado | a confirmar | — |
+| 05-04 | Rotina, metas e finanças da casa | [Introducing Personal Finance in Claude](https://www.youtube.com/watch?v=UTubvRLX2j4) (Claude, 1:32, EN, 05/11/2026; recurso só nos EUA) | inteiro |
+| 05-05 | Viagens, receitas, saúde e família — com cuidado | [All your everyday apps, in one conversation](https://www.youtube.com/watch?v=U9jGOz_Lcbo) (Claude, 1:11, EN, 23/04/2026) | inteiro |
 
 ### Módulo 06 — Recursos avançados
 Objetivo: escolher o modelo certo e conhecer o Claude que age por você: conectores, habilidades, navegador e tarefas.
 
 | Aula | Título | Vídeo | Trecho |
 |---|---|---|---|
-| 06-01 | Escolher o modelo, raciocínio estendido e estilos | a confirmar | — |
+| 06-01 | Escolher o modelo, raciocínio estendido e estilos | [Which Claude model should you use?](https://www.youtube.com/watch?v=71-8fJIGi34) (Claude, 3:45, EN, 18/09/2026) | inteiro |
 | 06-02 | Conectores: e-mail, agenda e arquivos | a confirmar | — |
 | 06-03 | Habilidades (skills): ensinar seu jeito de trabalhar | a confirmar | — |
 | 06-04 | O Claude que age por você: navegador, computador e Claude Code | a confirmar | — |
@@ -145,6 +145,7 @@ Cada aula ≈ 20–30 min (ver orçamento acima; o Módulo 01 ficou com ~20–23
 | 03-01 a 03-05 | prontas e publicadas em 21/11/2026 (vídeos oficiais conferidos; 16–23 min cada) |
 | 04-01 a 04-05 | prontas e publicadas em 30/11/2026 (vídeos oficiais conferidos; 16–19 min cada) |
 | 05-01 a 05-03 | prontas e publicadas em 01/12/2026 (vídeos oficiais conferidos pela YouTube Data API; 19–23 min cada) |
-| 05-04 a 06-05 | a escrever |
+| 05-04 a 06-01 | prontas e publicadas em 01/12/2026, 2ª rodada (vídeos oficiais conferidos pela YouTube Data API; 18–20 min cada) |
+| 06-02 a 06-05 | a escrever |
 
-**Ponto de parada (01/12/2026):** 05-01 a 05-03 no ar. **Próxima: 05-04** (candidato `UTubvRLX2j4` Personal Finance in Claude, 1:32, conferido em 01/12; 05-05 a confirmar). Reservas conferidas em 01/12: `LpGpwhORWr0` (slides, planilhas e contratos, 1:39), `54BdUqMQUMI` (Claude in Excel, 7:10).
+**Ponto de parada (01/12/2026, 2ª rodada):** Módulo 05 completo e 06-01 no ar (26 aulas). **Próxima: 06-02** (candidato `_jjSS0qGFbI` Getting started with connectors, 3:44; depois 06-03 `fOxC44g8vig`, 06-04 `rBJnWMD0Pho`/`UAmKyyZ-b9E`, 06-05 `02nFRuEo0bc`, a conferir). Obs.: `rKV5JcALQoQ` ("The different levels of how Claude thinks") é sobre interpretabilidade, não sobre escolha de modelo; por isso a 06-01 usou `71-8fJIGi34`.

@@ -68,15 +68,15 @@ Objetivo: entender o nervosismo, usá-lo a favor e ganhar confiança com preparo
 | 02-01 | Por que dá frio na barriga (e por que é normal) | [3 Techniques for Managing Speaking Anxiety — Matt Abrahams](https://www.youtube.com/watch?v=5naThX63pF0) (Think Fast Talk Smart, 10:40, EN) | inteiro |
 | 02-02 | Técnicas para acalmar o corpo antes e durante a fala | [The Mind and Body of Anxiety Management](https://www.youtube.com/watch?v=xSCxcVGjInU) (Stanford GSB, 12:21, EN) | inteiro |
 | 02-03 | Preparação e ensaio: o segredo de quem parece natural | [TED's secret to great public speaking — Chris Anderson](https://www.youtube.com/watch?v=-FOCpMAww28) (TED, 7:57, EN) | inteiro |
-| 02-04 | Falar de improviso: responder bem sem ter preparado | a confirmar (Stanford GSB — "Think Fast, Talk Smart") | — |
-| 02-05 | Lidar com branco, erro e pergunta difícil | a confirmar (Stanford GSB / Insper) | — |
+| 02-04 | Falar de improviso: responder bem sem ter preparado | [Think Fast. Talk Smart — Matt Abrahams](https://www.youtube.com/watch?v=o3K_HbpWNpg) (TEDx Talks, 16:19, EN) | inteiro |
+| 02-05 | Lidar com branco, erro e pergunta difícil | [Answering Tough Questions](https://www.youtube.com/watch?v=hSeAGSPDG4w) (Stanford GSB, 11:02, EN) | inteiro |
 
 ### Módulo 03 — Estruturar e apresentar ideias
 Objetivo: organizar uma fala com começo, meio e fim, contar histórias e usar slides que ajudam.
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 03-01 | Estrutura de uma boa fala: abertura, mensagem central e fecho | a confirmar (o TED de Chris Anderson já foi usado na 02-03; ver TED-Ed `kcoch-Mpgls` ou outro) | — |
+| 03-01 | Estrutura de uma boa fala: abertura, mensagem central e fecho | [How to present your ideas effectively](https://www.youtube.com/watch?v=1uTRlM6MbMo) (TED-Ed, Public Speaking 101 ep. 10, 6:34, EN) | inteiro |
 | 03-02 | Contar histórias que prendem a atenção | a confirmar (Stanford GSB / Wharton) | — |
 | 03-03 | Slides que ajudam (e os que atrapalham) | a confirmar (HBR / FGV) | — |
 | 03-04 | Apresentar números e resultados para a diretoria | a confirmar (HBR / Insper) | — |
@@ -123,7 +123,8 @@ módulo; registrar aqui o ponto de parada.
 | Aula | Status |
 |---|---|
 | 01-01 a 01-05 | prontas (30/11/2026); curso ativado em COURSES e pasta ligada ao sincronizador |
-| 02-01 a 02-03 | prontas (01/12/2026); vídeos conferidos pela YouTube Data API |
-| 02-04 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 02-01 a 02-05 | prontas (01/12/2026, duas rodadas); vídeos conferidos pela YouTube Data API |
+| 03-01 | pronta (01/12/2026); vídeo TED-Ed conferido |
+| 03-02 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (01/12/2026):** 02-01 a 02-03 no ar. **Próxima: aula 02-04.** Candidatos achados em 01/12 (conferir na produção): `UZ__0sD0Og4` Quick Thinks (Think Fast Talk Smart, 10:01), `z6xJt7iivvI` 9 Ways to Hack Presentation Anxiety (Stanford GSB, 1:07), `ABGHZV4JajQ` 6 Ways to Look More Confident (HBR, 3:16, com capítulos).
+**Ponto de parada (01/12/2026, 2ª rodada):** Módulo 02 completo e 03-01 no ar (11 aulas). **Próxima: aula 03-02.** Série TED-Ed *Public Speaking 101* (conferida em 01/12) serve a várias aulas: ep. 8 `EMbZ72cCAzI` explicar algo complicado (9:29), ep. 9 `G3hXvByzLHs` 6 maneiras de ser mais persuasivo (6:03, para 05-01), ep. 11 `bw5tzcoEG88` recursos visuais (4:59, para 03-03). Outros candidatos: `ZmNpeXTj2c4` história em 60 s (TED, 4:00, para 03-02), `ABGHZV4JajQ` HBR (3:16, com capítulos).
