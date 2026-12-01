@@ -142,6 +142,9 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
       grade 9 → 12 → 16 → 20 Vicks, peça trocada cada vez mais discreta (roupa → chapéu/calça → calça/sapato →
       sapato/acessório), 3 erros ou tempo esgotado = fim. Recorde = rodada mais alta (empate: menor tempo), ranking em
       `vicks_odd_records`/`vicks_odd_ranking`. Rankings dos dois jogos no componente `vicks/game-ranking.tsx`.
+20. ✅ **Dormir recupera saúde (pedido de 01/12, no ar em 01/12)**: dormindo, a saúde sobe 10/h (a energia, 40/h):
+   um sono completo devolve ~25 de saúde. Com fome forte (< 25) o sono não recupera; pouca energia não pesa enquanto
+   ele dorme; doença continua precisando de remédio (`SLEEP_HEALTH_PER_HOUR` em `src/lib/gamificacao/pet.ts`).
 14. ✅ **Banner de campanha do Vicks (pedido de 22/11)** — ao entrar, aparece um banner da campanha do momento (troca a
    cada 1–2 meses). Agora: **Natal**, com fala engraçada ("O Papai Noel decidiu se juntar ao mundo Vicks!"), fotos de
    2 ou 3 kits de Natal da loja e convite para resgatar na loja. Tem a opção **"não mostrar de novo"** (a pessoa vê

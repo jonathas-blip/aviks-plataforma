@@ -6,6 +6,8 @@
  *   Acorda sozinho quando a energia chega a 100% (ou antes, se a pessoa acordar).
  * - Alegria: cai 4/h acordado e 1/h dormindo (~3 brincadeiras por dia). Brincar (grátis) e algumas comidas repõem.
  * - Saúde: cai com descuido (fome, sem dormir, sem brincar) e volta sozinha quando ele está bem cuidado.
+ *   Dormir também recupera saúde, num ritmo menor que o da energia (10/h contra 40/h: um sono completo, de
+ *   vazio a cheio, devolve ~25 de saúde). Com fome forte, o sono não recupera.
  * Condições (a farmácia não dá vida, só cura): saúde < SICK_AT = doente (remédio); azar ao brincar = machucado (curativo).
  * Doente ou machucado, o Vicks não brinca e a alegria cai mais rápido até ser tratado.
  * Economia: itens de 1 a 3 Vicoins; manter o Vicks bem custa ~4 Vicoins por dia (o dia rende até ~14),
@@ -61,6 +63,8 @@ export const START: Bars = { fome: 80, energia: 80, alegria: 80, saude: 100 };
 export const SICK_AT = 30;
 /** Sono: 40 pontos de energia por hora (barra vazia enche em 2h30). Acorda sozinho com a energia em 100%. */
 export const SLEEP_PER_HOUR = 40;
+/** Sono também recupera saúde, em proporção menor que a energia (1/4): 10 pontos por hora. */
+export const SLEEP_HEALTH_PER_HOUR = 10;
 /** Minutos de sono que faltam para a energia encher. */
 export const minutesToFull = (energia: number) => Math.ceil(((100 - energia) / SLEEP_PER_HOUR) * 60);
 export const CURED_HEALTH = 45;
@@ -87,8 +91,14 @@ export function advance(s: PetState, now = new Date(), onHour?: (at: Date, hours
     b.fome -= (asleep ? 2 : 6) * step;
     b.alegria -= ((asleep ? 1 : 4) + (s.hurt ? 3 : 0) + (sick ? 3 : 0)) * step;
     b.energia += (asleep ? SLEEP_PER_HOUR : -4) * step;
-    const bad = (b.fome < 25 ? 2.5 : 0) + (b.energia < 15 ? 1.5 : 0) + (b.alegria < 20 ? 1.5 : 0) + (sick ? 1 : 0);
-    b.saude += bad ? -bad * step : b.fome > 50 && b.energia > 40 && b.alegria > 40 ? 1.5 * step : 0;
+    if (asleep) {
+      // Dormindo: o sono recupera saúde (exceto com fome forte, que continua fazendo mal). Pouca energia não pesa:
+      // ele já está descansando.
+      b.saude += b.fome < 25 ? -2.5 * step : SLEEP_HEALTH_PER_HOUR * step;
+    } else {
+      const bad = (b.fome < 25 ? 2.5 : 0) + (b.energia < 15 ? 1.5 : 0) + (b.alegria < 20 ? 1.5 : 0) + (sick ? 1 : 0);
+      b.saude += bad ? -bad * step : b.fome > 50 && b.energia > 40 && b.alegria > 40 ? 1.5 * step : 0;
+    }
     for (const k of Object.keys(b) as (keyof Bars)[]) b[k] = clamp(b[k]);
     if (b.saude < SICK_AT) sick = true;
     if (asleep && b.energia >= 100) sleeping = false;
@@ -129,7 +139,7 @@ export function apply(b: Bars, delta: Partial<Bars>): Bars {
 
 /** Como o Vicks está, em uma frase (para a tela e para o balão da tela inicial). */
 export function mood(s: PetState): { emoji: string; text: string; alert: boolean } {
-  if (s.sleeping) return { emoji: "😴", text: "Zzz… o Vicks está dormindo e recuperando energia.", alert: false };
+  if (s.sleeping) return { emoji: "😴", text: "Zzz… o Vicks está dormindo e recuperando energia e saúde.", alert: false };
   if (s.sick) return { emoji: "🤒", text: "Fiquei doente… acho que faltou cuidado. Um remédio da farmácia me cura!", alert: true };
   if (s.hurt) return { emoji: "🤕", text: "Ai, me machuquei brincando! Um curativo da farmácia ajuda.", alert: true };
   if (s.fome < 25) return { emoji: "😋", text: "Estou com fome! Passa no mercado para mim?", alert: true };
