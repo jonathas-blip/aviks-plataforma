@@ -52,7 +52,8 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    Regras de 21/11:
    - **Impulso para em 10 aulas** (01-08 a 01-10 e pausa; depois fazemos mais).
    - **Inglês e francês se revezam por janela**: uma rodada de francês, a seguinte de inglês, e assim por diante. A
-     próxima rodada é de **francês** (as sessões de inglês ficam paradas nessa janela).
+     próxima rodada é de **francês** (as sessões de inglês ficam paradas nessa janela). Inglês em 01/12: N2 Unidade 7
+     (2043–2049) no ar; próxima do N2: 2050.
    - Bíblia (publicado até Lucas 10; próximo: Lucas 11, depois Atos 1–28; só uma sessão por dia). 66 estudos no ar
      em 21/11 — Provérbios 1–31, Eclesiastes 1–12, Cânticos 1–8, Isaías 9, Mateus 1–2, Lucas 1–10, João 1, Salmo 90.
      Texto bíblico de Lucas 11–24 e Atos 1–28 já está em `content/biblia/blivre.json`.
