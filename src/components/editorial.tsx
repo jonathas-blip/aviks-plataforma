@@ -277,7 +277,7 @@ export function EditorialBody({ markdown, className }: { markdown: string; class
 /** Página em papel envelhecido, uma coluna de leitura, ocupando a área de conteúdo inteira. */
 export function PaperPage({ children }: { children: ReactNode }) {
   return (
-    <div className="-mx-4 -my-6 min-h-full bg-paper bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,.35),transparent_60%)] px-4 py-8 sm:-mx-6 sm:px-6 lg:-mx-10 lg:-my-10 lg:px-10 lg:py-12">
+    <div className="paper-page -mx-4 -my-6 min-h-full bg-paper bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,.35),transparent_60%)] px-4 py-8 sm:-mx-6 sm:px-6 lg:-mx-10 lg:-my-10 lg:px-10 lg:py-12">
       <article className="mx-auto max-w-[44rem]">{children}</article>
     </div>
   );
@@ -285,7 +285,7 @@ export function PaperPage({ children }: { children: ReactNode }) {
 
 export function Masthead({ title, accent, lines }: { title: string; accent?: string; lines: string[] }) {
   return (
-    <header className="-mx-4 mb-8 bg-navy-800 px-5 py-6 text-center sm:mx-0 sm:rounded-xl">
+    <header className="masthead -mx-4 mb-8 bg-navy-800 px-5 py-6 text-center sm:mx-0 sm:rounded-xl">
       <p className="font-serif text-[1.7rem] font-black tracking-wide text-white sm:text-4xl">
         {title} {accent && <span className="text-gold-500">{accent}</span>}
       </p>

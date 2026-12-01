@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getSessionContext } from "@/lib/auth";
-import { getCatchBoard, getPet } from "@/lib/data/pet";
+import { getCatchBoard, getPet, getPotionsToday } from "@/lib/data/pet";
 import { getStarSummary } from "@/lib/data/estrelas";
 import { PageHeader } from "@/components/ui";
 import { PetRoom } from "./pet-room";
@@ -11,16 +11,18 @@ export const metadata: Metadata = { title: "Cuidar do Vicks" };
 
 export default async function VicksPage() {
   const ctx = await getSessionContext();
-  const [pet, stars, board, social] = await Promise.all([getPet(ctx.userId), getStarSummary(ctx.userId), getCatchBoard(ctx.userId), getShellSocial(ctx.userId)]);
+  // O Vicks primeiro: getPet avança e grava o estado; as outras consultas vêm juntas depois.
+  const pet = await getPet(ctx.userId);
+  const [stars, board, social, potions] = await Promise.all([getStarSummary(ctx.userId), getCatchBoard(ctx.userId), getShellSocial(ctx.userId), getPotionsToday(ctx.userId)]);
   return (
     <div className="mx-auto max-w-2xl">
       <PageHeader
         eyebrow="Seu bichinho"
         title="Cuidar do Vicks"
-        description="Dê comida, remédio quando ficar dodói, coloque para dormir e jogue bola com ele. Se ficar sem atenção, as barrinhas caem."
+        description="Dê comida, remédio quando ficar dodói, coloque para dormir e brinque com ele. Se ficar sem atenção, as barrinhas caem."
       />
       <RenameVicks name={social.vicksName} />
-      <PetRoom initial={pet} look={stars.look} balance={stars.balance.balance} board={board} />
+      <PetRoom initial={pet} look={stars.look} balance={stars.balance.balance} board={board} potionsToday={potions} />
     </div>
   );
 }

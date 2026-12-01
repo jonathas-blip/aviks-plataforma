@@ -4,12 +4,12 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getSessionContext } from "@/lib/auth";
 import { withUser } from "@/lib/db";
-import { readCareReport, readPet, savePet } from "@/lib/data/pet";
+import { readCareReport, readPet, readPotionsToday, savePet } from "@/lib/data/pet";
 import type { Tx } from "@/lib/db";
-import { CATCH_MAX, CURED_HEALTH, GOAL_JOY, KICKS, PLAY_ENERGY, apply, catchReward, consumableBySlug, hurtChance, type PetState } from "@/lib/gamificacao/pet";
+import { BAR_INFO, CATCH_MAX, CURED_HEALTH, MEMORY_PAIRS, ODD_ROUNDS, PLAY_ENERGY, apply, catchReward, consumableBySlug, hurtChance, memoryReward, oddReward, type PetState } from "@/lib/gamificacao/pet";
 
 /** `earned`: Vicoins ganhos nesta ação (prêmio da brincadeira do dia). */
-export type PetResult = { ok: boolean; message: string; pet?: PetState; earned?: number };
+export type PetResult = { ok: boolean; message: string; pet?: PetState; earned?: number; happy?: boolean };
 
 /** Brincar rende PLAY_COINS Vicoins uma vez por dia (a primeira brincadeira do dia). */
 const PLAY_COINS = 2;
@@ -70,12 +70,17 @@ export async function giveItem(slug: string): Promise<PetResult> {
     if (item.tipo === "mercado" && pet.fome >= 98) return { ok: false, message: "O Vicks está de barriga cheia!" };
     if (item.cura === "machucado" && !pet.hurt) return { ok: false, message: "O Vicks não está machucado. O curativo é só para quando ele se machucar." };
     if (item.cura === "doente" && !pet.sick) return { ok: false, message: "O Vicks não está doente. O remédio é só para quando ele ficar dodói." };
+    if (item.tipo === "pocao") {
+      if ((await readPotionsToday(tx, ctx.userId)).includes(item.slug)) return { ok: false, message: `${item.nome} só uma vez por dia. Amanhã tem mais!` };
+      if (item.trata && pet[item.trata] >= 90 && !(item.trata === "saude" && pet.sick))
+        return { ok: false, message: `A ${BAR_INFO[item.trata].label.toLowerCase()} do Vicks já está cheia. Guarde a poção para quando ele precisar.` };
+    }
     const [b] = await tx<{ balance: number }[]>`select balance from public.star_balance()`;
     if (b.balance < item.preco) return { ok: false, message: `Faltam ${item.preco - b.balance} Vicoins para ${item.nome.toLowerCase()}.` };
     await tx`insert into public.vicks_uses (user_id, item_slug, price) values (${ctx.userId}, ${item.slug}, ${item.preco})`;
     const next: PetState = { ...pet, ...apply(pet, item.efeito) };
     if (item.cura === "machucado") next.hurt = false;
-    if (item.cura === "doente") {
+    if (item.cura === "doente" || item.slug === "pocao-vida") {
       next.sick = false;
       next.saude = Math.max(next.saude, CURED_HEALTH);
     }
@@ -85,7 +90,9 @@ export async function giveItem(slug: string): Promise<PetResult> {
         ? "🩹 Pronto, sarou! Obrigado pelo curativo."
         : item.cura === "doente"
           ? "🧴 Que alívio! O remédio me curou. Agora é cuidar direitinho para não ficar doente de novo."
-          : `${item.emoji} Nham! Obrigado pelo ${item.nome.toLowerCase()}!`;
+          : item.tipo === "pocao"
+            ? `${item.emoji} Glup, glup! ${item.nome} tomada. Que diferença!`
+            : `${item.emoji} Nham! Obrigado pelo ${item.nome.toLowerCase()}!`;
     return { ok: true, message, pet: next };
   });
   refresh();
@@ -135,20 +142,33 @@ export async function finishCatch(score: number, seconds = 0): Promise<PetResult
   return r;
 }
 
-/** Fim de uma partida de chute a gol: gols viram alegria, a partida gasta energia. */
-export async function finishMatch(goals: number): Promise<PetResult> {
+/** Resultado de uma partida dos jogos calmos: vira alegria, gasta energia e conta como brincadeira do dia. */
+async function finishCalm(delta: ReturnType<typeof memoryReward>, text: string, happy: boolean): Promise<PetResult> {
   const ctx = await getSessionContext();
-  const g = z.number().int().min(0).max(KICKS).parse(goals);
   const r = await withUser(ctx.userId, async (tx) => {
     const pet = await readPet(tx, ctx.userId);
     const no = cannotPlay(pet);
     if (no) return { ok: false, message: no };
-    const next: PetState = { ...pet, ...apply(pet, { energia: -PLAY_ENERGY, alegria: g * GOAL_JOY + 3 }) };
-    const message = maybeHurt(next, pet.energia, g >= 4 ? `Golaço! ${g} gols, o Vicks está radiante!` : `${g} ${g === 1 ? "gol" : "gols"}! O Vicks adorou brincar.`);
+    const next: PetState = { ...pet, ...apply(pet, delta) };
+    const message = maybeHurt(next, pet.energia, text);
     await savePet(tx, ctx.userId, next);
     const earned = await countPlay(tx, ctx.userId);
-    return { ok: true, message: withCoins(message, earned), pet: next, earned };
+    return { ok: true, message: withCoins(message, earned), pet: next, earned, happy };
   });
   refresh();
   return r;
+}
+
+/** Fim do jogo da memória (6 pares): quanto menos jogadas, mais alegria. */
+export async function finishMemory(moves: number): Promise<PetResult> {
+  const m = z.number().int().min(MEMORY_PAIRS).max(200).parse(moves);
+  const text = m <= MEMORY_PAIRS + 2 ? `Memória de elefante! ${m} jogadas, o Vicks ficou impressionado.` : `Achou os ${MEMORY_PAIRS} pares em ${m} jogadas! O Vicks adorou.`;
+  return finishCalm(memoryReward(m), text, m <= MEMORY_PAIRS + 6);
+}
+
+/** Fim do "Ache o diferente": acertos de primeira viram alegria. */
+export async function finishOdd(hits: number): Promise<PetResult> {
+  const h = z.number().int().min(0).max(ODD_ROUNDS).parse(hits);
+  const text = h === ODD_ROUNDS ? `Olho de águia! Acertou as ${h} de primeira.` : `${h} de ${ODD_ROUNDS} de primeira. O Vicks se divertiu!`;
+  return finishCalm(oddReward(h), text, h >= 4);
 }

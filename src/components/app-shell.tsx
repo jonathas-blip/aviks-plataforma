@@ -198,7 +198,7 @@ export function AppShell({ children, userName, userEmail, roleLabel, isAdmin, un
       {/* Sidebar desktop */}
       <aside
         className={cn(
-          "sticky top-0 hidden h-dvh shrink-0 flex-col bg-navy-900 transition-[width] duration-200 lg:flex",
+          "sticky top-0 hidden h-dvh shrink-0 flex-col bg-navy-900 transition-[width] duration-200 lg:flex print:hidden",
           collapsed ? "w-[76px]" : "w-[248px]",
         )}
       >
@@ -220,7 +220,7 @@ export function AppShell({ children, userName, userEmail, roleLabel, isAdmin, un
       </aside>
 
       {/* Barra superior mobile/tablet */}
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 bg-navy-900 px-3 lg:hidden">
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 bg-navy-900 px-3 lg:hidden print:hidden">
         <div className="flex min-w-0 items-center gap-1">
           {pathname !== "/dashboard" && <BackButton />}
           <Link href="/dashboard" aria-label="Aviks, ir para a rotina de hoje" className="min-w-0">

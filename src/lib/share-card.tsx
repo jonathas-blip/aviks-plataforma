@@ -40,10 +40,19 @@ async function logo() {
   }
 }
 
-/** Card 1080×1350 (post do Instagram): frase em destaque, fonte e marca Aviks. */
-export async function shareCard({ eyebrow, quote, source, accent }: { eyebrow: string; quote: string; source: string; accent: string }) {
+export type ShareFormat = "post" | "story";
+export const shareFormat = (req: Request): ShareFormat => (new URL(req.url).searchParams.get("formato") === "story" ? "story" : "post");
+
+/**
+ * Imagem para o Instagram. "post" = 1080×1350 (4:5) e "story" = 1080×1920 (9:16).
+ * Tudo o que importa (marca, frase e fonte) fica num bloco centralizado: o Instagram recorta o post em quadrado
+ * na prévia/grade e cobre o topo e o rodapé dos Stories com os botões, então nada essencial vai para as bordas.
+ */
+export async function shareCard({ eyebrow, quote, source, accent, format = "post" }: { eyebrow: string; quote: string; source: string; accent: string; format?: ShareFormat }) {
   const icon = await logo();
-  const size = quote.length > 170 ? 58 : quote.length > 110 ? 66 : 76;
+  const story = format === "story";
+  const n = quote.length;
+  const size = story ? (n > 190 ? 60 : n > 130 ? 68 : n > 90 ? 76 : 84) : n > 190 ? 48 : n > 140 ? 54 : n > 100 ? 60 : 68;
   return new ImageResponse(
     (
       <div
@@ -52,33 +61,30 @@ export async function shareCard({ eyebrow, quote, source, accent }: { eyebrow: s
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "90px 84px",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: story ? "280px 90px" : "120px 96px",
           background: `linear-gradient(160deg, #0b1a2b 0%, #10243a 45%, ${accent} 100%)`,
           color: "#ffffff",
+          textAlign: "center",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse (Satori) só aceita <img> */}
-          {icon && <img src={icon} width={84} height={84} style={{ borderRadius: 22 }} alt="" />}
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 44, fontWeight: 800, letterSpacing: 2 }}>
-              AVIKS
-            </span>
-            <span style={{ fontSize: 26, color: "#c5a15b", letterSpacing: 6, textTransform: "uppercase" }}>{eyebrow}</span>
+          {icon && <img src={icon} width={story ? 76 : 64} height={story ? 76 : 64} style={{ borderRadius: 18 }} alt="" />}
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+            <span style={{ fontSize: story ? 40 : 34, fontWeight: 800, letterSpacing: 2 }}>AVIKS</span>
+            <span style={{ fontSize: story ? 24 : 20, color: "#c5a15b", letterSpacing: 5, textTransform: "uppercase" }}>{eyebrow}</span>
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
-          <span style={{ fontSize: 160, lineHeight: 0.6, color: "#c5a15b" }}>“</span>
-          <span style={{ fontSize: size, lineHeight: 1.22, fontWeight: 700 }}>{quote}</span>
-          <span style={{ width: 120, height: 6, background: "#c5a15b", borderRadius: 3 }} />
-          <span style={{ fontSize: 34, color: "rgba(255,255,255,0.8)" }}>{source}</span>
-        </div>
-
-        <span style={{ fontSize: 28, color: "rgba(255,255,255,0.6)" }}>Aviks · Conhecimento é poder</span>
+        <span style={{ marginTop: story ? 70 : 44, fontSize: story ? 150 : 120, lineHeight: 0.5, height: story ? 70 : 56, color: "#c5a15b" }}>“</span>
+        <span style={{ marginTop: story ? 20 : 12, fontSize: size, lineHeight: 1.25, fontWeight: 700, display: "flex", justifyContent: "center" }}>{quote}</span>
+        <span style={{ marginTop: story ? 56 : 40, width: 110, height: 6, background: "#c5a15b", borderRadius: 3 }} />
+        <span style={{ marginTop: story ? 32 : 24, fontSize: story ? 34 : 28, color: "rgba(255,255,255,0.85)", maxWidth: 860 }}>{source}</span>
+        <span style={{ marginTop: story ? 90 : 50, fontSize: story ? 26 : 22, color: "rgba(255,255,255,0.6)" }}>Aviks · Conhecimento é poder</span>
       </div>
     ),
-    { width: 1080, height: 1350, headers: { "Cache-Control": "private, max-age=3600" } },
+    { width: 1080, height: story ? 1920 : 1350, headers: { "Cache-Control": "private, max-age=3600" } },
   );
 }

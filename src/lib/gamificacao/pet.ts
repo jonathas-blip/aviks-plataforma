@@ -26,7 +26,7 @@ export const BAR_INFO: Record<keyof Bars, { label: string; emoji: string; color:
 
 export type Consumable = {
   slug: string;
-  tipo: "mercado" | "farmacia";
+  tipo: "mercado" | "farmacia" | "pocao";
   nome: string;
   emoji: string;
   preco: number;
@@ -34,7 +34,12 @@ export type Consumable = {
   descricao: string;
   /** Farmácia: a condição que o item cura (só pode ser usado quando o Vicks está assim). */
   cura?: Condition;
+  /** Poção: a barra que ela trata (só faz sentido quando essa barra está baixa). */
+  trata?: keyof Bars;
 };
+
+/** Poções: mais caras que a comida, resolvem um problema específico de uma vez. Cada uma, no máximo 1 por dia. */
+export const POTION_DAILY_LIMIT = 1;
 
 export const CONSUMABLES: Consumable[] = [
   { slug: "maca", tipo: "mercado", nome: "Maçã", emoji: "🍎", preco: 1, efeito: { fome: 25, saude: 2 }, descricao: "Docinha e crocante." },
@@ -44,6 +49,9 @@ export const CONSUMABLES: Consumable[] = [
   { slug: "bolo", tipo: "mercado", nome: "Bolo", emoji: "🍰", preco: 3, efeito: { fome: 35, alegria: 25 }, descricao: "Para os dias especiais." },
   { slug: "curativo", tipo: "farmacia", nome: "Curativo", emoji: "🩹", preco: 1, efeito: { alegria: 5 }, descricao: "Para quando o Vicks se machuca brincando.", cura: "machucado" },
   { slug: "xarope", tipo: "farmacia", nome: "Remédio", emoji: "🧴", preco: 2, efeito: {}, descricao: "Para quando o Vicks fica doente por falta de cuidado.", cura: "doente" },
+  { slug: "pocao-energia", tipo: "pocao", nome: "Poção de energia", emoji: "⚡", preco: 6, efeito: { energia: 70 }, descricao: "Recarrega o Vicks na hora, sem precisar dormir.", trata: "energia" },
+  { slug: "pocao-vida", tipo: "pocao", nome: "Poção de vida", emoji: "❤️‍🩹", preco: 8, efeito: { saude: 60 }, descricao: "Devolve a saúde (e cura se ele estiver doente).", trata: "saude" },
+  { slug: "suco-alegria", tipo: "pocao", nome: "Suco de alegria", emoji: "🧃", preco: 5, efeito: { alegria: 70 }, descricao: "Um golinho e a tristeza vai embora.", trata: "alegria" },
 ];
 
 export const consumableBySlug = (slug: string) => CONSUMABLES.find((c) => c.slug === slug);
@@ -126,8 +134,8 @@ export function mood(s: PetState): { emoji: string; text: string; alert: boolean
   if (s.hurt) return { emoji: "🤕", text: "Ai, me machuquei brincando! Um curativo da farmácia ajuda.", alert: true };
   if (s.fome < 25) return { emoji: "😋", text: "Estou com fome! Passa no mercado para mim?", alert: true };
   if (s.energia < 20) return { emoji: "🥱", text: "Que soninho… me coloca para dormir?", alert: true };
-  if (s.alegria < 15) return { emoji: "🥺", text: "Estou meio tristinho. Bora jogar uma bola?", alert: true };
-  if (s.alegria < 35) return { emoji: "😑", text: "Que tédio… vamos brincar de chute a gol?", alert: true };
+  if (s.alegria < 15) return { emoji: "🥺", text: "Estou meio tristinho. Bora brincar comigo?", alert: true };
+  if (s.alegria < 35) return { emoji: "😑", text: "Que tédio… vamos jogar o jogo da memória?", alert: true };
   if (s.fome > 70 && s.energia > 70 && s.alegria > 70 && s.saude > 70) return { emoji: "🤩", text: "Estou ótimo! Obrigado por cuidar de mim.", alert: false };
   return { emoji: "🙂", text: "Tudo bem por aqui. Que tal um carinho?", alert: false };
 }
@@ -148,10 +156,19 @@ export function expressionOf(s: PetState): Expression {
   return "normal";
 }
 
-/** Brincar: cada gol vale alegria; a partida gasta energia. */
+/** Brincar: toda partida gasta energia; o resultado vira alegria. */
 export const PLAY_ENERGY = 15;
-export const GOAL_JOY = 5;
-export const KICKS = 5;
+
+/** Jogo da memória: 6 pares. Menos jogadas = mais alegria (perfeito = 6 jogadas). */
+export const MEMORY_PAIRS = 6;
+export const memoryReward = (moves: number) => ({
+  energia: -PLAY_ENERGY,
+  alegria: Math.max(8, Math.min(25, 25 - 2 * Math.max(0, moves - MEMORY_PAIRS - 2))),
+});
+
+/** Ache o diferente: rodadas com 9 Vicks, um com uma peça trocada. Acerto de primeira vale mais alegria. */
+export const ODD_ROUNDS = 6;
+export const oddReward = (hits: number) => ({ energia: -PLAY_ENERGY, alegria: Math.min(25, 4 + hits * 3.5) });
 
 /**
  * Chuva de frutas: pega frutas e desvia das pedras; na 3ª pedra acaba (vale o tempo que aguentou, recorde e ranking).

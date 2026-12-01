@@ -8,16 +8,17 @@ import { VicoinIcon } from "@/components/vicoin";
 import { cn } from "@/lib/cn";
 import { BODY_COLORS, type AvatarLook } from "@/lib/gamificacao/catalogo";
 import type { CatchBoard } from "@/lib/data/pet";
-import { BAR_INFO, CONSUMABLES, KICKS, PLAY_ENERGY, SLEEP_PER_HOUR, advance, expressionOf, minutesToFull, mood, type Bars, type Expression, type PetState } from "@/lib/gamificacao/pet";
-import { finishCatch, finishMatch, giveItem, toggleSleep, type PetResult } from "./actions";
+import { BAR_INFO, CONSUMABLES, PLAY_ENERGY, SLEEP_PER_HOUR, advance, expressionOf, minutesToFull, mood, type Bars, type Expression, type PetState } from "@/lib/gamificacao/pet";
+import { finishCatch, finishMemory, finishOdd, giveItem, toggleSleep, type PetResult } from "./actions";
 import { CatchGame } from "./catch-game";
+import { MemoryGame, OddOneGame } from "./calm-games";
 
 const fmtWait = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h${String(min % 60).padStart(2, "0")}` : `${min} min`);
 
-type Tab = "mercado" | "farmacia" | "brincar";
-type Game = "chute" | "frutas";
+type Tab = "mercado" | "farmacia" | "pocao" | "brincar";
+type Game = "memoria" | "diferente" | "frutas";
 
-export function PetRoom({ initial, look, balance, board }: { initial: PetState; look: AvatarLook; balance: number; board: CatchBoard }) {
+export function PetRoom({ initial, look, balance, board, potionsToday }: { initial: PetState; look: AvatarLook; balance: number; board: CatchBoard; potionsToday: string[] }) {
   const [pet, setPet] = useState(initial);
   const [coins, setCoins] = useState(balance);
   const [tab, setTab] = useState<Tab>("mercado");
@@ -25,7 +26,8 @@ export function PetRoom({ initial, look, balance, board }: { initial: PetState; 
   const [pending, start] = useTransition();
   const [lightsKey, setLightsKey] = useState(0);
   const [tip, setTip] = useState(false);
-  const [game, setGame] = useState<Game>("chute");
+  const [game, setGame] = useState<Game>("memoria");
+  const [usedToday, setUsedToday] = useState(() => new Set(potionsToday));
   const [reaction, setReaction] = useState<{ expr: Expression; treat?: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   // Com a tela aberta: na hora em que a energia chega a 100%, o Vicks acorda sozinho (mesma regra do servidor).
@@ -189,35 +191,50 @@ export function PetRoom({ initial, look, balance, board }: { initial: PetState; 
       </section>
 
       {/* Abas */}
-      <div className="grid grid-cols-3 gap-2" role="tablist">
+      <div className="grid grid-cols-4 gap-2" role="tablist">
         {(
           [
-            ["mercado", "🛒 Mercado"],
-            ["farmacia", "💊 Farmácia"],
-            ["brincar", "🎮 Brincar"],
-          ] as [Tab, string][]
-        ).map(([id, label]) => (
+            ["mercado", "🛒", "Mercado"],
+            ["farmacia", "💊", "Farmácia"],
+            ["pocao", "🧪", "Poções"],
+            ["brincar", "🎮", "Brincar"],
+          ] as [Tab, string, string][]
+        ).map(([id, emoji, label]) => (
           <button
             key={id}
             role="tab"
             aria-selected={tab === id}
             type="button"
             onClick={() => setTab(id)}
-            className={cn("min-h-12 rounded-xl px-1 text-sm font-bold", tab === id ? "bg-navy-800 text-white" : "border border-line bg-surface text-navy-800")}
+            className={cn("flex min-h-14 flex-col items-center justify-center rounded-xl px-1 text-xs font-bold", tab === id ? "bg-navy-800 text-white" : "border border-line bg-surface text-navy-800")}
           >
+            <span className="text-xl leading-none" aria-hidden>
+              {emoji}
+            </span>
             {label}
           </button>
         ))}
       </div>
 
       {tab !== "brincar" ? (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="space-y-3">
+        {tab === "pocao" && (
+          <p className="rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink-soft">
+            🧪 Poções resolvem um problema de uma vez, mas são mais caras e cada uma só pode ser usada <b className="text-navy-800">uma vez por dia</b>.
+          </p>
+        )}
+        <div className={cn("grid grid-cols-2 gap-3", tab === "pocao" ? "sm:grid-cols-3" : "sm:grid-cols-4")}>
           {CONSUMABLES.filter((c) => c.tipo === tab).map((c) => (
             <button
               key={c.slug}
               type="button"
-              disabled={pending || pet.sleeping || coins < c.preco || (c.cura === "machucado" && !pet.hurt) || (c.cura === "doente" && !pet.sick)}
-              onClick={() => run(() => giveItem(c.slug), c.preco, () => react(c.tipo === "mercado" ? { expr: "comendo", treat: c.emoji } : { expr: "remedio" }))}
+              disabled={pending || pet.sleeping || coins < c.preco || (c.cura === "machucado" && !pet.hurt) || (c.cura === "doente" && !pet.sick) || usedToday.has(c.slug)}
+              onClick={() =>
+                run(() => giveItem(c.slug), c.preco, () => {
+                  if (c.tipo === "pocao") setUsedToday((u) => new Set(u).add(c.slug));
+                  react(c.tipo === "mercado" ? { expr: "comendo", treat: c.emoji } : c.tipo === "pocao" ? { expr: "feliz" } : { expr: "remedio" });
+                })
+              }
               className="flex flex-col items-center rounded-2xl border border-line bg-surface p-3 text-center shadow-sm transition-transform hover:-translate-y-0.5 disabled:opacity-50"
             >
               <span className="text-4xl" aria-hidden>
@@ -225,7 +242,11 @@ export function PetRoom({ initial, look, balance, board }: { initial: PetState; 
               </span>
               <span className="mt-1 text-sm font-bold text-navy-800">{c.nome}</span>
               <span className="text-[11px] text-ink-soft">
-                {c.cura
+                {c.tipo === "pocao"
+                  ? usedToday.has(c.slug)
+                    ? "Usada hoje ✅ · volta amanhã"
+                    : `${c.descricao} · 1x por dia`
+                  : c.cura
                   ? (c.cura === "machucado" ? pet.hurt : pet.sick)
                     ? `Cura: ${c.cura} ✅`
                     : `Só quando estiver ${c.cura}`
@@ -239,14 +260,16 @@ export function PetRoom({ initial, look, balance, board }: { initial: PetState; 
             </button>
           ))}
         </div>
+        </div>
       ) : (
         <div className="space-y-3">
           {/* Escolha do jogo */}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             {(
               [
-                ["chute", "⚽", "Chute a gol", "Escolha o canto e vença o goleiro"],
-                ["frutas", "🍓", "Chuva de frutas", "Pegue as frutas e fuja das pedras"],
+                ["memoria", "🧠", "Memória", "Ache os pares de roupinhas"],
+                ["diferente", "🔍", "Ache o diferente", "Qual Vicks trocou a peça?"],
+                ["frutas", "🍓", "Chuva de frutas", "Pegue as frutas, fuja das pedras"],
               ] as [Game, string, string, string][]
             ).map(([id, emoji, name, hint]) => (
               <button
@@ -255,7 +278,7 @@ export function PetRoom({ initial, look, balance, board }: { initial: PetState; 
                 aria-pressed={game === id}
                 onClick={() => setGame(id)}
                 className={cn(
-                  "flex items-center gap-2 rounded-2xl border-2 p-3 text-left transition-colors",
+                  "flex flex-col items-center gap-1 rounded-2xl border-2 p-2 text-center transition-colors",
                   game === id ? "border-navy-800 bg-navy-800 text-white shadow" : "border-line bg-surface text-navy-800 hover:bg-mist",
                 )}
               >
@@ -269,8 +292,10 @@ export function PetRoom({ initial, look, balance, board }: { initial: PetState; 
               </button>
             ))}
           </div>
-          {game === "chute" ? (
-            <PenaltyGame disabled={!!playBlock} reason={playBlock} onFinish={(goals) => run(() => finishMatch(goals), 0, () => goals >= 2 && react({ expr: "feliz" }))} />
+          {game === "memoria" ? (
+            <MemoryGame look={look} disabled={!!playBlock} reason={playBlock} onFinish={(moves) => run(() => finishMemory(moves), 0, () => react({ expr: "feliz" }))} />
+          ) : game === "diferente" ? (
+            <OddOneGame look={look} disabled={!!playBlock} reason={playBlock} onFinish={(hits) => run(() => finishOdd(hits), 0, () => hits >= 3 && react({ expr: "feliz" }))} />
           ) : (
             <CatchGame
               look={look}
@@ -284,107 +309,5 @@ export function PetRoom({ initial, look, balance, board }: { initial: PetState; 
         </div>
       )}
     </div>
-  );
-}
-
-/** Chute a gol: o goleiro anda de um lado para o outro; escolha o canto e chute. 5 chutes por partida. */
-function PenaltyGame({ disabled, reason, onFinish }: { disabled: boolean; reason: string | null; onFinish: (goals: number) => void }) {
-  const [playing, setPlaying] = useState(false);
-  const [kicks, setKicks] = useState<boolean[]>([]);
-  const [shot, setShot] = useState<{ zone: number; goal: boolean } | null>(null);
-  const [keeper, setKeeper] = useState(0);
-  const t0 = useRef(0);
-  const frame = useRef(0);
-
-  useEffect(() => {
-    if (!playing) return;
-    t0.current = performance.now();
-    const loop = (t: number) => {
-      // Goleiro: vai e volta, com velocidade que muda um pouco (fica difícil prever).
-      const s = (t - t0.current) / 1000;
-      setKeeper(Math.sin(s * 2.6) * 0.75 + Math.sin(s * 5.3) * 0.25);
-      frame.current = requestAnimationFrame(loop);
-    };
-    frame.current = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(frame.current);
-  }, [playing]);
-
-  const kick = (zone: number) => {
-    if (shot) return;
-    const keeperZone = keeper < -0.33 ? -1 : keeper > 0.33 ? 1 : 0;
-    const goal = keeperZone !== zone;
-    setShot({ zone, goal });
-    setTimeout(() => {
-      const next = [...kicks, goal];
-      setKicks(next);
-      setShot(null);
-      if (next.length >= KICKS) {
-        setPlaying(false);
-        onFinish(next.filter(Boolean).length);
-      }
-    }, 900);
-  };
-
-  const goals = kicks.filter(Boolean).length;
-  return (
-    <section className="rounded-3xl bg-gradient-to-b from-[#2f9e57] to-[#1f7a40] p-4 text-white shadow-lg">
-      <div className="flex items-center justify-between text-sm font-semibold">
-        <span>⚽ Chute a gol</span>
-        <span>
-          {goals} {goals === 1 ? "gol" : "gols"} · chute {Math.min(kicks.length + 1, KICKS)}/{KICKS}
-        </span>
-      </div>
-
-      {/* Gol */}
-      <div className="relative mx-auto mt-3 h-32 max-w-sm rounded-t-lg border-4 border-b-0 border-white bg-[repeating-linear-gradient(45deg,rgba(255,255,255,.15)_0_6px,transparent_6px_12px)]">
-        <span
-          aria-hidden
-          className="absolute bottom-0 text-5xl transition-transform"
-          style={{ left: `calc(50% + ${keeper * 38}% - 1.5rem)` }}
-        >
-          🧤
-        </span>
-        {shot && (
-          <span aria-hidden className="absolute text-3xl" style={{ left: `calc(50% + ${shot.zone * 33}% - 1rem)`, top: "30%" }}>
-            ⚽
-          </span>
-        )}
-        {shot && (
-          <span className={cn("absolute inset-x-0 -top-1 text-center font-display text-2xl font-black drop-shadow", shot.goal ? "text-gold-500" : "text-white")}>
-            {shot.goal ? "GOOOL!" : "Defendeu!"}
-          </span>
-        )}
-      </div>
-      <div className="mx-auto h-10 max-w-sm border-t-4 border-white/70 text-center text-3xl">{!shot && playing && "⚽"}</div>
-
-      {playing ? (
-        <div className="mt-2 grid grid-cols-3 gap-2">
-          {[
-            [-1, "⬅️ Esquerda"],
-            [0, "⬆️ Meio"],
-            [1, "Direita ➡️"],
-          ].map(([z, label]) => (
-            <button key={z} type="button" disabled={!!shot} onClick={() => kick(z as number)} className="min-h-12 rounded-xl bg-white text-sm font-bold text-[#1f7a40] shadow disabled:opacity-60">
-              {label}
-            </button>
-          ))}
-        </div>
-      ) : (
-        <>
-          <button
-            type="button"
-            disabled={disabled}
-            onClick={() => {
-              setKicks([]);
-              setPlaying(true);
-            }}
-            className="mt-2 flex min-h-12 w-full items-center justify-center rounded-xl bg-gold-500 text-sm font-bold text-navy-950 shadow disabled:opacity-60"
-          >
-            {kicks.length ? "Jogar de novo" : "Começar partida"} · gasta {PLAY_ENERGY}% de energia
-          </button>
-          <p className="mt-2 text-center text-xs text-white/85">{reason ?? "Escolha o canto na hora certa, longe do goleiro. Cada gol deixa o Vicks mais feliz. A 1ª brincadeira do dia vale 2 Vicoins."}</p>
-        </>
-      )}
-    </section>
   );
 }

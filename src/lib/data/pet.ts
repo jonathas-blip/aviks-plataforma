@@ -1,6 +1,8 @@
 import "server-only";
 import { withUser, type Tx } from "@/lib/db";
-import { START, advance, careCoins, type PetState } from "@/lib/gamificacao/pet";
+import { CONSUMABLES, START, advance, careCoins, type PetState } from "@/lib/gamificacao/pet";
+
+const POTION_SLUGS = CONSUMABLES.filter((c) => c.tipo === "pocao").map((c) => c.slug);
 
 type Row = { fome: string; energia: string; alegria: string; saude: string; sleeping: boolean; hurt: boolean; sick: boolean; updated_at: Date };
 
@@ -92,4 +94,16 @@ export async function getCatchBoard(userId: string): Promise<CatchBoard> {
 
 export async function getCareReport(userId: string) {
   return withUser(userId, (tx) => readCareReport(tx, userId));
+}
+
+/** Poções já usadas hoje (dia de São Paulo): cada uma vale no máximo uma vez por dia. */
+export async function readPotionsToday(tx: Tx, userId: string): Promise<string[]> {
+  const rows = await tx<{ item_slug: string }[]>`select distinct item_slug from public.vicks_uses
+    where user_id = ${userId} and item_slug = any(${POTION_SLUGS})
+      and (created_at at time zone 'America/Sao_Paulo')::date = (now() at time zone 'America/Sao_Paulo')::date`;
+  return rows.map((r) => r.item_slug);
+}
+
+export async function getPotionsToday(userId: string) {
+  return withUser(userId, (tx) => readPotionsToday(tx, userId));
 }
