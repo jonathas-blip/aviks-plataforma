@@ -137,28 +137,32 @@ body {
 }
 
 /*
- * PDF do estudo (Imprimir → Salvar como PDF): folha A4 branca com margens, só o conteúdo, letra de livro
- * (não a do celular), sem fundos escuros nem sombras (no iPhone viravam "cantos pretos") e sem quebrar
- * caixas, títulos e imagens no meio da página.
+ * PDF do estudo (Imprimir → Salvar como PDF): folha A4 em bege envelhecido (a estética do app), com margens, só o
+ * conteúdo (sem menu, botões, "Concluído" nem o Vicks), letra de livro (não a do celular), sem fundos escuros nem
+ * sombras (no iPhone viravam "cantos pretos") e sem quebrar caixas, títulos e imagens no meio da página.
  */
-@page { size: A4; margin: 16mm 16mm 18mm; }
+@page { size: A4; margin: 16mm 16mm 18mm; background: #f3ead7; }
 @media print {
   html { font-size: 11.5px !important; }
-  html, body { background: #fff !important; color: #1b2430; }
+  html, body { background: #f3ead7 !important; color: #1b2430; }
   .print\:hidden, .fixed, [role="dialog"] { display: none !important; }
   * { box-shadow: none !important; text-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  main, main > div { padding: 0 !important; margin: 0 !important; max-width: none !important; min-height: 0 !important; }
+  main, main > div { padding: 0 !important; margin: 0 !important; max-width: none !important; min-height: 0 !important; background: transparent !important; }
   .paper-page { margin: 0 !important; padding: 0 !important; background: none !important; min-height: 0 !important; }
   .paper-page > article { max-width: none !important; margin: 0 !important; }
   /* Cabeçalho do caderno: claro, com filetes dourados (o bloco azul arredondado borrava os cantos). */
   .masthead { display: block !important; background: none !important; margin: 0 0 6mm !important; padding: 0 0 4mm !important; border-radius: 0 !important; border-bottom: 1.5px solid #c5a15b; }
   .masthead p:first-child { color: #183653 !important; }
-  /* Caixas: fundo claro e cantos retos; não quebram no meio quando cabem numa página. */
-  .paper-page aside, .paper-page blockquote, .paper-page figure, .paper-page table, .paper-page section { border-radius: 0 !important; background: #fff !important; break-inside: avoid; }
-  .paper-page section { break-inside: auto; }
+  /* Caixas: fundo um tom mais claro que a folha e cantos retos; não quebram no meio quando cabem numa página.
+     Texto branco de caixas escuras (ex.: "Professor de vida") vira escuro, senão some no papel. */
+  .paper-page aside, .paper-page blockquote, .paper-page figure, .paper-page table, .paper-page section { border-radius: 0 !important; background: #faf5ea !important; break-inside: avoid; }
+  .paper-page aside.bg-navy-800 { border: 1.5px solid #183653; }
+  .paper-page [class*="text-white"] { color: #1b2430 !important; }
+  .paper-page section { break-inside: auto; background: transparent !important; }
   .paper-page img { max-height: 85mm; width: auto !important; max-width: 100%; margin: 0 auto; display: block; border-radius: 0 !important; }
   .paper-page figcaption { text-align: center; }
-  .paper-page thead { background: #f1ece2 !important; color: #183653 !important; }
+  .paper-page thead { background: #ece2cc !important; color: #183653 !important; }
+  .paper-page iframe { display: none !important; }
   h1, h2, h3, h4 { break-after: avoid; }
   p, li { orphans: 3; widows: 3; }
   a { color: inherit !important; text-decoration: none !important; }

@@ -10,7 +10,7 @@ import type { Area } from "@/lib/data/plano";
 export function CompleteButton({ area, contentId, completed }: { area: Area; contentId: string; completed: boolean }) {
   const [pending, start] = useTransition();
   return (
-    <div className="mt-12 rounded-xl border-2 border-gold-500/70 bg-paper-2 px-5 py-6 text-center">
+    <div className="mt-12 rounded-xl border-2 border-gold-500/70 bg-paper-2 px-5 py-6 text-center print:hidden">
       {completed ? (
         <>
           <p className="flex items-center justify-center gap-2 font-display text-lg font-bold text-success">

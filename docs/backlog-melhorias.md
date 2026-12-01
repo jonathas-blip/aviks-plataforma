@@ -151,6 +151,9 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
 21. ✅ **Memória com relógio e recorde de velocidade (pedido de 01/12; no ar em 01/12)**: o relógio começa no primeiro toque e
    para no último par; recorde = menor tempo (empate: menos jogadas) em `vicks_memory_records`, ranking dos 10 mais rápidos
    (`vicks_memory_ranking`, migration `20261201000400`). Os Vicoins continuam pelas jogadas (`gameCoins.memoria`).
+22. ✅ **PDF em bege envelhecido e sem o botão Concluído (pedido de 01/12)**: `@page` e o corpo em `#f3ead7` (a folha inteira,
+   margens incluídas, no Chrome), caixas num bege mais claro; `CompleteButton` com `print:hidden`. Corrigido também: a caixa
+   "Professor de vida" do News (fundo azul, letra branca) saía em branco no PDF; agora a letra fica escura e a caixa ganha borda.
 20. ✅ **Dormir recupera saúde (pedido de 01/12, no ar em 01/12)**: dormindo, a saúde sobe 10/h (a energia, 40/h):
    um sono completo devolve ~25 de saúde. Com fome forte (< 25) o sono não recupera; pouca energia não pesa enquanto
    ele dorme; doença continua precisando de remédio (`SLEEP_HEALTH_PER_HOUR` em `src/lib/gamificacao/pet.ts`).
