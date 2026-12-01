@@ -4,7 +4,8 @@ import { memo, useEffect, useRef, useState } from "react";
 import { Avatar } from "@/components/avatar";
 import { cn } from "@/lib/cn";
 import type { AvatarLook } from "@/lib/gamificacao/catalogo";
-import type { TapBoard } from "@/lib/data/pet";
+import type { GameBoard } from "@/lib/data/pet";
+import { GameRanking, fmtTime as fmt } from "./game-ranking";
 import { DUEL_POINTS, PLAY_ENERGY, TAP_LIVES, TAP_MAX } from "@/lib/gamificacao/pet";
 
 /**
@@ -13,7 +14,6 @@ import { DUEL_POINTS, PLAY_ENERGY, TAP_LIVES, TAP_MAX } from "@/lib/gamificacao/
  * - Duelo com o Vicks: bolinha quicando; você defende o gol de baixo, o Vicks o de cima. Primeiro a 5 vence.
  */
 
-const fmt = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}min${String(s % 60).padStart(2, "0")}s` : `${s}s`);
 
 function StartButton({ disabled, again, onClick, label = "Começar" }: { disabled: boolean; again: boolean; onClick: () => void; label?: string }) {
   return (
@@ -38,7 +38,7 @@ const TAP_START: TapView = { drops: [], score: 0, lives: TAP_LIVES, seconds: 0, 
 const ARENA_H = 440;
 const SIZE = 56;
 
-export function TapGame({ board, disabled, reason, onFinish }: { board: TapBoard; disabled: boolean; reason: string | null; onFinish: (score: number, seconds: number) => void }) {
+export function TapGame({ board, disabled, reason, onFinish }: { board: GameBoard; disabled: boolean; reason: string | null; onFinish: (score: number, seconds: number) => void }) {
   const [playing, setPlaying] = useState(false);
   const [view, setView] = useState<TapView>(TAP_START);
   const [last, setLast] = useState<{ score: number; seconds: number; why: string } | null>(null);
@@ -162,38 +162,10 @@ export function TapGame({ board, disabled, reason, onFinish }: { board: TapBoard
           <p className="mt-2 text-center text-xs text-white/90">
             {reason ?? `Toque nas frutas, estrelas e moedas antes que cheguem ao chão. Cuidado com a 💣: tocou, perdeu! Fica cada vez mais rápido. A 1ª brincadeira do dia vale 2 Vicoins.`}
           </p>
-          <Ranking board={board} />
+          <GameRanking title="Ranking do Toque rápido" board={board} scoreLabel={(n) => `${n} pts`} />
         </>
       )}
     </section>
-  );
-}
-
-/** Ranking dos maiores placares entre todos os tutores (primeiro nome). */
-function Ranking({ board }: { board: TapBoard }) {
-  const medal = ["🥇", "🥈", "🥉"];
-  return (
-    <div className="mt-3 rounded-2xl bg-white/85 p-3">
-      <p className="text-center text-sm font-black text-navy-900">🏆 Ranking do Toque rápido</p>
-      {board.ranking.length === 0 ? (
-        <p className="mt-1 text-center text-xs text-navy-900/80">Ninguém jogou ainda. Seja o primeiro do ranking!</p>
-      ) : (
-        <ol className="mt-2 space-y-1">
-          {board.ranking.map((r) => (
-            <li key={r.pos} className={cn("flex items-center gap-2 rounded-lg px-2 py-1 text-sm", r.is_me ? "bg-gold-100 font-bold" : "")}>
-              <span className="w-6 text-center">{medal[r.pos - 1] ?? `${r.pos}º`}</span>
-              <span className="min-w-0 flex-1 truncate text-navy-900">
-                {r.nome}
-                {r.is_me && " (você)"}
-              </span>
-              <span className="text-xs text-navy-900/70">⏱ {fmt(r.best_seconds)}</span>
-              <span className="w-16 text-right font-bold text-navy-900">{r.best_score} pts</span>
-            </li>
-          ))}
-        </ol>
-      )}
-      <p className="mt-2 text-center text-[11px] text-navy-900/70">Chame os amigos para o Aviks e desafie o seu recorde!</p>
-    </div>
   );
 }
 
@@ -218,7 +190,7 @@ export function DuelGame({ look, disabled, reason, onFinish }: { look: AvatarLoo
   const [view, setView] = useState<DuelView>({ me: 0, vicks: 0, px: 0, vx: 0, bx: 0, by: 0, msg: "" });
   const [result, setResult] = useState<{ me: number; vicks: number } | null>(null);
   const arena = useRef<HTMLDivElement>(null);
-  const g = useRef({ w: 320, me: 0, vicks: 0, px: 120, vx: 120, bx: 150, by: 220, dx: 0, dy: 0, speed: 260, last: 0, serveAt: 0, msg: "", over: false });
+  const g = useRef({ w: 320, me: 0, vicks: 0, px: 120, vx: 120, bx: 150, by: 220, dx: 0, dy: 0, speed: 260, last: 0, serveAt: 0, msg: "", over: false, aiErr: 0 });
 
   const serve = (towardMe: boolean, now: number) => {
     const s = g.current;
@@ -241,7 +213,7 @@ export function DuelGame({ look, disabled, reason, onFinish }: { look: AvatarLoo
       s.last = now;
       s.w = arena.current?.clientWidth || s.w;
       // Vicks: segue a bolinha quando ela vai na direção dele, com limite de velocidade (dá para vencer!).
-      const target = s.dy < 0 ? s.bx + BALL / 2 - PADDLE_W / 2 : s.w / 2 - PADDLE_W / 2;
+      const target = s.dy < 0 ? s.bx + BALL / 2 - PADDLE_W / 2 + s.aiErr : s.w / 2 - PADDLE_W / 2;
       const aiSpeed = 210 + (s.me + s.vicks) * 12;
       s.vx += Math.max(-aiSpeed * dt, Math.min(aiSpeed * dt, target - s.vx));
       s.vx = Math.max(0, Math.min(s.w - PADDLE_W, s.vx));
@@ -258,7 +230,10 @@ export function DuelGame({ look, disabled, reason, onFinish }: { look: AvatarLoo
           if (!inY || s.bx + BALL < px || s.bx > px + PADDLE_W) return false;
           // Onde bateu na raquete decide o ângulo; cada rebatida acelera um pouco.
           const off = (s.bx + BALL / 2 - (px + PADDLE_W / 2)) / (PADDLE_W / 2);
-          const ang = off * 1.0;
+          // Um pouco de efeito aleatório: sem ele, a bola bate no meio e fica subindo e descendo reta para sempre.
+          const ang = Math.max(-1.1, Math.min(1.1, off + (Math.random() - 0.5) * 0.5));
+          // O Vicks erra um pouco a mira a cada rebatida (fica humano e dá para vencer).
+          s.aiErr = (Math.random() - 0.5) * 70;
           s.dx = Math.sin(ang);
           s.dy = down ? -Math.cos(ang) : Math.cos(ang);
           s.speed = Math.min(620, s.speed * 1.07);
@@ -297,7 +272,7 @@ export function DuelGame({ look, disabled, reason, onFinish }: { look: AvatarLoo
     const now = performance.now();
     // A arena está escondida antes de começar: mede pela caixa do jogo (menos o espaçamento interno).
     const w = (arena.current?.parentElement?.clientWidth ?? 352) - 32;
-    g.current = { w, me: 0, vicks: 0, px: w / 2 - PADDLE_W / 2, vx: w / 2 - PADDLE_W / 2, bx: 0, by: 0, dx: 0, dy: 0, speed: 270, last: now, serveAt: 0, msg: "Prepare-se!", over: false };
+    g.current = { w, me: 0, vicks: 0, px: w / 2 - PADDLE_W / 2, vx: w / 2 - PADDLE_W / 2, bx: 0, by: 0, dx: 0, dy: 0, speed: 270, last: now, serveAt: 0, msg: "Prepare-se!", over: false, aiErr: 0 };
     serve(Math.random() < 0.5, now);
     setResult(null);
     setPlaying(true);

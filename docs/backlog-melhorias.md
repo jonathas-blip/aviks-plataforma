@@ -133,6 +133,15 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
       letra menor (base 11,5 px), cabeçalho do caderno visível em versão clara (o bloco azul arredondado virava
       "cantos pretos"), caixas sem fundo nem cantos, imagens limitadas a 85 mm e sem quebrar caixas/títulos.
       Corrigido também: a regra antiga escondia todo `aside`/`header` e sumia com as caixas do estudo e o cabeçalho.
+19. ✅ **Jogos de ação e Ache o diferente com ranking (pedidos de 01/12; no ar em 01/12)**:
+   a) ✅ Sai a **Chuva de frutas** (a tabela `vicks_catch_records` fica guardada, sem uso). Entram em `vicks/action-games.tsx`:
+      **Toque rápido** (coisas boas caem cada vez mais rápido; tocar na 💣 acaba na hora; 3 coisas boas no chão também;
+      recorde e ranking em `vicks_tap_records`/`vicks_tap_ranking`) e **Duelo com o Vicks** (bolinha quicando, cada um
+      defende o seu gol, primeiro a 5; o Vicks tem limite de velocidade e erra um pouco a mira).
+   b) ✅ **Ache o diferente sem fim** ("foi bem legal"): relógio da partida, barra de tempo por rodada (15 s caindo até 5 s),
+      grade 9 → 12 → 16 → 20 Vicks, peça trocada cada vez mais discreta (roupa → chapéu/calça → calça/sapato →
+      sapato/acessório), 3 erros ou tempo esgotado = fim. Recorde = rodada mais alta (empate: menor tempo), ranking em
+      `vicks_odd_records`/`vicks_odd_ranking`. Rankings dos dois jogos no componente `vicks/game-ranking.tsx`.
 14. ✅ **Banner de campanha do Vicks (pedido de 22/11)** — ao entrar, aparece um banner da campanha do momento (troca a
    cada 1–2 meses). Agora: **Natal**, com fala engraçada ("O Papai Noel decidiu se juntar ao mundo Vicks!"), fotos de
    2 ou 3 kits de Natal da loja e convite para resgatar na loja. Tem a opção **"não mostrar de novo"** (a pessoa vê

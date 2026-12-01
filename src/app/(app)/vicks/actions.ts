@@ -6,7 +6,7 @@ import { getSessionContext } from "@/lib/auth";
 import { withUser } from "@/lib/db";
 import { readCareReport, readPet, readPotionsToday, savePet } from "@/lib/data/pet";
 import type { Tx } from "@/lib/db";
-import { BAR_INFO, CURED_HEALTH, DUEL_POINTS, MEMORY_PAIRS, ODD_ROUNDS, PLAY_ENERGY, TAP_MAX, apply, consumableBySlug, duelReward, hurtChance, memoryReward, oddReward, tapReward, type PetState } from "@/lib/gamificacao/pet";
+import { BAR_INFO, CURED_HEALTH, DUEL_POINTS, MEMORY_PAIRS, ODD_MAX, PLAY_ENERGY, TAP_MAX, apply, consumableBySlug, duelReward, hurtChance, memoryReward, oddReward, tapReward, type PetState } from "@/lib/gamificacao/pet";
 
 /** `earned`: Vicoins ganhos nesta ação (prêmio da brincadeira do dia). */
 export type PetResult = { ok: boolean; message: string; pet?: PetState; earned?: number; happy?: boolean };
@@ -172,9 +172,30 @@ export async function finishDuel(me: number, vicks: number): Promise<PetResult> 
   return finishCalm(duelReward(m, won), text, true);
 }
 
-/** Fim do "Ache o diferente": acertos de primeira viram alegria. */
-export async function finishOdd(hits: number): Promise<PetResult> {
-  const h = z.number().int().min(0).max(ODD_ROUNDS).parse(hits);
-  const text = h === ODD_ROUNDS ? `Olho de águia! Acertou as ${h} de primeira.` : `${h} de ${ODD_ROUNDS} de primeira. O Vicks se divertiu!`;
-  return finishCalm(oddReward(h), text, h >= 4);
+/** Fim do "Ache o diferente": a rodada alcançada vira alegria e, se for a melhor da pessoa, recorde e ranking. */
+export async function finishOdd(level: number, seconds = 0): Promise<PetResult> {
+  const lv = z.number().int().min(0).max(ODD_MAX).parse(level);
+  const sec = z.number().int().min(0).max(3600).parse(Math.round(seconds));
+  const ctx = await getSessionContext();
+  const r = await withUser(ctx.userId, async (tx) => {
+    const pet = await readPet(tx, ctx.userId);
+    const no = cannotPlay(pet);
+    if (no) return { ok: false, message: no };
+    const next: PetState = { ...pet, ...apply(pet, oddReward(lv)) };
+    const [prev] = await tx<{ best_level: number; best_seconds: number }[]>`select best_level, best_seconds from public.vicks_odd_records where user_id = ${ctx.userId}`;
+    // Melhor = rodada mais alta; na mesma rodada, o menor tempo.
+    const better = !prev || lv > prev.best_level || (lv === prev.best_level && lv > 0 && sec < prev.best_seconds);
+    await tx`insert into public.vicks_odd_records (user_id, best_level, best_seconds, games) values (${ctx.userId}, ${lv}, ${sec}, 1)
+      on conflict (user_id) do update set
+        best_level = case when ${better} then excluded.best_level else vicks_odd_records.best_level end,
+        best_seconds = case when ${better} then excluded.best_seconds else vicks_odd_records.best_seconds end,
+        games = vicks_odd_records.games + 1, updated_at = now()`;
+    const base = lv >= 10 ? `Rodada ${lv}! Olho de águia, o Vicks está impressionado.` : `Chegou à rodada ${lv}. O Vicks se divertiu!`;
+    const message = maybeHurt(next, pet.energia, better && lv > 0 ? `🏆 Novo recorde! ${base}` : base);
+    await savePet(tx, ctx.userId, next);
+    const earned = await countPlay(tx, ctx.userId);
+    return { ok: true, message: withCoins(message, earned), pet: next, earned, happy: lv >= 5 };
+  });
+  refresh();
+  return r;
 }

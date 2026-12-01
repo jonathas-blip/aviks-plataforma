@@ -166,9 +166,13 @@ export const memoryReward = (moves: number) => ({
   alegria: Math.max(8, Math.min(25, 25 - 2 * Math.max(0, moves - MEMORY_PAIRS - 2))),
 });
 
-/** Ache o diferente: rodadas com 9 Vicks, um com uma peça trocada. Acerto de primeira vale mais alegria. */
-export const ODD_ROUNDS = 6;
-export const oddReward = (hits: number) => ({ energia: -PLAY_ENERGY, alegria: Math.min(25, 4 + hits * 3.5) });
+/**
+ * Ache o diferente (sem fim): cada acerto aumenta a grade (9 → 20 Vicks), deixa a peça trocada mais discreta e
+ * encurta o tempo da rodada. Acaba quando o tempo esgota ou no ODD_LIVES-ésimo erro. Vale a rodada alcançada.
+ */
+export const ODD_LIVES = 3;
+export const ODD_MAX = 500;
+export const oddReward = (level: number) => ({ energia: -PLAY_ENERGY, alegria: Math.min(25, 4 + level * 2) });
 
 /**
  * Toque rápido: frutas, estrelas e Vicoins caem cada vez mais rápido e é preciso tocar em todas. Tocar numa bomba

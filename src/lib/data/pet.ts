@@ -79,16 +79,20 @@ export async function readCareReport(tx: Tx, userId: string): Promise<CareReport
   return { weekStart, score, coins: careCoins(score) };
 }
 
-export type TapRank = { pos: number; nome: string; best_score: number; best_seconds: number; is_me: boolean };
-export type TapBoard = { mine: { score: number; seconds: number } | null; ranking: TapRank[] };
+/** Ranking de um jogo: `score` é o placar (Toque rápido) ou a rodada alcançada (Ache o diferente). */
+export type GameRank = { pos: number; nome: string; score: number; seconds: number; is_me: boolean };
+export type GameBoard = { mine: { score: number; seconds: number } | null; ranking: GameRank[] };
 
-/** Recorde do Toque rápido da pessoa e o ranking geral (10 maiores placares). */
-export async function getTapBoard(userId: string): Promise<TapBoard> {
+/** Recorde da pessoa e os 10 melhores do Toque rápido e do Ache o diferente. */
+export async function getGameBoards(userId: string): Promise<{ tap: GameBoard; odd: GameBoard }> {
   return withUser(userId, async (tx) => {
-    const [r] = await tx<{ best_score: number; best_seconds: number }[]>`
-      select best_score, best_seconds from public.vicks_tap_records where user_id = ${userId}`;
-    const ranking = await tx<TapRank[]>`select * from public.vicks_tap_ranking()`;
-    return { mine: r ? { score: r.best_score, seconds: r.best_seconds } : null, ranking: [...ranking] };
+    const [t] = await tx<{ score: number; seconds: number }[]>`
+      select best_score as score, best_seconds as seconds from public.vicks_tap_records where user_id = ${userId}`;
+    const tr = await tx<GameRank[]>`select pos, nome, best_score as score, best_seconds as seconds, is_me from public.vicks_tap_ranking()`;
+    const [o] = await tx<{ score: number; seconds: number }[]>`
+      select best_level as score, best_seconds as seconds from public.vicks_odd_records where user_id = ${userId}`;
+    const or = await tx<GameRank[]>`select pos, nome, best_level as score, best_seconds as seconds, is_me from public.vicks_odd_ranking()`;
+    return { tap: { mine: t ?? null, ranking: [...tr] }, odd: { mine: o ?? null, ranking: [...or] } };
   });
 }
 

@@ -7,7 +7,7 @@ import { Avatar } from "@/components/avatar";
 import { VicoinIcon } from "@/components/vicoin";
 import { cn } from "@/lib/cn";
 import type { AvatarLook } from "@/lib/gamificacao/catalogo";
-import type { TapBoard } from "@/lib/data/pet";
+import type { GameBoard } from "@/lib/data/pet";
 import { BAR_INFO, CONSUMABLES, PLAY_ENERGY, SLEEP_PER_HOUR, advance, expressionOf, minutesToFull, mood, type Bars, type Expression, type PetState } from "@/lib/gamificacao/pet";
 import { finishDuel, finishMemory, finishOdd, finishTap, giveItem, toggleSleep, type PetResult } from "./actions";
 import { DuelGame, TapGame } from "./action-games";
@@ -18,7 +18,7 @@ const fmtWait = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h${String(
 type Tab = "mercado" | "farmacia" | "pocao" | "brincar";
 type Game = "toque" | "duelo" | "memoria" | "diferente";
 
-export function PetRoom({ initial, look, balance, board, potionsToday }: { initial: PetState; look: AvatarLook; balance: number; board: TapBoard; potionsToday: string[] }) {
+export function PetRoom({ initial, look, balance, boards, potionsToday }: { initial: PetState; look: AvatarLook; balance: number; boards: { tap: GameBoard; odd: GameBoard }; potionsToday: string[] }) {
   const [pet, setPet] = useState(initial);
   const [coins, setCoins] = useState(balance);
   const [tab, setTab] = useState<Tab>("mercado");
@@ -270,7 +270,7 @@ export function PetRoom({ initial, look, balance, board, potionsToday }: { initi
                 ["toque", "⚡", "Toque rápido", "Toque em tudo, menos na bomba"],
                 ["duelo", "🏓", "Duelo com o Vicks", "Defenda o seu gol"],
                 ["memoria", "🧠", "Memória", "Ache os pares de roupinhas"],
-                ["diferente", "🔍", "Ache o diferente", "Qual Vicks trocou a peça?"],
+                ["diferente", "🔍", "Ache o diferente", "Cada vez mais difícil, com ranking"],
               ] as [Game, string, string, string][]
             ).map(([id, emoji, name, hint]) => (
               <button
@@ -294,13 +294,13 @@ export function PetRoom({ initial, look, balance, board, potionsToday }: { initi
             ))}
           </div>
           {game === "toque" ? (
-            <TapGame board={board} disabled={!!playBlock} reason={playBlock} onFinish={(score, seconds) => run(() => finishTap(score, seconds), 0, () => score >= 15 && react({ expr: "feliz" }))} />
+            <TapGame board={boards.tap} disabled={!!playBlock} reason={playBlock} onFinish={(score, seconds) => run(() => finishTap(score, seconds), 0, () => score >= 15 && react({ expr: "feliz" }))} />
           ) : game === "duelo" ? (
             <DuelGame look={look} disabled={!!playBlock} reason={playBlock} onFinish={(me, vicks) => run(() => finishDuel(me, vicks), 0, () => react({ expr: "feliz" }))} />
           ) : game === "memoria" ? (
             <MemoryGame look={look} disabled={!!playBlock} reason={playBlock} onFinish={(moves) => run(() => finishMemory(moves), 0, () => react({ expr: "feliz" }))} />
           ) : (
-            <OddOneGame look={look} disabled={!!playBlock} reason={playBlock} onFinish={(hits) => run(() => finishOdd(hits), 0, () => hits >= 3 && react({ expr: "feliz" }))} />
+            <OddOneGame look={look} board={boards.odd} disabled={!!playBlock} reason={playBlock} onFinish={(level, seconds) => run(() => finishOdd(level, seconds), 0, () => level >= 5 && react({ expr: "feliz" }))} />
           )}
         </div>
       )}
