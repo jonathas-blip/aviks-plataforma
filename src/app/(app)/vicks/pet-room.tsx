@@ -18,7 +18,7 @@ const fmtWait = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h${String(
 type Tab = "mercado" | "farmacia" | "pocao" | "brincar";
 type Game = "toque" | "duelo" | "memoria" | "diferente";
 
-export function PetRoom({ initial, look, balance, boards, potionsToday, playCoinsToday }: { initial: PetState; look: AvatarLook; balance: number; boards: { tap: GameBoard; odd: GameBoard }; potionsToday: string[]; playCoinsToday: number }) {
+export function PetRoom({ initial, look, balance, boards, potionsToday, playCoinsToday }: { initial: PetState; look: AvatarLook; balance: number; boards: { tap: GameBoard; odd: GameBoard; memory: GameBoard }; potionsToday: string[]; playCoinsToday: number }) {
   const [pet, setPet] = useState(initial);
   const [coins, setCoins] = useState(balance);
   const [tab, setTab] = useState<Tab>("mercado");
@@ -317,7 +317,7 @@ export function PetRoom({ initial, look, balance, boards, potionsToday, playCoin
           ) : game === "duelo" ? (
             <DuelGame look={look} disabled={!!playBlock} reason={playBlock} onFinish={(me, vicks) => run(() => finishDuel(me, vicks), 0, () => react({ expr: "feliz" }))} />
           ) : game === "memoria" ? (
-            <MemoryGame look={look} disabled={!!playBlock} reason={playBlock} onFinish={(moves) => run(() => finishMemory(moves), 0, () => react({ expr: "feliz" }))} />
+            <MemoryGame look={look} board={boards.memory} disabled={!!playBlock} reason={playBlock} onFinish={(moves, seconds) => run(() => finishMemory(moves, seconds), 0, () => react({ expr: "feliz" }))} />
           ) : (
             <OddOneGame look={look} board={boards.odd} disabled={!!playBlock} reason={playBlock} onFinish={(level, seconds) => run(() => finishOdd(level, seconds), 0, () => level >= 5 && react({ expr: "feliz" }))} />
           )}

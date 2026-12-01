@@ -4,7 +4,8 @@ import type { GameBoard } from "@/lib/data/pet";
 export const fmtTime = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}min${String(s % 60).padStart(2, "0")}s` : `${s}s`);
 
 /** Os 10 melhores de um jogo entre todos os tutores (primeiro nome), com a linha da pessoa destacada. */
-export function GameRanking({ title, board, scoreLabel }: { title: string; board: GameBoard; scoreLabel: (score: number) => string }) {
+/** `byTime`: o tempo é o que vale (Memória); fica em destaque e o placar vai para o lado. */
+export function GameRanking({ title, board, scoreLabel, byTime = false }: { title: string; board: GameBoard; scoreLabel: (score: number) => string; byTime?: boolean }) {
   const medal = ["🥇", "🥈", "🥉"];
   return (
     <div className="mt-3 rounded-2xl bg-white/85 p-3">
@@ -20,8 +21,8 @@ export function GameRanking({ title, board, scoreLabel }: { title: string; board
                 {r.nome}
                 {r.is_me && " (você)"}
               </span>
-              <span className="text-xs text-navy-900/70">⏱ {fmtTime(r.seconds)}</span>
-              <span className="w-20 text-right font-bold text-navy-900">{scoreLabel(r.score)}</span>
+              <span className="text-xs text-navy-900/70">{byTime ? scoreLabel(r.score) : `⏱ ${fmtTime(r.seconds)}`}</span>
+              <span className="w-20 text-right font-bold text-navy-900">{byTime ? `⏱ ${fmtTime(r.seconds)}` : scoreLabel(r.score)}</span>
             </li>
           ))}
         </ol>

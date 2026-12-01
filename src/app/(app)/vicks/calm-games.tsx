@@ -63,14 +63,26 @@ function newDeck(look: AvatarLook): Card[] {
   return shuffle(faces.flatMap((f, pair) => [0, 1].map((k) => ({ id: pair * 2 + k, pair, look: f }))));
 }
 
-export function MemoryGame({ look, disabled, reason, onFinish }: { look: AvatarLook; disabled: boolean; reason: string | null; onFinish: (moves: number) => void }) {
+export function MemoryGame({ look, board, disabled, reason, onFinish }: { look: AvatarLook; board: GameBoard; disabled: boolean; reason: string | null; onFinish: (moves: number, seconds: number) => void }) {
   const [deck, setDeck] = useState<Card[] | null>(null);
   const [open, setOpen] = useState<number[]>([]);
   const [found, setFound] = useState<Set<number>>(new Set());
   const [moves, setMoves] = useState(0);
-  const [done, setDone] = useState<number | null>(null);
+  const [done, setDone] = useState<{ moves: number; seconds: number } | null>(null);
+  // Recorde de velocidade: menor tempo (null = ainda não tem).
+  const [best, setBest] = useState<number | null>(board.mine?.seconds ?? null);
+  // Relógio: começa no primeiro toque numa carta (dá tempo de se preparar) e para no último par.
+  const t0 = useRef(0);
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    if (!deck) return;
+    const id = setInterval(() => t0.current && setElapsed((performance.now() - t0.current) / 1000), 100);
+    return () => clearInterval(id);
+  }, [deck]);
 
   const start = () => {
+    t0.current = 0;
+    setElapsed(0);
     setDeck(newDeck(look));
     setOpen([]);
     setFound(new Set());
@@ -78,8 +90,10 @@ export function MemoryGame({ look, disabled, reason, onFinish }: { look: AvatarL
     setDone(null);
   };
 
-  const flip = (c: Card) => {
+  // now = e.timeStamp do toque (mesmo relógio do performance.now usado no relógio da tela).
+  const flip = (c: Card, now: number) => {
     if (!deck || open.length === 2 || open.includes(c.id) || found.has(c.pair)) return;
+    if (!t0.current) t0.current = now;
     const next = [...open, c.id];
     setOpen(next);
     if (next.length < 2) return;
@@ -91,9 +105,11 @@ export function MemoryGame({ look, disabled, reason, onFinish }: { look: AvatarL
       setFound(f);
       setOpen([]);
       if (f.size === MEMORY_PAIRS) {
-        setDone(m);
+        const seconds = Math.max(1, Math.round((now - t0.current) / 1000));
+        setDone({ moves: m, seconds });
+        setBest((b) => (b === null ? seconds : Math.min(b, seconds)));
         setDeck(null);
-        onFinish(m);
+        onFinish(m, seconds);
       }
     } else {
       setTimeout(() => setOpen([]), 900);
@@ -104,10 +120,12 @@ export function MemoryGame({ look, disabled, reason, onFinish }: { look: AvatarL
     <section className="rounded-3xl bg-gradient-to-b from-[#1f3f66] to-[#183653] p-4 text-white shadow-lg">
       <div className="flex items-center justify-between text-sm font-semibold">
         <span>🧠 Jogo da memória</span>
-        {deck && (
+        {deck ? (
           <span>
-            {found.size}/{MEMORY_PAIRS} pares · {moves} {moves === 1 ? "jogada" : "jogadas"}
+            {found.size}/{MEMORY_PAIRS} pares · {moves} {moves === 1 ? "jogada" : "jogadas"} · ⏱ {elapsed.toFixed(1)}s
           </span>
+        ) : (
+          <span>Recorde: {best === null ? "—" : fmtTime(best)}</span>
         )}
       </div>
 
@@ -119,7 +137,7 @@ export function MemoryGame({ look, disabled, reason, onFinish }: { look: AvatarL
               <button
                 key={c.id}
                 type="button"
-                onClick={() => flip(c)}
+                onClick={(e) => flip(c, e.timeStamp)}
                 aria-label={shown ? "Carta virada" : "Virar carta"}
                 className={cn(
                   "relative aspect-[3/4] overflow-hidden rounded-xl shadow transition-transform active:scale-95",
@@ -142,13 +160,15 @@ export function MemoryGame({ look, disabled, reason, onFinish }: { look: AvatarL
         <>
           {done !== null && (
             <p className="vicks-pop mt-3 rounded-xl bg-white/10 p-3 text-center text-sm">
-              🎉 Todos os pares em <b>{done}</b> jogadas! {done <= MEMORY_PAIRS + 2 ? "Memória de elefante!" : "Dá para fazer em menos?"}
+              🎉 Todos os pares em <b>{fmtTime(done.seconds)}</b> ({done.moves} jogadas)!{" "}
+              {done.seconds <= (board.mine?.seconds ?? Infinity) ? "🏆 Novo recorde de velocidade!" : best !== null ? `Seu recorde é ${fmtTime(best)}. Dá para ser mais rápido?` : ""}
             </p>
           )}
           <StartButton disabled={disabled} again={done !== null} onClick={start} />
           <p className="mt-2 text-center text-xs text-white/80">
-            {reason ?? `Vire duas cartas e ache o Vicks com a mesma roupa. São ${MEMORY_PAIRS} pares: quanto menos jogadas, mais alegria.`}
+            {reason ?? `Vire duas cartas e ache o Vicks com a mesma roupa. O relógio começa no primeiro toque: acerte os ${MEMORY_PAIRS} pares o mais rápido que conseguir. Menos jogadas também valem mais Vicoins.`}
           </p>
+          <GameRanking title="Ranking da Memória (mais rápidos)" board={board} scoreLabel={(n) => `${n} jogadas`} byTime />
         </>
       )}
     </section>

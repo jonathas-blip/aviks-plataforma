@@ -83,8 +83,8 @@ export async function readCareReport(tx: Tx, userId: string): Promise<CareReport
 export type GameRank = { pos: number; nome: string; score: number; seconds: number; is_me: boolean };
 export type GameBoard = { mine: { score: number; seconds: number } | null; ranking: GameRank[] };
 
-/** Recorde da pessoa e os 10 melhores do Toque rápido e do Ache o diferente. */
-export async function getGameBoards(userId: string): Promise<{ tap: GameBoard; odd: GameBoard }> {
+/** Recorde da pessoa e os 10 melhores do Toque rápido, do Ache o diferente e da Memória (por tempo). */
+export async function getGameBoards(userId: string): Promise<{ tap: GameBoard; odd: GameBoard; memory: GameBoard }> {
   return withUser(userId, async (tx) => {
     const [t] = await tx<{ score: number; seconds: number }[]>`
       select best_score as score, best_seconds as seconds from public.vicks_tap_records where user_id = ${userId}`;
@@ -92,7 +92,11 @@ export async function getGameBoards(userId: string): Promise<{ tap: GameBoard; o
     const [o] = await tx<{ score: number; seconds: number }[]>`
       select best_level as score, best_seconds as seconds from public.vicks_odd_records where user_id = ${userId}`;
     const or = await tx<GameRank[]>`select pos, nome, best_level as score, best_seconds as seconds, is_me from public.vicks_odd_ranking()`;
-    return { tap: { mine: t ?? null, ranking: [...tr] }, odd: { mine: o ?? null, ranking: [...or] } };
+    // Memória: o recorde é o MENOR tempo; `score` aqui são as jogadas da partida mais rápida.
+    const [m] = await tx<{ score: number; seconds: number }[]>`
+      select best_moves as score, best_seconds as seconds from public.vicks_memory_records where user_id = ${userId}`;
+    const mr = await tx<GameRank[]>`select pos, nome, best_moves as score, best_seconds as seconds, is_me from public.vicks_memory_ranking()`;
+    return { tap: { mine: t ?? null, ranking: [...tr] }, odd: { mine: o ?? null, ranking: [...or] }, memory: { mine: m ?? null, ranking: [...mr] } };
   });
 }
 

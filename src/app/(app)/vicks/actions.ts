@@ -167,11 +167,37 @@ async function finishCalm(delta: Partial<Record<"fome" | "energia" | "alegria" |
   return r;
 }
 
-/** Fim do jogo da memória (6 pares): quanto menos jogadas, mais alegria. */
-export async function finishMemory(moves: number): Promise<PetResult> {
+/**
+ * Fim do jogo da memória (6 pares): menos jogadas = mais alegria (e Vicoins); o tempo vira recorde de velocidade
+ * (menor tempo; no empate, menos jogadas) e entra no ranking.
+ */
+export async function finishMemory(moves: number, seconds = 0): Promise<PetResult> {
   const m = z.number().int().min(MEMORY_PAIRS).max(200).parse(moves);
-  const text = m <= MEMORY_PAIRS + 2 ? `Memória de elefante! ${m} jogadas, o Vicks ficou impressionado.` : `Achou os ${MEMORY_PAIRS} pares em ${m} jogadas! O Vicks adorou.`;
-  return finishCalm(memoryReward(m), text, m <= MEMORY_PAIRS + 6, gameCoins.memoria(m));
+  const sec = z.number().int().min(0).max(3600).parse(Math.round(seconds));
+  const ctx = await getSessionContext();
+  const r = await withUser(ctx.userId, async (tx) => {
+    const pet = await readPet(tx, ctx.userId);
+    const no = cannotPlay(pet);
+    if (no) return { ok: false, message: no };
+    const next: PetState = { ...pet, ...apply(pet, memoryReward(m)) };
+    let record = false;
+    if (sec >= 1) {
+      const [prev] = await tx<{ best_seconds: number; best_moves: number }[]>`select best_seconds, best_moves from public.vicks_memory_records where user_id = ${ctx.userId}`;
+      record = !prev || sec < prev.best_seconds || (sec === prev.best_seconds && m < prev.best_moves);
+      await tx`insert into public.vicks_memory_records (user_id, best_seconds, best_moves, games) values (${ctx.userId}, ${sec}, ${m}, 1)
+        on conflict (user_id) do update set
+          best_seconds = case when ${record} then excluded.best_seconds else vicks_memory_records.best_seconds end,
+          best_moves = case when ${record} then excluded.best_moves else vicks_memory_records.best_moves end,
+          games = vicks_memory_records.games + 1, updated_at = now()`;
+    }
+    const base = m <= MEMORY_PAIRS + 2 ? `Memória de elefante! ${m} jogadas em ${sec}s.` : `Achou os ${MEMORY_PAIRS} pares em ${sec}s (${m} jogadas)! O Vicks adorou.`;
+    const message = maybeHurt(next, pet.energia, record ? `🏆 Novo recorde de velocidade: ${sec}s! ${base}` : base);
+    await savePet(tx, ctx.userId, next);
+    const pay = await countPlay(tx, ctx.userId, gameCoins.memoria(m));
+    return { ok: true, message: withCoins(message, pay), pet: next, earned: pay.paid, happy: m <= MEMORY_PAIRS + 6 };
+  });
+  refresh();
+  return r;
 }
 
 /** Fim do Duelo com o Vicks (primeiro a DUEL_POINTS): cada ponto seu vira alegria, e vencer vale um bônus. */
