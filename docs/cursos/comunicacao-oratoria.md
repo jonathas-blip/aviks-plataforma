@@ -65,9 +65,9 @@ Objetivo: entender o nervosismo, usá-lo a favor e ganhar confiança com preparo
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 02-01 | Por que dá frio na barriga (e por que é normal) | a confirmar (Stanford GSB — Matt Abrahams) | — |
-| 02-02 | Técnicas para acalmar o corpo antes e durante a fala | a confirmar (Stanford GSB / HBR) | — |
-| 02-03 | Preparação e ensaio: o segredo de quem parece natural | a confirmar (TED — Chris Anderson) | — |
+| 02-01 | Por que dá frio na barriga (e por que é normal) | [3 Techniques for Managing Speaking Anxiety — Matt Abrahams](https://www.youtube.com/watch?v=5naThX63pF0) (Think Fast Talk Smart, 10:40, EN) | inteiro |
+| 02-02 | Técnicas para acalmar o corpo antes e durante a fala | [The Mind and Body of Anxiety Management](https://www.youtube.com/watch?v=xSCxcVGjInU) (Stanford GSB, 12:21, EN) | inteiro |
+| 02-03 | Preparação e ensaio: o segredo de quem parece natural | [TED's secret to great public speaking — Chris Anderson](https://www.youtube.com/watch?v=-FOCpMAww28) (TED, 7:57, EN) | inteiro |
 | 02-04 | Falar de improviso: responder bem sem ter preparado | a confirmar (Stanford GSB — "Think Fast, Talk Smart") | — |
 | 02-05 | Lidar com branco, erro e pergunta difícil | a confirmar (Stanford GSB / Insper) | — |
 
@@ -76,7 +76,7 @@ Objetivo: organizar uma fala com começo, meio e fim, contar histórias e usar s
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 03-01 | Estrutura de uma boa fala: abertura, mensagem central e fecho | a confirmar (TED — Chris Anderson) | — |
+| 03-01 | Estrutura de uma boa fala: abertura, mensagem central e fecho | a confirmar (o TED de Chris Anderson já foi usado na 02-03; ver TED-Ed `kcoch-Mpgls` ou outro) | — |
 | 03-02 | Contar histórias que prendem a atenção | a confirmar (Stanford GSB / Wharton) | — |
 | 03-03 | Slides que ajudam (e os que atrapalham) | a confirmar (HBR / FGV) | — |
 | 03-04 | Apresentar números e resultados para a diretoria | a confirmar (HBR / Insper) | — |
@@ -123,7 +123,7 @@ módulo; registrar aqui o ponto de parada.
 | Aula | Status |
 |---|---|
 | 01-01 a 01-05 | prontas (30/11/2026); curso ativado em COURSES e pasta ligada ao sincronizador |
-| 02-01 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 02-01 a 02-03 | prontas (01/12/2026); vídeos conferidos pela YouTube Data API |
+| 02-04 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (30/11/2026):** Módulo 01 completo. Próximo: aula 02-01. Janela de 11% → ~42% nesta rodada
-(Vendas fechado + Módulo 01 de Comunicação; 4 produções juntas).
+**Ponto de parada (01/12/2026):** 02-01 a 02-03 no ar. **Próxima: aula 02-04.** Candidatos achados em 01/12 (conferir na produção): `UZ__0sD0Og4` Quick Thinks (Think Fast Talk Smart, 10:01), `z6xJt7iivvI` 9 Ways to Hack Presentation Anxiety (Stanford GSB, 1:07), `ABGHZV4JajQ` 6 Ways to Look More Confident (HBR, 3:16, com capítulos).
