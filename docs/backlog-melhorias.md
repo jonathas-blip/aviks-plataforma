@@ -162,6 +162,11 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    camada fixa bege (`body::before`, repetida em cada folha) cobre a página, com o conteúdo por cima (`body > *` z-index 1).
    A letra branca da caixa usava `!text-white` (utilitário importante vence o CSS de impressão): ganhou `print:!text-[#1b2430]`.
    O cabeçalho azul do News ganhou a classe `masthead` (fica claro no PDF, como o do caderno bíblico).
+23. ✅ **Vicks mais tranquilo de cuidar (pedido de 02/12, "não dou conta, teria que olhar o tempo todo")**: UMA visita por dia
+   basta. Fome 2,5/h acordado (1/h dormindo), alegria 1,2/h (0,3/h), energia 2/h; saúde só cai com descuido forte
+   (fome < 20, energia < 10, alegria < 15) e mais devagar. **Dorme sozinho** quando a energia fica abaixo de 15 (`AUTO_SLEEP_AT`)
+   e acorda sozinho em 100%. Simulação de 7 dias: 1 visita/dia (comida + 1 partida) → nunca adoece, saúde mínima 98;
+   1 visita a cada 2 dias → adoece pouco; abandono → adoece no 2º/3º dia.
 20. ✅ **Dormir recupera saúde (pedido de 01/12, no ar em 01/12)**: dormindo, a saúde sobe 10/h (a energia, 40/h):
    um sono completo devolve ~25 de saúde. Com fome forte (< 25) o sono não recupera; pouca energia não pesa enquanto
    ele dorme; doença continua precisando de remédio (`SLEEP_HEALTH_PER_HOUR` em `src/lib/gamificacao/pet.ts`).

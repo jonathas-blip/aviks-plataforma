@@ -180,7 +180,7 @@ export function PetRoom({ initial, look, balance, boards, potionsToday, playCoin
         <p className={cn("mt-2 text-center text-xs", pet.sleeping ? "text-white/80" : "text-navy-900/70")}>
           {pet.sleeping
             ? `😴 Dormindo: +${SLEEP_PER_HOUR} de energia e +${SLEEP_HEALTH_PER_HOUR} de saúde por hora · acorda sozinho em ~${fmtWait(minutesToFull(pet.energia))}`
-            : `O sono recupera ${SLEEP_PER_HOUR} de energia e ${SLEEP_HEALTH_PER_HOUR} de saúde por hora. Ele acorda sozinho quando a energia chega a 100%.`}
+            : `O sono recupera ${SLEEP_PER_HOUR} de energia e ${SLEEP_HEALTH_PER_HOUR} de saúde por hora. Quando cansa, ele dorme sozinho, e acorda sozinho com a energia em 100%. Uma visitinha por dia já basta!`}
         </p>
         {msg?.ok && msg.earned ? (
           <p role="status" className="vicks-pop mt-2 rounded-lg bg-gold-500 px-3 py-2 text-center text-sm font-bold text-navy-950">

@@ -1,10 +1,11 @@
 /**
  * Vicks bichinho virtual: quatro barras de 0 a 100 que mudam com o tempo e com os cuidados.
- * Ritmo pensado para 3 visitas por dia (manhã, almoço, noite), com desafio mas sem tomar o dia da pessoa:
- * - Fome (100 = de barriga cheia): cai 6/h acordado e 2/h dormindo (~2 refeições por dia). Comida do mercado repõe.
- * - Energia: cai 4/h acordado e sobe 40/h dormindo (vazia → cheia em 2h30). Brincar gasta 15: precisa dormir todo dia.
- *   Acorda sozinho quando a energia chega a 100% (ou antes, se a pessoa acordar).
- * - Alegria: cai 4/h acordado e 1/h dormindo (~3 brincadeiras por dia). Brincar (grátis) e algumas comidas repõem.
+ * Ritmo (revisto em 02/12, "não dou conta de cuidar do Vicks"): UMA visita por dia basta para ele ficar bem; duas
+ * deixam ele ótimo. Nada exige olhar o Vicks o tempo todo:
+ * - Fome (100 = de barriga cheia): cai 2,5/h acordado e 1/h dormindo (~1 refeição boa por dia). Comida repõe.
+ * - Energia: cai 2/h acordado e sobe 40/h dormindo. Brincar gasta 15. DORME SOZINHO quando a energia fica abaixo
+ *   de AUTO_SLEEP_AT e acorda sozinho quando chega a 100% (a pessoa também pode pôr para dormir ou acordar).
+ * - Alegria: cai 1,2/h acordado e 0,3/h dormindo (~1 brincadeira por dia). Brincar e algumas comidas repõem.
  * - Saúde: cai com descuido (fome, sem dormir, sem brincar) e volta sozinha quando ele está bem cuidado.
  *   Dormir também recupera saúde, num ritmo menor que o da energia (10/h contra 40/h: um sono completo, de
  *   vazio a cheio, devolve ~25 de saúde). Com fome forte, o sono não recupera.
@@ -61,6 +62,8 @@ export const consumableBySlug = (slug: string) => CONSUMABLES.find((c) => c.slug
 export const START: Bars = { fome: 80, energia: 80, alegria: 80, saude: 100 };
 /** Saúde abaixo disto = doente. Ao tomar o remédio, a saúde volta a pelo menos CURED_HEALTH (para não recair na hora). */
 export const SICK_AT = 30;
+/** Abaixo disto (acordado), o Vicks cai no sono sozinho: a pessoa não precisa lembrar de pôr para dormir. */
+export const AUTO_SLEEP_AT = 15;
 /** Sono: 40 pontos de energia por hora (barra vazia enche em 2h30). Acorda sozinho com a energia em 100%. */
 export const SLEEP_PER_HOUR = 40;
 /** Sono também recupera saúde, em proporção menor que a energia (1/4): 10 pontos por hora. */
@@ -88,20 +91,22 @@ export function advance(s: PetState, now = new Date(), onHour?: (at: Date, hours
     const asleep = sleeping;
     if (asleep && b.energia + SLEEP_PER_HOUR * step >= 100) step = Math.max((100 - b.energia) / SLEEP_PER_HOUR, 1 / 60);
     step = Math.min(step, h);
-    b.fome -= (asleep ? 2 : 6) * step;
-    b.alegria -= ((asleep ? 1 : 4) + (s.hurt ? 3 : 0) + (sick ? 3 : 0)) * step;
-    b.energia += (asleep ? SLEEP_PER_HOUR : -4) * step;
+    b.fome -= (asleep ? 1 : 2.5) * step;
+    b.alegria -= ((asleep ? 0.3 : 1.2) + (s.hurt ? 1.5 : 0) + (sick ? 1.5 : 0)) * step;
+    b.energia += (asleep ? SLEEP_PER_HOUR : -2) * step;
     if (asleep) {
       // Dormindo: o sono recupera saúde (exceto com fome forte, que continua fazendo mal). Pouca energia não pesa:
       // ele já está descansando.
-      b.saude += b.fome < 25 ? -2.5 * step : SLEEP_HEALTH_PER_HOUR * step;
+      b.saude += b.fome < 20 ? -1.5 * step : SLEEP_HEALTH_PER_HOUR * step;
     } else {
-      const bad = (b.fome < 25 ? 2.5 : 0) + (b.energia < 15 ? 1.5 : 0) + (b.alegria < 20 ? 1.5 : 0) + (sick ? 1 : 0);
+      const bad = (b.fome < 20 ? 1.5 : 0) + (b.energia < 10 ? 1 : 0) + (b.alegria < 15 ? 1 : 0) + (sick ? 0.5 : 0);
       b.saude += bad ? -bad * step : b.fome > 50 && b.energia > 40 && b.alegria > 40 ? 1.5 * step : 0;
     }
     for (const k of Object.keys(b) as (keyof Bars)[]) b[k] = clamp(b[k]);
     if (b.saude < SICK_AT) sick = true;
     if (asleep && b.energia >= 100) sleeping = false;
+    // Cansado demais: dorme sozinho (doente ou machucado também dorme; o sono ajuda).
+    if (!asleep && b.energia < AUTO_SLEEP_AT) sleeping = true;
     onHour?.(new Date(at), step, wellbeing(b, sick, s.hurt));
     at += step * 3_600_000;
     h -= step;
