@@ -57,17 +57,17 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    - Bíblia (publicado até Lucas 10; próximo: Lucas 11, depois Atos 1–28; só uma sessão por dia). 66 estudos no ar
      em 21/11 — Provérbios 1–31, Eclesiastes 1–12, Cânticos 1–8, Isaías 9, Mateus 1–2, Lucas 1–10, João 1, Salmo 90.
      Texto bíblico de Lucas 11–24 e Atos 1–28 já está em `content/biblia/blivre.json`.
-9. 🔨 **Curso "Claude do básico ao avançado"** (21/11): plano aprovado em `docs/cursos/claude-basico-avancado.md`
+9. ✅ **Curso "Claude do básico ao avançado"** (21/11): plano aprovado em `docs/cursos/claude-basico-avancado.md`
    — **6 módulos × 5 aulas de ~20–25 min (~30 dias)**, regra do usuário para cursos livres que não são de nível
    pós-graduação. Ligado à plataforma: trilha `claude` (migration `20261121000600_curso_claude.sql`), opção em
    `COURSES`, caixa em Meus Cursos, página `/cursos/claude`, `syncFormacao` de `content/cursos/claude`.
-   **Módulos 01 a 05 e aulas 06-01 a 06-04 no ar (29 aulas)**, vídeos oficiais da Anthropic/Claude conferidos (21/11, 30/11, 01/12 e 02/12). **Próxima: 06-05 (última); depois a vaga vai para Liderança e gestão.**
+   ✅ **CURSO COMPLETO em 02/12: 30 aulas no ar (Módulos 01 a 06)**, vídeos oficiais da Anthropic/Claude conferidos. **A vaga do Claude na rodada passa para Liderança e gestão (item 10).**
    Candidatos já achados nos canais oficiais (IDs na tabela do plano) para quase todas as aulas.
 10. 🔨 Mais cursos iniciais — **22/11: quando Vendas para Estética terminar (faltam 06-04 e 06-05), a vaga dela na
    rodada passa para Comunicação e oratória**, depois Liderança e gestão e por último Finanças pessoais (um curso novo por vez; o Claude segue
    junto até o fim). Planos aprovados em 21/11 e cursos no ar como **"em breve"**: **Finanças pessoais**
    (`docs/cursos/financas-pessoais.md`), **Liderança e gestão** (`lideranca-gestao.md`) e **Comunicação e oratória**
-   (`comunicacao-oratoria.md`; **Comunicação em produção: Módulos 01 e 02 e aulas 03-01 a 03-04 no ar (02/12), próxima 03-05**), cada um com 6 módulos × 5 aulas de ~30 min (~30 dias), mesmo formato de Vendas.
+   (`comunicacao-oratoria.md`; **Comunicação em produção: Módulos 01 a 03 e aulas 04-01 e 04-02 no ar (02/12), próxima 04-03**; **Liderança e gestão é o próximo curso novo (vaga do Claude, completo em 02/12)**), cada um com 6 módulos × 5 aulas de ~30 min (~30 dias), mesmo formato de Vendas.
    Ligados: trilhas por migration (`20261121000700_cursos_livres_planejados.sql`), `COURSES` com `ativo: false`,
    caixas em Meus Cursos e páginas `/cursos/<slug>` com o plano (dados em `src/lib/cursos-planejados.ts`).
    Vídeos: fonte preferida por aula no plano; links a conferir na produção. **Fila de produção: depois do curso do

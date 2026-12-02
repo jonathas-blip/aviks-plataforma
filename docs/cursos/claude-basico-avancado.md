@@ -121,7 +121,7 @@ Objetivo: escolher o modelo certo e conhecer o Claude que age por você: conecto
 | 06-02 | Conectores: e-mail, agenda e arquivos | [Getting started with connectors in Claude.ai](https://www.youtube.com/watch?v=_jjSS0qGFbI) (Anthropic, 3:44, EN) | inteiro |
 | 06-03 | Habilidades (skills): ensinar seu jeito de trabalhar | [Claude Agent Skills Explained](https://www.youtube.com/watch?v=fOxC44g8vig) (Anthropic, 3:15, EN) | 0:00–1:08 (capítulos "Introducing" e "How Agent Skills work") |
 | 06-04 | O Claude que age por você: navegador, computador e Claude Code | [Let Claude handle work in your browser](https://www.youtube.com/watch?v=rBJnWMD0Pho) (Anthropic, 1:36, EN) | inteiro |
-| 06-05 | Ética, segurança e o futuro do trabalho com IA | a confirmar | — |
+| 06-05 | Ética, segurança e o futuro do trabalho com IA | [The Societal Impacts of AI](https://www.youtube.com/watch?v=02nFRuEo0bc) (Anthropic, 8:07, EN) | inteiro |
 
 **Candidatos já encontrados nos canais oficiais (conferir título, duração e capítulos ao produzir; 21/11/2026):**
 02-02 `2YCaBqP8muw` AI Fluency Lição 7: técnicas eficazes de prompting (11:55) · 02-04 `DmgujoZ1mmk` AI Fluency
@@ -147,6 +147,6 @@ Cada aula ≈ 20–30 min (ver orçamento acima; o Módulo 01 ficou com ~20–23
 | 05-01 a 05-03 | prontas e publicadas em 01/12/2026 (vídeos oficiais conferidos pela YouTube Data API; 19–23 min cada) |
 | 05-04 a 06-01 | prontas e publicadas em 01/12/2026, 2ª rodada (vídeos oficiais conferidos pela YouTube Data API; 18–20 min cada) |
 | 06-02 a 06-04 | prontas e publicadas em 02/12/2026 (vídeos oficiais conferidos pela YouTube Data API; 18–20 min cada) |
-| 06-05 | a escrever |
+| 06-05 | pronta e publicada em 02/12/2026 (vídeo oficial conferido pela YouTube Data API) |
 
-**Ponto de parada (02/12/2026):** 06-02 a 06-04 no ar (29 aulas). **Próxima: 06-05, a última do curso** (candidato `02nFRuEo0bc` Os impactos sociais da IA, 8:07, a conferir; alternativa conferida em 01/12: `jVbGX7zJHi8` "There's hope in hard questions", Claude, 1:31). Depois dela o curso fica completo e a vaga passa para o próximo da fila do item 10 do backlog (Liderança e gestão).
+**Ponto de parada (02/12/2026, 2ª rodada): CURSO COMPLETO** — 30 aulas no ar (6 módulos × 5). A vaga do Claude na rodada passa para o próximo curso da fila do item 10 do backlog: **Liderança e gestão** (ligar o curso como o backlog descreve antes de publicar a 01-01).

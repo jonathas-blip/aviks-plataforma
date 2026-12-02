@@ -80,15 +80,15 @@ Objetivo: organizar uma fala com começo, meio e fim, contar histórias e usar s
 | 03-02 | Contar histórias que prendem a atenção | [The Secret to Telling a Great Story — in Less Than 60 Seconds — Jenny Hoyos](https://www.youtube.com/watch?v=ZmNpeXTj2c4) (TED, 4:00, EN) | inteiro |
 | 03-03 | Slides que ajudam (e os que atrapalham) | [How to effectively use visuals in your presentation](https://www.youtube.com/watch?v=bw5tzcoEG88) (TED-Ed, Public Speaking 101 ep. 11, 4:59, EN) | inteiro |
 | 03-04 | Apresentar números e resultados para a diretoria | [Telling Stories with Data in 3 Steps — Scott Berinato](https://www.youtube.com/watch?v=r5_34YnCmMY) (HBR, 4:47, EN) | inteiro |
-| 03-05 | Falar em reuniões, vídeo-chamadas e para pequenos grupos | a confirmar (HBR / Senac) | — |
+| 03-05 | Falar em reuniões, vídeo-chamadas e para pequenos grupos | [How to Speak up in Meetings (and When to Hold Back)](https://www.youtube.com/watch?v=T6_XAqPiDg0) (HBR, 2:56, EN) | inteiro |
 
 ### Módulo 04 — Escrever com clareza
 Objetivo: escrever e-mails, mensagens e textos profissionais claros, curtos e corretos.
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 04-01 | A regra de ouro: o leitor primeiro (e o mais importante no começo) | a confirmar (HBR / FGV) | — |
-| 04-02 | E-mails profissionais que são lidos e respondidos | a confirmar (Senac / Sebrae) | — |
+| 04-01 | A regra de ouro: o leitor primeiro (e o mais importante no começo) | [How to Write Email with Military Precision](https://www.youtube.com/watch?v=LBNF6l2n3YM) (HBR, 4:02, EN) | inteiro |
+| 04-02 | E-mails profissionais que são lidos e respondidos | [8 Email Etiquette Tips](https://www.youtube.com/watch?v=1XctnF7C74s) (HBR e Jeff Su, 7:01, EN) | inteiro |
 | 04-03 | WhatsApp e mensagens no trabalho: tom, áudio ou texto | a confirmar (Sebrae) | — |
 | 04-04 | Relatórios e resumos executivos | a confirmar (FGV / Insper) | — |
 | 04-05 | Revisar: cortar, simplificar e corrigir (com ajuda da IA) | a confirmar (USP / FGV) | — |
@@ -126,6 +126,7 @@ módulo; registrar aqui o ponto de parada.
 | 02-01 a 02-05 | prontas (01/12/2026, duas rodadas); vídeos conferidos pela YouTube Data API |
 | 03-01 | pronta (01/12/2026); vídeo TED-Ed conferido |
 | 03-02 a 03-04 | prontas (02/12/2026); vídeos TED, TED-Ed e HBR conferidos pela YouTube Data API |
-| 03-05 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 03-05, 04-01 e 04-02 | prontas (02/12/2026, 2ª rodada); vídeos HBR conferidos pela YouTube Data API |
+| 04-03 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (02/12/2026):** 03-02 a 03-04 no ar (14 aulas). **Próxima: aula 03-05** (reuniões e vídeo-chamadas; candidatos achados em 01/12, a conferir: `T6_XAqPiDg0` HBR How to Speak up in Meetings, 2:56; `m9NpSlziG58` HBR, 6:38). Já conferidos para aulas futuras: TED-Ed ep. 9 `G3hXvByzLHs` persuasão (6:03, para 05-01), ep. 8 `EMbZ72cCAzI` explicar algo complicado (9:29), HBR `ABGHZV4JajQ` (3:16).
+**Ponto de parada (02/12/2026, 2ª rodada):** Módulo 03 completo e 04-01 e 04-02 no ar (17 aulas). **Próxima: aula 04-03** (WhatsApp e mensagens). Conferidos em 02/12 para o Módulo 04: HBR `prUqCd2R3Zw` 3 Ways To Make Your Writing Clearer (3:06, com capítulos; para 04-05) e `PoBgNTg_m8o` Should You Use AI to Write Work Emails? (1:28, a conferir). Para aulas futuras: TED-Ed ep. 9 `G3hXvByzLHs` persuasão (6:03, para 05-01), ep. 8 `EMbZ72cCAzI` explicar algo complicado (9:29).
