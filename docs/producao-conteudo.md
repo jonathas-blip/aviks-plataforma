@@ -160,6 +160,7 @@ Temas e personalidades bloqueados (já estudados): ver `docs/especificacoes/avik
 - Um capítulo por estudo, na ordem. Provérbios 15 já estudado antes da plataforma.
 - Sequência: Provérbios 16 → 31, depois Eclesiastes 1 → 12, Cantares 1 → 8, série de Natal (Isaías 9, Mateus 1, Lucas 1–2, João 1, Mateus 2), Lucas 3 → 6 e Salmo 90 em 31/12. O usuário pede o nome "Cantares" (não "Cânticos").
 - Citações da NVI conferidas no texto da editora; poucos versículos por estudo (limites de citação da Biblica).
+- Desde Lucas 11 (02/12/2026): citações da Bíblia Livre, copiadas de content/biblia/blivre.json (a NVI não pode ser conferida nas sessões). Publicado até Lucas 12 (seq. 153); próximo Lucas 13, depois Atos 1–28.
 
 | Seq. | Capítulo | Título |
 |---|---|---|
