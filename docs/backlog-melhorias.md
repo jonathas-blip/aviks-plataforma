@@ -52,7 +52,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    Regras de 21/11:
    - **Impulso para em 10 aulas** (01-08 a 01-10 e pausa; depois fazemos mais).
    - **Inglês e francês se revezam por janela**: uma rodada de francês, a seguinte de inglês, e assim por diante. A
-     próxima rodada é de **francês** (as sessões de inglês ficam paradas nessa janela). Inglês em 01/12: N2 Unidade 7
+     próxima rodada é de **inglês** (as sessões de francês ficam paradas nessa janela). Inglês em 01/12: N2 Unidade 7
      (2043–2049) no ar; próxima do N2: 2050.
    - Bíblia (publicado até Lucas 10; próximo: Lucas 11, depois Atos 1–28; só uma sessão por dia). 66 estudos no ar
      em 21/11 — Provérbios 1–31, Eclesiastes 1–12, Cânticos 1–8, Isaías 9, Mateus 1–2, Lucas 1–10, João 1, Salmo 90.
@@ -78,7 +78,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    (20 questões A1–B1+), nível guardado por idioma, voz e reconhecimento em francês, troca de idioma em /plano pelo
    mesmo modelo do curso (20 Vicoins, `course_switches`). **Piloto no ar (21/11)**: Unidade 1 (21001–21007) publicada
    e francês ativo em Minha rotina. Produção segue por unidades (7 aulas) no teto de 50%; **Unidade 2 no ar; próxima: Unidade 3
-   (21015)**. N3 (B1) Unidade 1 (23001–23007) no ar em 21/11 para quem foi indicado ao N3 (N3 Unidades 2 e 3 no ar, 22/11 e 30/11; próxima do N3: 23022). **Regra permanente: produzir N3 e depois N4 antes de N1/N2** (sempre à frente da rotina
+   (21015)**. N3 (B1) Unidade 1 (23001–23007) no ar em 21/11 para quem foi indicado ao N3 (N3 Unidades 2, 3 e 4 no ar, 22/11, 30/11 e 02/12; próxima do N3: 23029). **Regra permanente: produzir N3 e depois N4 antes de N1/N2** (sempre à frente da rotina
    da esposa do Jonathas; N1/N2 só com o que sobrar), ponto de parada em `docs/curso-frances.md`. Pedido original: mesmo formato do inglês (nivelamento/exame de proficiência, Duolingo e
    ChatGPT na aula de abertura, evolução por nível, prática, conversa com IA). Duração de **1 ano** (não 18 meses),
    do zero ao **intermediário (B1)**: viajar e conversar naturalmente. Curso aberto a todos (deixar legado), não só
