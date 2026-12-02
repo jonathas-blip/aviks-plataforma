@@ -1,7 +1,7 @@
 # Curso: Liderança e gestão
 
-Slug na plataforma: `lideranca-gestao` (trilha `lideranca-gestao`, opção em `COURSES` de `src/lib/rotina.ts`, "em
-breve" até ter aulas). Aulas em `content/cursos/lideranca-gestao/MM-AA.md` (MM = módulo, AA = aula no módulo),
+Slug na plataforma: `lideranca-gestao` (trilha `lideranca-gestao`, opção em `COURSES` de `src/lib/rotina.ts`, ativa
+desde 02/12/2026). Aulas em `content/cursos/lideranca-gestao/MM-AA.md` (MM = módulo, AA = aula no módulo),
 sincronizadas por `syncFormacao` (`scripts/conteudo.mjs`), igual a Vendas para Estética.
 
 ## Público e objetivo
@@ -49,9 +49,9 @@ Objetivo: entender a diferença entre chefiar e liderar, conhecer o próprio est
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 01-01 | De colega a líder: a virada de chave | a confirmar (HBR / FGV) | — |
-| 01-02 | Liderança é serviço: caráter, exemplo e confiança | a confirmar (Fundação Dom Cabral / TED — Simon Sinek) | — |
-| 01-03 | Estilos de liderança e quando usar cada um | a confirmar (FGV / HBR) | — |
+| 01-01 | De colega a líder: a virada de chave | [4 Traps to Avoid as You Transition into a Leadership Role](https://www.youtube.com/watch?v=0G6tC14UHWg) (HBR, 1:30, EN) | inteiro |
+| 01-02 | Liderança é serviço: caráter, exemplo e confiança | [Why good leaders make you feel safe — Simon Sinek](https://www.youtube.com/watch?v=lmyZMtPVodo) (TED, 12:00, EN) | inteiro |
+| 01-03 | Estilos de liderança e quando usar cada um | [7 Key Tensions Every Leader Must Balance — Jennifer Jordan/IMD](https://www.youtube.com/watch?v=pGSxI_2RnTY) (HBR, 10:03, EN) | 0:00–5:35 (capítulos dos estilos, do equilíbrio e da escolha) |
 | 01-04 | Propósito: explicar o porquê antes do como | a confirmar (TED — Simon Sinek) | — |
 | 01-05 | Autoconhecimento: forças, pontos cegos e inteligência emocional | a confirmar (HBR / Insper) | — |
 
@@ -117,4 +117,7 @@ módulo; registrar aqui o ponto de parada.
 
 | Aula | Status |
 |---|---|
-| 01-01 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 01-01 a 01-03 | prontas e publicadas em 02/12/2026; curso ligado (sincronizador, `ativo: true`, página e caixa com progresso via `src/lib/cursos-livres.ts`) |
+| 01-04 a 06-05 | a escrever (vídeos a confirmar na produção) |
+
+**Ponto de parada (02/12/2026):** 01-01 a 01-03 no ar. **Próxima: aula 01-04** (propósito; candidato `qp0HIF3SfI4` How Great Leaders Inspire Action — Simon Sinek, TED, 18:35, a conferir e recortar). Para 01-05: `7Qv0o1oh9f4` HBR Social Intelligence and Leadership (Daniel Goleman, 10:16, 2008), conferido em 02/12.

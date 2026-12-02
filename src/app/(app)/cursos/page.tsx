@@ -6,6 +6,7 @@ import { CFO_MODULES, courseLessons, getMyLessonProgress, getTrack } from "@/lib
 import { getFinanceBlockProgress } from "@/lib/data/plano";
 import { PageHeader } from "@/components/ui";
 import { CursosEmBreve } from "./curso-planejado";
+import { CursosLivresBoxes } from "./curso-livre";
 
 export const metadata: Metadata = { title: "Meus Cursos" };
 
@@ -139,6 +140,7 @@ export default async function MeusCursosPage() {
           </div>
         </Link>
 
+        <CursosLivresBoxes />
         <CursosEmBreve />
       </div>
     </div>

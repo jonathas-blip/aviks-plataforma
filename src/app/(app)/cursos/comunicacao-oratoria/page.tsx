@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { cursoPlanejado } from "@/lib/cursos-planejados";
-import { CursoPlanejadoPage } from "../curso-planejado";
+import { cursoLivre } from "@/lib/cursos-livres";
+import { CursoLivrePage } from "../curso-livre";
 
 export const metadata: Metadata = { title: "Comunicação e oratória" };
 
-/** Curso em breve (plano em docs/cursos/comunicacao-oratoria.md). Ao ganhar aulas, vira página como a de Vendas. */
+/** Curso livre em produção (plano em docs/cursos/comunicacao-oratoria.md): módulos, aulas publicadas e progresso. */
 export default function ComunicacaoOratoriaPage() {
-  return <CursoPlanejadoPage curso={cursoPlanejado("comunicacao-oratoria")} />;
+  return <CursoLivrePage curso={cursoLivre("comunicacao-oratoria")} />;
 }

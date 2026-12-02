@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { cursoPlanejado } from "@/lib/cursos-planejados";
-import { CursoPlanejadoPage } from "../curso-planejado";
+import { cursoLivre } from "@/lib/cursos-livres";
+import { CursoLivrePage } from "../curso-livre";
 
 export const metadata: Metadata = { title: "Liderança e gestão" };
 
-/** Curso em breve (plano em docs/cursos/lideranca-gestao.md). Ao ganhar aulas, vira página como a de Vendas. */
+/** Curso livre em produção (plano em docs/cursos/lideranca-gestao.md): módulos, aulas publicadas e progresso. */
 export default function LiderancaGestaoPage() {
-  return <CursoPlanejadoPage curso={cursoPlanejado("lideranca-gestao")} />;
+  return <CursoLivrePage curso={cursoLivre("lideranca-gestao")} />;
 }

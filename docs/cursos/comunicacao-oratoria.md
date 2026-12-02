@@ -89,9 +89,9 @@ Objetivo: escrever e-mails, mensagens e textos profissionais claros, curtos e co
 |---|---|---|---|
 | 04-01 | A regra de ouro: o leitor primeiro (e o mais importante no começo) | [How to Write Email with Military Precision](https://www.youtube.com/watch?v=LBNF6l2n3YM) (HBR, 4:02, EN) | inteiro |
 | 04-02 | E-mails profissionais que são lidos e respondidos | [8 Email Etiquette Tips](https://www.youtube.com/watch?v=1XctnF7C74s) (HBR e Jeff Su, 7:01, EN) | inteiro |
-| 04-03 | WhatsApp e mensagens no trabalho: tom, áudio ou texto | a confirmar (Sebrae) | — |
-| 04-04 | Relatórios e resumos executivos | a confirmar (FGV / Insper) | — |
-| 04-05 | Revisar: cortar, simplificar e corrigir (com ajuda da IA) | a confirmar (USP / FGV) | — |
+| 04-03 | WhatsApp e mensagens no trabalho: tom, áudio ou texto | [WhatsApp Business: passo a passo para pequenos negócios](https://www.youtube.com/watch?v=BfXsCAN9eyE) (Sebrae, 6:54, PT) | inteiro |
+| 04-04 | Relatórios e resumos executivos | [3 Ways To Make Your Writing Clearer](https://www.youtube.com/watch?v=prUqCd2R3Zw) (HBR, 3:06, EN) | inteiro |
+| 04-05 | Revisar: cortar, simplificar e corrigir (com ajuda da IA) | [Should You Use AI to Write Work Emails?](https://www.youtube.com/watch?v=PoBgNTg_m8o) (HBR, 1:28, EN) | inteiro |
 
 ### Módulo 05 — Persuadir e negociar
 Objetivo: defender ideias com bons argumentos e negociar acordos em que os dois lados ganham.
@@ -127,6 +127,7 @@ módulo; registrar aqui o ponto de parada.
 | 03-01 | pronta (01/12/2026); vídeo TED-Ed conferido |
 | 03-02 a 03-04 | prontas (02/12/2026); vídeos TED, TED-Ed e HBR conferidos pela YouTube Data API |
 | 03-05, 04-01 e 04-02 | prontas (02/12/2026, 2ª rodada); vídeos HBR conferidos pela YouTube Data API |
-| 04-03 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 04-03 a 04-05 | prontas (02/12/2026, 3ª rodada); vídeos Sebrae e HBR conferidos pela YouTube Data API |
+| 05-01 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (02/12/2026, 2ª rodada):** Módulo 03 completo e 04-01 e 04-02 no ar (17 aulas). **Próxima: aula 04-03** (WhatsApp e mensagens). Conferidos em 02/12 para o Módulo 04: HBR `prUqCd2R3Zw` 3 Ways To Make Your Writing Clearer (3:06, com capítulos; para 04-05) e `PoBgNTg_m8o` Should You Use AI to Write Work Emails? (1:28, a conferir). Para aulas futuras: TED-Ed ep. 9 `G3hXvByzLHs` persuasão (6:03, para 05-01), ep. 8 `EMbZ72cCAzI` explicar algo complicado (9:29).
+**Ponto de parada (02/12/2026, 3ª rodada):** Módulos 01 a 04 completos (20 aulas). **Próxima: aula 05-01** (persuasão ética; candidato já conferido em 01/12: TED-Ed *Public Speaking 101* ep. 9 `G3hXvByzLHs` 6 ways to be more persuasive, 6:03). Também: ep. 8 `EMbZ72cCAzI` explicar algo complicado (9:29). Em 02/12 a página `/cursos/comunicacao-oratoria` e a caixa em Meus Cursos deixaram de ser "em breve" (componente `curso-livre.tsx`).

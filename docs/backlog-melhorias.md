@@ -69,12 +69,14 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    rodada passa para Comunicação e oratória**, depois Liderança e gestão e por último Finanças pessoais (um curso novo por vez; o Claude segue
    junto até o fim). Planos aprovados em 21/11 e cursos no ar como **"em breve"**: **Finanças pessoais**
    (`docs/cursos/financas-pessoais.md`), **Liderança e gestão** (`lideranca-gestao.md`) e **Comunicação e oratória**
-   (`comunicacao-oratoria.md`; **Comunicação em produção: Módulos 01 a 03 e aulas 04-01 e 04-02 no ar (02/12), próxima 04-03**; **Liderança e gestão é o próximo curso novo (vaga do Claude, completo em 02/12)**), cada um com 6 módulos × 5 aulas de ~30 min (~30 dias), mesmo formato de Vendas.
+   (`comunicacao-oratoria.md`; **Comunicação em produção: Módulos 01 a 04 no ar (02/12), próxima 05-01**; **Liderança e gestão em produção desde 02/12 (vaga do Claude): 01-01 a 01-03 no ar, próxima 01-04**), cada um com 6 módulos × 5 aulas de ~30 min (~30 dias), mesmo formato de Vendas.
    Ligados: trilhas por migration (`20261121000700_cursos_livres_planejados.sql`), `COURSES` com `ativo: false`,
    caixas em Meus Cursos e páginas `/cursos/<slug>` com o plano (dados em `src/lib/cursos-planejados.ts`).
    Vídeos: fonte preferida por aula no plano; links a conferir na produção. **Fila de produção: depois do curso do
-   Claude.** Ao produzir: adicionar `syncFormacao` da pasta `content/cursos/<slug>` em `scripts/conteudo.mjs`, trocar
-   a página "em breve" por uma como a de Vendas, tirar o curso de `cursos-planejados.ts` e ligar `ativo: true`.
+   Claude.** Ao produzir: adicionar `syncFormacao` da pasta `content/cursos/<slug>` em `scripts/conteudo.mjs`, tirar o
+   curso de `cursos-planejados.ts` e pôr em `src/lib/cursos-livres.ts` (página `/cursos/<slug>` usa `CursoLivrePage` e a
+   caixa de Meus Cursos sai sozinha de `CursosLivresBoxes`, em `cursos/curso-livre.tsx`) e ligar `ativo: true`.
+   Feito para Comunicação e Liderança em 02/12 (a página de Comunicação ainda estava "em breve"). Falta só Finanças pessoais.
 11. 🔨 **Curso de francês (pedido de 21/11)** — estrutura **aprovada** e plataforma pronta (21/11, plano em
    `docs/curso-frances.md`): 4 níveis × 91 aulas, sequência 21001–24091 em `content/frances/`, teste de nível próprio
    (20 questões A1–B1+), nível guardado por idioma, voz e reconhecimento em francês, troca de idioma em /plano pelo
