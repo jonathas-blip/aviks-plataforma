@@ -68,8 +68,11 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
   N3 Unidade 4 (23022–23028) ✅ publicada em 02/12: convidar e combinar (ça te dit de, on pourrait) · relativos
   qui/que · relativos où/dont · contar o enredo de um filme (il s'agit de, conectores) · crítica (ce qui / ce que,
   ça vaut le coup) · Révision · Défi (programação cultural do fim de semana).
-  **Próxima do N3: Unidade 5 (23029)** — sugestão: saúde e bem-estar ou imprevistos e reclamações com o
-  plus-que-parfait (contar o que já tinha acontecido) e o discurso indireto no presente. A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
+  N3 Unidade 5 (23029–23035) ✅ publicada em 02/12: contar um imprevisto (figure-toi que, du coup, reações) ·
+  plus-que-parfait · discurso indireto no presente (dire que, demander si, ce que, dire de) · reclamação de compra
+  (SAV, reembolso) · sentimentos e consolo · Révision · Défi (perrengue de viagem num fórum).
+  **Próxima do N3: Unidade 6 (23036)** — sugestão: saúde, corpo e bem-estar no dia a dia (consulta médica, conselhos
+  com il faut / tu devrais, pronomes com o imperativo) ou meio ambiente e cidade (opinião com nuance). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
   (`catchUpLevel` em `src/lib/data/plano.ts`).
 - **Próxima do N1: Unidade 3 (21015–21021)** — *Être*: nacionalidades (revisão rápida), profissões, *il/elle/nous/ils*,
   *c'est / il est*, perguntas com *Qu'est-ce que vous faites ?*.
