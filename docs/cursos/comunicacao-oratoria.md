@@ -77,9 +77,9 @@ Objetivo: organizar uma fala com começo, meio e fim, contar histórias e usar s
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
 | 03-01 | Estrutura de uma boa fala: abertura, mensagem central e fecho | [How to present your ideas effectively](https://www.youtube.com/watch?v=1uTRlM6MbMo) (TED-Ed, Public Speaking 101 ep. 10, 6:34, EN) | inteiro |
-| 03-02 | Contar histórias que prendem a atenção | a confirmar (Stanford GSB / Wharton) | — |
-| 03-03 | Slides que ajudam (e os que atrapalham) | a confirmar (HBR / FGV) | — |
-| 03-04 | Apresentar números e resultados para a diretoria | a confirmar (HBR / Insper) | — |
+| 03-02 | Contar histórias que prendem a atenção | [The Secret to Telling a Great Story — in Less Than 60 Seconds — Jenny Hoyos](https://www.youtube.com/watch?v=ZmNpeXTj2c4) (TED, 4:00, EN) | inteiro |
+| 03-03 | Slides que ajudam (e os que atrapalham) | [How to effectively use visuals in your presentation](https://www.youtube.com/watch?v=bw5tzcoEG88) (TED-Ed, Public Speaking 101 ep. 11, 4:59, EN) | inteiro |
+| 03-04 | Apresentar números e resultados para a diretoria | [Telling Stories with Data in 3 Steps — Scott Berinato](https://www.youtube.com/watch?v=r5_34YnCmMY) (HBR, 4:47, EN) | inteiro |
 | 03-05 | Falar em reuniões, vídeo-chamadas e para pequenos grupos | a confirmar (HBR / Senac) | — |
 
 ### Módulo 04 — Escrever com clareza
@@ -125,6 +125,7 @@ módulo; registrar aqui o ponto de parada.
 | 01-01 a 01-05 | prontas (30/11/2026); curso ativado em COURSES e pasta ligada ao sincronizador |
 | 02-01 a 02-05 | prontas (01/12/2026, duas rodadas); vídeos conferidos pela YouTube Data API |
 | 03-01 | pronta (01/12/2026); vídeo TED-Ed conferido |
-| 03-02 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 03-02 a 03-04 | prontas (02/12/2026); vídeos TED, TED-Ed e HBR conferidos pela YouTube Data API |
+| 03-05 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (01/12/2026, 2ª rodada):** Módulo 02 completo e 03-01 no ar (11 aulas). **Próxima: aula 03-02.** Série TED-Ed *Public Speaking 101* (conferida em 01/12) serve a várias aulas: ep. 8 `EMbZ72cCAzI` explicar algo complicado (9:29), ep. 9 `G3hXvByzLHs` 6 maneiras de ser mais persuasivo (6:03, para 05-01), ep. 11 `bw5tzcoEG88` recursos visuais (4:59, para 03-03). Outros candidatos: `ZmNpeXTj2c4` história em 60 s (TED, 4:00, para 03-02), `ABGHZV4JajQ` HBR (3:16, com capítulos).
+**Ponto de parada (02/12/2026):** 03-02 a 03-04 no ar (14 aulas). **Próxima: aula 03-05** (reuniões e vídeo-chamadas; candidatos achados em 01/12, a conferir: `T6_XAqPiDg0` HBR How to Speak up in Meetings, 2:56; `m9NpSlziG58` HBR, 6:38). Já conferidos para aulas futuras: TED-Ed ep. 9 `G3hXvByzLHs` persuasão (6:03, para 05-01), ep. 8 `EMbZ72cCAzI` explicar algo complicado (9:29), HBR `ABGHZV4JajQ` (3:16).

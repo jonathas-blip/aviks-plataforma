@@ -118,9 +118,9 @@ Objetivo: escolher o modelo certo e conhecer o Claude que age por você: conecto
 | Aula | Título | Vídeo | Trecho |
 |---|---|---|---|
 | 06-01 | Escolher o modelo, raciocínio estendido e estilos | [Which Claude model should you use?](https://www.youtube.com/watch?v=71-8fJIGi34) (Claude, 3:45, EN, 18/09/2026) | inteiro |
-| 06-02 | Conectores: e-mail, agenda e arquivos | a confirmar | — |
-| 06-03 | Habilidades (skills): ensinar seu jeito de trabalhar | a confirmar | — |
-| 06-04 | O Claude que age por você: navegador, computador e Claude Code | a confirmar | — |
+| 06-02 | Conectores: e-mail, agenda e arquivos | [Getting started with connectors in Claude.ai](https://www.youtube.com/watch?v=_jjSS0qGFbI) (Anthropic, 3:44, EN) | inteiro |
+| 06-03 | Habilidades (skills): ensinar seu jeito de trabalhar | [Claude Agent Skills Explained](https://www.youtube.com/watch?v=fOxC44g8vig) (Anthropic, 3:15, EN) | 0:00–1:08 (capítulos "Introducing" e "How Agent Skills work") |
+| 06-04 | O Claude que age por você: navegador, computador e Claude Code | [Let Claude handle work in your browser](https://www.youtube.com/watch?v=rBJnWMD0Pho) (Anthropic, 1:36, EN) | inteiro |
 | 06-05 | Ética, segurança e o futuro do trabalho com IA | a confirmar | — |
 
 **Candidatos já encontrados nos canais oficiais (conferir título, duração e capítulos ao produzir; 21/11/2026):**
@@ -146,6 +146,7 @@ Cada aula ≈ 20–30 min (ver orçamento acima; o Módulo 01 ficou com ~20–23
 | 04-01 a 04-05 | prontas e publicadas em 30/11/2026 (vídeos oficiais conferidos; 16–19 min cada) |
 | 05-01 a 05-03 | prontas e publicadas em 01/12/2026 (vídeos oficiais conferidos pela YouTube Data API; 19–23 min cada) |
 | 05-04 a 06-01 | prontas e publicadas em 01/12/2026, 2ª rodada (vídeos oficiais conferidos pela YouTube Data API; 18–20 min cada) |
-| 06-02 a 06-05 | a escrever |
+| 06-02 a 06-04 | prontas e publicadas em 02/12/2026 (vídeos oficiais conferidos pela YouTube Data API; 18–20 min cada) |
+| 06-05 | a escrever |
 
-**Ponto de parada (01/12/2026, 2ª rodada):** Módulo 05 completo e 06-01 no ar (26 aulas). **Próxima: 06-02** (candidato `_jjSS0qGFbI` Getting started with connectors, 3:44; depois 06-03 `fOxC44g8vig`, 06-04 `rBJnWMD0Pho`/`UAmKyyZ-b9E`, 06-05 `02nFRuEo0bc`, a conferir). Obs.: `rKV5JcALQoQ` ("The different levels of how Claude thinks") é sobre interpretabilidade, não sobre escolha de modelo; por isso a 06-01 usou `71-8fJIGi34`.
+**Ponto de parada (02/12/2026):** 06-02 a 06-04 no ar (29 aulas). **Próxima: 06-05, a última do curso** (candidato `02nFRuEo0bc` Os impactos sociais da IA, 8:07, a conferir; alternativa conferida em 01/12: `jVbGX7zJHi8` "There's hope in hard questions", Claude, 1:31). Depois dela o curso fica completo e a vaga passa para o próximo da fila do item 10 do backlog (Liderança e gestão).
