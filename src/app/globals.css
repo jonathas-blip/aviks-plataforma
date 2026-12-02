@@ -145,6 +145,10 @@ body {
 @media print {
   html { font-size: 11.5px !important; }
   html, body { background: #f3ead7 !important; color: #1b2430; }
+  /* O Safari (iPhone) não pinta o fundo da página na impressão, só o das caixas. Uma camada fixa cobre a página
+     inteira e se repete em cada folha (fixo = repetido por página na impressão), atrás do conteúdo. */
+  body::before { content: ""; position: fixed; inset: -20mm; background: #f3ead7; z-index: 0; }
+  body > * { position: relative; z-index: 1; }
   .print\:hidden, .fixed, [role="dialog"] { display: none !important; }
   * { box-shadow: none !important; text-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   main, main > div { padding: 0 !important; margin: 0 !important; max-width: none !important; min-height: 0 !important; background: transparent !important; }

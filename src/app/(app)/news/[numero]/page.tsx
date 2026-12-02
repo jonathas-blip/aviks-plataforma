@@ -32,7 +32,7 @@ export default async function EdicaoPage({ params }: PageProps<"/news/[numero]">
   return (
     <PaperPage>
       <BackLink href="/news" label="Aviks News" />
-      <header className="-mx-4 mb-8 bg-navy-800 px-5 py-6 text-center sm:mx-0 sm:rounded-xl">
+      <header className="masthead -mx-4 mb-8 bg-navy-800 px-5 py-6 text-center sm:mx-0 sm:rounded-xl">
         <p className="font-serif text-[1.9rem] font-black tracking-wide text-white sm:text-5xl">
           Aviks <span className="text-gold-500">News</span>
         </p>
@@ -95,7 +95,7 @@ export default async function EdicaoPage({ params }: PageProps<"/news/[numero]">
 
       <aside className="mt-8 rounded-xl bg-navy-800 px-5 py-6 sm:px-7">
         <p className="font-display text-sm font-bold tracking-[0.22em] text-gold-500 uppercase">Professor de vida</p>
-        <EditorialBody markdown={e.life_lesson_md} className="mt-2 !text-white/90" />
+        <EditorialBody markdown={e.life_lesson_md} className="mt-2 !text-white/90 print:!text-[#1b2430]" />
       </aside>
 
       <Section title="Próxima edição">

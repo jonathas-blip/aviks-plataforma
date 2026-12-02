@@ -154,6 +154,10 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
 22. ✅ **PDF em bege envelhecido e sem o botão Concluído (pedido de 01/12)**: `@page` e o corpo em `#f3ead7` (a folha inteira,
    margens incluídas, no Chrome), caixas num bege mais claro; `CompleteButton` com `print:hidden`. Corrigido também: a caixa
    "Professor de vida" do News (fundo azul, letra branca) saía em branco no PDF; agora a letra fica escura e a caixa ganha borda.
+   Ajuste de 02/12 (no iPhone "ficou péssimo"): o Safari não pinta o fundo da página na impressão, só o das caixas. Agora uma
+   camada fixa bege (`body::before`, repetida em cada folha) cobre a página, com o conteúdo por cima (`body > *` z-index 1).
+   A letra branca da caixa usava `!text-white` (utilitário importante vence o CSS de impressão): ganhou `print:!text-[#1b2430]`.
+   O cabeçalho azul do News ganhou a classe `masthead` (fica claro no PDF, como o do caderno bíblico).
 20. ✅ **Dormir recupera saúde (pedido de 01/12, no ar em 01/12)**: dormindo, a saúde sobe 10/h (a energia, 40/h):
    um sono completo devolve ~25 de saúde. Com fome forte (< 25) o sono não recupera; pouca energia não pesa enquanto
    ele dorme; doença continua precisando de remédio (`SLEEP_HEALTH_PER_HOUR` em `src/lib/gamificacao/pet.ts`).
