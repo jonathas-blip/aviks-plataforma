@@ -171,7 +171,7 @@ export function PetRoom({ initial, look, balance, boards, potionsToday, playCoin
         <button
           type="button"
           disabled={pending}
-          onClick={() => run(toggleSleep, 0, () => setLightsKey((k) => k + 1))}
+          onClick={() => run(() => toggleSleep(!pet.sleeping), 0, () => setLightsKey((k) => k + 1))}
           className={cn("mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold shadow", pet.sleeping ? "bg-gold-500 text-navy-950" : "bg-navy-800 text-white")}
         >
           {pet.sleeping ? <Sun className="size-5" aria-hidden /> : <Moon className="size-5" aria-hidden />}

@@ -6,7 +6,7 @@ import { getSessionContext } from "@/lib/auth";
 import { withUser } from "@/lib/db";
 import { readCareReport, readPet, readPotionsToday, savePet } from "@/lib/data/pet";
 import type { Tx } from "@/lib/db";
-import { BAR_INFO, CURED_HEALTH, GAME_COINS_DAILY, gameCoins, DUEL_POINTS, MEMORY_PAIRS, ODD_MAX, PLAY_ENERGY, TAP_MAX, apply, consumableBySlug, duelReward, hurtChance, memoryReward, oddReward, tapReward, type PetState } from "@/lib/gamificacao/pet";
+import { AUTO_SLEEP_AT, BAR_INFO, CURED_HEALTH, GAME_COINS_DAILY, gameCoins, DUEL_POINTS, MEMORY_PAIRS, ODD_MAX, PLAY_ENERGY, TAP_MAX, apply, consumableBySlug, duelReward, hurtChance, memoryReward, oddReward, tapReward, type PetState } from "@/lib/gamificacao/pet";
 
 /** `earned`: Vicoins ganhos nesta ação (prêmio do jogo, dentro do limite do dia). */
 export type PetResult = { ok: boolean; message: string; pet?: PetState; earned?: number; happy?: boolean };
@@ -57,6 +57,13 @@ export async function claimCareReward(): Promise<{ ok: boolean; message: string 
   });
   refresh();
   return r;
+}
+
+/** Brincou até cansar (energia abaixo de AUTO_SLEEP_AT): vai dormir sozinho logo depois da partida. */
+function tired(next: PetState, message: string): string {
+  if (next.sleeping || next.energia >= AUTO_SLEEP_AT) return message;
+  next.sleeping = true;
+  return `${message} Cansou de tanto brincar e foi tirar um cochilo. 😴`;
 }
 
 /** Depois de brincar: a energia de antes decide o risco de se machucar (azar). */
@@ -111,11 +118,16 @@ export async function giveItem(slug: string): Promise<PetResult> {
 }
 
 /** Colocar para dormir ou acordar. */
-export async function toggleSleep(): Promise<PetResult> {
+/**
+ * Pôr para dormir (`sleep = true`) ou acordar (`false`). Recebe o que a pessoa quer, e não "inverter": o Vicks pode
+ * ter dormido sozinho desde que a tela abriu, e inverter acordaria quem ela queria pôr para dormir.
+ */
+export async function toggleSleep(sleep: boolean): Promise<PetResult> {
+  const want = z.boolean().parse(sleep);
   const ctx = await getSessionContext();
   const r = await withUser(ctx.userId, async (tx) => {
     const pet = await readPet(tx, ctx.userId);
-    const next = { ...pet, sleeping: !pet.sleeping };
+    const next = { ...pet, sleeping: want };
     await savePet(tx, ctx.userId, next);
     return { ok: true, message: next.sleeping ? "Boa noite, Vicks! 😴" : "Bom dia! O Vicks acordou. ☀️", pet: next };
   });
@@ -141,7 +153,7 @@ export async function finishTap(score: number, seconds = 0): Promise<PetResult> 
         games = vicks_tap_records.games + 1, updated_at = now()`;
     const record = sc > 0 && sc > (prev?.best_score ?? 0);
     const base = sc >= 40 ? `${sc} pontos, que dedos rápidos! O Vicks ficou de boca aberta.` : `${sc} ${sc === 1 ? "ponto" : "pontos"}! O Vicks se divertiu.`;
-    const message = maybeHurt(next, pet.energia, record ? `🏆 Novo recorde: ${sc}! ${base}` : base);
+    const message = tired(next, maybeHurt(next, pet.energia, record ? `🏆 Novo recorde: ${sc}! ${base}` : base));
     await savePet(tx, ctx.userId, next);
     const pay = await countPlay(tx, ctx.userId, gameCoins.toque(sc));
     return { ok: true, message: withCoins(message, pay), pet: next, earned: pay.paid, happy: sc >= 15 };
@@ -158,7 +170,7 @@ async function finishCalm(delta: Partial<Record<"fome" | "energia" | "alegria" |
     const no = cannotPlay(pet);
     if (no) return { ok: false, message: no };
     const next: PetState = { ...pet, ...apply(pet, delta) };
-    const message = maybeHurt(next, pet.energia, text);
+    const message = tired(next, maybeHurt(next, pet.energia, text));
     await savePet(tx, ctx.userId, next);
     const pay = await countPlay(tx, ctx.userId, coins);
     return { ok: true, message: withCoins(message, pay), pet: next, earned: pay.paid, happy };
@@ -191,7 +203,7 @@ export async function finishMemory(moves: number, seconds = 0): Promise<PetResul
           games = vicks_memory_records.games + 1, updated_at = now()`;
     }
     const base = m <= MEMORY_PAIRS + 2 ? `Memória de elefante! ${m} jogadas em ${sec}s.` : `Achou os ${MEMORY_PAIRS} pares em ${sec}s (${m} jogadas)! O Vicks adorou.`;
-    const message = maybeHurt(next, pet.energia, record ? `🏆 Novo recorde de velocidade: ${sec}s! ${base}` : base);
+    const message = tired(next, maybeHurt(next, pet.energia, record ? `🏆 Novo recorde de velocidade: ${sec}s! ${base}` : base));
     await savePet(tx, ctx.userId, next);
     const pay = await countPlay(tx, ctx.userId, gameCoins.memoria(m));
     return { ok: true, message: withCoins(message, pay), pet: next, earned: pay.paid, happy: m <= MEMORY_PAIRS + 6 };
@@ -228,7 +240,7 @@ export async function finishOdd(level: number, seconds = 0): Promise<PetResult> 
         best_seconds = case when ${better} then excluded.best_seconds else vicks_odd_records.best_seconds end,
         games = vicks_odd_records.games + 1, updated_at = now()`;
     const base = lv >= 10 ? `Rodada ${lv}! Olho de águia, o Vicks está impressionado.` : `Chegou à rodada ${lv}. O Vicks se divertiu!`;
-    const message = maybeHurt(next, pet.energia, better && lv > 0 ? `🏆 Novo recorde! ${base}` : base);
+    const message = tired(next, maybeHurt(next, pet.energia, better && lv > 0 ? `🏆 Novo recorde! ${base}` : base));
     await savePet(tx, ctx.userId, next);
     const pay = await countPlay(tx, ctx.userId, gameCoins.diferente(lv));
     return { ok: true, message: withCoins(message, pay), pet: next, earned: pay.paid, happy: lv >= 5 };

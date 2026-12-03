@@ -167,6 +167,10 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    (fome < 20, energia < 10, alegria < 15) e mais devagar. **Dorme sozinho** quando a energia fica abaixo de 15 (`AUTO_SLEEP_AT`)
    e acorda sozinho em 100%. Simulação de 7 dias: 1 visita/dia (comida + 1 partida) → nunca adoece, saúde mínima 98;
    1 visita a cada 2 dias → adoece pouco; abandono → adoece no 2º/3º dia.
+   Correção de 03/12: (a) com a energia abaixo de 15 o botão dormir/acordar "não fazia nada" (o servidor já o tinha posto
+   para dormir e o botão invertia); agora o botão manda o que a pessoa quer (`toggleSleep(sleep)`) e o sono automático só
+   age quando a energia CAI abaixo de 15 (ou abaixo de 5, exausto), além de logo após uma partida que o deixe cansado.
+   (b) "5 brincadeiras e a alegria mal subiu": cada partida agora dá de 10 a 25 de alegria e gasta 10 de energia (antes 15).
 20. ✅ **Dormir recupera saúde (pedido de 01/12, no ar em 01/12)**: dormindo, a saúde sobe 10/h (a energia, 40/h):
    um sono completo devolve ~25 de saúde. Com fome forte (< 25) o sono não recupera; pouca energia não pesa enquanto
    ele dorme; doença continua precisando de remédio (`SLEEP_HEALTH_PER_HOUR` em `src/lib/gamificacao/pet.ts`).

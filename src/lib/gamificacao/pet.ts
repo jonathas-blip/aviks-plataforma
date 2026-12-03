@@ -3,7 +3,7 @@
  * Ritmo (revisto em 02/12, "não dou conta de cuidar do Vicks"): UMA visita por dia basta para ele ficar bem; duas
  * deixam ele ótimo. Nada exige olhar o Vicks o tempo todo:
  * - Fome (100 = de barriga cheia): cai 2,5/h acordado e 1/h dormindo (~1 refeição boa por dia). Comida repõe.
- * - Energia: cai 2/h acordado e sobe 40/h dormindo. Brincar gasta 15. DORME SOZINHO quando a energia fica abaixo
+ * - Energia: cai 2/h acordado e sobe 40/h dormindo. Brincar gasta 10 e dá de 10 a 25 de alegria. DORME SOZINHO quando a energia fica abaixo
  *   de AUTO_SLEEP_AT e acorda sozinho quando chega a 100% (a pessoa também pode pôr para dormir ou acordar).
  * - Alegria: cai 1,2/h acordado e 0,3/h dormindo (~1 brincadeira por dia). Brincar e algumas comidas repõem.
  * - Saúde: cai com descuido (fome, sem dormir, sem brincar) e volta sozinha quando ele está bem cuidado.
@@ -86,6 +86,7 @@ export function advance(s: PetState, now = new Date(), onHour?: (at: Date, hours
   // está bem cuidado. Saúde abaixo de SICK_AT = fica doente, e só o remédio cura.
   while (h > 0) {
     let step = Math.min(1, h);
+    const energiaAntes = b.energia;
     // Dormindo gasta menos e recupera energia; acorda sozinho no minuto em que a energia chega a 100%
     // (o resto do tempo já conta no ritmo de acordado).
     const asleep = sleeping;
@@ -105,8 +106,10 @@ export function advance(s: PetState, now = new Date(), onHour?: (at: Date, hours
     for (const k of Object.keys(b) as (keyof Bars)[]) b[k] = clamp(b[k]);
     if (b.saude < SICK_AT) sick = true;
     if (asleep && b.energia >= 100) sleeping = false;
-    // Cansado demais: dorme sozinho (doente ou machucado também dorme; o sono ajuda).
-    if (!asleep && b.energia < AUTO_SLEEP_AT) sleeping = true;
+    // Cansado demais: dorme sozinho no momento em que a energia CAI abaixo do limite (doente ou machucado também
+    // dorme; o sono ajuda). Só na descida: se a pessoa acordar o Vicks cansado, ele continua acordado.
+    // Exausto (energia abaixo de 5) dorme de qualquer jeito, mesmo que tenha sido acordado cansado.
+    if (!asleep && ((energiaAntes >= AUTO_SLEEP_AT && b.energia < AUTO_SLEEP_AT) || b.energia < 5)) sleeping = true;
     onHour?.(new Date(at), step, wellbeing(b, sick, s.hurt));
     at += step * 3_600_000;
     h -= step;
@@ -172,13 +175,13 @@ export function expressionOf(s: PetState): Expression {
 }
 
 /** Brincar: toda partida gasta energia; o resultado vira alegria. */
-export const PLAY_ENERGY = 15;
+export const PLAY_ENERGY = 10;
 
 /** Jogo da memória: 6 pares. Menos jogadas = mais alegria (perfeito = 6 jogadas). */
 export const MEMORY_PAIRS = 6;
 export const memoryReward = (moves: number) => ({
   energia: -PLAY_ENERGY,
-  alegria: Math.max(8, Math.min(25, 25 - 2 * Math.max(0, moves - MEMORY_PAIRS - 2))),
+  alegria: Math.max(12, Math.min(25, 25 - 2 * Math.max(0, moves - MEMORY_PAIRS - 2))),
 });
 
 /**
@@ -187,7 +190,7 @@ export const memoryReward = (moves: number) => ({
  */
 export const ODD_LIVES = 3;
 export const ODD_MAX = 500;
-export const oddReward = (level: number) => ({ energia: -PLAY_ENERGY, alegria: Math.min(25, 4 + level * 2) });
+export const oddReward = (level: number) => ({ energia: -PLAY_ENERGY, alegria: Math.min(25, 10 + Math.round(level * 2.5)) });
 
 /**
  * Toque rápido: frutas, estrelas e Vicoins caem cada vez mais rápido e é preciso tocar em todas. Tocar numa bomba
@@ -197,13 +200,13 @@ export const TAP_LIVES = 3;
 export const TAP_MAX = 2000;
 export const tapReward = (score: number) => ({
   energia: -PLAY_ENERGY,
-  alegria: Math.min(25, 4 + Math.floor(score / 3)),
+  alegria: Math.min(25, 10 + Math.floor(score / 2)),
   fome: -Math.min(5, Math.floor(score / 20)),
 });
 
 /** Duelo com o Vicks: bolinha quicando, cada um defende o seu gol; ganha quem fizer DUEL_POINTS primeiro. */
 export const DUEL_POINTS = 5;
-export const duelReward = (me: number, won: boolean) => ({ energia: -PLAY_ENERGY, alegria: Math.min(25, 5 + me * 3 + (won ? 5 : 0)) });
+export const duelReward = (me: number, won: boolean) => ({ energia: -PLAY_ENERGY, alegria: Math.min(25, 10 + me * 2 + (won ? 5 : 0)) });
 
 /**
  * Vicoins dos jogos: cada partida paga de 0 a 3 conforme o resultado, até GAME_COINS_DAILY por dia (somando todos
