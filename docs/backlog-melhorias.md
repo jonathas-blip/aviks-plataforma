@@ -303,7 +303,9 @@ vendas para estética → (ao terminar vendas) curso Claude do básico ao avanç
 - 🔨 "Os estudos bíblicos estão longos demais": manter o **capítulo inteiro**, o **contexto histórico** e a **oração**; no
   meio, só o **sentido geral** e os **versículos principais**, sem aprofundar versículo a versículo. Nova estrutura na
   "REVISÃO DE 08/12/2026" no topo de `docs/especificacoes/estudo-biblico.md` (450–650 palavras, leitura 6–8 min).
-  ✅ Piloto: Lucas 12 (de 1.517 para 441 palavras). ⬜ Aprovado o piloto, enxugar os outros 67 estudos publicados.
+  ✅ Piloto: Lucas 12 (de 1.517 para 441 palavras). ✅ Provérbios 1–31 enxutos (08/12, ~400–620 palavras cada; contexto,
+  citações NVI já conferidas, frase para guardar e oração reaproveitados). ⬜ Faltam Eclesiastes, Cânticos, Isaías,
+  Mateus, Lucas 1–11, João e Salmo. A rodada diária da Bíblia foi religada em 08/12 (cursos seguem desligados).
 - 🔨 **Aviks News também enxuto** ("o conteúdo é incrível, mas algumas edições são muito extensas"): mesmas 7 seções,
   400–600 palavras (antes ~1.500). Regra na "REVISÃO DE 08/12/2026" no topo de `docs/especificacoes/aviks-news.md`.
   ✅ Piloto: edição 9 (de 1.322 para 453 palavras). ⬜ Aprovado o piloto, enxugar as outras 46.
