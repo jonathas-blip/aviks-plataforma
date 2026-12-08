@@ -298,3 +298,10 @@ vendas para estética → (ao terminar vendas) curso Claude do básico ao avanç
 - ✅ Duolingo abre o aplicativo no celular e o site no computador.
 - ✅ Reconhecimento de voz em inglês mais tolerante.
 - ✅ Gravador de voz em inglês: o usuário confirmou que melhorou no celular.
+
+## Pedido de 08/12/2026 — Estudo bíblico enxuto
+- 🔨 "Os estudos bíblicos estão longos demais": manter o **capítulo inteiro**, o **contexto histórico** e a **oração**; no
+  meio, só o **sentido geral** e os **versículos principais**, sem aprofundar versículo a versículo. Nova estrutura na
+  "REVISÃO DE 08/12/2026" no topo de `docs/especificacoes/estudo-biblico.md` (450–650 palavras, leitura 6–8 min).
+  ✅ Piloto: Lucas 12 (de 1.517 para 441 palavras). ⬜ Aprovado o piloto, enxugar os outros 67 estudos publicados.
+

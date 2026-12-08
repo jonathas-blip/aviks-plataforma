@@ -1,3 +1,45 @@
+# REVISÃO DE 08/12/2026 — FORMATO ENXUTO (vale acima de tudo o que está abaixo)
+
+Pedido do Jonathas: os estudos estavam longos demais para a rotina. Ele quer **o capítulo inteiro**, o **contexto
+histórico** e a **oração**, e no meio só o **sentido geral** e os **versículos principais**, sem o aprofundamento
+versículo a versículo. As seções 02 a 06 do prompt original (5 a 8 ensinamentos com explicação, aplicações por área,
+versículos, reflexão e resumo) foram substituídas por esta estrutura. O resto do original (fidelidade ao texto, não
+inventar, continuidade, visual) continua valendo.
+
+**Tamanho:** de 450 a 650 palavras no estudo (fora o capítulo, que o app mostra antes). `leitura:` = 6 a 8 minutos
+(inclui ler o capítulo).
+
+**Estrutura (Markdown em `content/espiritualidade/NNN-livro-C.md`, mesmo frontmatter de antes):**
+
+```
+## 01. Contexto do capítulo
+2 parágrafos curtos (até ~120 palavras): quem, quando, onde, para quem e o que está acontecendo.
+![legenda](img:chave)              ← uma imagem, a capa ou outra conferida
+**Mensagem central.** Uma ou duas frases com a ideia do capítulo inteiro.
+
+## 02. Os versículos principais
+De 3 a 4 versículos que carregam o capítulo, na ordem em que aparecem. Para cada um:
+> texto do versículo (igual ao da tradução, conferido)
+> — Livro C:V · Tema em uma palavra
+Duas ou três frases: o que ele quer dizer e por que importa. Sem subtítulos, sem "Lição", sem explicar o resto do trecho.
+
+## 03. Para levar para o dia
+- 2 ou 3 atitudes concretas, uma linha cada, com a referência entre parênteses.
+**Frase para guardar:** *uma frase que resume o capítulo.*
+
+## 04. Oração
+:::destaque Converse com Deus
+Oração curta (até ~90 palavras), ligada ao capítulo, terminando em "Em nome de Jesus, amém."
+:::
+```
+
+O **primeiro** bloco de citação (`> texto` + `> — referência`) vira a imagem de compartilhar no Instagram: o primeiro
+versículo da seção 02 deve ser uma frase forte e completa.
+
+---
+
+# Prompt original (15/11/2026) — histórico
+
 PROMPT MESTRE DEFINITIVO — ESTUDO BÍBLICO DIÁRIO
 CADERNO DE FORMAÇÃO BÍBLICA
 Quero que você produza diariamente nosso estudo bíblico, seguindo rigorosamente a estrutura, a identidade visual, a profundidade e a metodologia descritas abaixo.
