@@ -8,6 +8,7 @@ subtitulo: Como cada célula do seu corpo "sabe" que horas são — e por que a 
 pergunta: Se você ficasse dias sem ver o sol, seu corpo continuaria sabendo quando é dia e quando é noite?
 personalidade: Ronald Konopka
 capa: img:relogio-praga
+frase: Até o seu relógio biológico sabe: quem respeita os próprios ritmos rende mais e por mais tempo.
 ---
 # Abertura
 

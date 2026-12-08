@@ -8,6 +8,7 @@ subtitulo: O dia em que dez dias desapareceram — como um papa, um médico ital
 pergunta: Por que o nosso calendário tem anos bissextos, mas 1900 não foi bissexto — e o que aconteceu com os dias entre 5 e 14 de outubro de 1582?
 personalidade: Christopher Clavius
 capa: img:gregorio-xiii
+frase: Um erro de minutos por ano virou dez dias depois de séculos. Pequenos desvios, se ninguém corrige, viram grandes problemas.
 ---
 # Abertura
 

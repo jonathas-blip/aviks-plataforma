@@ -8,6 +8,7 @@ subtitulo: Como máquinas, carvão e fábricas transformaram, em poucas décadas
 pergunta: O que fez uma ilha do noroeste da Europa mudar a economia do mundo inteiro?
 personalidade: James Watt
 capa: img:maquina-watt
+frase: James Watt não inventou a máquina a vapor: procurou o desperdício nela. Às vezes, mudar o mundo começa por cortar o que sobra.
 ---
 # Abertura
 

@@ -8,6 +8,7 @@ subtitulo: O menino que trabalhou numa fábrica aos 12 anos, o escritor mais pop
 pergunta: Como uma pequena novela escrita em seis semanas mudou a forma como o mundo celebra o Natal — e o que ela ensina sobre dinheiro?
 personalidade: Charles Dickens
 capa: img:fezziwig
+frase: Scrooge descobriu que o dinheiro tinha tomado o lugar das pessoas. Que o seu balanço de vida tenha mais gente do que números.
 ---
 # Abertura
 

@@ -8,6 +8,7 @@ subtitulo: Em julho de 1944, em plena guerra, 44 países se reuniram num hotel n
 pergunta: Por que o dólar ocupa até hoje o centro da economia mundial — e o que aconteceu quando ele deixou de valer ouro?
 personalidade: John Maynard Keynes
 capa: img:bretton-woods-sala
+frase: Depois da guerra, os países entenderam: quando cada um se salva sozinho, todos perdem. Regras comuns constroem confiança.
 ---
 # Abertura
 

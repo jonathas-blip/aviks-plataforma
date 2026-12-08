@@ -8,6 +8,7 @@ subtitulo: De traços desenhados na areia de uma praia ao primeiro chiclete esca
 pergunta: Como algumas listras pretas e brancas transformaram a forma de vender, controlar estoques e medir resultados?
 personalidade: Norman Joseph Woodland
 capa: img:codigo-barras-upc
+frase: O código de barras transformou cada venda em informação. Boas decisões começam com dados bem registrados.
 ---
 # Abertura
 

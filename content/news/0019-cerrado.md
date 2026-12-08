@@ -8,6 +8,7 @@ subtitulo: A savana mais rica do planeta, berço das águas do Brasil e palco da
 pergunta: Como uma região de solos considerados pobres demais para a agricultura virou um dos maiores celeiros do mundo?
 personalidade: Alysson Paolinelli
 capa: img:cerrado-veadeiros
+frase: O Cerrado, que parecia terra sem valor, virou celeiro do mundo com conhecimento, gente e investimento. Não existe ativo ruim para quem se prepara.
 ---
 # Abertura
 

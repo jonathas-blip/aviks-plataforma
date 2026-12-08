@@ -8,6 +8,7 @@ subtitulo: Das velas que simbolizavam Cristo, a luz do mundo, à árvore elétri
 pergunta: Como uma decoração de Natal virou vitrine de uma nova tecnologia — e o que ela ensina sobre marketing, custo e inovação?
 personalidade: Edward H. Johnson
 capa: img:luzes-natal
+frase: As luzes de Natal nasceram das velas que lembravam que Cristo é a luz do mundo. Em meio a tantas luzes, não perca a Luz.
 ---
 # Abertura
 

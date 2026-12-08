@@ -8,6 +8,7 @@ subtitulo: A pequena peça inventada em 1947 nos laboratórios Bell que substitu
 pergunta: Como uma invenção do tamanho de um grão de arroz tornou possíveis o computador, o celular e praticamente tudo o que é digital?
 personalidade: John Bardeen
 capa: img:transistor-replica
+frase: O transistor nasceu de uma equipe e quase se perdeu numa disputa por crédito. Grandes líderes dividem o mérito.
 ---
 # Abertura
 

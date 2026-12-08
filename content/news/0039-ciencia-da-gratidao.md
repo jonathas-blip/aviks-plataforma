@@ -8,6 +8,7 @@ subtitulo: Contar as bênçãos, escrever uma carta, fazer uma visita — o que 
 pergunta: Agradecer é só uma questão de boa educação — ou um hábito que muda, de forma mensurável, a maneira como vivemos?
 personalidade: Robert A. Emmons
 capa: img:benedicite-chardin
+frase: A gratidão não muda as circunstâncias, mas muda o que você enxerga nelas.
 ---
 # Abertura
 

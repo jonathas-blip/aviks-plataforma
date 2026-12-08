@@ -8,6 +8,7 @@ subtitulo: Como uma rede de caminhos entre a China e o Mediterrâneo fez circula
 pergunta: Uma rede de comércio pode mudar mais o mundo do que um império?
 personalidade: Zhang Qian
 capa: img:atlas-catalao-caravana
+frase: Zhang Qian não trouxe a aliança que foi buscar, mas abriu a Rota da Seda. Nem toda missão que falha é um fracasso.
 ---
 # Abertura
 

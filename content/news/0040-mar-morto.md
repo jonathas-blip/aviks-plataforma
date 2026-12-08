@@ -8,6 +8,7 @@ subtitulo: O ponto mais baixo da superfície terrestre, onde ninguém afunda —
 pergunta: Como um lago salgado demais para a vida ajudou a confirmar a fidelidade com que o texto bíblico foi transmitido ao longo dos séculos?
 personalidade: John C. Trever
 capa: img:mar-morto
+frase: Os Manuscritos do Mar Morto guardaram por dois mil anos a promessa: um menino nos nasceu. A Palavra atravessa os séculos.
 ---
 # Abertura
 

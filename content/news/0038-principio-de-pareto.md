@@ -8,6 +8,7 @@ subtitulo: A regra dos 80/20 — da distribuição de terras na Itália do sécu
 pergunta: Por que uma pequena parte dos clientes, produtos ou problemas costuma responder pela maior parte dos resultados — e como usar isso sem cair em armadilhas?
 personalidade: Vilfredo Pareto
 capa: img:pareto
+frase: Quem tenta dar atenção igual a tudo não tem tempo para o que importa. Escolha os poucos vitais e vá até o fim neles.
 ---
 # Abertura
 

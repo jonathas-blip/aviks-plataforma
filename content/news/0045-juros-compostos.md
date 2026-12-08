@@ -8,6 +8,7 @@ subtitulo: Da tábua de argila babilônica à regra dos 72, publicada em 1494, e
 pergunta: Por que juros sobre juros fazem uma diferença tão grande no longo prazo — e como estimar de cabeça em quanto tempo um dinheiro dobra?
 personalidade: Jacob Bernoulli
 capa: img:bernoulli
+frase: Os juros compostos premiam quem é paciente. Com dinheiro, hábitos e conhecimento, pouco com constância vira muito.
 ---
 # Abertura
 

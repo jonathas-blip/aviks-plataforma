@@ -8,6 +8,7 @@ subtitulo: O empresário que construiu ferrovias, estaleiros e bancos no Brasil 
 pergunta: É possível construir uma economia industrial em um país que ainda vive da escravidão e da agricultura?
 personalidade: Irineu Evangelista de Sousa, Visconde de Mauá
 capa: img:locomotiva-baroneza
+frase: Mauá viu o futuro antes de todos. Visão sem estrutura sólida é aposta; visão com estrutura é estratégia.
 ---
 # Abertura
 

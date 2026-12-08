@@ -8,6 +8,7 @@ subtitulo: Um oceano de água guardado dentro da rocha, sob quatro países — e
 pergunta: Onde está a água que não vemos?
 personalidade: Aziz Ab'Sáber
 capa: img:cataratas-iguacu
+frase: Confiança, saúde e reputação são como um aquífero: se formam devagar, em silêncio, e podem se perder para sempre.
 ---
 # Abertura
 

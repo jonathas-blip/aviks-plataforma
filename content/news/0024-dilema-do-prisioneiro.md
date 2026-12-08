@@ -8,6 +8,7 @@ subtitulo: O jogo criado em 1950 que explica guerras de preços, gastos inúteis
 pergunta: Por que pessoas e empresas racionais muitas vezes escolhem não cooperar, mesmo quando todos ganhariam com a cooperação?
 personalidade: John Nash
 capa: img:dilema-prisioneiro
+frase: Na vida, quase todo jogo se repete: as pessoas lembram quem cooperou e quem traiu. Confiança é o melhor investimento.
 ---
 # Abertura
 

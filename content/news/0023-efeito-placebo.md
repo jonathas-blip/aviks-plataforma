@@ -8,6 +8,7 @@ subtitulo: Como uma pílula sem nenhum princípio ativo pode aliviar a dor — e
 pergunta: Se uma pílula de açúcar pode fazer alguém se sentir melhor, como saber se um tratamento — ou uma decisão de negócio — realmente funciona?
 personalidade: Henry K. Beecher
 capa: img:comprimidos
+frase: Nem toda melhora vem da ação que você tomou. Antes de comemorar o resultado, confira o que realmente o causou.
 ---
 # Abertura
 

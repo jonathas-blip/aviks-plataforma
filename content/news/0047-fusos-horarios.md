@@ -8,6 +8,7 @@ subtitulo: Por que o Ano Novo chega primeiro a uma ilha do Pacífico, como os tr
 pergunta: Se o Sol nasce em horas diferentes em cada lugar, como o mundo inteiro passou a combinar a mesma hora — e onde, afinal, começa o novo dia?
 personalidade: Sandford Fleming
 capa: img:fusos-horarios
+frase: O mundo levou séculos para combinar que horas são. Grandes acordos nascem quando a cooperação vale mais que a confusão.
 ---
 # Abertura
 

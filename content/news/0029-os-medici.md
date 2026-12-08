@@ -8,6 +8,7 @@ subtitulo: Como uma família de Florença construiu o maior banco da Europa no s
 pergunta: O que o banco que financiou o Renascimento ensina, cinco séculos depois, sobre governança, concentração de risco e sucessão?
 personalidade: Cosimo de' Medici
 capa: img:palazzo-medici
+frase: Os Medici construíram um império com controles e o perderam sem eles. Cinco séculos depois, a lição continua valendo.
 ---
 # Abertura
 

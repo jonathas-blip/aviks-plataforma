@@ -8,6 +8,7 @@ subtitulo: De uma curiosidade matemática de 1916 à primeira fotografia em 2019
 pergunta: Como a ciência conseguiu provar e fotografar algo de onde nem a luz consegue escapar?
 personalidade: Stephen Hawking
 capa: img:buraco-negro-m87
+frase: Os cientistas acreditaram nos buracos negros antes de vê-los, mas só os aceitaram com provas. Confie nos sinais, confirme com evidências.
 ---
 # Abertura
 

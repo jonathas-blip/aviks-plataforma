@@ -304,4 +304,9 @@ vendas para estética → (ao terminar vendas) curso Claude do básico ao avanç
   meio, só o **sentido geral** e os **versículos principais**, sem aprofundar versículo a versículo. Nova estrutura na
   "REVISÃO DE 08/12/2026" no topo de `docs/especificacoes/estudo-biblico.md` (450–650 palavras, leitura 6–8 min).
   ✅ Piloto: Lucas 12 (de 1.517 para 441 palavras). ⬜ Aprovado o piloto, enxugar os outros 67 estudos publicados.
+- 🔨 **Aviks News também enxuto** ("o conteúdo é incrível, mas algumas edições são muito extensas"): mesmas 7 seções,
+  400–600 palavras (antes ~1.500). Regra na "REVISÃO DE 08/12/2026" no topo de `docs/especificacoes/aviks-news.md`.
+  ✅ Piloto: edição 9 (de 1.322 para 453 palavras). ⬜ Aprovado o piloto, enxugar as outras 46.
+- ✅ **Frase do Stories/Post do News** ("tem que ser motivacional, com contexto, e não um fato solto"): campo `frase:` no
+  frontmatter de cada edição (coluna `share_quote`, migration `20261208000100`); escrita para as 47 edições.
 

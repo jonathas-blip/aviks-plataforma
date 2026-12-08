@@ -8,6 +8,7 @@ subtitulo: O rio que fez nascer a civilização egípcia no meio do deserto, atr
 pergunta: Como um único rio sustentou uma das civilizações mais duradouras da história — e por que ele ainda provoca disputas entre países?
 personalidade: John Hanning Speke
 capa: img:nilo-cairo
+frase: Onze países dependem da água do Nilo. Recursos compartilhados pedem diálogo, dados confiáveis e acordos justos.
 ---
 # Abertura
 

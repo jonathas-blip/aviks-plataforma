@@ -8,6 +8,7 @@ subtitulo: Por que os preços sobem, como o Brasil mede esse aumento e por que u
 pergunta: Se todo mundo ganhasse o dobro amanhã, ficaríamos mais ricos?
 personalidade: Milton Friedman
 capa: img:mercado-municipal-sp
+frase: Como a inflação, pequenas perdas de cada dia parecem nada. Somadas em uma década, mudam a vida inteira.
 ---
 # Abertura
 

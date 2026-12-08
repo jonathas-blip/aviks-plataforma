@@ -8,6 +8,7 @@ subtitulo: "A moeda má expulsa a boa" — por que as pessoas guardam o dinheiro
 pergunta: Se duas moedas valem o mesmo por lei, mas uma vale mais na prática, qual delas desaparece do mercado — e por quê?
 personalidade: Thomas Gresham
 capa: img:royal-exchange
+frase: Quando o bom e o ruim recebem o mesmo reconhecimento, o ruim se espalha. Valorize a qualidade de quem está ao seu lado.
 ---
 # Abertura
 

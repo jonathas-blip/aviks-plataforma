@@ -8,6 +8,7 @@ subtitulo: O continente mais frio, seco e ventoso da Terra, que guarda 70% da á
 pergunta: Como um continente sem moradores permanentes pode influenciar o clima e o nível do mar do mundo inteiro?
 personalidade: Roald Amundsen
 capa: img:iceberg-antartida
+frase: Amundsen chegou primeiro ao Polo Sul e voltou com todos vivos. A diferença não foi a coragem, foi a preparação.
 ---
 # Abertura
 

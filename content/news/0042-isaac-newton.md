@@ -8,6 +8,7 @@ subtitulo: Nascido num dia de Natal, o gênio das leis do movimento e da gravita
 pergunta: O que um dos maiores cientistas da história ensina sobre rigor, dinheiro e os limites da razão diante da euforia dos mercados?
 personalidade: Isaac Newton
 capa: img:newton-kneller
+frase: Newton calculou o movimento dos planetas, mas não previu a própria euforia na bolsa. Inteligência não substitui disciplina.
 ---
 # Abertura
 

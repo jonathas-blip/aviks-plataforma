@@ -8,6 +8,7 @@ subtitulo: O jurista e orador que ajudou a fundar a República, brilhou em Haia 
 pergunta: Como um dos maiores intelectuais do Brasil acabou associado a uma das primeiras grandes bolhas financeiras do país?
 personalidade: Rui Barbosa
 capa: img:rui-barbosa
+frase: O Encilhamento começou com boa intenção e acabou em crise. Quando a euforia corre mais rápido que os controles, a conta chega.
 ---
 # Abertura
 

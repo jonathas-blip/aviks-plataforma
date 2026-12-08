@@ -170,6 +170,7 @@ async function syncNews(sql, root, images) {
     const { meta, body, blocks } = parseFile(join(dir, f));
     const number = Number(meta.numero);
     if (!number || !meta.data || !meta.area || !meta.titulo || !meta.capa) throw new Error(`${where}: numero, data, area, titulo e capa são obrigatórios`);
+    if (meta.frase && meta.frase.length > 200) throw new Error(`${where}: frase de compartilhar com mais de 200 caracteres`);
 
     const cols = Object.fromEntries(Object.values(NEWS_SECTIONS).map((c) => [c, null]));
     const parts = body.split(/^# (.+)$/m);
@@ -195,6 +196,8 @@ async function syncNews(sql, root, images) {
         subtitle: meta.subtitulo ?? null,
         central_question: meta.pergunta ?? null,
         personality_name: meta.personalidade ?? null,
+        // Frase da imagem de compartilhar (Stories/Post): motivacional e com contexto, até 200 caracteres.
+        share_quote: meta.frase ?? null,
         edition_type: meta.tipo ?? "principal",
         ...cols,
       };

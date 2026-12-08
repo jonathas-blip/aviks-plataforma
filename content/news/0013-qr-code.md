@@ -8,6 +8,7 @@ subtitulo: Como um engenheiro japonês, olhando um tabuleiro de Go na hora do al
 pergunta: Por que um código criado para rastrear peças de automóveis virou a porta de entrada dos pagamentos digitais?
 personalidade: Masahiro Hara
 capa: img:tabuleiro-go
+frase: A empresa que criou o QR Code abriu mão de cobrar por ele e o espalhou pelo mundo. Às vezes, ganhar menos agora é ganhar muito mais depois.
 ---
 # Abertura
 

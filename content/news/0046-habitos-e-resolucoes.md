@@ -8,6 +8,7 @@ subtitulo: Por que tantas promessas de janeiro não chegam a fevereiro — e o q
 pergunta: Se força de vontade não basta para mudar de vida no Ano Novo, o que realmente faz um novo comportamento durar?
 personalidade: Wendy Wood
 capa: img:corrida-manha
+frase: Em vez de uma lista de promessas, escolha uma resolução e repita todo dia. Hábito se constrói na repetição.
 ---
 # Abertura
 

@@ -8,6 +8,7 @@ subtitulo: Por que uma única qualidade marcante faz a gente julgar todo o resto
 pergunta: Por que um candidato confiante parece também mais competente — e uma empresa lucrativa parece também mais bem gerida?
 personalidade: Solomon Asch
 capa: img:madona-giotto
+frase: Uma boa primeira impressão não é competência. Avaliar com justiça é olhar além do brilho.
 ---
 # Abertura
 

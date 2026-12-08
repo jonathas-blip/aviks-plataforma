@@ -64,6 +64,8 @@ export async function listTopics(userId: string) {
 
 export type EditionFull = EditionCard & {
   edition_type: string;
+  /** Frase da imagem de compartilhar (motivacional, com contexto). */
+  share_quote: string | null;
   central_question: string | null;
   personality_name: string | null;
   deep_dive_md: string;
@@ -84,7 +86,7 @@ export async function getEdition(userId: string, number: number) {
   return withUser(userId, async (tx) => {
     const [e] = await tx<Omit<EditionFull, "sources">[]>`
       select e.id, e.edition_number, e.edition_type, e.title, e.subtitle, e.central_question, e.personality_name,
-             e.introduction_md, e.deep_dive_md, e.personality_md, e.curiosities_md, e.summary_md, e.life_lesson_md, e.next_step_md,
+             e.share_quote, e.introduction_md, e.deep_dive_md, e.personality_md, e.curiosities_md, e.summary_md, e.life_lesson_md, e.next_step_md,
              to_char(e.publication_date, 'YYYY-MM-DD') as publication_date, e.reading_time_minutes,
              t.name as topic_name, t.slug as topic_slug,
              img.external_url as cover_url, img.alt_text as cover_alt, img.caption as cover_caption,

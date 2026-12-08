@@ -8,6 +8,7 @@ subtitulo: Por que procuramos, interpretamos e lembramos as informações de um 
 pergunta: Quando foi a última vez que você procurou, de propósito, um dado que provasse que você estava errado?
 personalidade: Peter Wason
 capa: img:narciso-caravaggio
+frase: Pessoas inteligentes erram quando só procuram o que confirma o que já pensam. Busque também o que pode provar que você está errado.
 ---
 # Abertura
 

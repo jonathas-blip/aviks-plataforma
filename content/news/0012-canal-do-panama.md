@@ -8,6 +8,7 @@ subtitulo: Como 80 quilômetros entre dois oceanos mudaram o comércio mundial �
 pergunta: O que um lago de água doce no meio da América Central tem a ver com o preço dos produtos que você compra?
 personalidade: William C. Gorgas
 capa: img:canal-panama-miraflores
+frase: Os franceses fracassaram no Panamá por repetir o que deu certo em Suez. Sucesso passado não garante o próximo.
 ---
 # Abertura
 

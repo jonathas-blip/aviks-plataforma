@@ -8,6 +8,7 @@ subtitulo: O refugiado vienense que transformou a administração em disciplina,
 pergunta: Por que um pensador que dizia se interessar mais por pessoas do que por mercadorias se tornou a maior referência mundial em gestão?
 personalidade: Peter Drucker
 capa: img:peter-drucker
+frase: Peter Drucker não trazia respostas prontas, trazia as perguntas certas. Quem pergunta bem, decide melhor.
 ---
 # Abertura
 

@@ -8,6 +8,7 @@ subtitulo: Como um meteorologista percebeu que o Brasil e a África se encaixam 
 pergunta: Se os continentes se movem, por que ninguém sente — e o que isso tem a ver com terremotos, vulcões e montanhas?
 personalidade: Alfred Wegener
 capa: img:placas-tectonicas
+frase: Wegener estava certo sobre os continentes, mas esperou 50 anos para ser ouvido. Ter razão não basta: é preciso mostrar como.
 ---
 # Abertura
 

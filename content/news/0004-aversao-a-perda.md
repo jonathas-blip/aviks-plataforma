@@ -8,6 +8,7 @@ subtitulo: Por que perder R$ 100 dói mais do que a alegria de ganhar R$ 100 —
 pergunta: Você aceitaria uma aposta em cara ou coroa em que pode perder R$ 100 ou ganhar R$ 150?
 personalidade: Daniel Kahneman
 capa: img:cambista-matsys
+frase: Antes de perguntar quanto pode perder, pergunte quanto já está perdendo por não decidir.
 ---
 # Abertura
 

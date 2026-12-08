@@ -8,6 +8,7 @@ subtitulo: O mineiro que contornou a Torre Eiffel num dirigível, voou com o 14-
 pergunta: O que um inventor brasileiro do início do século XX ensina sobre inovação, reputação e generosidade?
 personalidade: Santos Dumont
 capa: img:voo-14-bis
+frase: Santos Dumont errou em dezenas de modelos até voar, e dividiu o prêmio com quem precisava. Método e generosidade mudam a história.
 ---
 # Abertura
 

@@ -8,6 +8,7 @@ subtitulo: O verão começa no Hemisfério Sul — por que a inclinação da Ter
 pergunta: Por que o Natal brasileiro acontece no calor, enquanto na Europa faz frio — e o que isso tem a ver com uma medição feita há mais de 2.200 anos?
 personalidade: Eratóstenes
 capa: img:stonehenge-solsticio
+frase: Com uma vara e uma sombra, Eratóstenes mediu a Terra. Você não precisa de tudo para começar: precisa de uma boa hipótese e coragem de estimar.
 ---
 # Abertura
 

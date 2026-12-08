@@ -8,6 +8,7 @@ subtitulo: A invenção que levou os livros de milhares para milhões de exempla
 pergunta: Como uma prensa de uvas, letras de metal e um investidor impaciente mudaram a história do conhecimento?
 personalidade: Johannes Gutenberg
 capa: img:biblia-gutenberg
+frase: Gutenberg mudou o mundo, mas perdeu a própria oficina para o credor. Grandes ideias também precisam de uma base sólida.
 ---
 # Abertura
 

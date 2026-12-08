@@ -8,6 +8,7 @@ subtitulo: Crianças, um doce e quinze minutos de espera — o experimento que v
 pergunta: A capacidade de esperar por uma recompensa maior depende só de força de vontade — ou também de estratégia e de confiança?
 personalidade: Walter Mischel
 capa: img:marshmallows
+frase: Quem consegue esperar não depende só da força de vontade: organiza o ambiente e confia que a recompensa virá.
 ---
 # Abertura
 

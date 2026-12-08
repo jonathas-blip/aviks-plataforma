@@ -10,6 +10,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ numero: 
   const ctx = await getSessionContext();
   const e = await getEdition(ctx.userId, n);
   if (!e) return new Response("Não encontrado", { status: 404 });
-  const quote = firstSentences(plain(e.life_lesson_md), 190) || e.central_question || e.title;
+  // Frase própria da edição (motivacional, com contexto); sem ela, a primeira frase do "Professor de vida".
+  const quote = e.share_quote || firstSentences(plain(e.life_lesson_md), 190) || e.central_question || e.title;
   return shareCard({ eyebrow: "Aviks News", quote, source: `Edição nº ${e.edition_number} · ${e.title}`, accent: "#8a6a2f", format: shareFormat(req) });
 }

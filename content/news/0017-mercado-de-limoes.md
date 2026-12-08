@@ -8,6 +8,7 @@ subtitulo: Como um artigo sobre carros usados — recusado três vezes por "triv
 pergunta: Por que um carro seminovo perde tanto valor no momento em que sai da concessionária — e o que isso ensina sobre crédito, seguros e contratações?
 personalidade: George Akerlof
 capa: img:limoes-zurbaran
+frase: Quem tem algo bom a oferecer precisa saber mostrar. Onde falta confiança, o melhor também é desvalorizado.
 ---
 # Abertura
 

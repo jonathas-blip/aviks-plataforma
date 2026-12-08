@@ -8,6 +8,7 @@ subtitulo: Aqueles momentos em que o tempo some e o trabalho parece fluir sozinh
 pergunta: Por que algumas horas de trabalho passam voando e nos deixam satisfeitos, enquanto outras se arrastam e esgotam?
 personalidade: Mihaly Csikszentmihalyi
 capa: img:partida-xadrez
+frase: Objetivo claro, retorno rápido e um desafio na medida certa: é assim que se entra no fluxo e se rende o dobro sem se esgotar.
 ---
 # Abertura
 

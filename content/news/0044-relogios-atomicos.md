@@ -8,6 +8,7 @@ subtitulo: Como passamos a medir o tempo pela vibração de átomos de césio �
 pergunta: Se a rotação da Terra não é perfeitamente regular, como a humanidade definiu com precisão o que é um segundo?
 personalidade: Louis Essen
 capa: img:relogio-cesio-essen
+frase: O relógio atômico existe porque alguém não se contentou com o bom o suficiente. Busque precisão no que importa.
 ---
 # Abertura
 
