@@ -13,10 +13,10 @@ Aulas 2001 a 2091 em `content/idiomas/`. Plano geral em `docs/curso-ingles.md`. 
 | 6 | 2036–2042 | Contáveis e incontáveis e recipientes, some/any e there is/are, how much/how many e preços, a lot of, a few, a little, too much, enough, receitas no imperativo | Publicada |
 | 7 | 2043–2049 | Present perfect para experiências (Have you ever...?), particípios irregulares, never e has/hasn't, present perfect × passado simples (detalhes com data), experiência profissional (once, twice, many times) | Publicada |
 | 8 | 2050–2056 | should/shouldn't e Why don't you...? (conselhos), have to/has to/don't have to, must/mustn't × don't have to, had to e will have to, dicas para visitantes no Brasil | Publicada |
-| 9 | 2057–2063 | Viagem: aeroporto, hotel, restaurante | — |
+| 9 | 2057–2063 | Viagem: check-in no aeroporto, imigração e alfândega, check-in no hotel, problemas no quarto, restaurante (pedido, conta e gorjeta) | Publicada |
 | 10 | 2064–2070 | Mensagens e e-mails simples | — |
 | 11 | 2071–2077 | Saúde e farmácia, descrever pessoas | — |
 | 12 | 2078–2084 | Convites, planos e telefonemas | — |
 | 13 | 2085–2091 | Consolidação, revisão geral e Prova do Nível 2 | — |
 
-**Ponto de parada (02/12/2026):** publicadas 2001–2056 (Unidades 1–8). Retomar na **Unidade 9, aula 2057** (viagem: aeroporto, hotel, restaurante), no formato enxuto da skill `aula-ingles` (campos `tipo` e `lembrete`).
+**Ponto de parada (13/12/2026):** publicadas 2001–2063 (Unidades 1–9). Retomar na **Unidade 10, aula 2064** (mensagens e e-mails simples), no formato enxuto da skill `aula-ingles` (campos `tipo` e `lembrete`).
