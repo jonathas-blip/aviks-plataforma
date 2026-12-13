@@ -12,93 +12,50 @@ frase: Os juros compostos premiam quem é paciente. Com dinheiro, hábitos e con
 ---
 # Abertura
 
-Imagine aplicar R$ 1 a uma taxa de **100% ao ano**. Se os juros forem pagos uma vez, no fim do ano, você terá R$ 2. Agora imagine que os juros sejam creditados **duas vezes** no ano, a 50% cada semestre. Você termina com R$ 2,25. Se forem creditados todo mês, todo dia, todo segundo... até onde esse valor pode chegar?
-
-Em **1683**, o matemático suíço **Jacob Bernoulli** fez exatamente essa pergunta. A resposta não cresce sem limite: ela se aproxima de um número especial, **2,71828...** — hoje chamado de **número *e***, uma das constantes mais importantes da matemática. Ele nasceu de uma pergunta sobre **juros compostos**.
+Aplique R$ 1 a **100% ao ano**: no fim, você tem R$ 2. Se os juros forem creditados em dois semestres de 50%, chegam a R$ 2,25. E se forem creditados a cada mês, a cada dia, a cada instante? Em **1683**, **Jacob Bernoulli** fez essa pergunta, e a resposta tende a um número especial: **2,71828...**, o **número *e***.
 
 # Deep Dive
 
-## 1. Simples × compostos
+## 1. Juros sobre juros
 
-- **Juros simples:** os juros de cada período são calculados apenas sobre o valor inicial.
-- **Juros compostos:** os juros de cada período são somados ao principal e passam a render juros também — **juros sobre juros**. O nome técnico antigo é **anatocismo**.
+Nos **juros simples**, o rendimento é sempre calculado sobre o valor inicial. Nos **compostos**, os juros se somam ao principal e passam a render também. No curto prazo a diferença é pequena; no longo, enorme. É o motor dos investimentos e também o que faz a dívida do cartão explodir. Quanto mais frequente a capitalização, maior o rendimento: por isso existe o **Custo Efetivo Total (CET)**.
 
-No curto prazo, a diferença parece pequena. No longo prazo, é enorme. É por isso que os juros compostos são o motor dos investimentos de longo prazo — e também o que faz uma dívida do cartão de crédito sair do controle.
+## 2. Uma história antiga
 
-## 2. A frequência de capitalização
-
-Os juros podem ser incorporados ao principal (capitalizados) uma vez por ano, por semestre, por trimestre, por mês, por dia — ou de forma contínua. Quanto **maior a frequência**, maior o rendimento efetivo para a mesma taxa nominal.
-
-Por isso, muitos países exigem que as instituições financeiras informem a **taxa efetiva anual** — no Brasil, o conhecido **Custo Efetivo Total (CET)** cumpre papel semelhante nos empréstimos —, para que o consumidor possa comparar produtos de forma justa.
-
-## 3. Uma história de milênios
-
-- Uma tábua de argila da **Babilônia**, de cerca de **2000 a 1700 a.C.**, pode ser o primeiro registro de um problema de juros compostos.
-- Por muito tempo, cobrar juros compostos foi considerado a pior forma de **usura**, condenada pelo direito romano e por leis de muitos outros países.
-- O comerciante florentino **Francesco Balducci Pegolotti** publicou tabelas de juros compostos em seu manual de comércio, na Idade Média.
-- Em **1494**, a *Summa de arithmetica* de **Luca Pacioli** — o mesmo da contabilidade de partidas dobradas — trouxe a **regra dos 72**.
-- Em **1613**, o inglês **Richard Witt** publicou *Arithmeticall Questions*, o primeiro livro inteiramente dedicado ao tema, com tabelas a 10% — a taxa máxima permitida em empréstimos na época.
-
-## 4. A regra dos 72
-
-Para saber **em quantos anos um investimento dobra**, divida **72** pela taxa de juros anual (em %):
-
-- A **6% ao ano**, o dinheiro dobra em cerca de **12 anos** (72 ÷ 6).
-- A **12% ao ano**, em cerca de **6 anos**.
-- A **9% ao ano**, em cerca de **8 anos**.
-
-Pacioli apresentou a regra sem explicá-la, o que sugere que ela já era conhecida antes dele. O número 72 funciona bem para as taxas mais comuns e é fácil de dividir; para capitalização contínua, **69** (ou 69,3) é mais preciso.
-
-A regra também funciona ao contrário: com **inflação** de 6% ao ano, o poder de compra do dinheiro cai **pela metade** em cerca de 12 anos.
-
-## 5. O número *e*
-
-Voltando ao problema de Bernoulli: se R$ 1 rende 100% ao ano com capitalização contínua, o valor no fim do ano chega a **R$ 2,718281828...** — o número *e*. De forma geral, com taxa *R* e capitalização contínua, R$ 1 vira *e*<sup>*R*·*t*</sup> depois de *t* anos.
-
-O símbolo *e* começou a ser usado pelo matemático **Leonhard Euler** por volta de 1727 ou 1728 e apareceu impresso pela primeira vez em 1736. Uma curiosidade do mundo dos negócios: na abertura de capital do **Google**, em **2004**, a empresa anunciou que pretendia captar **US$ 2.718.281.828** — o número *e* em bilhões de dólares, arredondado.
+Uma tábua da **Babilônia** de cerca de 2000 a.C. já trazia um problema de juros compostos. Por séculos, eles foram condenados como **usura**. Em **1494**, **Luca Pacioli**, o pai das partidas dobradas, publicou a **regra dos 72**.
 
 ![Jacob Bernoulli](img:bernoulli)
 
+## 3. A regra dos 72
+
+Para saber em quantos anos o dinheiro **dobra**, divida **72 pela taxa anual**: a 6% ao ano, dobra em cerca de **12 anos**; a 12%, em cerca de **6**. Vale ao contrário: com **inflação** de 6% ao ano, o poder de compra cai pela **metade** em uns 12 anos.
+
 # Personalidade do Dia
 
-**Jacob Bernoulli** (1655–1705) foi um matemático suíço, um dos primeiros grandes nomes de uma família que deu vários matemáticos à Europa.
-
-**De teólogo a matemático.** Nasceu em **Basileia**, numa família de comerciantes protestantes de especiarias; a família da mãe atuava no setor bancário. Por vontade do pai, estudou **teologia** e entrou para o ministério. Mas, contra o desejo dos pais, estudou também matemática e astronomia.
-
-**Viagens e formação.** Entre 1676 e 1682, viajou pela Europa aprendendo com cientistas como Robert Boyle e Robert Hooke. Voltou a Basileia e, a partir de **1687**, foi professor de matemática da universidade local até o fim da vida.
-
-**Contribuições.** Foi um dos primeiros defensores do cálculo de Leibniz e, com o irmão **Johann**, ajudou a fundar o **cálculo das variações**. Descobriu o **número *e*** (1683), estudando juros compostos. Sua contribuição mais importante, porém, foi na **probabilidade**: a primeira versão da **lei dos grandes números**, no livro *Ars Conjectandi*, publicado em **1713**, oito anos depois da sua morte. A lei explica por que médias de muitas observações tendem a se estabilizar — a base dos seguros, das estatísticas e da gestão de riscos.
-
-**A espiral.** Bernoulli pediu que em seu túmulo fosse gravada uma **espiral logarítmica** com a frase *Eadem mutata resurgo* — "Mesmo transformado, ressurgirei o mesmo". Ele via a espiral como símbolo de **firmeza na adversidade** e da ressurreição do corpo. O gravador, porém, desenhou outro tipo de espiral. Morreu em **16 de agosto de 1705**.
-
-**Aprendizado.** Bernoulli mostrou que uma pergunta simples sobre dinheiro pode levar a uma das descobertas mais profundas da matemática.
+**Jacob Bernoulli** (1655–1705), suíço de Basileia, estudou teologia por vontade do pai, mas virou matemático. Descobriu o número *e* estudando juros, ajudou a fundar a teoria da probabilidade e pediu uma **espiral** no túmulo com a frase "Mesmo transformado, ressurgirei o mesmo".
 
 # Curiosidades & Reflexões
 
-- **2,71828...:** o limite dos juros compostos capitalizados de forma contínua.
-- **Regra dos 72** já aparecia em 1494, no livro de Pacioli.
-- **Anatocismo:** o nome antigo dos juros sobre juros.
-- **Google e o número *e*:** US$ 2.718.281.828 na abertura de capital de 2004.
-- **Espiral errada:** o túmulo de Bernoulli ganhou uma espiral diferente da que ele pediu.
+- **O símbolo *e*** foi popularizado por Euler, por volta de 1728.
+- **O primeiro livro** só sobre juros compostos saiu em 1613, na Inglaterra.
+- **Os juros sobre juros** já foram chamados de anatocismo.
 
 # Resumo para Fixação
 
-- **Juros compostos:** juros sobre juros; o efeito cresce com o tempo e com a frequência de capitalização.
-- **Taxa efetiva:** permite comparar produtos financeiros com frequências diferentes.
-- **História:** Babilônia (c. 2000–1700 a.C.), Pegolotti, **Pacioli (1494, regra dos 72)**, Richard Witt (1613).
-- **Regra dos 72:** anos para dobrar ≈ 72 ÷ taxa anual (%).
-- **Número *e* (Bernoulli, 1683):** limite da capitalização contínua, ≈ 2,71828.
-- **Personalidade:** **Jacob Bernoulli** — de teólogo a matemático, número *e*, lei dos grandes números (*Ars Conjectandi*, 1713).
+- **Compostos:** juros rendem juros.
+- **Frequência:** mais capitalização, mais rendimento.
+- **Regra dos 72:** 72 ÷ taxa = anos para dobrar.
+- **Número *e*:** o limite descoberto por Bernoulli.
 
 # Professor de Vida
 
-Os juros compostos funcionam a favor de quem é paciente e contra quem é impaciente. Pequenas quantias, investidas cedo e com constância, viram muito; pequenas dívidas roladas sem controle também viram muito. O tempo é o ingrediente principal.
+Os juros compostos trabalham a favor de quem é paciente e contra quem é impaciente. Pequenas quantias investidas cedo viram muito; pequenas dívidas roladas viram montanhas. Vale também para conhecimento, hábitos e relações.
 
-E vale para além do dinheiro: conhecimento, hábitos e relacionamentos também "rendem juros compostos". **Que hábito pequeno — 30 minutos de estudo, uma conversa semanal com a família, um aporte mensal — você pode começar no próximo ano e deixar o tempo multiplicar?**
+**Que hábito pequeno, feito com constância a partir de janeiro, pode render juros compostos na sua vida?**
 
 # Próxima Etapa
 
-Na **edição nº 46**, a sequência chega à **Psicologia**: **hábitos e resoluções de Ano Novo** — por que tantas promessas de janeiro não sobrevivem até fevereiro e o que a ciência diz sobre criar hábitos que duram.
+Na **edição nº 46**: **hábitos e resoluções de Ano Novo**.
 
 ```json fontes
 [
