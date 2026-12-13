@@ -71,8 +71,12 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
   N3 Unidade 5 (23029–23035) ✅ publicada em 02/12: contar um imprevisto (figure-toi que, du coup, reações) ·
   plus-que-parfait · discurso indireto no presente (dire que, demander si, ce que, dire de) · reclamação de compra
   (SAV, reembolso) · sentimentos e consolo · Révision · Défi (perrengue de viagem num fórum).
-  **Próxima do N3: Unidade 6 (23036)** — sugestão: saúde, corpo e bem-estar no dia a dia (consulta médica, conselhos
-  com il faut / tu devrais, pronomes com o imperativo) ou meio ambiente e cidade (opinião com nuance). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
+  N3 Unidade 6 (23036–23042) ✅ publicada em 13/12: marcar consulta (créneau, annuler, déplacer) · consulta médica
+  (ça fait… que, instruções do médico, ordonnance) · conselhos (tu devrais, tu ferais mieux de, à ta place je…) ·
+  imperativo com pronomes (prends-le, donne-le-moi, ne l'oublie pas) · mudar hábitos (se mettre à, arrêter de,
+  avoir du mal à) · Révision · Défi (artigo sobre o sono).
+  **Próxima do N3: Unidade 7 (23043)** — sugestão: meio ambiente e cidade (opinião com nuance, concordar e discordar,
+  causa e consequência: parce que, grâce à, à cause de, donc, c'est pourquoi). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
   (`catchUpLevel` em `src/lib/data/plano.ts`).
 - **Próxima do N1: Unidade 3 (21015–21021)** — *Être*: nacionalidades (revisão rápida), profissões, *il/elle/nous/ils*,
   *c'est / il est*, perguntas com *Qu'est-ce que vous faites ?*.
