@@ -61,9 +61,9 @@ Objetivo: dar e receber feedback com franqueza e cuidado, elogiar bem e corrigir
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
 | 02-01 | Por que o feedback falha (e como fazer dar certo) | [The secret to giving great feedback — LeeAnn Renninger](https://www.youtube.com/watch?v=wtl5UrrgU8c) (TED, The Way We Work, 5:02, EN) | inteiro |
-| 02-02 | O modelo SCI: situação, comportamento e impacto | a confirmar (FGV / Insper) | — |
-| 02-03 | Franqueza com cuidado: ser direto sem ser duro | a confirmar (TED/HBR — Kim Scott, Radical Candor) | — |
-| 02-04 | Reconhecer e elogiar: o feedback positivo que motiva | a confirmar (Wharton / FGV) | — |
+| 02-02 | O modelo SCI: situação, comportamento e impacto | [How to Give Feedback—Especially When You're Dreading it](https://www.youtube.com/watch?v=jhtwqK3iOV8) (HBR, Christine vs. Work, 10:54, EN) | 4:02–8:03 (receita e discordância) |
+| 02-03 | Franqueza com cuidado: ser direto sem ser duro | [Radical Candor In 6 Minutes With Kim Scott](https://www.youtube.com/watch?v=YLBDkz0TwLM) (canal oficial Radical Candor, 6:34, EN) | inteiro |
+| 02-04 | Reconhecer e elogiar: o feedback positivo que motiva | [The power of appreciation — Mike Robbins](https://www.youtube.com/watch?v=a3wX8nmvlZ0) (TEDx Talks, 18:07, EN) | inteiro |
 | 02-05 | Receber feedback (inclusive do seu chefe e da equipe) | a confirmar (HBR) | — |
 
 ### Módulo 03 — Reuniões e conversas que resolvem
@@ -119,6 +119,7 @@ módulo; registrar aqui o ponto de parada.
 |---|---|
 | 01-01 a 01-03 | prontas e publicadas em 02/12/2026; curso ligado (sincronizador, `ativo: true`, página e caixa com progresso via `src/lib/cursos-livres.ts`) |
 | 01-04, 01-05 e 02-01 | prontas e publicadas em 13/12/2026 (vídeos TED/TEDx conferidos pela YouTube Data API) |
-| 02-02 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 02-02 a 02-04 | prontas e publicadas em 13/12/2026, 2ª rodada (vídeos HBR, Radical Candor e TEDx conferidos pela YouTube Data API) |
+| 02-05 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (13/12/2026):** Módulo 01 completo e 02-01 no ar (6 aulas). **Próxima: aula 02-02** (modelo SCI). Candidatos achados em 13/12, a conferir: HBR `jhtwqK3iOV8` How to Give Feedback (Christine vs. Work, 10:54), `r3p5OmCceiA` Deliver Hard News with Compassion (3:04), `OntE3tCaUR0` emoções em conversa difícil (6:40, para 03-05).
+**Ponto de parada (13/12/2026, 2ª rodada):** Módulo 01 e aulas 02-01 a 02-04 no ar (9 aulas). **Próxima: aula 02-05** (receber feedback). Candidatos achados em 13/12, a conferir: HBR `OntE3tCaUR0` emoções em conversa difícil (6:40, para 03-05), `NNsvSFIoTpU` Why Your Team Won't Speak Up (1:06, para 04-05), `r3p5OmCceiA` Deliver Hard News with Compassion (3:04).

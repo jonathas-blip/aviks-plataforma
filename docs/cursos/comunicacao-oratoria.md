@@ -101,15 +101,15 @@ Objetivo: defender ideias com bons argumentos e negociar acordos em que os dois 
 | 05-01 | Persuasão ética: argumentos, credibilidade e emoção | [6 ways to be more persuasive](https://www.youtube.com/watch?v=G3hXvByzLHs) (TED-Ed, Public Speaking 101 ep. 9, 6:03, EN) | inteiro |
 | 05-02 | Negociação: interesses, não posições | [3 steps to getting what you want in a negotiation — Ruchi Sinha](https://www.youtube.com/watch?v=Z3HJCQJ2Lmo) (TED, The Way We Work, 5:01, EN) | inteiro |
 | 05-03 | Preparar uma negociação: alternativas, limites e concessões | [How to Negotiate Your Starting Salary](https://www.youtube.com/watch?v=urpxkLZEklc) (HBR, 10:58, EN) | 3:51–7:12 (pesquisa, pacote completo, local e limite) |
-| 05-04 | Negociar salário, prazo e preço no dia a dia | a confirmar (HBR / Insper) | — |
-| 05-05 | Dizer "não" e lidar com objeções sem romper a relação | a confirmar (Harvard PON / HBR) | — |
+| 05-04 | Negociar salário, prazo e preço no dia a dia | [How to Negotiate Your Starting Salary](https://www.youtube.com/watch?v=urpxkLZEklc) (HBR, 10:58, EN) | 7:12–10:58 (canal, oferta menor, linguagem, ir embora) |
+| 05-05 | Dizer "não" e lidar com objeções sem romper a relação | [Power of a Positive No — William Ury](https://www.youtube.com/watch?v=OvrW-jTVCvE) (canal oficial William Ury, 50 Lessons, 4:04, EN) | inteiro |
 
 ### Módulo 06 — Comunicação em situações especiais
 Objetivo: aplicar tudo em momentos que pesam — entrevistas, conversas difíceis, crises e falas especiais.
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 06-01 | Entrevista de emprego: contar a sua história | a confirmar (Insper / Senac) | — |
+| 06-01 | Entrevista de emprego: contar a sua história | [Stand Out in a Job Interview](https://www.youtube.com/watch?v=ZU9x1vFx5lI) (HBR, 10:06, EN) | 0:42–6:22 (lição de casa, histórias, prática, conversa) |
 | 06-02 | Conversas difíceis com empatia (comunicação não violenta) | a confirmar (HBR / FGV) | — |
 | 06-03 | Falar em ocasiões especiais: homenagem, culto, casamento, despedida | a confirmar (TED / Senac) | — |
 | 06-04 | Comunicação em crise: errar, admitir e reconstruir confiança | a confirmar (HBR / Wharton) | — |
@@ -129,6 +129,7 @@ módulo; registrar aqui o ponto de parada.
 | 03-05, 04-01 e 04-02 | prontas (02/12/2026, 2ª rodada); vídeos HBR conferidos pela YouTube Data API |
 | 04-03 a 04-05 | prontas (02/12/2026, 3ª rodada); vídeos Sebrae e HBR conferidos pela YouTube Data API |
 | 05-01 a 05-03 | prontas (13/12/2026); vídeos TED-Ed, TED e HBR conferidos pela YouTube Data API |
-| 05-04 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 05-04, 05-05 e 06-01 | prontas (13/12/2026, 2ª rodada); vídeos HBR e William Ury conferidos pela YouTube Data API |
+| 06-02 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (13/12/2026):** Módulos 01 a 04 e aulas 05-01 a 05-03 no ar (23 aulas). **Próxima: aula 05-04** (salário, prazo e preço; o mesmo vídeo HBR `urpxkLZEklc` tem os capítulos 7:12–10:58: canal, oferta menor, linguagem e estar pronto para ir embora). Para 05-05: William Ury, `Hc6yi_FtoNo` (TED, 19:16) ou `CDP2Ky_ypVo`/"Power of a Positive No" a conferir.
+**Ponto de parada (13/12/2026, 2ª rodada):** Módulos 01 a 05 e aula 06-01 no ar (26 aulas). **Próxima: aula 06-02** (conversas difíceis com empatia). Candidatos achados em 13/12, a conferir: HBR `OntE3tCaUR0` How to Control Your Emotions During a Difficult Conversation (6:40), `r3p5OmCceiA` Deliver Hard News with Compassion (3:04). Faltam 4 aulas para fechar o curso; depois, a vaga vai para Finanças pessoais (item 10).
