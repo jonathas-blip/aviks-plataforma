@@ -12,94 +12,52 @@ frase: Os Medici construíram um império com controles e o perderam sem eles. C
 ---
 # Abertura
 
-**Edição nº 29.** Para marcar a data, uma história que une tudo o que um executivo financeiro estuda: contabilidade, crédito, estrutura societária, governança, risco e sucessão.
-
-Florença, século XV. A cidade vivia o **Renascimento**: Brunelleschi erguia a cúpula da catedral, Donatello esculpia o seu *Davi*, filósofos redescobriam os clássicos gregos. Por trás de boa parte dessa explosão cultural havia dinheiro — e muito dele vinha de uma família de banqueiros: os **Medici**.
-
-O **Banco Medici** funcionou de **1397 a 1494** e, no seu auge, foi o **maior e mais respeitado banco da Europa**. A sua ascensão mostra como se constrói uma instituição financeira sólida; a sua queda mostra como ela pode ser destruída por dentro.
+Florença, século XV: Brunelleschi erguia a cúpula da catedral, Donatello esculpia o seu *Davi*. Por trás dessa explosão cultural havia dinheiro, e muito dele vinha do **Banco Medici** (1397–1494), o maior e mais respeitado da Europa. A sua ascensão ensina a construir uma instituição sólida; a sua queda, como destruí-la por dentro.
 
 # Deep Dive
 
-## 1. A fundação
+## 1. Sociedades e filiais
 
-A família Medici já atuava no setor bancário quando **Giovanni di Bicci de' Medici**, que havia dirigido a filial de Roma do banco de um parente, decidiu ter o seu próprio negócio. Em **1397**, separou o seu banco e o levou de Roma para **Florença**. Essa data costuma ser considerada a fundação do Banco Medici.
+Fundado por **Giovanni di Bicci** em 1397, o banco abriu filiais em Roma, Veneza, Genebra, Bruges, Londres e outras praças. Cada filial era uma **sociedade separada**, com o gerente como sócio. Isso trazia **alinhamento de incentivos** (o gerente ganhava se a filial fosse bem) e **isolamento de riscos**. Os Medici também se destacaram pela contabilidade de **partidas dobradas**.
 
-## 2. Um modelo de sociedades e filiais
+![](img:palazzo-medici)
 
-O banco cresceu abrindo **filiais** em Roma, Veneza, Genebra e, depois, em Bruges, Londres, Pisa, Avignon, Milão e Lyon. O detalhe genial estava na **estrutura**: cada filial era, em geral, uma **sociedade separada**, em que os Medici eram sócios e o gerente local também investia e recebia a sua remuneração por meio de participação na filial. Algumas eram organizadas como **sociedades de responsabilidade limitada**.
+## 2. O cliente que era tudo
 
-Esse desenho trazia duas vantagens que qualquer CFO reconhece:
+A filial de Roma cuidava das finanças do papado. Entre 1420 e 1435, até **62% dos lucros** vieram de lá. Era uma enorme fonte de lucro e, ao mesmo tempo, de **dependência**: um caso clássico de concentração de clientes.
 
-- **alinhamento de incentivos** — o gerente ganhava mais se a filial fosse bem;
-- **isolamento de riscos** — o problema de uma filial não contaminava automaticamente as outras.
+## 3. A queda
 
-Um **gerente-geral** coordenava todas as filiais, e os sócios da família tinham o controle das decisões principais.
-
-## 3. Contabilidade como vantagem competitiva
-
-Os Medici são lembrados também pela disciplina contábil. O verbete consultado credita ao banco o aperfeiçoamento do **livro-razão** e o uso do **sistema de partidas dobradas** para registrar débitos e créditos, depósitos e retiradas — o mesmo método descrito por Luca Pacioli em 1494, que você estudou na aula 02.1. Com registros confiáveis, era possível **auditar** as filiais a distância.
-
-## 4. O cliente mais importante: a Igreja
-
-A filial de Roma era o coração do negócio. O gerente era o depositário geral do papado e administrava as finanças da Igreja. Entre 1420 e 1435, até **62% dos lucros** do banco vieram de Roma. Em **1427**, a filial romana tinha cerca de **100 mil florins** em depósitos da Cúria papal — enquanto o capital total do banco era de apenas cerca de **25 mil florins de ouro**.
-
-É um exemplo clássico de **concentração de clientes**: enorme fonte de lucro e, ao mesmo tempo, enorme fonte de dependência.
-
-## 5. O começo do declínio
-
-Depois da morte de Cosimo, em **1464**, o banco começou a declinar. Os problemas foram quase todos de **governança e crédito**:
-
-- **empréstimos a governantes** — a filial de Londres emprestou grandes somas ao rei inglês **Eduardo IV**, que pagava mal; a de Bruges, ao duque **Carlos, o Temerário**, cujas dívidas incobráveis somaram, segundo um memorando de Lourenço de Medici, **16.150 libras groat**;
-- **gerentes fora de controle** — em Bruges, **Tommaso Portinari** obteve condições excessivamente favoráveis, transferiu negócios ruins para a sua filial e manipulou os registros. Quando Lourenço mandou **auditar os livros** e dissolver a sociedade, Portinari teve de aceitar os próprios números que havia maquiado;
-- **filiais em crise financiadas por outras filiais**, a juros altos — o contágio que a estrutura deveria evitar.
-
-## 6. Sucessão: o elo mais fraco
-
-Muitas empresas florentinas duravam só uma ou duas gerações, porque os herdeiros queriam dividir o patrimônio e seguir sozinhos. Os Medici evitaram isso por um tempo graças à boa relação entre Cosimo e o irmão. Mas, depois de Cosimo, o comando passou a **Piero**, que recebera uma educação humanista, e não de negócios, e depois a **Lourenço, o Magnífico**, mais dedicado à política e às artes. Em **1494**, o banco deixou de existir.
-
-![Cosimo de' Medici, por Pontormo](img:cosimo-medici)
+Após a morte de Cosimo, em 1464, vieram os erros de **governança e crédito**: empréstimos a reis que não pagavam, como Eduardo IV da Inglaterra, gerentes fora de controle, como **Tommaso Portinari** em Bruges, que manipulou os registros, e filiais em crise socorridas por outras. Os herdeiros, menos preparados, não seguraram o banco, que fechou em 1494.
 
 # Personalidade do Dia
 
-**Cosimo di Giovanni de' Medici** (1389–1464), conhecido como **Cosimo, o Velho**, foi banqueiro e político italiano — o governante de fato de Florença durante o Renascimento.
+**Cosimo de' Medici** (1389–1464), "o Velho", levou o banco ao auge. Exilado em 1433, levou o banco junto, e a fuga de capitais o trouxe de volta em menos de um ano. Gastou mais de **600 mil florins** com arte e recebeu o título de *Pater Patriae*, "Pai da Pátria".
 
-**O banqueiro.** Herdou do pai, Giovanni, a riqueza e o conhecimento bancário. Assumiu a direção do banco e o levou ao auge, com filiais pelas principais praças comerciais da Europa.
-
-**O exílio que virou vitória.** Em **1433**, os rivais conseguiram prendê-lo e exilá-lo. Cosimo foi para Pádua e Veneza — **levando o banco consigo**. Em menos de um ano, a **fuga de capitais** de Florença foi tão grande que o exílio teve de ser revogado. Em **1434**, voltou e passou os últimos 30 anos da vida como a principal influência política da cidade — embora visto como "o primeiro entre iguais", e não como um monarca.
-
-**O mecenas.** Gastou mais de **600 mil florins de ouro** com arte e cultura. Seu patrocínio permitiu a Brunelleschi concluir a **cúpula da catedral de Florença**, em 1436; financiou obras como o *Davi* de Donatello e reuniu manuscritos que se tornariam a base da **Biblioteca Laurenciana**.
-
-**Reconhecimento.** Depois da sua morte, em **1º de agosto de 1464**, o governo de Florença concedeu-lhe o título de ***Pater Patriae*** — "Pai da Pátria", a mesma honra dada a Cícero —, gravado no seu túmulo, na Igreja de San Lorenzo.
-
-**Aprendizado.** Cosimo entendeu que **capital é poder** e que **confiança é capital**. Mas o seu banco também mostrou que nenhuma instituição sobrevive sem governança forte e sucessores preparados.
+![Cosimo de' Medici, por Pontormo](img:cosimo-medici)
 
 # Curiosidades & Reflexões
 
-- **Depósitos quatro vezes maiores que o capital.** Em 1427, só a Cúria tinha em Roma cerca de quatro vezes o capital de todo o banco.
-- **Um banco que viaja.** No exílio, Cosimo levou o banco para Veneza — e Florença sentiu a falta do dinheiro.
-- **Caridade com ex-sócio.** Giovanni, o fundador, mandou 20 florins a um ex-sócio que havia violado o contrato e acabou na miséria.
-- **Aniversário trocado.** Cosimo celebrava o aniversário no dia de São Cosme, 27 de setembro, data que coincidia com o seu nascimento e lhe deu o nome.
-- **Lição que atravessa séculos.** Seis séculos depois, a lição mais antiga dos Medici continua valendo: **dinheiro de terceiros exige controles próprios**.
+- **"Banco" vem** do banco de madeira onde os cambistas trabalhavam.
+- **Muitas empresas** florentinas duravam só uma ou duas gerações.
+- **O patrocínio dos Medici** ajudou a concluir a cúpula de Florença, em 1436.
 
 # Resumo para Fixação
 
-- **Banco Medici:** Florença, **1397–1494**; o maior e mais respeitado banco da Europa no seu auge.
-- **Fundador:** Giovanni di Bicci de' Medici; auge com **Cosimo, o Velho**.
-- **Estrutura:** filiais como sociedades separadas, com gerentes-sócios — incentivos alinhados e riscos isolados.
-- **Contabilidade:** livro-razão e partidas dobradas; auditoria das filiais.
-- **Concentração:** até 62% dos lucros vindos de Roma; depósitos da Cúria (100 mil florins) muito acima do capital (25 mil).
-- **Declínio:** crédito a governantes (Eduardo IV, Carlos, o Temerário), gerentes sem controle (Portinari), contágio entre filiais e sucessão fraca.
-- **Personalidade:** **Cosimo de' Medici** — banqueiro, governante de fato de Florença, mecenas, *Pater Patriae*.
+- **1397–1494:** o maior banco da Europa.
+- **Modelo:** filiais como sociedades separadas.
+- **Risco:** até 62% dos lucros vinham do papado.
+- **Queda:** crédito ruim, gerentes sem controle e sucessão fraca.
 
 # Professor de Vida
 
-Cinco séculos depois, os erros que derrubaram o Banco Medici continuam derrubando empresas: **concentração em poucos clientes**, **crédito a quem tem poder para não pagar**, **gestores locais sem controle**, **livros maquiados** e **sucessão mal preparada**. E os acertos que o fizeram grande também continuam valendo: incentivos alinhados, riscos isolados, contabilidade confiável e auditoria.
+Os erros que derrubaram os Medici continuam derrubando empresas: concentração de clientes, crédito a quem tem poder para não pagar, gestores sem controle e sucessão despreparada.
 
-Na edição nº 29, uma pergunta para levar ao seu trabalho: **se um auditor visitasse hoje a sua área, como Lourenço mandou fazer em Bruges, o que ele encontraria — e você estaria tranquilo com isso?**
+**Se um auditor visitasse hoje a sua área, como Lourenço de Medici mandou fazer em Bruges, você estaria tranquilo com o que ele encontraria?**
 
 # Próxima Etapa
 
-Na **edição nº 30**, a sequência chega à **Ciência**: os **buracos negros** — objetos tão densos que nem a luz escapa deles, como a ciência os previu, fotografou e o que Stephen Hawking descobriu sobre eles.
+Na **edição nº 30**: os **buracos negros**, onde nem a luz escapa.
 
 ```json fontes
 [
