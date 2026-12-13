@@ -302,7 +302,7 @@ vendas para estética → (ao terminar vendas) curso Claude do básico ao avanç
 ## Pedido de 08/12/2026 — Estudo bíblico enxuto
 - 🔨 "Os estudos bíblicos estão longos demais": manter o **capítulo inteiro**, o **contexto histórico** e a **oração**; no
   meio, só o **sentido geral** e os **versículos principais**, sem aprofundar versículo a versículo. Nova estrutura na
-  "REVISÃO DE 08/12/2026" no topo de `docs/especificacoes/estudo-biblico.md` (450–650 palavras, leitura 6–8 min).
+  "REVISÃO DE 08/12/2026" no topo de `docs/especificacoes/estudo-biblico.md` (desde 13/12: **no máximo 450 palavras**, leitura 5–7 min).
   ✅ Piloto: Lucas 12 (de 1.517 para 441 palavras). ✅ Provérbios 1–31 enxutos (08/12, ~400–620 palavras cada; contexto,
   citações NVI já conferidas, frase para guardar e oração reaproveitados). ✅ 13/12: todos os demais (Eclesiastes,
   Cânticos, Isaías 9, Mateus 1–2, Lucas 1–11, João 1, Salmo 90) enxutos; os novos (Lucas 13+) já saem assim. A rodada diária da Bíblia foi religada em 08/12 (cursos seguem desligados).
