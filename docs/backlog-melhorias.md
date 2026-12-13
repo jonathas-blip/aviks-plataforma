@@ -308,7 +308,7 @@ vendas para estética → (ao terminar vendas) curso Claude do básico ao avanç
   Cânticos, Isaías 9, Mateus 1–2, Lucas 1–11, João 1, Salmo 90) enxutos; os novos (Lucas 13+) já saem assim. A rodada diária da Bíblia foi religada em 08/12 (cursos seguem desligados).
 - 🔨 **Aviks News também enxuto** ("o conteúdo é incrível, mas algumas edições são muito extensas"): mesmas 7 seções,
   400–600 palavras (antes ~1.500). Regra na "REVISÃO DE 08/12/2026" no topo de `docs/especificacoes/aviks-news.md`.
-  ✅ Piloto: edição 9 (de 1.322 para 453 palavras). ⬜ Aprovado o piloto, enxugar as outras 46.
+  ✅ Piloto: edição 9 (de 1.322 para 453 palavras). ✅ Todas as 47 edições enxutas (13/12, cerca de 380 a 470 palavras cada).
 - ✅ **Frase do Stories/Post do News** ("tem que ser motivacional, com contexto, e não um fato solto"): campo `frase:` no
   frontmatter de cada edição (coluna `share_quote`, migration `20261208000100`); escrita para as 47 edições.
 
