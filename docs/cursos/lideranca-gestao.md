@@ -52,15 +52,15 @@ Objetivo: entender a diferença entre chefiar e liderar, conhecer o próprio est
 | 01-01 | De colega a líder: a virada de chave | [4 Traps to Avoid as You Transition into a Leadership Role](https://www.youtube.com/watch?v=0G6tC14UHWg) (HBR, 1:30, EN) | inteiro |
 | 01-02 | Liderança é serviço: caráter, exemplo e confiança | [Why good leaders make you feel safe — Simon Sinek](https://www.youtube.com/watch?v=lmyZMtPVodo) (TED, 12:00, EN) | inteiro |
 | 01-03 | Estilos de liderança e quando usar cada um | [7 Key Tensions Every Leader Must Balance — Jennifer Jordan/IMD](https://www.youtube.com/watch?v=pGSxI_2RnTY) (HBR, 10:03, EN) | 0:00–5:35 (capítulos dos estilos, do equilíbrio e da escolha) |
-| 01-04 | Propósito: explicar o porquê antes do como | a confirmar (TED — Simon Sinek) | — |
-| 01-05 | Autoconhecimento: forças, pontos cegos e inteligência emocional | a confirmar (HBR / Insper) | — |
+| 01-04 | Propósito: explicar o porquê antes do como | [How Great Leaders Inspire Action — Simon Sinek](https://www.youtube.com/watch?v=qp0HIF3SfI4) (TED, 18:35, EN) | 0:00–8:00 |
+| 01-05 | Autoconhecimento: forças, pontos cegos e inteligência emocional | [Increase your self-awareness with one simple fix — Tasha Eurich](https://www.youtube.com/watch?v=ZA1Vl-2mzlY) (TEDx Talks, versão curta, 6:46, EN) | inteiro |
 
 ### Módulo 02 — Feedback que faz crescer
 Objetivo: dar e receber feedback com franqueza e cuidado, elogiar bem e corrigir sem humilhar.
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 02-01 | Por que o feedback falha (e como fazer dar certo) | a confirmar (HBR / Stanford GSB) | — |
+| 02-01 | Por que o feedback falha (e como fazer dar certo) | [The secret to giving great feedback — LeeAnn Renninger](https://www.youtube.com/watch?v=wtl5UrrgU8c) (TED, The Way We Work, 5:02, EN) | inteiro |
 | 02-02 | O modelo SCI: situação, comportamento e impacto | a confirmar (FGV / Insper) | — |
 | 02-03 | Franqueza com cuidado: ser direto sem ser duro | a confirmar (TED/HBR — Kim Scott, Radical Candor) | — |
 | 02-04 | Reconhecer e elogiar: o feedback positivo que motiva | a confirmar (Wharton / FGV) | — |
@@ -118,6 +118,7 @@ módulo; registrar aqui o ponto de parada.
 | Aula | Status |
 |---|---|
 | 01-01 a 01-03 | prontas e publicadas em 02/12/2026; curso ligado (sincronizador, `ativo: true`, página e caixa com progresso via `src/lib/cursos-livres.ts`) |
-| 01-04 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 01-04, 01-05 e 02-01 | prontas e publicadas em 13/12/2026 (vídeos TED/TEDx conferidos pela YouTube Data API) |
+| 02-02 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (02/12/2026):** 01-01 a 01-03 no ar. **Próxima: aula 01-04** (propósito; candidato `qp0HIF3SfI4` How Great Leaders Inspire Action — Simon Sinek, TED, 18:35, a conferir e recortar). Para 01-05: `7Qv0o1oh9f4` HBR Social Intelligence and Leadership (Daniel Goleman, 10:16, 2008), conferido em 02/12.
+**Ponto de parada (13/12/2026):** Módulo 01 completo e 02-01 no ar (6 aulas). **Próxima: aula 02-02** (modelo SCI). Candidatos achados em 13/12, a conferir: HBR `jhtwqK3iOV8` How to Give Feedback (Christine vs. Work, 10:54), `r3p5OmCceiA` Deliver Hard News with Compassion (3:04), `OntE3tCaUR0` emoções em conversa difícil (6:40, para 03-05).
