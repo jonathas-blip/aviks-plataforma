@@ -6,8 +6,8 @@ versículo a versículo. As seções 02 a 06 do prompt original (5 a 8 ensinamen
 versículos, reflexão e resumo) foram substituídas por esta estrutura. O resto do original (fidelidade ao texto, não
 inventar, continuidade, visual) continua valendo.
 
-**Tamanho (pedido do Jonathas em 13/12/2026):** **no máximo 450 palavras** no estudo, contando do frontmatter até o
-fim da oração (fora o capítulo, que o app mostra antes). Nada acima disso: confira a contagem antes de publicar. Para
+**Tamanho (pedido do Jonathas em 13/12/2026):** **no máximo 450 palavras** no estudo, do primeiro título (01) até o
+fim da oração, sem o frontmatter (fora o capítulo, que o app mostra antes). Nada acima disso: confira a contagem antes de publicar. Para
 caber, prefira 3 versículos na seção 02. `leitura:` = 5 a 7 minutos (inclui ler o capítulo).
 
 **Estrutura (Markdown em `content/espiritualidade/NNN-livro-C.md`, mesmo frontmatter de antes):**
