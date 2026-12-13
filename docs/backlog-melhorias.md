@@ -50,7 +50,13 @@ Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
 Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
 8. ⬜ CFO (Módulo 07 completo; próxima: avaliação 07, depois 08.1) · Inglês (N2, N4, N5, N6) · Vendas (05-01) · Impulso (01-08).
    Regras de 21/11:
-   - **Impulso para em 10 aulas** (01-08 a 01-10 e pausa; depois fazemos mais).
+   - **Impulso (regra de 13/12)**: não é curso, é coleção de boas palestras do YouTube, cada uma com um aprendizado
+     específico. Formato: vídeo conferido + cartão curto (`# Teoria` com "## O aprendizado" em 1 frase e "## 3 ideias-chave",
+     `# Aplicação prática` com "**Para fazer hoje:**" em 1 ação, `# Referências`; sem caso nem síntese). Frontmatter igual
+     a `content/impulso/01-10.md` (modulo "Vídeos de Impulso", aula = próximo número). Produção: **1 vídeo a cada duas
+     rodadas** da sessão de cursos livres (Claude/Comunicação). Temas variados (mentalidade, carreira, liderança, finanças,
+     fé, saúde, comunicação), palestrantes reconhecidos (TED, TEDx, bons nomes em português). **Próximo Impulso: nesta
+     rodada** (troque para "na próxima rodada" ao produzir, e de volta na rodada seguinte). Próximo número: 11.
    - **Inglês e francês se revezam por janela**: uma rodada de francês, a seguinte de inglês, e assim por diante. A
      próxima rodada é de **inglês** (as sessões de francês ficam paradas nessa janela). Inglês em 02/12: N2 Unidades 7 e 8
      (2043–2056) no ar; próxima do N2: 2057.
@@ -232,13 +238,13 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
   Duckworth (garra), 03 Simon Sinek (comece pelo porquê), 04 Simon Sinek (líderes e segurança), 05 Eduardo Briceño
   (zona de aprendizado), 06 Josh Kaufman (as primeiras 20 horas) — TED/TEDx com legenda pt-BR —, e em português:
   07 Joel Moraes (mini-hábitos), 08 Kau Mascarenhas (reiniciar a mente), 09 Milena Brentan (propósito), 10 Murilo Gun
-  (aprender de verdade). **⏸️ PAUSADO com 10 aulas (decisão do usuário, 21/11/2026); mais tarde faremos mais —
+  (aprender de verdade). **Retomado em 13/12 no formato vídeo + cartão curto (ver item 8); as 10 aulas foram convertidas. Antes: pausado com 10 aulas —
   próxima seria 01-11 (ou Módulo 02).** Ao retomar: a transcrição do YouTube não abre pela ferramenta; escrever a aula
   pelo tema e pedir ao aluno que anote as ideias do vídeo, sem atribuir falas ao palestrante.
 
 ## Produção de conteúdo (sessões simultâneas, até 5, com teto comum de 50% da janela de 5h)
 Próxima janela (renova 20/11 às 17h30): retomar juntas CFO (06.4), inglês Nível 1 (Unidade 13, 1085–1091), Provérbios
-(caps. 3–15) e vendas para estética (03-01). Vídeos de impulso: pausados com 10 aulas (não produzir até novo pedido).
+(caps. 3–15) e vendas para estética (03-01). Vídeos de impulso: 1 a cada duas rodadas (regra de 13/12, ver item 8).
 Os itens de conteúdo grande (curso de vendas para estética, mais cursos iniciais, vídeos de impulso e Provérbios)
 são produzidos pelo mesmo sistema das aulas de inglês: skill `aula-ingles` + regras de economia da `melhoria-plataforma`,
 parada automática em 50% e ponto de parada registrado aqui. Fila: inglês (níveis em andamento) → Curso de Formação de CFO → Provérbios → curso de

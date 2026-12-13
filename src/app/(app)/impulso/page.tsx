@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = { title: "Vídeos de Impulso" };
 
-/** Lista dos Vídeos de Impulso: cada card é um vídeo que abre a mente + a aula elaborada em volta dele. */
+/** Lista dos Vídeos de Impulso: cada card é uma boa palestra do YouTube com um aprendizado específico. */
 export default async function ImpulsoPage() {
   const ctx = await getSessionContext();
   const lessons = await getImpulso(ctx.userId);
@@ -24,7 +24,7 @@ export default async function ImpulsoPage() {
         </span>
         <h1 className="mt-3 font-display text-[1.7rem] leading-tight font-bold sm:text-4xl">Vídeos de Impulso</h1>
         <p className="mt-2 max-w-xl text-[15px] text-white/85">
-          Um vídeo que muda o jeito de pensar, e uma aula para transformar a inspiração em prática: mentalidade, propósito, disciplina, liderança e aprendizado contínuo.
+          Boas palestras do YouTube, cada uma com um aprendizado específico: assista, leia as ideias-chave e faça a ação do dia.
         </p>
         <div className="mt-5 max-w-sm">
           <div className="flex items-center justify-between text-xs font-semibold text-white/80">
@@ -88,7 +88,7 @@ export default async function ImpulsoPage() {
                       </p>
                     )}
                     <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-ink-soft">
-                      <Clock className="size-3.5" aria-hidden /> {l.minutes} min · vídeo + aula
+                      <Clock className="size-3.5" aria-hidden /> {l.minutes} min · vídeo + aprendizado
                     </p>
                     <span
                       className={cn(
@@ -96,7 +96,7 @@ export default async function ImpulsoPage() {
                         l.done ? "bg-[#2f6b4f]" : "bg-[#3b1f6e] group-hover:bg-[#2a1550]",
                       )}
                     >
-                      {l.done ? "Rever a aula" : "Assistir à aula"} <ArrowRight className="size-4" aria-hidden />
+                      {l.done ? "Rever o vídeo" : "Assistir ao vídeo"} <ArrowRight className="size-4" aria-hidden />
                     </span>
                   </div>
                 </Link>

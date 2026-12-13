@@ -112,7 +112,7 @@ export default async function ImpulsoAulaPage({ params }: PageProps<"/impulso/[a
       )}
 
       <div className="space-y-3 rounded-3xl border-2 border-gold-500 bg-surface p-5 text-center">
-        <p className="font-display text-lg font-bold text-navy-800">{lesson.done ? "Impulso concluído! 🚀" : "Assistiu e fez a aplicação prática?"}</p>
+        <p className="font-display text-lg font-bold text-navy-800">{lesson.done ? "Impulso concluído! 🚀" : "Assistiu e fez a ação do dia?"}</p>
         <form action={toggle}>
           <button
             type="submit"

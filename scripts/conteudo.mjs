@@ -239,7 +239,7 @@ const LESSON_SECTIONS = {
   "Referências": "references_md",
 };
 const READING_WPM = 170;
-const readMin = (md) => Math.max(1, Math.round(plainWords(md) / READING_WPM));
+const readMin = (md) => (md ? Math.max(1, Math.round(plainWords(md) / READING_WPM)) : 0);
 
 async function promote(tx, table, id, current) {
   const flow = { rascunho: ["em_revisao", "aprovado", "publicado"], em_revisao: ["aprovado", "publicado"], aprovado: ["publicado"] };
@@ -266,7 +266,9 @@ async function syncFormacao(sql, root, images, { folder = "formacao", track = "f
       if (!col) throw new Error(`${where}: seção desconhecida "# ${parts[i]}"`);
       cols[col] = images.resolve(parts[i + 1].trim(), where);
     }
-    for (const name of ["Teoria", "Aplicação prática", "Estudo de caso", "Síntese executiva", "Referências"])
+    // Impulso é vídeo + cartão curto (aprendizado, ideias-chave, ação do dia): sem caso nem síntese.
+    const required = folder === "impulso" ? ["Teoria", "Aplicação prática", "Referências"] : ["Teoria", "Aplicação prática", "Estudo de caso", "Síntese executiva", "Referências"];
+    for (const name of required)
       if (!cols[LESSON_SECTIONS[name]]) throw new Error(`${where}: seção "# ${name}" ausente`);
 
     const videos = blocks.videos ?? [];
