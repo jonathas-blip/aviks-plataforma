@@ -12,83 +12,52 @@ frase: Scrooge descobriu que o dinheiro tinha tomado o lugar das pessoas. Que o 
 ---
 # Abertura
 
-Em **19 de dezembro de 1843** — exatamente 183 anos antes desta edição —, chegou às livrarias de Londres um livrinho de capa vermelha, com páginas de bordas douradas e ilustrações coloridas: *Um Conto de Natal* (*A Christmas Carol*), de **Charles Dickens**.
-
-A primeira tiragem, de **6 mil exemplares**, esgotou até a **véspera de Natal**. O livro nunca mais saiu de catálogo e transformou o nome de seu personagem principal, **Ebenezer Scrooge**, em sinônimo de avareza.
+Em **19 de dezembro de 1843**, chegou às livrarias de Londres um livrinho de capa vermelha: ***Um Conto de Natal***, de **Charles Dickens**. Os **6 mil exemplares** esgotaram até a véspera de Natal, e o nome do protagonista, **Ebenezer Scrooge**, virou sinônimo de avarento.
 
 # Deep Dive
 
 ## 1. A história
 
-Numa véspera de Natal fria em Londres, **Scrooge**, um velho avarento, recusa o convite do sobrinho para a ceia, despacha dois homens que pedem doações para os pobres e só a contragosto dá o dia de folga ao seu funcionário mal pago, **Bob Cratchit**.
+Na véspera de Natal, o velho **Scrooge** recusa a ceia do sobrinho e nega doações aos pobres. À noite, recebe o fantasma do antigo sócio, **Jacob Marley**, preso a correntes e cofres, e depois três espíritos: o do **Natal Passado**, o do **Presente** e o do **Futuro**. Ao ver aonde a sua vida o levará, ele acorda transformado.
 
-À noite, recebe a visita do fantasma de **Jacob Marley**, seu antigo sócio, preso a correntes e cofres que forjou durante a vida. Depois, vêm três espíritos: o do **Natal Passado**, o do **Natal Presente** e o do **Natal Futuro**. Ao final, Scrooge se transforma num homem bondoso e generoso.
+![](img:fezziwig)
 
-## 2. Escrito "em brasa"
+## 2. Escrito contra a pobreza
 
-Dickens escreveu a novela em apenas **seis semanas**, terminando as últimas páginas no início de dezembro. Construiu boa parte da história na cabeça, em caminhadas noturnas de **24 a 32 km** por Londres. A cunhada contou que ele *"chorava, ria e chorava de novo"* enquanto escrevia.
+Dickens escreveu o livro em **seis semanas**, criando a história em caminhadas noturnas por Londres. Tinha visto crianças trabalhando em minas e queria tocar a consciência dos leitores. Ele próprio, aos 12 anos, trabalhou numa fábrica enquanto o pai estava preso por dívidas.
 
-## 3. Por trás da história: a pobreza
+## 3. Sucesso de vendas, fracasso de margem
 
-Dickens conhecia a pobreza de perto. No início de 1843, visitou as minas de estanho da Cornualha e ficou indignado ao ver **crianças trabalhando em condições terríveis**. A novela foi pensada para abrir o coração dos leitores às pessoas nos degraus mais baixos da escala econômica e para incentivar a **generosidade prática**.
-
-## 4. Um sucesso de vendas — e um fracasso financeiro
-
-Aqui está uma lição para quem trabalha com finanças. Dickens insistiu numa produção luxuosa — capa de tecido, bordas douradas, ilustrações coloridas de **John Leech** — mas fixou um preço baixo, de **cinco xelins**, para o livro ser acessível.
-
-Resultado: a primeira edição rendeu a ele apenas **£ 230**, em vez das **£ 1.000** que esperava. Um ano depois, os lucros somavam só **£ 744**, e Dickens ficou profundamente decepcionado. Para piorar, em janeiro de 1844 a história foi copiada ilegalmente; Dickens processou os editores piratas, mas eles faliram, o que reduziu ainda mais o seu ganho.
-
-Em resumo: **sucesso de receita, fracasso de margem** — custo alto, preço baixo.
-
-## 5. O legado
-
-- **"Feliz Natal".** A expressão *"Merry Christmas"* já existia — o registro escrito mais antigo conhecido é de uma carta de **1534** —, mas o livro de Dickens a popularizou entre os vitorianos.
-- **"Bah! Humbug!"** — a resposta rabugenta de Scrooge entrou para o inglês como reação a qualquer coisa sentimental demais.
-- **"Scrooge"** entrou no dicionário Oxford, em **1982**, como sinônimo de avarento.
-- **Leituras públicas.** A partir de 1849, Dickens fez leituras públicas da história com tanto sucesso que repetiu a apresentação mais **127 vezes**, até 1870.
-
-![Charles Dickens em 1842, retrato de Francis Alexander](img:dickens-1842)
+Dickens quis uma edição luxuosa, com bordas douradas e ilustrações coloridas, mas fixou um **preço baixo**. A primeira edição rendeu só **£ 230**, em vez das £ 1.000 esperadas. **Custo alto e preço baixo**: sucesso de receita, fracasso de margem.
 
 # Personalidade do Dia
 
-**Charles John Huffam Dickens** (1812–1870) foi um escritor e jornalista inglês, considerado por muitos o maior romancista da era vitoriana.
+**Charles Dickens** (1812–1870), o maior romancista da era vitoriana, transformou a dor da infância pobre em histórias que mudaram a consciência social da sua época. Está sepultado na Abadia de Westminster.
 
-**Infância difícil.** Nasceu em **7 de fevereiro de 1812**, em Portsmouth, o segundo de oito filhos. O pai, John, vivia acima das suas possibilidades e, em **1824**, foi preso por dívidas na prisão de Marshalsea, em Londres. Charles, com **12 anos**, teve de penhorar seus livros, deixar a escola e trabalhar dez horas por dia numa fábrica de graxa para sapatos, colando rótulos em potes por **seis xelins por semana**.
-
-**Marca para a vida.** Essa experiência influenciou toda a sua obra e o seu interesse pela reforma das condições sociais e de trabalho, que ele acreditava pesarem injustamente sobre os pobres. A prisão de Marshalsea reaparece no romance *A Pequena Dorrit*.
-
-**Sucesso.** Depois de voltar à escola, começou como jornalista. O sucesso veio em **1836**, com *As Aventuras do Sr. Pickwick*, publicado em fascículos. Em poucos anos, Dickens era uma celebridade internacional. Escreveu **15 romances**, cinco novelas e centenas de contos e artigos, entre eles *Oliver Twist*, *David Copperfield* e *Grandes Esperanças*.
-
-**Morte.** Morreu em **9 de junho de 1870**, aos 58 anos, e foi sepultado no **Canto dos Poetas da Abadia de Westminster**. Um epitáfio impresso na época o descreveu como alguém que se compadecia *"dos pobres, dos que sofrem e dos oprimidos"*.
-
-**Aprendizado.** Dickens transformou a própria dor de infância em histórias que mudaram a consciência social de uma época.
+![Charles Dickens em 1842, retrato de Francis Alexander](img:dickens-1842)
 
 # Curiosidades & Reflexões
 
-- **Seis semanas** de escrita; **seis mil** exemplares esgotados até a véspera de Natal.
-- **Treze edições** foram lançadas até o fim de 1844.
-- **Mais de dois milhões** de exemplares vendidos nos Estados Unidos nos cem anos após a publicação.
-- **O manuscrito** foi encadernado em couro vermelho e dado de presente ao advogado de Dickens.
-- **Seis xelins por semana:** o salário do menino Dickens na fábrica de graxa.
+- **O livro popularizou** a expressão *"Merry Christmas"*.
+- **"Scrooge"** entrou no dicionário Oxford como sinônimo de avarento.
+- **Dickens leu** a história em público 127 vezes.
 
 # Resumo para Fixação
 
-- ***Um Conto de Natal*** — publicado em **19 de dezembro de 1843**; 6 mil exemplares esgotados até a véspera de Natal.
-- **Enredo:** Scrooge, o fantasma de Marley e os três espíritos do Natal.
-- **Origem:** indignação de Dickens com a pobreza e o trabalho infantil.
-- **Finanças:** custo alto e preço baixo — lucro de £ 230 em vez de £ 1.000.
-- **Legado:** popularizou "Merry Christmas"; "Scrooge" virou sinônimo de avarento.
-- **Personalidade:** **Charles Dickens** — fábrica de graxa aos 12 anos, *Pickwick* (1836), 15 romances, sepultado em Westminster.
+- **1843:** *Um Conto de Natal*.
+- **História:** Scrooge e os três espíritos do Natal.
+- **Causa:** denunciar a pobreza.
+- **Lição financeira:** receita alta não é lucro.
 
 # Professor de Vida
 
-Scrooge não era um vilão por ganhar dinheiro. Era um homem que tinha deixado o dinheiro ocupar o lugar das pessoas: o sobrinho, o funcionário, os pobres da cidade. A visita dos três espíritos é, no fundo, um **balanço de vida** — passado, presente e futuro.
+Scrooge não era vilão por ganhar dinheiro, mas por deixar o dinheiro tomar o lugar das pessoas. A visita dos espíritos foi uma auditoria da sua vida.
 
-Às vésperas do Natal, vale fazer o mesmo exercício. **Se o "fantasma do Natal futuro" mostrasse aonde leva a sua forma atual de lidar com dinheiro, trabalho e pessoas, o que você gostaria de mudar — hoje, e não no ano que vem?**
+**Se o "fantasma do Natal futuro" mostrasse aonde leva a sua forma de lidar com dinheiro, trabalho e pessoas, o que você mudaria hoje?**
 
 # Próxima Etapa
 
-Na **edição nº 36**, a sequência volta à **História**: **Gutenberg e a prensa de tipos móveis** — a invenção que espalhou o conhecimento pela Europa e que começou com um empréstimo e terminou num processo judicial.
+Na **edição nº 36**: **Gutenberg** e a prensa de tipos móveis.
 
 ```json fontes
 [
