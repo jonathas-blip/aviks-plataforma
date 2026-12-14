@@ -75,8 +75,11 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
   (ça fait… que, instruções do médico, ordonnance) · conselhos (tu devrais, tu ferais mieux de, à ta place je…) ·
   imperativo com pronomes (prends-le, donne-le-moi, ne l'oublie pas) · mudar hábitos (se mettre à, arrêter de,
   avoir du mal à) · Révision · Défi (artigo sobre o sono).
-  **Próxima do N3: Unidade 7 (23043)** — sugestão: meio ambiente e cidade (opinião com nuance, concordar e discordar,
-  causa e consequência: parce que, grâce à, à cause de, donc, c'est pourquoi). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
+  N3 Unidade 7 (23043–23049) ✅ publicada em 14/12: a cidade (ce qui me dérange, trop de / pas assez de) · causa e
+  consequência (grâce à, à cause de, donc, c'est pourquoi) · concordar e discordar com nuance · gestos ecológicos e
+  gérondif · propor soluções (et si on + imparfait, il faudrait, si + presente → futuro) · Révision · Défi (rua de pedestres).
+  **Próxima do N3: Unidade 8 (23050)** — sugestão: relações e vida social (pronomes tônicos e possessivos, se disputer /
+  se réconcilier, verbos pronominais no passé composé, dar notícias da família). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
   (`catchUpLevel` em `src/lib/data/plano.ts`).
 - **Próxima do N1: Unidade 3 (21015–21021)** — *Être*: nacionalidades (revisão rápida), profissões, *il/elle/nous/ils*,
   *c'est / il est*, perguntas com *Qu'est-ce que vous faites ?*.
