@@ -59,8 +59,8 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
      rodada** (ao produzir, troque para "na próxima rodada"; a rodada seguinte não produz e troca de volta). Próximo número: 13
      (11 = Tim Urban, procrastinação, 13/12; 12 = Matt Walker, sono, 14/12).
    - **Inglês e francês se revezam por janela**: uma rodada de francês, a seguinte de inglês, e assim por diante. A
-     próxima rodada é de **inglês** (as sessões de francês ficam paradas nessa janela). Inglês em 14/12: N2 Unidades 7 a 10
-     (2043–2070) no ar; próxima do N2: 2071.
+     próxima rodada é de **francês** (as sessões de inglês ficam paradas nessa janela). Inglês em 14/12: N2 Unidades 7 a 11
+     (2043–2077) no ar; próxima do N2: 2078.
    - Bíblia (publicado até Lucas 18; próximo: Lucas 19, depois Atos 1–28; só uma sessão por dia). 74 estudos no ar
      em 14/12 — Provérbios 1–31, Eclesiastes 1–12, Cânticos 1–8, Isaías 9, Mateus 1–2, Lucas 1–18, João 1, Salmo 90.
      Texto bíblico de Lucas 19–24 e Atos 1–28 já está em `content/biblia/blivre.json`.

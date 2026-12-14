@@ -15,8 +15,8 @@ Aulas 2001 a 2091 em `content/idiomas/`. Plano geral em `docs/curso-ingles.md`. 
 | 8 | 2050–2056 | should/shouldn't e Why don't you...? (conselhos), have to/has to/don't have to, must/mustn't × don't have to, had to e will have to, dicas para visitantes no Brasil | Publicada |
 | 9 | 2057–2063 | Viagem: check-in no aeroporto, imigração e alfândega, check-in no hotel, problemas no quarto, restaurante (pedido, conta e gorjeta) | Publicada |
 | 10 | 2064–2070 | Mensagens de celular e abreviações, e-mail de trabalho em cinco partes, anexos/respostas/lembretes, desmarcar e remarcar (on/at/in, datas nos EUA), tom formal × informal | Publicada |
-| 11 | 2071–2077 | Saúde e farmácia, descrever pessoas | — |
+| 11 | 2071–2077 | Sintomas (I have a..., my... hurts), farmácia e doses, aparência (be × have, ordem do cabelo), personalidade (What's he like?), identificar alguém (be wearing, the one with) | Publicada |
 | 12 | 2078–2084 | Convites, planos e telefonemas | — |
 | 13 | 2085–2091 | Consolidação, revisão geral e Prova do Nível 2 | — |
 
-**Ponto de parada (14/12/2026):** publicadas 2001–2070 (Unidades 1–10). Retomar na **Unidade 11, aula 2071** (saúde e farmácia, descrever pessoas), no formato enxuto da skill `aula-ingles` (campos `tipo` e `lembrete`).
+**Ponto de parada (14/12/2026):** publicadas 2001–2077 (Unidades 1–11). Retomar na **Unidade 12, aula 2078** (convites, planos e telefonemas), no formato enxuto da skill `aula-ingles` (campos `tipo` e `lembrete`).
