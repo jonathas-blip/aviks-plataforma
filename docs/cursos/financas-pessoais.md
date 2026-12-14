@@ -63,9 +63,9 @@ Objetivo: montar um orçamento mensal simples, cortar desperdícios sem sofrimen
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 02-01 | O orçamento em três caixas: essencial, escolhas e futuro | a confirmar (Banco Central) | — |
-| 02-02 | Contas fixas: aluguel, energia, internet, assinaturas | a confirmar (Procon-SP / Febraban) | — |
-| 02-03 | Generosidade no orçamento: dízimo, ofertas e doações | a confirmar (FGV / Banco Central — planejamento) | — |
+| 02-01 | O orçamento em três caixas: essencial, escolhas e futuro | [Para que serve um Orçamento Doméstico?](https://www.youtube.com/watch?v=b57_miG2hPc) (CVM Educacional, 8:41, PT) | inteiro |
+| 02-02 | Contas fixas: aluguel, energia, internet, assinaturas | [Pílula sobre Orçamento Familiar — 5ª Semana ENEF](https://www.youtube.com/watch?v=Qi6lLBx1qoY) (CVM Educacional, 10:03, PT) | inteiro |
+| 02-03 | Generosidade no orçamento: dízimo, ofertas e doações | [How to buy happiness — Michael Norton](https://www.youtube.com/watch?v=PsihkFWDt3Y) (TED, 10:59, EN; sem vídeo oficial brasileiro sobre o tema) | inteiro |
 | 02-04 | Compras por impulso, cartão e o "só desta vez" | a confirmar (Banco Central) | — |
 | 02-05 | Renda extra: aumentar a entrada com o que você já sabe | a confirmar (Sebrae) | — |
 
@@ -122,6 +122,7 @@ módulo; registrar aqui o ponto de parada.
 |---|---|
 | 01-01 e 01-02 | prontas e publicadas em 14/12/2026; curso ligado (sincronizador, `ativo: true`, página e caixa com progresso via `src/lib/cursos-livres.ts`) |
 | 01-03 a 01-05 | prontas e publicadas em 14/12/2026, 2ª rodada (vídeos do Banco Central e da CVM conferidos pela YouTube Data API) |
-| 02-01 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 02-01 a 02-03 | prontas e publicadas em 14/12/2026, 3ª rodada (vídeos CVM e TED conferidos pela YouTube Data API) |
+| 02-04 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (14/12/2026, 2ª rodada):** Módulo 01 completo (5 aulas). **Próxima: aula 02-01** (orçamento que funciona). Vídeos oficiais do Banco Central já conferidos em 14/12 para aulas futuras: série "Eu e meu dinheiro" `k6O554uP2Kc` Duas vezes Judite (6:08, técnicas agressivas de venda), *BC te Explica* #166 `8_dnQeaC5mI` rotativo do cartão (4:31, para o Módulo 03), #79 `eesZ68jPuag` reserva de emergência (5:51, para o Módulo 04), #188 `0pPagYsW5hw` novas regras contra o crédito "no susto" (5:42), Ep. 1 `GIAH5Tr8a8Q` Cidadania Financeira (4:59).
+**Ponto de parada (14/12/2026, 3ª rodada):** Módulo 01 e aulas 02-01 a 02-03 no ar (8 aulas). **Próxima: aula 02-04**. Também conferido: CVM Educacional `hzuYSJnCR9g` Pílula sobre Planejamento Financeiro (5:54). Vídeos oficiais do Banco Central já conferidos em 14/12 para aulas futuras: série "Eu e meu dinheiro" `k6O554uP2Kc` Duas vezes Judite (6:08, técnicas agressivas de venda), *BC te Explica* #166 `8_dnQeaC5mI` rotativo do cartão (4:31, para o Módulo 03), #79 `eesZ68jPuag` reserva de emergência (5:51, para o Módulo 04), #188 `0pPagYsW5hw` novas regras contra o crédito "no susto" (5:42), Ep. 1 `GIAH5Tr8a8Q` Cidadania Financeira (4:59).

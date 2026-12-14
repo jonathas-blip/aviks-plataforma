@@ -85,15 +85,15 @@ Objetivo: contratar bem, integrar quem chega, delegar com clareza e desenvolver 
 | 04-01 | Contratar bem: perfil, entrevista e decisão | [Use the STAR Interview Method to Land Your Next Job](https://www.youtube.com/watch?v=XhLwK62-KZo) (HBR, 2:46, EN) | inteiro |
 | 04-02 | Os primeiros 90 dias de quem chega (onboarding) | [The First 90 Days: Five questions for your new role — Michael Watkins](https://www.youtube.com/watch?v=7hkAFQvS1Vw) (IMD, 2:19, EN) | inteiro |
 | 04-03 | Delegar: o quê, para quem e como acompanhar | [A Smarter Way to Delegate: What to Keep vs. What to Hand Off](https://www.youtube.com/watch?v=TI8DqoaSRiY) (HBR, 1:21, EN) | inteiro |
-| 04-04 | Desenvolver pessoas: plano de desenvolvimento e sucessores | a confirmar (Insper / FGV) | — |
-| 04-05 | Segurança psicológica: a equipe que fala e aprende | a confirmar (TED — Amy Edmondson / HBS) | — |
+| 04-04 | Desenvolver pessoas: plano de desenvolvimento e sucessores | [The Five T's of Great Coaches — Part 1 (Ranjay Gulati)](https://www.youtube.com/watch?v=4uP736X8SMs) (HBR, 1:58, EN) | inteiro |
+| 04-05 | Segurança psicológica: a equipe que fala e aprende | [Building a psychologically safe workplace — Amy Edmondson](https://www.youtube.com/watch?v=LhoLuui9gX8) (TEDx Talks, 11:27, EN) | inteiro |
 
 ### Módulo 05 — Gestão do dia a dia e resultados
 Objetivo: transformar estratégia em metas claras, acompanhar indicadores e organizar o trabalho da equipe.
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 05-01 | Metas que todos entendem (SMART e OKR sem complicação) | a confirmar (FGV / MIT Sloan) | — |
+| 05-01 | Metas que todos entendem (SMART e OKR sem complicação) | [OKRs Explained, with John Doerr](https://www.youtube.com/watch?v=MV4UViKjJ34) (What Matters, 4:01, EN) | inteiro |
 | 05-02 | Indicadores: o painel da equipe | a confirmar (Sebrae / FGV) | — |
 | 05-03 | Prioridades e tempo do líder: urgente, importante e o "não" | a confirmar (HBR / Insper) | — |
 | 05-04 | Melhorar processos: PDCA e o erro como aprendizado | a confirmar (Sebrae / Senac) | — |
@@ -123,6 +123,7 @@ módulo; registrar aqui o ponto de parada.
 | 02-05, 03-01 e 03-02 | prontas e publicadas em 14/12/2026 (vídeos HBR conferidos pela YouTube Data API) |
 | 03-03 a 03-05 | prontas e publicadas em 14/12/2026, 2ª rodada (vídeos TEDx, Rogelberg e Sinek conferidos pela YouTube Data API) |
 | 04-01 a 04-03 | prontas e publicadas em 14/12/2026, 3ª rodada (vídeos HBR e IMD conferidos pela YouTube Data API) |
-| 04-04 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 04-04, 04-05 e 05-01 | prontas e publicadas em 14/12/2026, 4ª rodada (vídeos HBR, TEDx e What Matters conferidos pela YouTube Data API) |
+| 05-02 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (14/12/2026, 3ª rodada):** Módulos 01 a 03 e aulas 04-01 a 04-03 no ar (18 aulas). **Próxima: aula 04-04** (desenvolver pessoas e sucessores). Candidatos a conferir: HBR `NNsvSFIoTpU` Why Your Team Won't Speak Up (1:06) e Amy Edmondson (TED/TEDx) para 04-05; `4uP736X8SMs` HBR The Five T's of Great Coaches (1:58) para 04-04.
+**Ponto de parada (14/12/2026, 4ª rodada):** Módulos 01 a 04 e aula 05-01 no ar (21 aulas). **Próxima: aula 05-02** (indicadores: o painel da equipe). Candidato a conferir: John Doerr / What Matters `nOtiil3PHm8` Five Benefits of OKRs (2:38).

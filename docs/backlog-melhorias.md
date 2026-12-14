@@ -55,8 +55,8 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
      `# Aplicação prática` com "**Para fazer hoje:**" em 1 ação, `# Referências`; sem caso nem síntese). Frontmatter igual
      a `content/impulso/01-10.md` (modulo "Vídeos de Impulso", aula = próximo número). Produção: **1 vídeo a cada duas
      rodadas** da sessão de cursos livres (Claude/Comunicação). Temas variados (mentalidade, carreira, liderança, finanças,
-     fé, saúde, comunicação), palestrantes reconhecidos (TED, TEDx, bons nomes em português). **Próximo Impulso: na próxima
-     rodada** (a rodada seguinte não produz e troca para "nesta rodada"; a outra produz e troca de volta). Próximo número: 14
+     fé, saúde, comunicação), palestrantes reconhecidos (TED, TEDx, bons nomes em português). **Próximo Impulso: nesta
+     rodada** (ao produzir, troque para "na próxima rodada"; a rodada seguinte não produz e troca de volta). Próximo número: 14
      (11 = Tim Urban, procrastinação, 13/12; 12 = Matt Walker, sono, 14/12; 13 = Brené Brown, vulnerabilidade, 14/12).
    - **Inglês e francês se revezam por janela**: uma rodada de francês, a seguinte de inglês, e assim por diante. A
      próxima rodada é de **inglês** (as sessões de francês ficam paradas nessa janela). Inglês em 14/12: N2 Unidades 7 a 11
@@ -76,7 +76,7 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    rodada passa para Comunicação e oratória**, depois Liderança e gestão e por último Finanças pessoais (um curso novo por vez; o Claude segue
    junto até o fim). Planos aprovados em 21/11 e cursos no ar como **"em breve"**: **Finanças pessoais**
    (`docs/cursos/financas-pessoais.md`), **Liderança e gestão** (`lideranca-gestao.md`) e **Comunicação e oratória**
-   (`comunicacao-oratoria.md`; ✅ **Comunicação COMPLETO em 14/12 (30 aulas)**; **Liderança e gestão em produção desde 02/12 (vaga do Claude): Módulos 01 a 03 e 04-01 a 04-03 no ar (14/12), próxima 04-04**; **Finanças pessoais em produção desde 14/12 (vaga de Comunicação): Módulo 01 no ar, próxima 02-01**), cada um com 6 módulos × 5 aulas de ~30 min (~30 dias), mesmo formato de Vendas.
+   (`comunicacao-oratoria.md`; ✅ **Comunicação COMPLETO em 14/12 (30 aulas)**; **Liderança e gestão em produção desde 02/12 (vaga do Claude): Módulos 01 a 04 e 05-01 no ar (14/12), próxima 05-02**; **Finanças pessoais em produção desde 14/12 (vaga de Comunicação): Módulo 01 e 02-01 a 02-03 no ar, próxima 02-04**), cada um com 6 módulos × 5 aulas de ~30 min (~30 dias), mesmo formato de Vendas.
    Ligados: trilhas por migration (`20261121000700_cursos_livres_planejados.sql`), `COURSES` com `ativo: false`,
    caixas em Meus Cursos e páginas `/cursos/<slug>` com o plano (dados em `src/lib/cursos-planejados.ts`).
    Vídeos: fonte preferida por aula no plano; links a conferir na produção. **Fila de produção: depois do curso do
