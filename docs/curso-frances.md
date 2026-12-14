@@ -78,8 +78,12 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
   N3 Unidade 7 (23043–23049) ✅ publicada em 14/12: a cidade (ce qui me dérange, trop de / pas assez de) · causa e
   consequência (grâce à, à cause de, donc, c'est pourquoi) · concordar e discordar com nuance · gestos ecológicos e
   gérondif · propor soluções (et si on + imparfait, il faudrait, si + presente → futuro) · Révision · Défi (rua de pedestres).
-  **Próxima do N3: Unidade 8 (23050)** — sugestão: relações e vida social (pronomes tônicos e possessivos, se disputer /
-  se réconcilier, verbos pronominais no passé composé, dar notícias da família). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
+  N3 Unidade 8 (23050–23056) ✅ publicada em 14/12: dar notícias (venir de, être en train de, aller + inf.) · pronominais
+  no passé composé (se rencontrer, se marier, se réconcilier; concordância) · pronomes tônicos e possessivos (le mien,
+  la tienne) · receber e ser recebido num jantar · pedir desculpas e perdoar (j'aurais dû, en vouloir à) · Révision · Défi
+  (carta à coluna de conselhos).
+  **Próxima do N3: Unidade 9 (23057)** — sugestão: mídia e tecnologia (notícias, redes sociais, discurso indireto no
+  passado: il a dit qu'il était…, pronomes relativos compostos lequel/auquel). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
   (`catchUpLevel` em `src/lib/data/plano.ts`).
 - **Próxima do N1: Unidade 3 (21015–21021)** — *Être*: nacionalidades (revisão rápida), profissões, *il/elle/nous/ils*,
   *c'est / il est*, perguntas com *Qu'est-ce que vous faites ?*.
