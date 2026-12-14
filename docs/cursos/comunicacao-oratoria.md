@@ -110,9 +110,9 @@ Objetivo: aplicar tudo em momentos que pesam — entrevistas, conversas difícei
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
 | 06-01 | Entrevista de emprego: contar a sua história | [Stand Out in a Job Interview](https://www.youtube.com/watch?v=ZU9x1vFx5lI) (HBR, 10:06, EN) | 0:42–6:22 (lição de casa, histórias, prática, conversa) |
-| 06-02 | Conversas difíceis com empatia (comunicação não violenta) | a confirmar (HBR / FGV) | — |
-| 06-03 | Falar em ocasiões especiais: homenagem, culto, casamento, despedida | a confirmar (TED / Senac) | — |
-| 06-04 | Comunicação em crise: errar, admitir e reconstruir confiança | a confirmar (HBR / Wharton) | — |
+| 06-02 | Conversas difíceis com empatia (comunicação não violenta) | [How to Control Your Emotions During a Difficult Conversation](https://www.youtube.com/watch?v=OntE3tCaUR0) (HBR, 6:40, EN) | inteiro |
+| 06-03 | Falar em ocasiões especiais: homenagem, culto, casamento, despedida | [How to Give a Memorable Toast — Ramona Smith](https://www.youtube.com/watch?v=hZc2l3Pm2Sk) (Toastmasters International, 4:22, EN) | inteiro |
+| 06-04 | Comunicação em crise: errar, admitir e reconstruir confiança | [How Do I Recover from a Big Mistake at Work? (New Here S1E4)](https://www.youtube.com/watch?v=I9Ko4Z0Plds) (HBR, 22:38, EN) | 19:40–22:38 (aprendizados) |
 | 06-05 | Seu plano de prática: a apresentação final gravada | a confirmar (Stanford GSB / TED) | — |
 
 ## Produção
@@ -130,6 +130,7 @@ módulo; registrar aqui o ponto de parada.
 | 04-03 a 04-05 | prontas (02/12/2026, 3ª rodada); vídeos Sebrae e HBR conferidos pela YouTube Data API |
 | 05-01 a 05-03 | prontas (13/12/2026); vídeos TED-Ed, TED e HBR conferidos pela YouTube Data API |
 | 05-04, 05-05 e 06-01 | prontas (13/12/2026, 2ª rodada); vídeos HBR e William Ury conferidos pela YouTube Data API |
-| 06-02 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 06-02 a 06-04 | prontas (14/12/2026); vídeos HBR e Toastmasters conferidos pela YouTube Data API |
+| 06-05 | a escrever (última aula do curso) |
 
-**Ponto de parada (13/12/2026, 2ª rodada):** Módulos 01 a 05 e aula 06-01 no ar (26 aulas). **Próxima: aula 06-02** (conversas difíceis com empatia). Candidatos achados em 13/12, a conferir: HBR `OntE3tCaUR0` How to Control Your Emotions During a Difficult Conversation (6:40), `r3p5OmCceiA` Deliver Hard News with Compassion (3:04). Faltam 4 aulas para fechar o curso; depois, a vaga vai para Finanças pessoais (item 10).
+**Ponto de parada (14/12/2026):** 29 aulas no ar (Módulos 01 a 05 e 06-01 a 06-04). **Próxima: aula 06-05, a última** (apresentação final gravada; fonte preferida Stanford GSB / TED, a conferir). Depois dela o curso fica completo e a vaga passa para **Finanças pessoais** (item 10 do backlog; ligar o curso como Liderança foi ligado: `src/lib/cursos-livres.ts`, sincronizador e `ativo: true`).

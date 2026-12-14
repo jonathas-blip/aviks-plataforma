@@ -64,15 +64,15 @@ Objetivo: dar e receber feedback com franqueza e cuidado, elogiar bem e corrigir
 | 02-02 | O modelo SCI: situação, comportamento e impacto | [How to Give Feedback—Especially When You're Dreading it](https://www.youtube.com/watch?v=jhtwqK3iOV8) (HBR, Christine vs. Work, 10:54, EN) | 4:02–8:03 (receita e discordância) |
 | 02-03 | Franqueza com cuidado: ser direto sem ser duro | [Radical Candor In 6 Minutes With Kim Scott](https://www.youtube.com/watch?v=YLBDkz0TwLM) (canal oficial Radical Candor, 6:34, EN) | inteiro |
 | 02-04 | Reconhecer e elogiar: o feedback positivo que motiva | [The power of appreciation — Mike Robbins](https://www.youtube.com/watch?v=a3wX8nmvlZ0) (TEDx Talks, 18:07, EN) | inteiro |
-| 02-05 | Receber feedback (inclusive do seu chefe e da equipe) | a confirmar (HBR) | — |
+| 02-05 | Receber feedback (inclusive do seu chefe e da equipe) | [You Need Tough Feedback—Here's How to Get It](https://www.youtube.com/watch?v=SsaYA6biO6Q) (HBR, Christine vs. Work, 11:16, EN) | 2:00–6:22 (pedir e reagir) |
 
 ### Módulo 03 — Reuniões e conversas que resolvem
 Objetivo: conduzir reuniões curtas e produtivas, fazer conversas individuais (1:1) e encaminhar decisões.
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 03-01 | Reunião precisa existir? Objetivo, pauta e convidados certos | a confirmar (HBR / Sebrae) | — |
-| 03-02 | Conduzir a reunião: tempo, foco e participação de todos | a confirmar (FGV / HBR) | — |
+| 03-01 | Reunião precisa existir? Objetivo, pauta e convidados certos | [The Real Meeting Happens Before the Meeting — Gorick Ng](https://www.youtube.com/watch?v=vOM3m26pNXM) (HBR, 2:47, EN) | inteiro |
+| 03-02 | Conduzir a reunião: tempo, foco e participação de todos | [How to Have a Hybrid Meeting That Works for Everyone](https://www.youtube.com/watch?v=qRSrgLtok7I) (HBR, 6:30, EN) | inteiro |
 | 03-03 | Decisões e próximos passos: a ata que funciona | a confirmar (Sebrae / Insper) | — |
 | 03-04 | A conversa 1:1: o encontro mais importante do líder | a confirmar (Stanford GSB / HBR) | — |
 | 03-05 | Conversas difíceis: desempenho, atrasos e comportamento | a confirmar (HBR / Harvard PON) | — |
@@ -120,6 +120,7 @@ módulo; registrar aqui o ponto de parada.
 | 01-01 a 01-03 | prontas e publicadas em 02/12/2026; curso ligado (sincronizador, `ativo: true`, página e caixa com progresso via `src/lib/cursos-livres.ts`) |
 | 01-04, 01-05 e 02-01 | prontas e publicadas em 13/12/2026 (vídeos TED/TEDx conferidos pela YouTube Data API) |
 | 02-02 a 02-04 | prontas e publicadas em 13/12/2026, 2ª rodada (vídeos HBR, Radical Candor e TEDx conferidos pela YouTube Data API) |
-| 02-05 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 02-05, 03-01 e 03-02 | prontas e publicadas em 14/12/2026 (vídeos HBR conferidos pela YouTube Data API) |
+| 03-03 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (13/12/2026, 2ª rodada):** Módulo 01 e aulas 02-01 a 02-04 no ar (9 aulas). **Próxima: aula 02-05** (receber feedback). Candidatos achados em 13/12, a conferir: HBR `OntE3tCaUR0` emoções em conversa difícil (6:40, para 03-05), `NNsvSFIoTpU` Why Your Team Won't Speak Up (1:06, para 04-05), `r3p5OmCceiA` Deliver Hard News with Compassion (3:04).
+**Ponto de parada (14/12/2026):** Módulos 01 e 02 completos e 03-01 e 03-02 no ar (12 aulas). **Próxima: aula 03-03** (a ata que funciona). Candidatos a conferir: HBR `XWebxDwyV8Y` Fixing a Broken Relationship at Work (8:53, para 03-05 ou 06-01), `NNsvSFIoTpU` Why Your Team Won't Speak Up (1:06, para 04-05).
