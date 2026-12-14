@@ -55,8 +55,8 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
      `# Aplicação prática` com "**Para fazer hoje:**" em 1 ação, `# Referências`; sem caso nem síntese). Frontmatter igual
      a `content/impulso/01-10.md` (modulo "Vídeos de Impulso", aula = próximo número). Produção: **1 vídeo a cada duas
      rodadas** da sessão de cursos livres (Claude/Comunicação). Temas variados (mentalidade, carreira, liderança, finanças,
-     fé, saúde, comunicação), palestrantes reconhecidos (TED, TEDx, bons nomes em português). **Próximo Impulso: na próxima
-     rodada** (a rodada seguinte não produz e troca para "nesta rodada"; a outra produz e troca de volta). Próximo número: 13
+     fé, saúde, comunicação), palestrantes reconhecidos (TED, TEDx, bons nomes em português). **Próximo Impulso: nesta
+     rodada** (ao produzir, troque para "na próxima rodada"; a rodada seguinte não produz e troca de volta). Próximo número: 13
      (11 = Tim Urban, procrastinação, 13/12; 12 = Matt Walker, sono, 14/12).
    - **Inglês e francês se revezam por janela**: uma rodada de francês, a seguinte de inglês, e assim por diante. A
      próxima rodada é de **inglês** (as sessões de francês ficam paradas nessa janela). Inglês em 14/12: N2 Unidades 7 a 10
@@ -76,14 +76,14 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    rodada passa para Comunicação e oratória**, depois Liderança e gestão e por último Finanças pessoais (um curso novo por vez; o Claude segue
    junto até o fim). Planos aprovados em 21/11 e cursos no ar como **"em breve"**: **Finanças pessoais**
    (`docs/cursos/financas-pessoais.md`), **Liderança e gestão** (`lideranca-gestao.md`) e **Comunicação e oratória**
-   (`comunicacao-oratoria.md`; **Comunicação em produção: 29 aulas no ar (14/12), falta só a 06-05; depois, a vaga vai para Finanças pessoais**; **Liderança e gestão em produção desde 02/12 (vaga do Claude): Módulos 01 e 02 e 03-01 e 03-02 no ar (14/12), próxima 03-03**), cada um com 6 módulos × 5 aulas de ~30 min (~30 dias), mesmo formato de Vendas.
+   (`comunicacao-oratoria.md`; ✅ **Comunicação COMPLETO em 14/12 (30 aulas)**; **Liderança e gestão em produção desde 02/12 (vaga do Claude): Módulos 01 a 03 no ar (14/12), próxima 04-01**; **Finanças pessoais em produção desde 14/12 (vaga de Comunicação): 01-01 e 01-02 no ar, próxima 01-03**), cada um com 6 módulos × 5 aulas de ~30 min (~30 dias), mesmo formato de Vendas.
    Ligados: trilhas por migration (`20261121000700_cursos_livres_planejados.sql`), `COURSES` com `ativo: false`,
    caixas em Meus Cursos e páginas `/cursos/<slug>` com o plano (dados em `src/lib/cursos-planejados.ts`).
    Vídeos: fonte preferida por aula no plano; links a conferir na produção. **Fila de produção: depois do curso do
    Claude.** Ao produzir: adicionar `syncFormacao` da pasta `content/cursos/<slug>` em `scripts/conteudo.mjs`, tirar o
    curso de `cursos-planejados.ts` e pôr em `src/lib/cursos-livres.ts` (página `/cursos/<slug>` usa `CursoLivrePage` e a
    caixa de Meus Cursos sai sozinha de `CursosLivresBoxes`, em `cursos/curso-livre.tsx`) e ligar `ativo: true`.
-   Feito para Comunicação e Liderança em 02/12 (a página de Comunicação ainda estava "em breve"). Falta só Finanças pessoais.
+   Feito para Comunicação e Liderança em 02/12 e para Finanças pessoais em 14/12: os três cursos planejados estão em produção (`CURSOS_PLANEJADOS` ficou vazia).
 11. 🔨 **Curso de francês (pedido de 21/11)** — estrutura **aprovada** e plataforma pronta (21/11, plano em
    `docs/curso-frances.md`): 4 níveis × 91 aulas, sequência 21001–24091 em `content/frances/`, teste de nível próprio
    (20 questões A1–B1+), nível guardado por idioma, voz e reconhecimento em francês, troca de idioma em /plano pelo

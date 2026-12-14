@@ -1,7 +1,7 @@
 # Curso: Finanças pessoais
 
-Slug na plataforma: `financas-pessoais` (trilha `financas-pessoais`, opção em `COURSES` de `src/lib/rotina.ts`, "em
-breve" até ter aulas). Aulas em `content/cursos/financas-pessoais/MM-AA.md` (MM = módulo, AA = aula no módulo),
+Slug na plataforma: `financas-pessoais` (trilha `financas-pessoais`, opção em `COURSES` de `src/lib/rotina.ts`, ativa
+desde 14/12/2026). Aulas em `content/cursos/financas-pessoais/MM-AA.md` (MM = módulo, AA = aula no módulo),
 sincronizadas por `syncFormacao` (`scripts/conteudo.mjs`), igual a Vendas para Estética.
 
 ## Público e objetivo
@@ -52,8 +52,8 @@ Objetivo: entender a própria relação com o dinheiro, descobrir para onde ele 
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 01-01 | Por que o dinheiro some: comportamento e hábitos | a confirmar (Banco Central — Cidadania Financeira) | — |
-| 01-02 | Raio-X financeiro: quanto entra, quanto sai, quanto deve | a confirmar (Febraban — Meu Bolso em Dia) | — |
+| 01-01 | Por que o dinheiro some: comportamento e hábitos | [Eu vou levar — série "Eu e meu dinheiro"](https://www.youtube.com/watch?v=FdTip4SdWMw) (Banco Central do Brasil, 4:20, PT) | inteiro |
+| 01-02 | Raio-X financeiro: quanto entra, quanto sai, quanto deve | [BC te Explica #148 — Área logada do Meu BC](https://www.youtube.com/watch?v=jMLzWWiAYH0) (Banco Central do Brasil, 2:07, PT) | inteiro |
 | 01-03 | Anotar os gastos por 30 dias (app, planilha ou caderno) | a confirmar (Banco Central) | — |
 | 01-04 | Sonhos viram metas: curto, médio e longo prazo | a confirmar (CVM Educacional) | — |
 | 01-05 | Dinheiro em família: conversar sem brigar | a confirmar (Sebrae / FGV) | — |
@@ -120,4 +120,7 @@ módulo; registrar aqui o ponto de parada.
 
 | Aula | Status |
 |---|---|
-| 01-01 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 01-01 e 01-02 | prontas e publicadas em 14/12/2026; curso ligado (sincronizador, `ativo: true`, página e caixa com progresso via `src/lib/cursos-livres.ts`) |
+| 01-03 a 06-05 | a escrever (vídeos a confirmar na produção) |
+
+**Ponto de parada (14/12/2026):** 01-01 e 01-02 no ar. **Próxima: aula 01-03** (anotar os gastos por 30 dias). Vídeos oficiais do Banco Central já conferidos em 14/12 para aulas futuras: série "Eu e meu dinheiro" `k6O554uP2Kc` Duas vezes Judite (6:08, técnicas agressivas de venda), *BC te Explica* #166 `8_dnQeaC5mI` rotativo do cartão (4:31, para o Módulo 03), #79 `eesZ68jPuag` reserva de emergência (5:51, para o Módulo 04), #188 `0pPagYsW5hw` novas regras contra o crédito "no susto" (5:42), Ep. 1 `GIAH5Tr8a8Q` Cidadania Financeira (4:59).

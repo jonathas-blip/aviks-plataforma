@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { cursoPlanejado } from "@/lib/cursos-planejados";
-import { CursoPlanejadoPage } from "../curso-planejado";
+import { cursoLivre } from "@/lib/cursos-livres";
+import { CursoLivrePage } from "../curso-livre";
 
 export const metadata: Metadata = { title: "Finanças pessoais" };
 
-/** Curso em breve (plano em docs/cursos/financas-pessoais.md). Ao ganhar aulas, vira página como a de Vendas. */
+/** Curso livre em produção (plano em docs/cursos/financas-pessoais.md): módulos, aulas publicadas e progresso. */
 export default function FinancasPessoaisPage() {
-  return <CursoPlanejadoPage curso={cursoPlanejado("financas-pessoais")} />;
+  return <CursoLivrePage curso={cursoLivre("financas-pessoais")} />;
 }

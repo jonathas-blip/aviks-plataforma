@@ -56,7 +56,7 @@ export const COURSES = [
   { slug: "formacao-cfo", nome: "Curso de Formação de CFO", emoji: "🎓", ativo: true, track: "formacao-executiva" },
   { slug: "vendas-estetica", nome: "Vendas para Estética", emoji: "💆", ativo: true, track: "vendas-estetica" },
   { slug: "claude", nome: "Claude do básico ao avançado", emoji: "✨", ativo: true, track: "claude" },
-  { slug: "financas-pessoais", nome: "Finanças pessoais", emoji: "💰", ativo: false, track: "financas-pessoais" },
+  { slug: "financas-pessoais", nome: "Finanças pessoais", emoji: "💰", ativo: true, track: "financas-pessoais" },
   { slug: "lideranca-gestao", nome: "Liderança e gestão", emoji: "🧭", ativo: true, track: "lideranca-gestao" },
   { slug: "comunicacao-oratoria", nome: "Comunicação e oratória", emoji: "🎤", ativo: true, track: "comunicacao-oratoria" },
 ] as const;

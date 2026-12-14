@@ -425,8 +425,9 @@ export async function syncContent(sql, root) {
   const impulso = await syncFormacao(sql, root, images, { folder: "impulso", track: "impulso" });
   const comunicacao = await syncFormacao(sql, root, images, { folder: "cursos/comunicacao-oratoria", track: "comunicacao-oratoria" });
   const lideranca = await syncFormacao(sql, root, images, { folder: "cursos/lideranca-gestao", track: "lideranca-gestao" });
+  const financas = await syncFormacao(sql, root, images, { folder: "cursos/financas-pessoais", track: "financas-pessoais" });
   const exams = await syncAvaliacoes(sql, root, images);
   console.log(
-    `Conteúdo sincronizado: ${lessons} aula(s) da Formação Executiva, ${vendas} aula(s) de Vendas para Estética, ${claude} aula(s) do curso Claude, ${impulso} aula(s) de Vídeos de Impulso, ${comunicacao} aula(s) de Comunicação e oratória, ${lideranca} aula(s) de Liderança e gestão, ${exams} avaliação(ões), ${bible} estudo(s) bíblico(s), ${lang} aula(s) de inglês, ${frances} aula(s) de francês, ${news} edição(ões) do News.`,
+    `Conteúdo sincronizado: ${lessons} aula(s) da Formação Executiva, ${vendas} aula(s) de Vendas para Estética, ${claude} aula(s) do curso Claude, ${impulso} aula(s) de Vídeos de Impulso, ${comunicacao} aula(s) de Comunicação e oratória, ${lideranca} aula(s) de Liderança e gestão, ${financas} aula(s) de Finanças pessoais, ${exams} avaliação(ões), ${bible} estudo(s) bíblico(s), ${lang} aula(s) de inglês, ${frances} aula(s) de francês, ${news} edição(ões) do News.`,
   );
 }

@@ -6,7 +6,7 @@
  * As classes de cor são escritas por extenso para o Tailwind encontrá-las.
  */
 export type CursoLivre = {
-  slug: "comunicacao-oratoria" | "lideranca-gestao";
+  slug: "comunicacao-oratoria" | "lideranca-gestao" | "financas-pessoais";
   nome: string;
   emoji: string;
   descricao: string;
@@ -68,6 +68,29 @@ export const CURSOS_LIVRES: CursoLivre[] = [
       acento: "bg-[#4338ca]",
       borda: "border-[#4338ca]",
       icone: "text-[#4338ca]",
+    },
+  },
+  {
+    slug: "financas-pessoais",
+    nome: "Finanças pessoais",
+    emoji: "💰",
+    descricao: "Organizar o dinheiro, sair das dívidas, montar a reserva de emergência e começar a investir com segurança. Cerca de 30 dias, uma aula por dia.",
+    modulos: [
+      "Dinheiro e você: o ponto de partida",
+      "Orçamento que funciona",
+      "Sair das dívidas",
+      "Reserva de emergência e proteção",
+      "Começar a investir com segurança",
+      "Plano financeiro para a vida",
+    ],
+    cor: {
+      capa: "from-[#0f3d2e] via-[#1f7a55] to-[#7fd1a8]",
+      barra: "from-[#1f7a55] to-[#7fd1a8]",
+      selo: "text-[#1f7a55]",
+      botao: "bg-[#1f7a55] group-hover:bg-[#0f3d2e]",
+      acento: "bg-[#1f7a55]",
+      borda: "border-[#1f7a55]",
+      icone: "text-[#1f7a55]",
     },
   },
 ];

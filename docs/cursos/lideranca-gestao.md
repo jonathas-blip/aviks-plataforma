@@ -73,9 +73,9 @@ Objetivo: conduzir reuniões curtas e produtivas, fazer conversas individuais (1
 |---|---|---|---|
 | 03-01 | Reunião precisa existir? Objetivo, pauta e convidados certos | [The Real Meeting Happens Before the Meeting — Gorick Ng](https://www.youtube.com/watch?v=vOM3m26pNXM) (HBR, 2:47, EN) | inteiro |
 | 03-02 | Conduzir a reunião: tempo, foco e participação de todos | [How to Have a Hybrid Meeting That Works for Everyone](https://www.youtube.com/watch?v=qRSrgLtok7I) (HBR, 6:30, EN) | inteiro |
-| 03-03 | Decisões e próximos passos: a ata que funciona | a confirmar (Sebrae / Insper) | — |
-| 03-04 | A conversa 1:1: o encontro mais importante do líder | a confirmar (Stanford GSB / HBR) | — |
-| 03-05 | Conversas difíceis: desempenho, atrasos e comportamento | a confirmar (HBR / Harvard PON) | — |
+| 03-03 | Decisões e próximos passos: a ata que funciona | [The Power of You to Truly Make Meetings Work — Steven Rogelberg](https://www.youtube.com/watch?v=Oeoy3zCgTHU) (TEDx Talks, 13:01, EN) | inteiro |
+| 03-04 | A conversa 1:1: o encontro mais importante do líder | [How One on One Meetings Build Relationships and Boost Employee Motivation](https://www.youtube.com/watch?v=kT0FdXhbY04) (canal oficial Steven Rogelberg, 1:23, EN) | inteiro |
+| 03-05 | Conversas difíceis: desempenho, atrasos e comportamento | [Try THIS the Next Time You Have an Uncomfortable Conversation](https://www.youtube.com/watch?v=RcGkHrPSzDc) (canal oficial Simon Sinek, 4:25, EN) | inteiro |
 
 ### Módulo 04 — Montar e desenvolver equipes
 Objetivo: contratar bem, integrar quem chega, delegar com clareza e desenvolver as pessoas.
@@ -121,6 +121,7 @@ módulo; registrar aqui o ponto de parada.
 | 01-04, 01-05 e 02-01 | prontas e publicadas em 13/12/2026 (vídeos TED/TEDx conferidos pela YouTube Data API) |
 | 02-02 a 02-04 | prontas e publicadas em 13/12/2026, 2ª rodada (vídeos HBR, Radical Candor e TEDx conferidos pela YouTube Data API) |
 | 02-05, 03-01 e 03-02 | prontas e publicadas em 14/12/2026 (vídeos HBR conferidos pela YouTube Data API) |
-| 03-03 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 03-03 a 03-05 | prontas e publicadas em 14/12/2026, 2ª rodada (vídeos TEDx, Rogelberg e Sinek conferidos pela YouTube Data API) |
+| 04-01 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (14/12/2026):** Módulos 01 e 02 completos e 03-01 e 03-02 no ar (12 aulas). **Próxima: aula 03-03** (a ata que funciona). Candidatos a conferir: HBR `XWebxDwyV8Y` Fixing a Broken Relationship at Work (8:53, para 03-05 ou 06-01), `NNsvSFIoTpU` Why Your Team Won't Speak Up (1:06, para 04-05).
+**Ponto de parada (14/12/2026, 2ª rodada):** Módulos 01 a 03 completos (15 aulas). **Próxima: aula 04-01** (contratar bem). Candidatos a conferir: HBR `NNsvSFIoTpU` Why Your Team Won't Speak Up (1:06, para 04-05); Steven Rogelberg `02piLiEBXtk` frequência dos 1:1s (1:31).
