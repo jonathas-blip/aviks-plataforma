@@ -54,9 +54,9 @@ Objetivo: entender a própria relação com o dinheiro, descobrir para onde ele 
 |---|---|---|---|
 | 01-01 | Por que o dinheiro some: comportamento e hábitos | [Eu vou levar — série "Eu e meu dinheiro"](https://www.youtube.com/watch?v=FdTip4SdWMw) (Banco Central do Brasil, 4:20, PT) | inteiro |
 | 01-02 | Raio-X financeiro: quanto entra, quanto sai, quanto deve | [BC te Explica #148 — Área logada do Meu BC](https://www.youtube.com/watch?v=jMLzWWiAYH0) (Banco Central do Brasil, 2:07, PT) | inteiro |
-| 01-03 | Anotar os gastos por 30 dias (app, planilha ou caderno) | a confirmar (Banco Central) | — |
-| 01-04 | Sonhos viram metas: curto, médio e longo prazo | a confirmar (CVM Educacional) | — |
-| 01-05 | Dinheiro em família: conversar sem brigar | a confirmar (Sebrae / FGV) | — |
+| 01-03 | Anotar os gastos por 30 dias (app, planilha ou caderno) | [BC te Explica #153 — A Armadilha do Orçamento Mental](https://www.youtube.com/watch?v=AavioxdeiLY) (Banco Central do Brasil, 4:24, PT) | inteiro |
+| 01-04 | Sonhos viram metas: curto, médio e longo prazo | [Você tem metas financeiras? — Sigrid Guimarães (CFP)](https://www.youtube.com/watch?v=bvSt64M0Avk) (CVM Educacional, 4:11, PT) | inteiro |
+| 01-05 | Dinheiro em família: conversar sem brigar | [BC te Explica #141 — Como ensinar finanças na adolescência?](https://www.youtube.com/watch?v=BcjojHO5840) (Banco Central do Brasil, 5:16, PT) | inteiro |
 
 ### Módulo 02 — Orçamento que funciona
 Objetivo: montar um orçamento mensal simples, cortar desperdícios sem sofrimento e gastar com consciência.
@@ -121,6 +121,7 @@ módulo; registrar aqui o ponto de parada.
 | Aula | Status |
 |---|---|
 | 01-01 e 01-02 | prontas e publicadas em 14/12/2026; curso ligado (sincronizador, `ativo: true`, página e caixa com progresso via `src/lib/cursos-livres.ts`) |
-| 01-03 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 01-03 a 01-05 | prontas e publicadas em 14/12/2026, 2ª rodada (vídeos do Banco Central e da CVM conferidos pela YouTube Data API) |
+| 02-01 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (14/12/2026):** 01-01 e 01-02 no ar. **Próxima: aula 01-03** (anotar os gastos por 30 dias). Vídeos oficiais do Banco Central já conferidos em 14/12 para aulas futuras: série "Eu e meu dinheiro" `k6O554uP2Kc` Duas vezes Judite (6:08, técnicas agressivas de venda), *BC te Explica* #166 `8_dnQeaC5mI` rotativo do cartão (4:31, para o Módulo 03), #79 `eesZ68jPuag` reserva de emergência (5:51, para o Módulo 04), #188 `0pPagYsW5hw` novas regras contra o crédito "no susto" (5:42), Ep. 1 `GIAH5Tr8a8Q` Cidadania Financeira (4:59).
+**Ponto de parada (14/12/2026, 2ª rodada):** Módulo 01 completo (5 aulas). **Próxima: aula 02-01** (orçamento que funciona). Vídeos oficiais do Banco Central já conferidos em 14/12 para aulas futuras: série "Eu e meu dinheiro" `k6O554uP2Kc` Duas vezes Judite (6:08, técnicas agressivas de venda), *BC te Explica* #166 `8_dnQeaC5mI` rotativo do cartão (4:31, para o Módulo 03), #79 `eesZ68jPuag` reserva de emergência (5:51, para o Módulo 04), #188 `0pPagYsW5hw` novas regras contra o crédito "no susto" (5:42), Ep. 1 `GIAH5Tr8a8Q` Cidadania Financeira (4:59).

@@ -82,9 +82,9 @@ Objetivo: contratar bem, integrar quem chega, delegar com clareza e desenvolver 
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 04-01 | Contratar bem: perfil, entrevista e decisão | a confirmar (Sebrae / HBR) | — |
-| 04-02 | Os primeiros 90 dias de quem chega (onboarding) | a confirmar (Fundação Dom Cabral / HBR) | — |
-| 04-03 | Delegar: o quê, para quem e como acompanhar | a confirmar (FGV / HBR) | — |
+| 04-01 | Contratar bem: perfil, entrevista e decisão | [Use the STAR Interview Method to Land Your Next Job](https://www.youtube.com/watch?v=XhLwK62-KZo) (HBR, 2:46, EN) | inteiro |
+| 04-02 | Os primeiros 90 dias de quem chega (onboarding) | [The First 90 Days: Five questions for your new role — Michael Watkins](https://www.youtube.com/watch?v=7hkAFQvS1Vw) (IMD, 2:19, EN) | inteiro |
+| 04-03 | Delegar: o quê, para quem e como acompanhar | [A Smarter Way to Delegate: What to Keep vs. What to Hand Off](https://www.youtube.com/watch?v=TI8DqoaSRiY) (HBR, 1:21, EN) | inteiro |
 | 04-04 | Desenvolver pessoas: plano de desenvolvimento e sucessores | a confirmar (Insper / FGV) | — |
 | 04-05 | Segurança psicológica: a equipe que fala e aprende | a confirmar (TED — Amy Edmondson / HBS) | — |
 
@@ -122,6 +122,7 @@ módulo; registrar aqui o ponto de parada.
 | 02-02 a 02-04 | prontas e publicadas em 13/12/2026, 2ª rodada (vídeos HBR, Radical Candor e TEDx conferidos pela YouTube Data API) |
 | 02-05, 03-01 e 03-02 | prontas e publicadas em 14/12/2026 (vídeos HBR conferidos pela YouTube Data API) |
 | 03-03 a 03-05 | prontas e publicadas em 14/12/2026, 2ª rodada (vídeos TEDx, Rogelberg e Sinek conferidos pela YouTube Data API) |
-| 04-01 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 04-01 a 04-03 | prontas e publicadas em 14/12/2026, 3ª rodada (vídeos HBR e IMD conferidos pela YouTube Data API) |
+| 04-04 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (14/12/2026, 2ª rodada):** Módulos 01 a 03 completos (15 aulas). **Próxima: aula 04-01** (contratar bem). Candidatos a conferir: HBR `NNsvSFIoTpU` Why Your Team Won't Speak Up (1:06, para 04-05); Steven Rogelberg `02piLiEBXtk` frequência dos 1:1s (1:31).
+**Ponto de parada (14/12/2026, 3ª rodada):** Módulos 01 a 03 e aulas 04-01 a 04-03 no ar (18 aulas). **Próxima: aula 04-04** (desenvolver pessoas e sucessores). Candidatos a conferir: HBR `NNsvSFIoTpU` Why Your Team Won't Speak Up (1:06) e Amy Edmondson (TED/TEDx) para 04-05; `4uP736X8SMs` HBR The Five T's of Great Coaches (1:58) para 04-04.
