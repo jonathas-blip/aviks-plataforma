@@ -82,8 +82,11 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
   no passé composé (se rencontrer, se marier, se réconcilier; concordância) · pronomes tônicos e possessivos (le mien,
   la tienne) · receber e ser recebido num jantar · pedir desculpas e perdoar (j'aurais dû, en vouloir à) · Révision · Défi
   (carta à coluna de conselhos).
-  **Próxima do N3: Unidade 9 (23057)** — sugestão: mídia e tecnologia (notícias, redes sociais, discurso indireto no
-  passado: il a dit qu'il était…, pronomes relativos compostos lequel/auquel). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
+  N3 Unidade 9 (23057–23063) ✅ publicada em 19/12: notícias (d'après, il paraît que, grau de certeza) · discurso
+  indireto no passado (recuo dos tempos, le lendemain, la veille) · redes sociais · relativos compostos (avec lequel,
+  pour laquelle, auquel) · problemas técnicos e faire + infinitivo · Révision · Défi (uma semana sem telas).
+  **Próxima do N3: Unidade 10 (23064)** — sugestão: dinheiro e consumo (banco, compras online, negociar preço,
+  hipóteses com si + imparfait → condicional). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
   (`catchUpLevel` em `src/lib/data/plano.ts`).
 - **Próxima do N1: Unidade 3 (21015–21021)** — *Être*: nacionalidades (revisão rápida), profissões, *il/elle/nous/ils*,
   *c'est / il est*, perguntas com *Qu'est-ce que vous faites ?*.
