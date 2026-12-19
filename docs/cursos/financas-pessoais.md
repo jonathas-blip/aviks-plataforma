@@ -66,15 +66,15 @@ Objetivo: montar um orçamento mensal simples, cortar desperdícios sem sofrimen
 | 02-01 | O orçamento em três caixas: essencial, escolhas e futuro | [Para que serve um Orçamento Doméstico?](https://www.youtube.com/watch?v=b57_miG2hPc) (CVM Educacional, 8:41, PT) | inteiro |
 | 02-02 | Contas fixas: aluguel, energia, internet, assinaturas | [Pílula sobre Orçamento Familiar — 5ª Semana ENEF](https://www.youtube.com/watch?v=Qi6lLBx1qoY) (CVM Educacional, 10:03, PT) | inteiro |
 | 02-03 | Generosidade no orçamento: dízimo, ofertas e doações | [How to buy happiness — Michael Norton](https://www.youtube.com/watch?v=PsihkFWDt3Y) (TED, 10:59, EN; sem vídeo oficial brasileiro sobre o tema) | inteiro |
-| 02-04 | Compras por impulso, cartão e o "só desta vez" | a confirmar (Banco Central) | — |
-| 02-05 | Renda extra: aumentar a entrada com o que você já sabe | a confirmar (Sebrae) | — |
+| 02-04 | Compras por impulso, cartão e o "só desta vez" | [Duas vezes Judite — série "Eu e meu dinheiro"](https://www.youtube.com/watch?v=k6O554uP2Kc) (Banco Central, 6:08, PT) | inteiro |
+| 02-05 | Renda extra: aumentar a entrada com o que você já sabe | [5 ideias de negócios lucrativos para trabalhar em casa](https://www.youtube.com/watch?v=TbPUEx70RvM) (Sebrae, 5:13, PT) | inteiro |
 
 ### Módulo 03 — Sair das dívidas
 Objetivo: conhecer o custo real de cada dívida, priorizar, negociar e não voltar a se endividar.
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 03-01 | Juros compostos contra você: rotativo, cheque especial e empréstimos | a confirmar (Banco Central — "Eu e meu dinheiro") | — |
+| 03-01 | Juros compostos contra você: rotativo, cheque especial e empréstimos | [BC te Explica #166 — Por que o rotativo do cartão é tão caro e como evitar?](https://www.youtube.com/watch?v=8_dnQeaC5mI) (Banco Central, 4:31, PT) | inteiro |
 | 03-02 | Lista de dívidas e ordem de ataque (a mais cara primeiro) | a confirmar (Banco Central) | — |
 | 03-03 | Negociar com o banco: portabilidade, Registrato e Desenrola | a confirmar (Banco Central / gov.br) | — |
 | 03-04 | Nome sujo, cadastro positivo e score | a confirmar (Banco Central / Procon-SP) | — |
@@ -123,6 +123,7 @@ módulo; registrar aqui o ponto de parada.
 | 01-01 e 01-02 | prontas e publicadas em 14/12/2026; curso ligado (sincronizador, `ativo: true`, página e caixa com progresso via `src/lib/cursos-livres.ts`) |
 | 01-03 a 01-05 | prontas e publicadas em 14/12/2026, 2ª rodada (vídeos do Banco Central e da CVM conferidos pela YouTube Data API) |
 | 02-01 a 02-03 | prontas e publicadas em 14/12/2026, 3ª rodada (vídeos CVM e TED conferidos pela YouTube Data API) |
-| 02-04 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 02-04, 02-05 e 03-01 | prontas e publicadas em 19/12/2026 (vídeos do Banco Central e do Sebrae conferidos pela YouTube Data API) |
+| 03-02 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (14/12/2026, 3ª rodada):** Módulo 01 e aulas 02-01 a 02-03 no ar (8 aulas). **Próxima: aula 02-04**. Também conferido: CVM Educacional `hzuYSJnCR9g` Pílula sobre Planejamento Financeiro (5:54). Vídeos oficiais do Banco Central já conferidos em 14/12 para aulas futuras: série "Eu e meu dinheiro" `k6O554uP2Kc` Duas vezes Judite (6:08, técnicas agressivas de venda), *BC te Explica* #166 `8_dnQeaC5mI` rotativo do cartão (4:31, para o Módulo 03), #79 `eesZ68jPuag` reserva de emergência (5:51, para o Módulo 04), #188 `0pPagYsW5hw` novas regras contra o crédito "no susto" (5:42), Ep. 1 `GIAH5Tr8a8Q` Cidadania Financeira (4:59).
+**Ponto de parada (19/12/2026):** Módulos 01 e 02 e aula 03-01 no ar (11 aulas). **Próxima: aula 03-02** (lista de dívidas e ordem de ataque). Também conferido: CVM Educacional `hzuYSJnCR9g` Pílula sobre Planejamento Financeiro (5:54). Vídeos oficiais do Banco Central já conferidos em 14/12 para aulas futuras: série "Eu e meu dinheiro" `k6O554uP2Kc` Duas vezes Judite (6:08, técnicas agressivas de venda), *BC te Explica* #166 `8_dnQeaC5mI` rotativo do cartão (4:31, para o Módulo 03), #79 `eesZ68jPuag` reserva de emergência (5:51, para o Módulo 04), #188 `0pPagYsW5hw` novas regras contra o crédito "no susto" (5:42), Ep. 1 `GIAH5Tr8a8Q` Cidadania Financeira (4:59).

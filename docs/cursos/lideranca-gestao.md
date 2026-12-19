@@ -94,9 +94,9 @@ Objetivo: transformar estratégia em metas claras, acompanhar indicadores e orga
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
 | 05-01 | Metas que todos entendem (SMART e OKR sem complicação) | [OKRs Explained, with John Doerr](https://www.youtube.com/watch?v=MV4UViKjJ34) (What Matters, 4:01, EN) | inteiro |
-| 05-02 | Indicadores: o painel da equipe | a confirmar (Sebrae / FGV) | — |
-| 05-03 | Prioridades e tempo do líder: urgente, importante e o "não" | a confirmar (HBR / Insper) | — |
-| 05-04 | Melhorar processos: PDCA e o erro como aprendizado | a confirmar (Sebrae / Senac) | — |
+| 05-02 | Indicadores: o painel da equipe | [Five Benefits of OKRs: Get the FACTS — John Doerr](https://www.youtube.com/watch?v=nOtiil3PHm8) (What Matters, 2:38, EN) | inteiro |
+| 05-03 | Prioridades e tempo do líder: urgente, importante e o "não" | [How to Prioritize Your Work When Your Manager Doesn't](https://www.youtube.com/watch?v=kUurHa9i7oQ) (HBR, 4:10, EN) | inteiro |
+| 05-04 | Melhorar processos: PDCA e o erro como aprendizado | [If Your Team Never Fails, It Isn't Learning — Ron Friedman](https://www.youtube.com/watch?v=KCCA22ngoPU) (HBR, 5:31, EN) | inteiro |
 | 05-05 | Motivação e engajamento: o que realmente move as pessoas | a confirmar (TED — Dan Pink / Wharton) | — |
 
 ### Módulo 06 — Conflitos, mudanças e o líder que você quer ser
@@ -124,6 +124,7 @@ módulo; registrar aqui o ponto de parada.
 | 03-03 a 03-05 | prontas e publicadas em 14/12/2026, 2ª rodada (vídeos TEDx, Rogelberg e Sinek conferidos pela YouTube Data API) |
 | 04-01 a 04-03 | prontas e publicadas em 14/12/2026, 3ª rodada (vídeos HBR e IMD conferidos pela YouTube Data API) |
 | 04-04, 04-05 e 05-01 | prontas e publicadas em 14/12/2026, 4ª rodada (vídeos HBR, TEDx e What Matters conferidos pela YouTube Data API) |
-| 05-02 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 05-02 a 05-04 | prontas e publicadas em 19/12/2026 (vídeos What Matters e HBR conferidos pela YouTube Data API) |
+| 05-05 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (14/12/2026, 4ª rodada):** Módulos 01 a 04 e aula 05-01 no ar (21 aulas). **Próxima: aula 05-02** (indicadores: o painel da equipe). Candidato a conferir: John Doerr / What Matters `nOtiil3PHm8` Five Benefits of OKRs (2:38).
+**Ponto de parada (19/12/2026):** Módulos 01 a 04 e aulas 05-01 a 05-04 no ar (24 aulas). **Próxima: aula 05-05** (motivação e engajamento: o que realmente move as pessoas; fonte a conferir: TED — Dan Pink / Wharton).
