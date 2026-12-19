@@ -16,7 +16,7 @@ Aulas 2001 a 2091 em `content/idiomas/`. Plano geral em `docs/curso-ingles.md`. 
 | 9 | 2057–2063 | Viagem: check-in no aeroporto, imigração e alfândega, check-in no hotel, problemas no quarto, restaurante (pedido, conta e gorjeta) | Publicada |
 | 10 | 2064–2070 | Mensagens de celular e abreviações, e-mail de trabalho em cinco partes, anexos/respostas/lembretes, desmarcar e remarcar (on/at/in, datas nos EUA), tom formal × informal | Publicada |
 | 11 | 2071–2077 | Sintomas (I have a..., my... hurts), farmácia e doses, aparência (be × have, ordem do cabelo), personalidade (What's he like?), identificar alguém (be wearing, the one with) | Publicada |
-| 12 | 2078–2084 | Convites, planos e telefonemas | — |
+| 12 | 2078–2084 | Convites (Would you like to...?, I'd love to, but...), combinar detalhes (shall we, let's, I'll), ligação de trabalho e recado, mensagem de voz, problemas na ligação (I didn't catch that, 15 × 50) | Publicada |
 | 13 | 2085–2091 | Consolidação, revisão geral e Prova do Nível 2 | — |
 
-**Ponto de parada (14/12/2026):** publicadas 2001–2077 (Unidades 1–11). Retomar na **Unidade 12, aula 2078** (convites, planos e telefonemas), no formato enxuto da skill `aula-ingles` (campos `tipo` e `lembrete`).
+**Ponto de parada (19/12/2026):** publicadas 2001–2084 (Unidades 1–12). Retomar na **Unidade 13, aula 2085** (consolidação, revisão geral e Prova do Nível 2: aulas 85–89 novas, 90 revisão geral, 91 `prova`), no formato enxuto da skill `aula-ingles`.
