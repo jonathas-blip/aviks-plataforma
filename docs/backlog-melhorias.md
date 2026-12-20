@@ -59,8 +59,8 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
      rodada** (ao produzir, troque para "na próxima rodada"; a rodada seguinte não produz e troca de volta). Próximo número: 17
      (11 = Tim Urban, procrastinação, 13/12; 12 = Matt Walker, sono, 14/12; 13 = Brené Brown, vulnerabilidade, 14/12; 14 = Shawn Achor, felicidade e trabalho, 19/12; 15 = Robert Waldinger, relacionamentos e boa vida, 20/12; 16 = Kelly McGonigal, estresse, 20/12).
    - **Inglês e francês se revezam por janela**: uma rodada de francês, a seguinte de inglês, e assim por diante. A
-     próxima rodada é de **inglês** (as sessões de francês ficam paradas nessa janela). Inglês em 20/12: **N2 completo**
-     (2001–2091, com a prova); a próxima rodada de inglês vai para o **N4, Unidade 5 (4029)**.
+     próxima rodada é de **francês** (as sessões de inglês ficam paradas nessa janela). Inglês em 20/12: **N2 completo**
+     (2001–2091, com a prova); N4 Unidade 5 (4029–4035) no ar; próxima de inglês: **N4, Unidade 6 (4036)**.
    - Bíblia (publicado até Lucas 20; próximo: Lucas 21, depois Atos 1–28; só uma sessão por dia). 76 estudos no ar
      em 20/12 — Provérbios 1–31, Eclesiastes 1–12, Cânticos 1–8, Isaías 9, Mateus 1–2, Lucas 1–20, João 1, Salmo 90.
      Texto bíblico de Lucas 21–24 e Atos 1–28 já está em `content/biblia/blivre.json`.

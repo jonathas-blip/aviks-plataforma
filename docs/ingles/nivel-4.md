@@ -10,6 +10,7 @@ alternadas `Trabalho` / `Viagem`; `Revisão` nas revisões e desafios; `Prova` n
 | 2 | 4008–4014 | Segundo condicional (estratégia, viagens dos sonhos), wish/if only, in case/unless/otherwise, cenários de risco (0/1º/2º); desafio: "If I Ran the Company" | Publicada |
 | 3 | 4015–4021 | Passiva em vários tempos (has been / is being), avisos de aeroporto, passiva com modais em políticas, it is said that em passeios, have/get something done no trabalho; desafio: comunicado de imprensa | Publicada |
 | 4 | 4022–4028 | Reported speech: backshift completo e tempo/lugar, perguntas na imigração, reporting verbs (warn, admit, insist), novidades informais, e-mail de resumo de ligação; desafio: entrevista de desligamento | Publicada |
+| 5 | 4029–4035 | Modais de dedução no presente (must/might/can't be) e no passado (must/might/can't have), should/could have (arrependimento e crítica com tato), probabilidade (bound to, likely, there's a good chance, I doubt), resolver problema no trabalho; desafio: o quarto de hotel vazio | Publicada |
 
 ## Programa planejado (próximas unidades)
 
@@ -25,4 +26,4 @@ alternadas `Trabalho` / `Viagem`; `Revisão` nas revisões e desafios; `Prova` n
 - U12 4078–4084: viagens a trabalho (itinerário, imigração, visita a filial, anfitrião em jantar, relatório da viagem).
 - U13 4085–4091: consolidação, revisão geral e Prova do Nível 4.
 
-**Ponto de parada (21/11/2026):** Unidades 1–4 publicadas (4001–4028). Retomar pela **Unidade 5 (4029)** — modais de dedução.
+**Ponto de parada (20/12/2026):** Unidades 1–5 publicadas (4001–4035). Retomar pela **Unidade 6 (4036)** — phrasal verbs (reuniões, viagem, projetos, social, dinheiro).
