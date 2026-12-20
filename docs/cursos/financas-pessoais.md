@@ -108,9 +108,9 @@ Objetivo: juntar tudo num plano de longo prazo — impostos, grandes compras, ap
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
 | 06-01 | Imposto de Renda sem medo: declarar e aproveitar deduções | [Declaração Pré-preenchida](https://www.youtube.com/watch?v=wK2Oqcr0yaI) (Receita Federal, 0:58, PT) | inteiro |
-| 06-02 | Casa própria, carro e grandes compras: financiar, consórcio ou juntar | a confirmar (Banco Central) | — |
-| 06-03 | Aposentadoria: quanto juntar para a independência financeira | a confirmar (CVM / FGV) | — |
-| 06-04 | Ensinar os filhos sobre dinheiro e deixar legado | a confirmar (Banco Central — educação financeira nas escolas) | — |
+| 06-02 | Casa própria, carro e grandes compras: financiar, consórcio ou juntar | [BC te Explica #35 — Consórcio: como não entrar numa furada?](https://www.youtube.com/watch?v=JG7PU6etqNQ) (Banco Central, 2:39, PT) | inteiro |
+| 06-03 | Aposentadoria: quanto juntar para a independência financeira | [O que é previdência? — Dindim por Dindim #04](https://www.youtube.com/watch?v=pU9JaZZAyGQ) (Anbima, 5:15, PT) | inteiro |
+| 06-04 | Ensinar os filhos sobre dinheiro e deixar legado | [BC te Explica #132 — Como ensinar uma criança a lidar com dinheiro](https://www.youtube.com/watch?v=KvXhMSkbNis) (Banco Central, 3:50, PT) | inteiro |
 | 06-05 | Seu plano financeiro de 12 meses (com revisão mensal) | a confirmar (Banco Central / Sebrae) | — |
 
 ## Produção
@@ -129,6 +129,7 @@ módulo; registrar aqui o ponto de parada.
 | 04-03 a 04-05 | prontas e publicadas em 20/12/2026, 2ª rodada (vídeos Nath Finanças, CNseg e FenaPrevi conferidos pela YouTube Data API) |
 | 05-01 a 05-03 | prontas e publicadas em 20/12/2026, 3ª rodada (vídeos ANBIMA e B3 conferidos pela YouTube Data API) |
 | 05-04, 05-05 e 06-01 | prontas e publicadas em 20/12/2026, 4ª rodada (vídeos B3 e Receita Federal conferidos pela YouTube Data API) |
-| 06-02 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 06-02 a 06-04 | prontas e publicadas em 20/12/2026, 5ª rodada (vídeos do Banco Central e da ANBIMA conferidos pela YouTube Data API) |
+| 06-05 | a escrever (vídeo a confirmar na produção) |
 
-**Ponto de parada (20/12/2026, 4ª rodada):** Módulos 01 a 05 e aula 06-01 no ar (26 aulas). **Próxima: aula 06-02** (casa própria, carro e grandes compras; candidatos já vistos: BC te Explica #34 `YAsBZMmwu3c` Como funciona um consórcio, 3:38, e #35 `JG7PU6etqNQ` Consórcio: como não entrar numa furada, 2:39; conferir antes de usar). Faltam 4 aulas.
+**Ponto de parada (20/12/2026, 5ª rodada):** Módulos 01 a 05 e aulas 06-01 a 06-04 no ar (29 aulas). **Próxima: aula 06-05** (seu plano financeiro de 12 meses), a última do curso. Candidato já visto: BC te Explica #141 `BcjojHO5840` finanças na adolescência (5:16), mais adequado a outro uso; procurar vídeo oficial (Banco Central / Sebrae) sobre planejamento financeiro anual.
