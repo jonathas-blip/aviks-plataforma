@@ -106,9 +106,9 @@ Objetivo: mediar conflitos, conduzir mudanças, cuidar da cultura e de si mesmo,
 |---|---|---|---|
 | 06-01 | Conflitos na equipe: mediar sem tomar partido | [Conflict Resolution in the Workplace: 5 Strategies](https://www.youtube.com/watch?v=LIg8gQNuelU) (HBS Online, 2:26, EN) | inteiro |
 | 06-02 | Liderar mudanças: comunicar, ouvir e sustentar | [Kotter's 8 Steps for Leading Change](https://www.youtube.com/watch?v=SGYmPMcgDPg) (Kotter, 4:21, EN) | inteiro |
-| 06-03 | Cultura e ética: o que você tolera é o que você ensina | a confirmar (Wharton / FGV) | — |
-| 06-04 | Liderar em tempos difíceis sem se esgotar | a confirmar (HBR / Insper) | — |
-| 06-05 | Seu plano de liderança para os próximos 90 dias | a confirmar (Fundação Dom Cabral / FGV) | — |
+| 06-03 | Cultura e ética: o que você tolera é o que você ensina | [Build a Culture by DESIGN, not DEFAULT — Simon Sinek](https://www.youtube.com/watch?v=aJj--35nAeE) (Simon Sinek, 3:31, EN) | inteiro |
+| 06-04 | Liderar em tempos difíceis sem se esgotar | [Harvard's stress expert on how to be more resilient — Aditi Nerurkar](https://www.youtube.com/watch?v=CuCptHYw_-c) (Big Think, 9:04, EN) | inteiro |
+| 06-05 | Seu plano de liderança para os próximos 90 dias | [What it takes to be a great leader — Roselinde Torres](https://www.youtube.com/watch?v=aUYSDEYdmzw) (TED, 9:20, EN) | inteiro |
 
 ## Produção
 
@@ -126,6 +126,6 @@ módulo; registrar aqui o ponto de parada.
 | 04-04, 04-05 e 05-01 | prontas e publicadas em 14/12/2026, 4ª rodada (vídeos HBR, TEDx e What Matters conferidos pela YouTube Data API) |
 | 05-02 a 05-04 | prontas e publicadas em 19/12/2026 (vídeos What Matters e HBR conferidos pela YouTube Data API) |
 | 05-05, 06-01 e 06-02 | prontas e publicadas em 19/12/2026, 2ª rodada (vídeos RSA, HBS Online e Kotter conferidos pela YouTube Data API) |
-| 06-03 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 06-03 a 06-05 | prontas e publicadas em 20/12/2026 (vídeos Simon Sinek, Big Think e TED conferidos pela YouTube Data API) |
 
-**Ponto de parada (19/12/2026, 2ª rodada):** Módulos 01 a 05 e aulas 06-01 e 06-02 no ar (27 aulas). **Próxima: aula 06-03** (cultura e ética: o que você tolera é o que você ensina; fonte a conferir: Wharton / FGV). Faltam 3 aulas para completar o curso.
+✅ **CURSO COMPLETO em 20/12/2026: 30 aulas no ar (Módulos 01 a 06).**
