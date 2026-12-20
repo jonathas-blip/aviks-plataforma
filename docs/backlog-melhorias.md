@@ -48,7 +48,7 @@ Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
    (para treinar conversação), com links. Conferido em 21/11: a aula 1001 (`content/idiomas/1001-hello.md`) já tem
    "Dois aplicativos para treinar fora da aula" com links, modo de voz do ChatGPT e alerta de apps falsos.
 Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
-8. ⬜ CFO (próxima 10.6; Módulo 10 em produção) · Inglês (N2, N4, N5, N6) · Vendas (05-01) · Impulso (01-08).
+8. ⬜ CFO (próxima 10.6; Módulo 10 em produção) · Inglês (N4, N5, N6; N2 completo em 20/12) · Vendas (05-01) · Impulso (01-08).
    Regras de 21/11:
    - **Impulso (regra de 13/12)**: não é curso, é coleção de boas palestras do YouTube, cada uma com um aprendizado
      específico. Formato: vídeo conferido + cartão curto (`# Teoria` com "## O aprendizado" em 1 frase e "## 3 ideias-chave",
@@ -59,8 +59,8 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
      rodada** (ao produzir, troque para "na próxima rodada"; a rodada seguinte não produz e troca de volta). Próximo número: 15
      (11 = Tim Urban, procrastinação, 13/12; 12 = Matt Walker, sono, 14/12; 13 = Brené Brown, vulnerabilidade, 14/12; 14 = Shawn Achor, felicidade e trabalho, 19/12).
    - **Inglês e francês se revezam por janela**: uma rodada de francês, a seguinte de inglês, e assim por diante. A
-     próxima rodada é de **inglês** (as sessões de francês ficam paradas nessa janela). Inglês em 19/12: N2 Unidades 7 a 12
-     (2043–2084) no ar; próxima do N2: 2085 (Unidade 13, com a Prova do Nível 2).
+     próxima rodada é de **francês** (as sessões de inglês ficam paradas nessa janela). Inglês em 20/12: **N2 completo**
+     (2001–2091, com a prova); a próxima rodada de inglês vai para o **N4, Unidade 5 (4029)**.
    - Bíblia (publicado até Lucas 18; próximo: Lucas 19, depois Atos 1–28; só uma sessão por dia). 74 estudos no ar
      em 14/12 — Provérbios 1–31, Eclesiastes 1–12, Cânticos 1–8, Isaías 9, Mateus 1–2, Lucas 1–18, João 1, Salmo 90.
      Texto bíblico de Lucas 19–24 e Atos 1–28 já está em `content/biblia/blivre.json`.

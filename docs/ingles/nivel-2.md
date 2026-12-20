@@ -17,6 +17,6 @@ Aulas 2001 a 2091 em `content/idiomas/`. Plano geral em `docs/curso-ingles.md`. 
 | 10 | 2064–2070 | Mensagens de celular e abreviações, e-mail de trabalho em cinco partes, anexos/respostas/lembretes, desmarcar e remarcar (on/at/in, datas nos EUA), tom formal × informal | Publicada |
 | 11 | 2071–2077 | Sintomas (I have a..., my... hurts), farmácia e doses, aparência (be × have, ordem do cabelo), personalidade (What's he like?), identificar alguém (be wearing, the one with) | Publicada |
 | 12 | 2078–2084 | Convites (Would you like to...?, I'd love to, but...), combinar detalhes (shall we, let's, I'll), ligação de trabalho e recado, mensagem de voz, problemas na ligação (I didn't catch that, 15 × 50) | Publicada |
-| 13 | 2085–2091 | Consolidação, revisão geral e Prova do Nível 2 | — |
+| 13 | 2085–2091 | Consolidação (história de vida, futuro, escolher, dia de trabalho, grande viagem), revisão geral e Prova do Nível 2 (12 exercícios + escrita e fala com rubrica, aprovação 70) | Publicada |
 
-**Ponto de parada (19/12/2026):** publicadas 2001–2084 (Unidades 1–12). Retomar na **Unidade 13, aula 2085** (consolidação, revisão geral e Prova do Nível 2: aulas 85–89 novas, 90 revisão geral, 91 `prova`), no formato enxuto da skill `aula-ingles`.
+**Nível 2 completo (20/12/2026):** publicadas 2001–2091 (Unidades 1–13, com a Prova do Nível 2 na aula 2091). Próximo nível de inglês na fila: **N4, Unidade 5 (4029)** — ver `docs/ingles/nivel-4.md`.
