@@ -87,9 +87,9 @@ Objetivo: montar a reserva de emergência, saber onde guardá-la e proteger a fa
 |---|---|---|---|
 | 04-01 | Quanto guardar: o tamanho da sua reserva | [BC te Explica #79 — Como construir uma reserva de emergência](https://www.youtube.com/watch?v=eesZ68jPuag) (Banco Central, 5:51, PT) | inteiro |
 | 04-02 | Onde deixar a reserva: liquidez, segurança e o FGC | [BC te Explica #31 — Se seu banco quebrar, você perde seu dinheiro?](https://www.youtube.com/watch?v=h8RouWzG-Yg) (Banco Central, 4:50, PT) | inteiro |
-| 04-03 | Poupança, CDB de liquidez diária e Tesouro Selic | a confirmar (Tesouro Direto) | — |
-| 04-04 | Seguros e plano de saúde: quando valem a pena | a confirmar (SUSEP / FGV) | — |
-| 04-05 | Previdência: INSS, aposentadoria e planos privados | a confirmar (gov.br — INSS / CVM) | — |
+| 04-03 | Poupança, CDB de liquidez diária e Tesouro Selic | [Entenda tudo sobre Tesouro Direto!](https://www.youtube.com/watch?v=ZesT12GyVHg) (Nath Finanças, 8:58, PT; sem vídeo oficial recente do Tesouro) | inteiro |
+| 04-04 | Seguros e plano de saúde: quando valem a pena | [Há um momento certo para você contratar o seguro de pessoas?](https://www.youtube.com/watch?v=ZH3fM4amDDI) (Canal CNseg, série ENEF, 14:22, PT) | inteiro |
+| 04-05 | Previdência: INSS, aposentadoria e planos privados | [Seguro na Rua — Ep. 2 (Previdência Privada Aberta)](https://www.youtube.com/watch?v=ZjZXQbguGDY) (FenaPrevi/CNseg, 3:09, PT) | inteiro |
 
 ### Módulo 05 — Começar a investir com segurança
 Objetivo: entender os investimentos básicos, risco e prazo, e fazer o primeiro investimento sem medo.
@@ -126,6 +126,7 @@ módulo; registrar aqui o ponto de parada.
 | 02-04, 02-05 e 03-01 | prontas e publicadas em 19/12/2026 (vídeos do Banco Central e do Sebrae conferidos pela YouTube Data API) |
 | 03-02 a 03-04 | prontas e publicadas em 19/12/2026, 2ª rodada (vídeos do Banco Central conferidos pela YouTube Data API) |
 | 03-05, 04-01 e 04-02 | prontas e publicadas em 20/12/2026 (vídeos do Banco Central conferidos pela YouTube Data API) |
-| 04-03 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 04-03 a 04-05 | prontas e publicadas em 20/12/2026, 2ª rodada (vídeos Nath Finanças, CNseg e FenaPrevi conferidos pela YouTube Data API) |
+| 05-01 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (20/12/2026):** Módulos 01 a 03 e aulas 04-01 e 04-02 no ar (17 aulas). **Próxima: aula 04-03** (poupança, CDB de liquidez diária e Tesouro Selic; fonte a conferir: Tesouro Direto). Também conferidos para aulas futuras: BC te Explica #165 `Apxru9W6Z78` portabilidade pelo Open Finance (5:12), #64 `Cd3dhO08JhI` tutorial do Registrato (7:25), Serasa Ensina `PABMbBO4Ltw` cadastro positivo (4:51). Também conferido: CVM Educacional `hzuYSJnCR9g` Pílula sobre Planejamento Financeiro (5:54). Vídeos oficiais do Banco Central já conferidos em 14/12 para aulas futuras: série "Eu e meu dinheiro" `k6O554uP2Kc` Duas vezes Judite (6:08, técnicas agressivas de venda), *BC te Explica* #166 `8_dnQeaC5mI` rotativo do cartão (4:31, para o Módulo 03), #79 `eesZ68jPuag` reserva de emergência (5:51, para o Módulo 04), #188 `0pPagYsW5hw` novas regras contra o crédito "no susto" (5:42), Ep. 1 `GIAH5Tr8a8Q` Cidadania Financeira (4:59).
+**Ponto de parada (20/12/2026, 2ª rodada):** Módulos 01 a 04 no ar (20 aulas). **Próxima: aula 05-01** (risco, retorno, prazo e liquidez; fonte a conferir: CVM Educacional). Também conferidos para aulas futuras: BC te Explica #165 `Apxru9W6Z78` portabilidade pelo Open Finance (5:12), #64 `Cd3dhO08JhI` tutorial do Registrato (7:25), Serasa Ensina `PABMbBO4Ltw` cadastro positivo (4:51). Também conferido: CVM Educacional `hzuYSJnCR9g` Pílula sobre Planejamento Financeiro (5:54). Vídeos oficiais do Banco Central já conferidos em 14/12 para aulas futuras: série "Eu e meu dinheiro" `k6O554uP2Kc` Duas vezes Judite (6:08, técnicas agressivas de venda), *BC te Explica* #166 `8_dnQeaC5mI` rotativo do cartão (4:31, para o Módulo 03), #79 `eesZ68jPuag` reserva de emergência (5:51, para o Módulo 04), #188 `0pPagYsW5hw` novas regras contra o crédito "no susto" (5:42), Ep. 1 `GIAH5Tr8a8Q` Cidadania Financeira (4:59).
