@@ -88,8 +88,11 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
   N3 Unidade 10 (23064–23070) ✅ publicada em 20/12: banco (virement, RIB, carte bloquée, voz passiva) · compras
   on-line (frais de port, point relais, retour, avis) · negociar numa brocante · hipótese com si + imparfait →
   condicional · orçamento e en com quantidades · Révision · Défi (bons plans de uma brasileira em Lyon).
-  **Próxima do N3: Unidade 11 (23071)** — sugestão: trabalho e projetos de vida (falar de metas, o subjuntivo básico em
-  il faut que / je veux que, expressar desejo e obrigação). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
+  N3 Unidade 11 (23071–23077) ✅ publicada em 20/12: subjuntivo com il faut que (formação e irregulares) · vouloir /
+  souhaiter que (mesmo sujeito → infinitivo; espérer que + indicativo) · projetos de vida (avoir l'intention de, rêver
+  de, d'ici…) · emoções + subjuntivo · conjunções (pour que, bien que, à condition que) · Révision · Défi (carta ao eu do futuro).
+  **Próxima do N3: Unidade 12 (23078)** — sugestão: viagens e cultura francófona (regiões da França, Québec, Bélgica,
+  Suíça; expressões idiomáticas; pronomes demonstrativos celui/celle). Depois, Unidade 13 com consolidação e a Prova do N3. A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
   (`catchUpLevel` em `src/lib/data/plano.ts`).
 - **Próxima do N1: Unidade 3 (21015–21021)** — *Être*: nacionalidades (revisão rápida), profissões, *il/elle/nous/ils*,
   *c'est / il est*, perguntas com *Qu'est-ce que vous faites ?*.
