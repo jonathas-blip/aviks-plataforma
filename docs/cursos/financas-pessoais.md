@@ -96,9 +96,9 @@ Objetivo: entender os investimentos básicos, risco e prazo, e fazer o primeiro 
 
 | Aula | Título | Vídeo de apoio (fonte preferida) | Trecho |
 |---|---|---|---|
-| 05-01 | Risco, retorno, prazo e liquidez: o tripé de qualquer investimento | a confirmar (CVM Educacional) | — |
-| 05-02 | Renda fixa: Tesouro Direto, CDB, LCI e LCA | a confirmar (Tesouro Direto / B3 Educação) | — |
-| 05-03 | Fundos e previdência privada: taxas que comem o rendimento | a confirmar (ANBIMA) | — |
+| 05-01 | Risco, retorno, prazo e liquidez: o tripé de qualquer investimento | [ANBIMA Explica: Perfil do Investidor](https://www.youtube.com/watch?v=TssjUIsyeXY) (Anbima, 6:24, PT) | inteiro |
+| 05-02 | Renda fixa: Tesouro Direto, CDB, LCI e LCA | [O que é renda fixa? — Descomplicaê](https://www.youtube.com/watch?v=4DcS0J9p05A) (B3, 2:05, PT) | inteiro |
+| 05-03 | Fundos e previdência privada: taxas que comem o rendimento | [ANBIMA Explica: Fundos de investimento](https://www.youtube.com/watch?v=CDkSJv-s1aY) (Anbima, 8:43, PT) | inteiro |
 | 05-04 | Ações, FIIs e ETFs: o básico da renda variável | a confirmar (B3 Educação) | — |
 | 05-05 | Abrir conta na corretora e fazer o primeiro investimento | a confirmar (B3 Educação / CVM) | — |
 
@@ -127,6 +127,7 @@ módulo; registrar aqui o ponto de parada.
 | 03-02 a 03-04 | prontas e publicadas em 19/12/2026, 2ª rodada (vídeos do Banco Central conferidos pela YouTube Data API) |
 | 03-05, 04-01 e 04-02 | prontas e publicadas em 20/12/2026 (vídeos do Banco Central conferidos pela YouTube Data API) |
 | 04-03 a 04-05 | prontas e publicadas em 20/12/2026, 2ª rodada (vídeos Nath Finanças, CNseg e FenaPrevi conferidos pela YouTube Data API) |
-| 05-01 a 06-05 | a escrever (vídeos a confirmar na produção) |
+| 05-01 a 05-03 | prontas e publicadas em 20/12/2026, 3ª rodada (vídeos ANBIMA e B3 conferidos pela YouTube Data API) |
+| 05-04 a 06-05 | a escrever (vídeos a confirmar na produção) |
 
-**Ponto de parada (20/12/2026, 2ª rodada):** Módulos 01 a 04 no ar (20 aulas). **Próxima: aula 05-01** (risco, retorno, prazo e liquidez; fonte a conferir: CVM Educacional). Também conferidos para aulas futuras: BC te Explica #165 `Apxru9W6Z78` portabilidade pelo Open Finance (5:12), #64 `Cd3dhO08JhI` tutorial do Registrato (7:25), Serasa Ensina `PABMbBO4Ltw` cadastro positivo (4:51). Também conferido: CVM Educacional `hzuYSJnCR9g` Pílula sobre Planejamento Financeiro (5:54). Vídeos oficiais do Banco Central já conferidos em 14/12 para aulas futuras: série "Eu e meu dinheiro" `k6O554uP2Kc` Duas vezes Judite (6:08, técnicas agressivas de venda), *BC te Explica* #166 `8_dnQeaC5mI` rotativo do cartão (4:31, para o Módulo 03), #79 `eesZ68jPuag` reserva de emergência (5:51, para o Módulo 04), #188 `0pPagYsW5hw` novas regras contra o crédito "no susto" (5:42), Ep. 1 `GIAH5Tr8a8Q` Cidadania Financeira (4:59).
+**Ponto de parada (20/12/2026, 3ª rodada):** Módulos 01 a 04 e aulas 05-01 a 05-03 no ar (23 aulas). **Próxima: aula 05-04** (ações, FIIs e ETFs; fonte a conferir: B3 Educação / ANBIMA Explica — candidatos já vistos: `smA37PMyajM` ANBIMA Explica: ETF, 4:13; `bY54Q-fv0gQ` Dindim por Dindim #13 fundos imobiliários, 5:05; conferir antes de usar). Também conferidos para aulas futuras: BC te Explica #165 `Apxru9W6Z78` portabilidade pelo Open Finance (5:12), #64 `Cd3dhO08JhI` tutorial do Registrato (7:25), Serasa Ensina `PABMbBO4Ltw` cadastro positivo (4:51). Também conferido: CVM Educacional `hzuYSJnCR9g` Pílula sobre Planejamento Financeiro (5:54). Vídeos oficiais do Banco Central já conferidos em 14/12 para aulas futuras: série "Eu e meu dinheiro" `k6O554uP2Kc` Duas vezes Judite (6:08, técnicas agressivas de venda), *BC te Explica* #166 `8_dnQeaC5mI` rotativo do cartão (4:31, para o Módulo 03), #79 `eesZ68jPuag` reserva de emergência (5:51, para o Módulo 04), #188 `0pPagYsW5hw` novas regras contra o crédito "no susto" (5:42), Ep. 1 `GIAH5Tr8a8Q` Cidadania Financeira (4:59).
