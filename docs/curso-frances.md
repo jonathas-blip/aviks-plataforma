@@ -98,9 +98,13 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
   hipóteses (futuro, si + imparfait, subjuntivo de desejo) · debate com nuance (bien que × même si) · resolver problema
   por telefone (discurso indireto, cortesia, pronomes) · entrevista (relativos, comparativos) · Revisão geral · Prova do N3.
   **N3 COMPLETO (23001–23091).**
-- **Próxima do francês: N4 (B1+), Unidade 1 (24001–24007)** — slug `fr-b1p-`, `trilha: "Nível 4"`, rótulo
-  "Nível 4 (B1+) · Unidade 1 · Aula 1". O N3 já cobriu o básico de futuro, condicional e subjuntivo; o N4 aprofunda.
-  Sugestão de programa (ajustável): U1 retomada e registros (formal × familiar, *on* × *nous*, verlan básico) ·
+- **Nível 4 (B1+)** — slug `fr-b1p-`, `trilha: "Nível 4"`, rótulo "Nível 4 (B1+) · Unidade N · Aula X" (revisão:
+  "· Unidade N · Revisão"; desafio: "· Unidade N · Desafio"). O N3 já cobriu o básico de futuro, condicional e subjuntivo; o N4 aprofunda.
+  N4 Unidade 1 (24001–24007) ✅ publicada em 21/12: registros (familier/courant/soutenu, tutoyer) · francês falado (sem ne,
+  on, contrações, bah/du coup/quoi) · argot e verlan (boulot, fric, chelou, ouf) · carta formal (Madame, Monsieur… salutations
+  distinguées) · mudar de registro (je crains de, je me demandais si) · Révision · Défi (uma notícia, três mensagens).
+  **Próxima do N4: Unidade 2 (24008)** — condicional passado (*j'aurais aimé, si j'avais su*).
+  Programa (sugestão ajustável): U1 retomada e registros ✅ ·
   U2 condicional passado (*j'aurais aimé, si j'avais su*) · U3 subjuntivo ampliado (dúvida, *je ne pense pas que*,
   *avant que, sans que*) · U4 narrar com detalhes (particípio presente, *gérondif*, *après avoir*) · U5 negociar ·
   U6 mise en relief (*c'est… qui/que, ce dont j'ai besoin*) · U7 cinema e literatura · U8 argumentação escrita ·
