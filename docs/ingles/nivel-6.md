@@ -38,5 +38,6 @@ avaliada pela IA). A aula 6091 é a Prova do Nível 6 (nota 0–100, aprovação
 | 7 | 6043–6049 | Publicada em 21/12/2026 (escrita profissional I: e-mail formal, más notícias, relatório, coesão, concisão) |
 | 8 | 6050–6056 | Publicada em 21/12/2026 (gramática para nuances: passiva impessoal, verbos de relato, dedução no passado, particípios, propostas formais) |
 | 9 | 6057–6063 | Publicada em 21/12/2026 (Cambridge B2 First e C1 Advanced: formato e escala, Use of English, leitura, essay, prova oral, simulado) |
+| 10 | 6064–6070 | Publicada em 21/12/2026 (IELTS: Academic × General Training, Reading T/F/NG, Writing Task 1 e Task 2, Speaking, simulado) |
 
-**Ponto de parada (21/12/2026, 3ª rodada):** Unidades 1–9 publicadas (6001–6063). Retomar pela **Unidade 10 (6064)** — exam prep: IELTS Academic & General. **Retomado em 21/12/2026 pela segunda rodada (faixa N6 e depois N5; a rodada de idiomas fica no N4 e no francês).** **Pausado em 60% (20/11/2026):** próxima unidade é a 7 (6043–6049, escrita profissional I). As aulas 6001–6035 receberam `lembrete` para a revisão espaçada automática.
+**Ponto de parada (21/12/2026, 4ª rodada):** Unidades 1–10 publicadas (6001–6070). Retomar pela **Unidade 11 (6071)** — TOEIC & real-world listening. **Retomado em 21/12/2026 pela segunda rodada (faixa N6 e depois N5; a rodada de idiomas fica no N4 e no francês).** **Pausado em 60% (20/11/2026):** próxima unidade é a 7 (6043–6049, escrita profissional I). As aulas 6001–6035 receberam `lembrete` para a revisão espaçada automática.
