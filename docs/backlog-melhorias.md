@@ -66,11 +66,11 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
      inglês **N6** (Unidade 7, 6043, em diante) e depois **N5** (Unidade 7, 5043, em diante), mais o **Módulo 14 do CFO**
      (14.1 em diante e a avaliação 14). A rodada do CFO faz os Módulos **12 e 13** (e as avaliações) e para aí.
      Ninguém mexe na faixa do outro. Cursos livres novos: pausados por decisão do Jon; entram depois.
-   - Bíblia (publicado até Lucas 20; próximo: Lucas 21, depois Atos 1–28; só uma sessão por dia). 76 estudos no ar
-     em 20/12 — Provérbios 1–31, Eclesiastes 1–12, Cânticos 1–8, Isaías 9, Mateus 1–2, Lucas 1–20, João 1, Salmo 90.
-     Texto bíblico de Lucas 21–24 e Atos 1–28 já está em `content/biblia/blivre.json`.
+   - Bíblia (publicado até Lucas 22; próximo: Lucas 23, depois Atos 1–28; só uma sessão por dia). 78 estudos no ar
+     em 21/12 — Provérbios 1–31, Eclesiastes 1–12, Cânticos 1–8, Isaías 9, Mateus 1–2, Lucas 1–22, João 1, Salmo 90.
+     Texto bíblico de Lucas 23–24 e Atos 1–28 já está em `content/biblia/blivre.json`.
      Desde Lucas 11 (02/12) as citações vêm da **Bíblia Livre** (conferidas no blivre.json): o site da NVI não abre
-     nas sessões, então não dá para conferir a NVI. Desde Lucas 13 no formato enxuto (docs/especificacoes/estudo-biblico.md). Próximo arquivo: `062-lucas-21.md`, sequencia 162.
+     nas sessões, então não dá para conferir a NVI. Desde Lucas 13 no formato enxuto (docs/especificacoes/estudo-biblico.md). Próximo arquivo: `064-lucas-23.md`, sequencia 164.
 9. ✅ **Curso "Claude do básico ao avançado"** (21/11): plano aprovado em `docs/cursos/claude-basico-avancado.md`
    — **6 módulos × 5 aulas de ~20–25 min (~30 dias)**, regra do usuário para cursos livres que não são de nível
    pós-graduação. Ligado à plataforma: trilha `claude` (migration `20261121000600_curso_claude.sql`), opção em
