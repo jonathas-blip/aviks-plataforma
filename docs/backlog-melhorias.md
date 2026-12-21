@@ -48,7 +48,7 @@ Sistema (esta conversa, um bloco por vez, publicando a cada bloco):
    (para treinar conversação), com links. Conferido em 21/11: a aula 1001 (`content/idiomas/1001-hello.md`) já tem
    "Dois aplicativos para treinar fora da aula" com links, modo de voz do ChatGPT e alerta de apps falsos.
 Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
-8. ⬜ CFO (12.1 a 12.6 publicadas; próxima: 12.7, depois avaliação 12; faixa da rodada: Módulos 12 e 13; Módulo 14 na segunda faixa: 14.1 a 14.4 no ar em 21/12, próxima 14.5) · Inglês (N4, N5, N6; N2 completo em 20/12; N6 Unidades 7 e 8 no ar em 21/12, próxima 6057) · Vendas (05-01) · Impulso (01-08).
+8. ⬜ CFO (12.1 a 12.6 publicadas; próxima: 12.7, depois avaliação 12; faixa da rodada: Módulos 12 e 13; Módulo 14 na segunda faixa: aulas 14.1 a 14.6 no ar em 21/12, falta a avaliação 14) · Inglês (N4, N5, N6; N2 completo em 20/12; N6 Unidades 7 a 9 no ar em 21/12, próxima 6064) · Vendas (05-01) · Impulso (01-08).
    Regras de 21/11:
    - **Impulso (regra de 13/12)**: não é curso, é coleção de boas palestras do YouTube, cada uma com um aprendizado
      específico. Formato: vídeo conferido + cartão curto (`# Teoria` com "## O aprendizado" em 1 frase e "## 3 ideias-chave",
