@@ -94,8 +94,18 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
   N3 Unidade 12 (23078–23084) ✅ publicada em 21/12: regiões da França (se trouver, c'est connu pour, on y…) · francês
   do Québec (char, magasiner, courriel; déjeuner/dîner/souper; bienvenue) · Bélgica e Suíça (septante, nonante, huitante;
   línguas oficiais) · demonstrativos celui/celle/ceux/celles · expressões idiomáticas · Révision · Défi (blog de viagem).
-  **Próxima do N3: Unidade 13 (23085)** — consolidação do B1: revisão geral (5 aulas de integração), Revisão geral e a
-  Prova do N3 (tipo prova, 12 exercícios, rubrica 0–100, aprovação 70). A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
+  N3 Unidade 13 (23085–23091) ✅ publicada em 21/12: consolidação — contar a vida (três tempos do passado) · projetos e
+  hipóteses (futuro, si + imparfait, subjuntivo de desejo) · debate com nuance (bien que × même si) · resolver problema
+  por telefone (discurso indireto, cortesia, pronomes) · entrevista (relativos, comparativos) · Revisão geral · Prova do N3.
+  **N3 COMPLETO (23001–23091).**
+- **Próxima do francês: N4 (B1+), Unidade 1 (24001–24007)** — slug `fr-b1p-`, `trilha: "Nível 4"`, rótulo
+  "Nível 4 (B1+) · Unidade 1 · Aula 1". O N3 já cobriu o básico de futuro, condicional e subjuntivo; o N4 aprofunda.
+  Sugestão de programa (ajustável): U1 retomada e registros (formal × familiar, *on* × *nous*, verlan básico) ·
+  U2 condicional passado (*j'aurais aimé, si j'avais su*) · U3 subjuntivo ampliado (dúvida, *je ne pense pas que*,
+  *avant que, sans que*) · U4 narrar com detalhes (particípio presente, *gérondif*, *après avoir*) · U5 negociar ·
+  U6 mise en relief (*c'est… qui/que, ce dont j'ai besoin*) · U7 cinema e literatura · U8 argumentação escrita ·
+  U9 trabalho avançado · U10 sociedade e atualidades · U11 humor e expressões · U12 viagem profunda · U13 consolidação
+  e Prova do N4. A rotina sobe a pessoa para o nível indicado assim que a 1ª aula dele é publicada
   (`catchUpLevel` em `src/lib/data/plano.ts`).
 - **Próxima do N1: Unidade 3 (21015–21021)** — *Être*: nacionalidades (revisão rápida), profissões, *il/elle/nous/ils*,
   *c'est / il est*, perguntas com *Qu'est-ce que vous faites ?*.
