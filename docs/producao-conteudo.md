@@ -106,7 +106,8 @@ Ferramentas de curadoria: `scripts/videos.mjs` (YouTube: título, canal, duraç�
 | 11.5 | Comunicação e influência | Publicada | William Ury, Interests Behind Negotiating Positions (3:02) + Roger Dooley, Robert Cialdini Explains the Seven Principles of Influence (5:45) |
 | 11.6 | Gestão de mudanças | Publicada | Kotter, Kotter's 8 Steps for Leading Change (4:21) + Eric Kimberling, Why Do ERP Software Implementations Fail? (13:45) |
 | 11.7 | O gestor como formador de líderes | Publicada | MindSpring, "Greatness" by David Marquet (9:41) |
-| 12.1 – 14.6 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md) | — |
+| 12.1 – 13.7 | (matriz do Projeto Pedagógico) | A produzir, em ordem, com visão de CFO (docs/objetivo-e-metodo.md), pela rodada do CFO | — |
+| 14.1 – 14.6 | (matriz do Projeto Pedagógico) | Faixa da segunda rodada (decisão de 21/12): produzido em paralelo pela rodada que fazia os cursos livres, com a avaliação 14; a rodada do CFO para no Módulo 13 | — |
 
 Avaliações finais (item 24 do Projeto Pedagógico): `content/avaliacoes/MM.md`, uma por módulo, com revisão, questões de aplicação e gabarito comentado. Prontas: Módulo 01 (14 questões), Módulo 02 (16 questões, caso-base Distribuidora Vale Verde) Módulo 03 (17 questões, caso-base Boa Mesa Alimentos) Módulo 04 (18 questões, caso-base Construtiva Distribuidora) Módulo 05 (18 questões, caso-base Rede Movimento Academias) e Módulo 06 (18 questões, caso-base Itaúna Embalagens) Módulo 07 (18 questões, caso-base Ipê Distribuidora), Módulo 08 (18 questões, caso-base Cosméticos Ribeirão Claro) e Módulo 09 (18 questões, caso-base Saúde Pontual), Módulo 10 (18 questões, caso-base Terra Roxa), Módulo 11 (18 questões, caso-base Serra Azul). Próxima: Módulo 12 (quando as aulas 12.1 a 12.7 estiverem publicadas). Alternativas sem negrito ou itálico (o sync recusa).
 

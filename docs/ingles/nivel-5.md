@@ -26,6 +26,8 @@ vocabulário de negócios, finanças, tecnologia e atualidades. Unidade = 5 aula
 
 ## Progresso
 
+**Faixa (21/12/2026):** N5 a partir da Unidade 7 (5043) é feito pela segunda rodada, depois do N6.
+
 (atualizado a cada unidade publicada)
 
 - **16/11/2026 — Unidades 1 e 2 (5001–5014) publicadas.** U1: third conditional, mixed conditionals, wish / if only,

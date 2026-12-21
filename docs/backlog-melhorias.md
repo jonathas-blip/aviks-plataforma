@@ -61,6 +61,11 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
    - **Inglês e francês se revezam por janela**: uma rodada de francês, a seguinte de inglês, e assim por diante. A
      próxima rodada é de **inglês** (as sessões de francês ficam paradas nessa janela). Inglês em 20/12: **N2 completo**
      (2001–2091, com a prova); N4 Unidades 5 e 6 (4029–4042) no ar; próxima de inglês: **N4, Unidade 7 (4043)**.
+   - **Faixas a partir de 21/12 (pedido do Jon: "focar e terminar idiomas e CFO")**: a rodada de idiomas segue com
+     inglês **N4** e todo o **francês**; a rodada que fazia os cursos livres (fila do item 10 vazia) passou a fazer
+     inglês **N6** (Unidade 7, 6043, em diante) e depois **N5** (Unidade 7, 5043, em diante), mais o **Módulo 14 do CFO**
+     (14.1 em diante e a avaliação 14). A rodada do CFO faz os Módulos **12 e 13** (e as avaliações) e para aí.
+     Ninguém mexe na faixa do outro. Cursos livres novos: pausados por decisão do Jon; entram depois.
    - Bíblia (publicado até Lucas 20; próximo: Lucas 21, depois Atos 1–28; só uma sessão por dia). 76 estudos no ar
      em 20/12 — Provérbios 1–31, Eclesiastes 1–12, Cânticos 1–8, Isaías 9, Mateus 1–2, Lucas 1–20, João 1, Salmo 90.
      Texto bíblico de Lucas 21–24 e Atos 1–28 já está em `content/biblia/blivre.json`.
