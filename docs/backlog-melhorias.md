@@ -59,8 +59,8 @@ Conteúdo (sessões de produção juntas, teto de 50%, retomam a cada janela):
      rodada** (ao produzir, troque para "na próxima rodada"; a rodada seguinte não produz e troca de volta). Próximo número: 18
      (11 = Tim Urban, procrastinação, 13/12; 12 = Matt Walker, sono, 14/12; 13 = Brené Brown, vulnerabilidade, 14/12; 14 = Shawn Achor, felicidade e trabalho, 19/12; 15 = Robert Waldinger, relacionamentos e boa vida, 20/12; 16 = Kelly McGonigal, estresse, 20/12; 17 = Matt Cutts, 30 dias, 20/12).
    - **Inglês e francês se revezam por janela**: uma rodada de francês, a seguinte de inglês, e assim por diante. A
-     próxima rodada é de **inglês** (as sessões de francês ficam paradas nessa janela). Inglês em 21/12: **N2 completo**
-     (2001–2091, com a prova); N4 Unidades 5 a 7 (4029–4049) no ar; próxima de inglês: **N4, Unidade 8 (4050)**.
+     próxima rodada é de **francês** (as sessões de inglês ficam paradas nessa janela). Inglês em 21/12: **N2 completo**
+     (2001–2091, com a prova); N4 Unidades 5 a 8 (4029–4056) no ar; próxima de inglês: **N4, Unidade 9 (4057)**.
    - **Faixas a partir de 21/12 (pedido do Jon: "focar e terminar idiomas e CFO")**: a rodada de idiomas segue com
      inglês **N4** e todo o **francês**; a rodada que fazia os cursos livres (fila do item 10 vazia) passou a fazer
      inglês **N6** (Unidade 7, 6043, em diante) e depois **N5** (Unidade 7, 5043, em diante), mais o **Módulo 14 do CFO**

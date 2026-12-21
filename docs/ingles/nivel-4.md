@@ -13,6 +13,7 @@ alternadas `Trabalho` / `Viagem`; `Revisão` nas revisões e desafios; `Prova` n
 | 5 | 4029–4035 | Modais de dedução no presente (must/might/can't be) e no passado (must/might/can't have), should/could have (arrependimento e crítica com tato), probabilidade (bound to, likely, there's a good chance, I doubt), resolver problema no trabalho; desafio: o quarto de hotel vazio | Publicada |
 | 6 | 4036–4042 | Phrasal verbs por tema: reuniões (kick off, put off, call off, follow up), viagem (set off, pick up, get on/off, run out of), projetos (figure out, sort out, fall behind, catch up), vida social (get along, run into, look forward to), dinheiro (cut down on, save up, pay back); separáveis × inseparáveis; desafio: a viagem que quase não aconteceu | Publicada |
 | 7 | 4043–4049 | Apresentações curtas: estrutura e signposting (Today I'm going to talk about, moving on to, to sum up), brinde/discurso curto (Here's to...), descrever gráficos (rose sharply, fell slightly, peaked at, by/from...to, due to), tour pela cidade (passiva, superlativos, it's worth), Q&A (If I understand correctly, I'll get back to you); desafio: pitch de 5 minutos | Publicada |
+| 8 | 4050–4056 | Contar histórias: past perfect (by the time, already, never... before), tempos narrativos (was -ing + past simple + had done; when/while), adjetivos extremos e intensificadores (absolutely amazing, -ed/-ing, so/such), conectores (at first, suddenly, meanwhile, as soon as, eventually ≠ eventualmente, in the end), histórias em entrevista (STAR); desafio: a noite em que tudo deu errado | Publicada |
 
 ## Programa planejado (próximas unidades)
 
@@ -28,4 +29,4 @@ alternadas `Trabalho` / `Viagem`; `Revisão` nas revisões e desafios; `Prova` n
 - U12 4078–4084: viagens a trabalho (itinerário, imigração, visita a filial, anfitrião em jantar, relatório da viagem).
 - U13 4085–4091: consolidação, revisão geral e Prova do Nível 4.
 
-**Ponto de parada (21/12/2026):** Unidades 1–7 publicadas (4001–4049). Retomar pela **Unidade 8 (4050)** — contar histórias com detalhes (past perfect, tempos narrativos, adjetivos/intensificadores, conectores, histórias de entrevista).
+**Ponto de parada (21/12/2026):** Unidades 1–8 publicadas (4001–4056). Retomar pela **Unidade 9 (4057)** — dar e defender opiniões (justificar, concordar/discordar, sob pressão, prós e contras, persuadir).
