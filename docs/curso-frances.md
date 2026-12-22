@@ -103,9 +103,12 @@ Francês da França (padrão Paris), com nota sobre o Québec quando útil. Pron
   N4 Unidade 1 (24001–24007) ✅ publicada em 21/12: registros (familier/courant/soutenu, tutoyer) · francês falado (sem ne,
   on, contrações, bah/du coup/quoi) · argot e verlan (boulot, fric, chelou, ouf) · carta formal (Madame, Monsieur… salutations
   distinguées) · mudar de registro (je crains de, je me demandais si) · Révision · Défi (uma notícia, três mensagens).
-  **Próxima do N4: Unidade 2 (24008)** — condicional passado (*j'aurais aimé, si j'avais su*).
+  N4 Unidade 2 (24008–24014) ✅ publicada em 22/12: conditionnel passé (j'aurais aimé, je serais venu) · si + plus-que-parfait
+  (si j'avais su) · reprovações (tu aurais dû, il aurait fallu, à ta place) · condicional jornalístico (aurait fait, selon) ·
+  hipóteses mistas e sans/avec · Révision · Défi (carta ao eu de dez anos atrás).
+  **Próxima do N4: Unidade 3 (24015)** — subjuntivo ampliado (dúvida, *je ne pense pas que*, *avant que, sans que*).
   Programa (sugestão ajustável): U1 retomada e registros ✅ ·
-  U2 condicional passado (*j'aurais aimé, si j'avais su*) · U3 subjuntivo ampliado (dúvida, *je ne pense pas que*,
+  U2 condicional passado ✅ · U3 subjuntivo ampliado (dúvida, *je ne pense pas que*,
   *avant que, sans que*) · U4 narrar com detalhes (particípio presente, *gérondif*, *après avoir*) · U5 negociar ·
   U6 mise en relief (*c'est… qui/que, ce dont j'ai besoin*) · U7 cinema e literatura · U8 argumentação escrita ·
   U9 trabalho avançado · U10 sociedade e atualidades · U11 humor e expressões · U12 viagem profunda · U13 consolidação
